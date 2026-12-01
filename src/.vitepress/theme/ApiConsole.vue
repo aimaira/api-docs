@@ -9,14 +9,17 @@ import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vitepress'
 import pagesConfig from '../../../reference/pages.json'
 import { parseCurl, toCurl, type ParsedCurl } from './curl'
+import { executer, nombreDEntites, viderDonnees } from './mode-test'
 
 type Etat = 'ok' | 'identifiants' | 'erreur' | 'cors' | 'injoignable'
 interface Verification { etat: Etat; statut?: number }
 // local : accès local du serveur de dev (.env.local), dont le relais ajoute l'authentification ; jamais enregistré.
 interface Config { url: string; user: string; password: string; verification?: Verification; local?: boolean }
-type Acces = 'direct' | 'relais' | 'copie'
+// test : les requêtes sont exécutées dans le navigateur (mode-test.ts), sans appeler d'API.
+type Acces = 'direct' | 'relais' | 'copie' | 'test'
 
 const STORAGE_KEY = 'aimaira-api-docs:essayer'
+const MODE_TEST_KEY = `${STORAGE_KEY}:mode-test`
 const DOC_BASE_URL = pagesConfig.baseUrl.replace(/\/+$/, '')
 const RELAIS = import.meta.env.DEV
 
@@ -28,8 +31,24 @@ const verification = ref<Verification | null>(null)
 const verificationEnCours = ref(false)
 const configured = () => !!config.value?.url && !!config.value?.user
 
+// Mode test : l'emporte sur l'API renseignée, gardé d'une visite à l'autre.
+const modeTest = ref(false)
+const entitesTest = ref(0)
+const actif = () => modeTest.value || configured()
+
+function basculerModeTest() {
+  try { localStorage.setItem(MODE_TEST_KEY, modeTest.value ? '1' : '0') } catch { /* gardé pour la page */ }
+  entitesTest.value = nombreDEntites()
+}
+
+function viderTest() {
+  viderDonnees()
+  entitesTest.value = 0
+}
+
 // Comment le bouton d'un exemple atteint l'API.
 const acces = computed<Acces | null>(() => {
+  if (modeTest.value) return 'test'
   if (!configured()) return null
   if (config.value!.local) return 'relais'
   const etat = config.value!.verification?.etat
@@ -67,6 +86,7 @@ function persist() {
 function open() {
   form.value = { url: '', user: '', password: '', ...config.value }
   verification.value = config.value?.verification ?? null
+  entitesTest.value = nombreDEntites()
   dialog.value?.showModal()
   suivreClavier(true)
 }
@@ -302,7 +322,36 @@ function confirmationFermee() {
   reponseConfirmation = null
 }
 
+// Statut, durée et type de la réponse, puis son corps (JSON indenté et coloré, sinon tel quel).
+function afficherReponse(output: HTMLElement, statut: number, texteStatut: string, ok: boolean, duree: number, type: string | null, texte: string) {
+  const entete = element('div', 'essayer-entete')
+  entete.append(
+    element('span', `essayer-badge ${ok ? 'ok' : 'erreur'}`, `${statut} ${texteStatut}`.trim()),
+    element('span', 'essayer-duree', `${duree} ms`),
+  )
+  if (type) entete.append(element('span', 'essayer-type', type))
+  if (acces.value === 'test') entete.append(element('span', 'essayer-test', 'Mode test'))
+  output.replaceChildren(entete)
+  if (!texte) {
+    output.append(element('p', 'essayer-note', 'Réponse vide.'))
+  } else {
+    let json: string | null = null
+    try { json = JSON.stringify(JSON.parse(texte), null, 2) } catch { /* pas du JSON : affiché tel quel */ }
+    output.append(json === null ? blocDeCode(texte, 'text') : blocDeCode(json, 'json'))
+  }
+}
+
+async function envoyerEnTest(example: ParsedCurl, output: HTMLElement) {
+  output.replaceChildren(element('p', 'essayer-statut', `Mode test : ${example.method} ${example.url}…`))
+  output.hidden = false
+  const started = performance.now()
+  const r = await executer(example.method, example.url, example.body)
+  afficherReponse(output, r.status, r.statusText, r.status < 400, Math.round(performance.now() - started), r.type.split(';')[0] || null, r.corps)
+  output.append(element('p', 'essayer-note', 'Exécutée dans ce navigateur : les données du mode test sont enregistrées dans ce navigateur, rien n’est envoyé à une API.'))
+}
+
 async function send(example: ParsedCurl, output: HTMLElement) {
+  if (acces.value === 'test') return envoyerEnTest(example, output)
   // Mot de passe oublié à la fermeture de l'onglet : on le redemande.
   if (!configured() || (!config.value!.local && !config.value!.password)) return open()
   if (acces.value === 'copie') return copier(example, output)
@@ -327,24 +376,8 @@ async function send(example: ParsedCurl, output: HTMLElement) {
     })
     const elapsed = Math.round(performance.now() - started)
     const text = await response.text()
-
-    // Statut de la réponse, à part du corps.
-    const entete = element('div', 'essayer-entete')
-    entete.append(
-      element('span', `essayer-badge ${response.ok ? 'ok' : 'erreur'}`, `${response.status} ${response.statusText}`.trim()),
-      element('span', 'essayer-duree', `${elapsed} ms`),
-    )
-    const type = response.headers.get('content-type')?.split(';')[0]
-    if (type) entete.append(element('span', 'essayer-type', type))
-    output.replaceChildren(entete)
-
-    if (!text) {
-      output.append(element('p', 'essayer-note', 'Réponse vide.'))
-    } else {
-      let json: string | null = null
-      try { json = JSON.stringify(JSON.parse(text), null, 2) } catch { /* pas du JSON : affiché tel quel */ }
-      output.append(json === null ? blocDeCode(text, 'text') : blocDeCode(json, 'json'))
-    }
+    const type = response.headers.get('content-type')?.split(';')[0] ?? null
+    afficherReponse(output, response.status, response.statusText, response.ok, elapsed, type, text)
   } catch {
     // La vérification était bonne mais l'appel échoue : réseau coupé, ou CORS refusé pour cette méthode.
     const message = element('p', 'essayer-message',
@@ -397,9 +430,9 @@ function manquants(e: Exemple) {
 // saisie. Sans API renseignée, le bloc reprend son contenu d'origine.
 function afficher(e: Exemple) {
   e.code.innerHTML = e.original
-  const actif = configured()
-  e.champs.hidden = !actif || !e.parametres.length
-  if (!actif) return
+  const renseigne = actif()
+  e.champs.hidden = !renseigne || !e.parametres.length
+  if (!renseigne) return
   const walker = document.createTreeWalker(e.code, NodeFilter.SHOW_TEXT)
   const textes: Text[] = []
   while (walker.nextNode()) textes.push(walker.currentNode as Text)
@@ -455,7 +488,7 @@ function enhance() {
     const output = element('div', 'essayer-resultat')
     output.hidden = true
     button.addEventListener('click', () => {
-      if (configured() && manquants(e)) return
+      if (actif() && manquants(e)) return
       send(renseigne(e), output)
     })
     bar.append(button)
@@ -492,6 +525,7 @@ async function utiliserAccesLocal() {
 
 onMounted(async () => {
   load()
+  try { modeTest.value = localStorage.getItem(MODE_TEST_KEY) === '1' } catch { /* désactivé */ }
   enhance()
   if (RELAIS) {
     accesLocal.value = await fetch('/__essayer/acces-local').then(r => (r.ok ? r.json() : null)).catch(() => null)
@@ -517,10 +551,10 @@ watch(acces, () => {
   <button
     type="button"
     class="essayer-nav"
-    :aria-label="configured() ? (acces === 'copie' ? 'Essayer l’API (copie de la commande cURL)' : 'Essayer l’API (configurée)') : 'Essayer l’API'"
+    :aria-label="acces === 'test' ? 'Essayer l’API (mode test)' : configured() ? (acces === 'copie' ? 'Essayer l’API (copie de la commande cURL)' : 'Essayer l’API (configurée)') : 'Essayer l’API'"
     @click="open"
   >
-    <span class="essayer-point" :class="{ actif: acces === 'direct' || acces === 'relais', copie: acces === 'copie' }" aria-hidden="true" />
+    <span class="essayer-point" :class="{ actif: acces === 'direct' || acces === 'relais', copie: acces === 'copie', test: acces === 'test' }" aria-hidden="true" />
     <span class="essayer-long" aria-hidden="true">Essayer l’API</span>
     <span class="essayer-court" aria-hidden="true">API</span>
   </button>
@@ -528,6 +562,21 @@ watch(acces, () => {
     <dialog ref="dialog" class="essayer-dialogue" @click.self="dialog?.close()" @close="suivreClavier(false)">
       <form method="dialog" @submit.prevent="save">
         <h2>Essayer l’API</h2>
+        <div class="essayer-mode-test">
+          <label class="essayer-case">
+            <input v-model="modeTest" type="checkbox" @change="basculerModeTest">
+            Mode test, sans API
+          </label>
+          <span>
+            Les requêtes sont exécutées dans ce navigateur, comme l’API publique les traiterait : les données créées sont
+            <strong>enregistrées dans ce navigateur</strong> (stockage local) et rien n’est envoyé.
+          </span>
+          <span v-if="modeTest" class="essayer-mode-test-donnees">
+            {{ entitesTest ? `${entitesTest} entité${entitesTest > 1 ? 's' : ''} enregistrée${entitesTest > 1 ? 's' : ''}.` : 'Aucune donnée enregistrée.' }}
+            <button v-if="entitesTest" type="button" class="essayer-bouton secondaire" @click="viderTest">Vider les données</button>
+          </span>
+        </div>
+        <template v-if="!modeTest">
         <p>
           Les boutons sous les exemples envoient la requête à votre API, avec ces identifiants, qui ne sont envoyés qu’à
           cette URL. L’URL et l’utilisateur restent dans ce navigateur ; le mot de passe est oublié à la fermeture de
@@ -570,8 +619,12 @@ watch(acces, () => {
           À l’enregistrement, on vérifie que l’API accepte les appels depuis ce site.
           Les requêtes de création, de modification et de suppression demandent une confirmation.
         </p>
+        </template>
 
-        <div class="essayer-actions">
+        <div v-if="modeTest" class="essayer-actions">
+          <button type="button" class="essayer-bouton" @click="dialog?.close()">Fermer</button>
+        </div>
+        <div v-else class="essayer-actions">
           <button type="button" class="essayer-bouton secondaire" @click="forget">Effacer</button>
           <button type="button" class="essayer-bouton secondaire" @click="dialog?.close()">{{ message ? 'Fermer' : 'Annuler' }}</button>
           <button type="submit" class="essayer-bouton" :disabled="verificationEnCours">{{ message ? 'Revérifier' : 'Enregistrer et vérifier' }}</button>
@@ -638,6 +691,31 @@ watch(acces, () => {
 .essayer-point { width: 8px; height: 8px; border-radius: 50%; background: var(--vp-c-text-3); }
 .essayer-point.actif { background: var(--vp-c-green-1, #18794e); }
 .essayer-point.copie { background: var(--vp-c-warning-1); }
+.essayer-point.test { background: var(--vp-c-indigo-1, var(--vp-c-brand-1)); }
+
+/* Mode test : encart en tête de la fenêtre, et étiquette sur chaque réponse. */
+.essayer-mode-test {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0 0 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--vp-c-indigo-soft, var(--vp-c-default-soft));
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--vp-c-text-2);
+}
+.essayer-dialogue label.essayer-case { flex-direction: row; align-items: center; gap: 8px; margin: 0; color: var(--vp-c-text-1); font-weight: 600; }
+.essayer-dialogue .essayer-case input { width: 16px; height: 16px; padding: 0; }
+.essayer-mode-test-donnees { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.vp-doc .essayer-test {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--vp-c-indigo-soft, var(--vp-c-default-soft));
+  color: var(--vp-c-indigo-1, var(--vp-c-text-1));
+  font-weight: 600;
+}
 
 .essayer-dialogue {
   width: min(480px, calc(100vw - 32px));

@@ -441,6 +441,63 @@ if (!fs.existsSync(openApiFile) || fs.readFileSync(openApiFile, 'utf8').replace(
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
+// Modèle du mode test de « Essayer l'API » (theme/mode-test.ts) : pour chaque ressource, ses opérations, ses champs,
+// ses données obligatoires, ses navigations, son entité vide (reference/entites-vides.json), le filtre exigé par sa
+// liste (pages.json, liste) et ses surcharges (reference/mode-test.json). Chargé par le navigateur seulement en mode test.
+const modeTestFile = path.join(srcDir, 'public', 'mode-test', 'modele.json');
+const surcharges = fs.existsSync(path.join(repo, 'reference/mode-test.json')) ? readJson('reference/mode-test.json').ressources ?? {} : {};
+const SURCHARGES_CONNUES = ['refus', 'listeSansFiltre', 'code', 'serveur'];
+const modeTest = { baseUrl: config.baseUrl, ressources: {} };
+for (const [key, entry] of sets) {
+  if (isIgnored(key)) continue;
+  const { route, set, typeName } = entry;
+  const all = members(route, typeName);
+  const champs = [...all.values()].filter(p => p.kind === 'property')
+    .map(p => [p.name, unwrap(p.type).replace(/^Edm\./, ''), p.nullable ? 1 : 0, /lecture seule/i.test(p.remarks ?? '') ? 1 : 0, p.type.startsWith('Collection(') ? 1 : 0]);
+  const navigations = {};
+  for (const p of [...all.values()].filter(p => p.kind === 'navigation')) {
+    const cible = setForType(route, unwrap(p.type));
+    if (!cible) continue;
+    const collection = p.type.startsWith('Collection(');
+    // Singleton : la clé étrangère XId de la source. Collection : le champ <TypeSource>Id de la cible.
+    const fk = collection ? `${shortName(typeName)}Id` : `${p.name}Id`;
+    const fkOk = collection ? members(route, cible.typeName).has(fk) : all.has(fk);
+    if (fkOk) navigations[p.name] = { cible: cible.key, collection: collection ? 1 : 0, fk };
+  }
+  const ops = { liste: 0, lire: 0, creer: 0, modifier: 0, supprimer: 0 };
+  for (const o of set.operations) {
+    if (o.kind === 'collection' && o.verbs.includes('GET')) ops.liste = 1;
+    if (o.kind === 'collection' && o.verbs.includes('POST')) ops.creer = 1;
+    if (o.kind === 'entity' && o.verbs.includes('GET')) ops.lire = 1;
+    if (o.kind === 'entity' && o.verbs.includes('PUT')) ops.modifier = 1;
+    if (o.kind === 'entity' && o.verbs.includes('DELETE')) ops.supprimer = 1;
+  }
+  const requete = pages.get(key)?.liste?.requete;
+  const filtre = requete ? [...new Set([...requete.matchAll(/(\w+) (?:eq|ge|le|gt|lt)\b/g)].map(m => m[1]))] : [];
+  const parametre = requete && !requete.startsWith('$') ? requete.split('=')[0] : null;
+  const surcharge = surcharges[key] ?? {};
+  for (const nom of Object.keys(surcharge)) if (!SURCHARGES_CONNUES.includes(nom)) problems.push(`reference/mode-test.json : ${key}.${nom} n'est pas une surcharge connue.`);
+  for (const champ of [surcharge.code?.champ, ...Object.keys(surcharge.serveur ?? {})].filter(Boolean)) {
+    if (!all.has(champ)) problems.push(`reference/mode-test.json : ${key}.${champ} n'existe plus dans GraphV1.`);
+  }
+  modeTest.ressources[key] = {
+    type: shortName(typeName), ops, champs, navigations,
+    obligatoires: requiredOnCreate(route, typeName),
+    vide: vides[key] ?? null,
+    ...(filtre.length || parametre ? { liste: parametre ? { parametre } : { filtre } } : {}),
+    ...surcharge,
+  };
+}
+for (const key of Object.keys(surcharges)) if (!modeTest.ressources[key]) problems.push(`reference/mode-test.json : la ressource ${key} n'existe plus dans GraphV1.`);
+const modeTestText = JSON.stringify(modeTest) + '\n';
+if (!fs.existsSync(modeTestFile) || fs.readFileSync(modeTestFile, 'utf8') !== modeTestText) {
+  outdated.push(path.relative(repo, modeTestFile));
+  if (!checkMode) {
+    fs.mkdirSync(path.dirname(modeTestFile), { recursive: true });
+    fs.writeFileSync(modeTestFile, modeTestText);
+  }
+}
+
 // Tableau de correspondance des noms hérités (reference/noms-herites.json, produit par tools/export-noms-herites.mjs).
 
 const UNIVERS = { '': 'Core', Academie: 'Académie', CRM: 'CRM', Gestion: 'Finance', International: 'International', Internship: 'Relation entreprise', Intranet: 'Intranet', Pedagogie: 'Pédagogie', Planification: 'Planification', Recrutement: 'Admission', RH: 'Ressources humaines', Scolarite: 'Inscription', Signature: 'Signature', Tempo: 'Tempo' };
