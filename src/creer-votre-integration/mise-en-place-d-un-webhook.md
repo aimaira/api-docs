@@ -228,7 +228,7 @@ curl https://myapi.aimaira.net/GraphV1/Webhook \
 | `Code`              | Code unique représentant le webhook                                                                                                                    |
 | `Nom`               | Nom descriptif pour le webhook                                                                                                                         |
 | `Url`               | URL à appeler lors du déclenchement du webhook                                                                                                         |
-| `Configuration`     | Objet JSON représentant la liste d'entités pour lesquelles déclencher le webhook (voir [ce paragraphe][noms-herites] de la documentation de référence) |
+| `Configuration`     | Objet JSON qui liste ce qui déclenche le webhook : des entités dans `Entites` (voir [ce paragraphe][noms-herites] de la documentation de référence), ou des schémas entiers dans `Schema` (`"recrutement"` pour toutes les entités `recrutement.*`) |
 | `AuthType`          | Le type d'authenfication à utiliser lors de l'appel au webhook <br/>*(None = 0, Basic = 1, OAuthClientCredentials = 2)*                                |
 | `AuthClientId`      | L'identifiant à utiliser pour l'authentification                                                                                                       |
 | `AuthTokenEndpoint` | L'endpoint d'authentification à utiliser pour l'authentification OAuth <br/>(utilisé uniquement si `AuthType` = 2)                                     |

@@ -749,6 +749,24 @@
       "un": "un cycle",
       "les": "les cycles"
     },
+    "ProgrammeRncp": {
+      "page": "pedagogie/rncp-d-un-programme",
+      "nom": "RNCP d'un programme",
+      "un": "un RNCP d'un programme",
+      "les": "les RNCP des programmes",
+      "liste": {
+        "requete": "$filter=ProgrammeId eq 2619888"
+      }
+    },
+    "ReferentielCompetenceRncp": {
+      "page": "pedagogie/fiche-rncp",
+      "nom": "fiche RNCP",
+      "un": "une fiche RNCP",
+      "les": "les fiches RNCP",
+      "liste": {
+        "requete": "$filter=Code eq 'RNCP35512'"
+      }
+    },
     "DecisionJury": {
       "page": "pedagogie/decision-du-jury",
       "nom": "décision du jury",
