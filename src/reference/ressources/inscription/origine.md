@@ -2,12 +2,14 @@
 
 L’origine (historiquement appellée « origine du recrutement ») est une entité contenant la provenance d’une [inscription](/reference/ressources/inscription/inscription).
 
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
 ## Lister les origines
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Origine
+curl https://myapi.aimaira.net/GraphV1/Origine \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -22,28 +24,18 @@ curl https://myapi.aimaira.net/GraphV1/Origine
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Origine",
   "value": [
     {
-      "Id": 1234567,
-      "Nom": "Origine 1",
-      "Code": "",
-      "ConcoursON": true,
-      "PartenaireON": false,
-      "EntiteJuridiqueId": 7654321
-    },
-    {
-      "Id": 1234568,
-      "Nom": "Origine 2",
+      "Id": 2719710,
+      "Nom": "",
       "Code": "",
       "ConcoursON": false,
       "PartenaireON": false,
-      "EntiteJuridiqueId": 87654321
+      "EntiteJuridiqueId": 0
     }
   ]
 }
 ```
 
 :::
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
 ## Récupérer une origine avec son identifiant
 

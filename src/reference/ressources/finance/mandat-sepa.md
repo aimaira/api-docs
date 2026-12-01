@@ -1,70 +1,5 @@
 # Mandat SEPA
 
-## Créer un Mandat SEPA
-
-### Génération automatique du RUM
-
-Le RUM est automatiquement généré en fonction de la règle configurée sur la [société de facturation](/reference/ressources/finance/societe-de-facturation) s’il n'est pas fourni
-lors de la création du mandat SEPA.
-
-Le RUM ne peut être renseigné qu’à la création du mandat SEPA. Il n’est plus modifiable par la suite.
-
-### Données obligatoires
-
-- `ClientId`
-- `Compte`, l’identifiant (IBAN ou SWIFT) du compte bancaire cible
-- `BIC`
-- `Titulaire`
-
-Sans `Date`, le mandat est daté du jour.
-
-::: code-group
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/MandatSEPA \
-  --request POST \
-  --header 'Content-Type: application/json' \
-  --data '{
-  "ClientId": 19335784,
-  "Compte": "FR1012739000404693178169I38",
-  "BIC": "AGRIFRPPXXX",
-  "RUM": "TEST-RUM",
-  "Titulaire": "Test Titulaire",
-  "Date": "2025-08-04T00:00:00+02:00"
-}' \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#MandatSEPA/$entity",
-  "Id": 19387012,
-  "Nom": "",
-  "Code": "",
-  "ClientId": 19335784,
-  "Compte": "FR1012739000404693178169I38",
-  "BIC": "AGRIFRPPXXX",
-  "RUM": "TEST-RUM",
-  "Titulaire": "Test Titulaire",
-  "Banque": "",
-  "Date": "2025-08-04T00:00:00+02:00",
-  "DateFirstDowload": null,
-  "DateUpload": null,
-  "DateValidation": null,
-  "GuidFichier": "00000000-0000-0000-0000-000000000000",
-  "FirstON": false,
-  "Remboursement": false
-}
-```
-
-:::
-
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
 ::: info À savoir
@@ -142,6 +77,74 @@ curl https://myapi.aimaira.net/GraphV1/MandatSEPA/2824539 \
   "BIC": "",
   "RUM": "",
   "Titulaire": "",
+  "Banque": "",
+  "Date": null,
+  "DateFirstDowload": null,
+  "DateUpload": null,
+  "DateValidation": null,
+  "GuidFichier": "00000000-0000-0000-0000-000000000000",
+  "FirstON": true,
+  "Remboursement": false
+}
+```
+
+:::
+
+## Créer un mandat SEPA
+
+### Champs particuliers
+
+#### `Compte`
+
+IBAN du compte bancaire à prélever. L'IBAN, le BIC et le titulaire sont contrôlés à l'enregistrement : un IBAN invalide fait échouer la requête.
+
+#### `RUM`
+
+Référence unique du mandat (RUM). Générée selon la règle de la société de facturation si elle n'est pas fournie ; non modifiable après la création.
+
+#### `Date`
+
+Date de signature du mandat. Date du jour si elle n'est pas fournie.
+
+### Données obligatoires
+
+- `ClientId`, identifiant du client débiteur *(voir [Client](/reference/ressources/finance/client))*
+- `Compte`, iBAN du compte bancaire à prélever
+- `BIC`, code BIC de la banque
+- `Titulaire`, titulaire du compte bancaire
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/MandatSEPA \
+  --request POST \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "ClientId": 2314915,
+  "Compte": "texte",
+  "BIC": "texte",
+  "Titulaire": "texte"
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#MandatSEPA/$entity",
+  "Id": 2824539,
+  "Nom": "",
+  "Code": "",
+  "ClientId": 2314915,
+  "Compte": "texte",
+  "BIC": "texte",
+  "RUM": "",
+  "Titulaire": "texte",
   "Banque": "",
   "Date": null,
   "DateFirstDowload": null,

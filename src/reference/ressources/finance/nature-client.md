@@ -1,12 +1,14 @@
 # Nature du client
 
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
 ## Lister les natures de clients
 
 ::: code-group
 
 ```bash [cURL]
 curl https://myapi.aimaira.net/GraphV1/NatureClient \
-    -u 'nomdutilisateur:motdepasse'
+  -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
@@ -17,19 +19,12 @@ curl https://myapi.aimaira.net/GraphV1/NatureClient \
 
 ```json [JSON]
 {
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NatureClient/$entity",
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NatureClient",
   "value": [
     {
-      "Id": 2214718,
-      "Nom": "Organisme Financeur",
-      "Code": "OPCO",
-      "NbJourDelaiPaiement": 0,
-      "NatureId": 0
-    },
-    {
-      "Id": 2214719,
-      "Nom": "Père",
-      "Code": "PERE",
+      "Id": 2444969,
+      "Nom": "",
+      "Code": "",
       "NbJourDelaiPaiement": 0,
       "NatureId": 0
     }
@@ -38,8 +33,6 @@ curl https://myapi.aimaira.net/GraphV1/NatureClient \
 ```
 
 :::
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
 ## Récupérer une nature du client avec son identifiant
 

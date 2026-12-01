@@ -1,37 +1,5 @@
 # Canal d’acquisition du candidat
 
-## Lister les canaux d’acquisition
-
-::: code-group
-
-``` bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/CanalAcquisition \
-    -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#CanalAcquisition",
-  "value": [
-    {
-      "Id": 2216608,
-      "Nom": "Site web",
-      "Code": "WEB",
-      "LibelleExterne": "Site web",
-      "ReferenceExterne": ""
-    }
-  ]
-}
-```
-
-:::
-
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
 ## Lister les canaux d’acquisition

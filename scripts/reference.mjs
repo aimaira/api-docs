@@ -108,6 +108,29 @@ function linkForType(route, typeName) {
   return page ? `[${capitalize(names(target.key, page).nom)}](/reference/ressources/${page.page})` : `\`${shortName(typeName)}\``;
 }
 
+// Textes du modèle (résumés, remarques, <returns>) : l'exporteur écrit [[Type.Complet]] pour un <see cref="T:…"/>.
+// Dans les pages, c'est un lien vers la page de l'entité ; dans openapi.json, son nom en chasse fixe, et les liens du
+// site deviennent absolus.
+const typesByClr = new Map();
+for (const route of model.routes) for (const [typeName, type] of Object.entries(route.types)) if (type.clrType) typesByClr.set(type.clrType, { route, typeName });
+const DOC_TEXT_KEYS = new Set(['description', 'remarks', 'summary', 'returns']);
+function mapDocTexts(node, fn) {
+  if (Array.isArray(node)) return node.map(n => mapDocTexts(n, fn));
+  if (!node || typeof node !== 'object') return node;
+  return Object.fromEntries(Object.entries(node).map(([k, v]) => [k, DOC_TEXT_KEYS.has(k) && typeof v === 'string' ? fn(v) : mapDocTexts(v, fn)]));
+}
+const typeRef = (text, render) => text.replace(/\[\[([\w.]+)\]\]/g, (_, clr) => render(clr, typesByClr.get(clr)));
+const docMarkdown = text => typeRef(text, (clr, t) => (t ? linkForType(t.route, t.typeName) : `\`${clr.replace(/^.*\./, '')}\``));
+const docPlain = text => typeRef(text, clr => `\`${clr.replace(/^.*\./, '')}\``).replace(/\]\(\//g, `](${config.siteUrl}/`);
+const modelOpenApi = mapDocTexts(model, docPlain);
+(function toMarkdown(node) {
+  if (!node || typeof node !== 'object') return;
+  for (const [k, v] of Object.entries(node)) {
+    if (DOC_TEXT_KEYS.has(k) && typeof v === 'string') node[k] = docMarkdown(v);
+    else toMarkdown(v);
+  }
+})(model);
+
 // ---------------------------------------------------------------------------------------------------------------------
 // Rendu des sections générées, sur le modèle des pages écrites à la main :
 // « ## Lister les … », « ## Récupérer un … avec son identifiant », « ## Créer un … » (Champs particuliers,
@@ -285,6 +308,9 @@ function renderSections(entry, frontMatter, manual) {
     if (!available || documented.has(`${section.verb} ${path}`)) continue;
 
     out.push(`## ${pages.get(key)?.titres?.[section.id] ?? section.title(name)}`, '');
+    // Note de l'opération : <remarks> de la méthode du contrôleur (prérequis, comportement particulier).
+    const operation = set.operations.find(o => o.kind === section.kind && o.verbs.includes(section.verb) && o.remarks);
+    if (operation) out.push(operation.remarks, '');
     if (section.verb === 'GET' && section.kind === 'collection') {
       // Liste qui exige un filtre (pages.json, liste) : la note l'explique, l'exemple le porte.
       const liste = pages.get(key)?.liste;
@@ -314,7 +340,71 @@ function renderSections(entry, frontMatter, manual) {
     }
     out.push('');
   }
+  out.push(...renderOtherOperations(entry, documented, entityUrl));
   return out.length ? [START, '', ...out, END].join('\n') : '';
+}
+
+// Entité d'exemple d'un type (navigation, action) : l'entité vide capturée de sa ressource, sinon construite depuis le
+// modèle, avec un identifiant d'exemple.
+function sampleEntity(route, typeName) {
+  const target = setForType(route, typeName);
+  const props = [...members(route, typeName).values()].filter(p => p.kind === 'property');
+  const base = (target && vides[target.key]?.entite) ?? Object.fromEntries(props.map(p => [p.name, responseSample(route, p)]));
+  return { ...base, ...('Id' in base || props.some(p => p.name === 'Id') ? { Id: sampleId(target?.key ?? typeName) } : {}) };
+}
+
+// Navigations (GET /Ressource/{id}/Navigation) et actions (POST /Ressource/{id}/Action) du contrôleur, après les
+// opérations courantes. Titre : le <summary> de la méthode ; note : ses <remarks> ; réponse d'une action : ses
+// <returns>. Le rapport signale celles qui n'ont pas de titre.
+const untitledOperations = [];
+const unroutedOperations = [];
+function renderOtherOperations(entry, documented, entityUrl) {
+  const { route, set, typeName, key } = entry;
+  const metadata = `${baseUrl}/${route.prefix ? `${route.prefix}/` : ''}$metadata#${set.name}`;
+  const allMembers = members(route, typeName);
+  const out = [];
+  for (const o of set.operations) {
+    if (!o.parameters.includes('key') || (o.kind !== 'navigation' && o.kind !== 'custom')) continue;
+    const verb = o.verbs[0];
+    const segment = o.kind === 'navigation' ? o.navigation : verb === 'GET' ? o.method.replace(/^Get/, '') : o.method;
+    if (documented.has(`${verb} /${key}/{id}/${segment}`)) continue;
+    // Une URL OData n'existe que pour une navigation du type ou une action liée : une méthode Get… sans navigation du
+    // même nom n'est pas routée (le rapport la liste).
+    const routable = verb === 'GET'
+      ? allMembers.has(segment)
+      : route.operations.some(a => a.name === o.method && a.boundTo === typeName);
+    if (!routable) {
+      unroutedOperations.push(`${verb} /${key}/{id}/${segment} (${set.controller?.replace(/^.*\./, '')}.${o.method})`);
+      continue;
+    }
+    if (!o.summary) untitledOperations.push(`${key} : ${verb} /${key}/{id}/${segment}`);
+    out.push(`## ${o.summary?.replace(/\.$/, '') ?? `\`${segment}\``}`, '');
+    if (o.remarks) out.push(o.remarks, '');
+    const url = `${entityUrl}/${segment}`;
+    if (o.kind === 'navigation' || verb === 'GET') {
+      const property = allMembers.get(segment);
+      const targetType = property ? unwrap(property.type) : null;
+      const target = targetType && setForType(route, targetType);
+      out.push(curl('GET', url), '');
+      if (targetType && route.types[targetType]) {
+        const context = `${baseUrl}/${route.prefix ? `${route.prefix}/` : ''}$metadata#${target?.set.name ?? shortName(targetType)}`;
+        const sample = sampleEntity(route, targetType);
+        out.push(property.type.startsWith('Collection(') ? response(context, { value: [sample] }) : response(`${context}/$entity`, sample), '');
+      } else if (property?.kind === 'property' && !o.returns) {
+        // Champ simple (GET /Ressource/{id}/Champ) : sa valeur seule.
+        out.push(response(`${metadata}(${entityUrl.replace(/^.*\//, '')})/${segment}`, { value: responseSample(route, property) }), '');
+      } else if (o.returns) {
+        out.push('### Réponse', '', o.returns, '');
+      }
+    } else {
+      // Corps : les paramètres de l'action OData liée à ce type.
+      const action = route.operations.find(a => a.name === o.method && a.boundTo === typeName);
+      const body = action?.parameters.length ? Object.fromEntries(action.parameters.map(p => [p.name, requestSample(route, p)])) : undefined;
+      out.push(curl(verb, url, body), '');
+      if (o.returns) out.push('### Réponse', '', o.returns, '');
+    }
+  }
+  return out;
 }
 
 // Champs listés sous « Données obligatoires » dans la partie écrite à la main. La liste s'arrête au premier paragraphe
@@ -343,7 +433,25 @@ function renderPage(entry, existing) {
   const manual = original.replace(BLOCK, '\n');
   const sections = renderSections(entry, parseFrontMatter(original), manual);
   checkRequiredList(entry, page, manual);
-  return `${manual.replace(/\s+$/, '')}\n${sections ? `\n${sections}\n` : ''}`;
+  checkManualSections(entry, page, manual);
+  // Ordre des sections : l'introduction écrite à la main (jusqu'au premier titre ##), la partie générée (opérations
+  // courantes, puis navigations et actions), puis les sections écrites à la main et les définitions de liens.
+  const firstSection = manual.search(/^## /m);
+  const intro = firstSection < 0 ? manual : manual.slice(0, firstSection);
+  const rest = firstSection < 0 ? '' : manual.slice(firstSection);
+  return [intro.replace(/\s+$/, ''), sections, rest.replace(/\s+$/, '')].filter(Boolean).join('\n\n') + '\n';
+}
+
+// Sections écrites à la main : une opération de la ressource (courante, navigation ou action) est générée, une
+// explication se remonte dans le C# (<remarks> du type, du champ ou de la méthode). --check les signale.
+const manualSections = [];
+function checkManualSections(entry, page, manual) {
+  const firstSection = manual.search(/^## /m);
+  if (firstSection < 0) return;
+  for (const section of manual.slice(firstSection).split(/\n(?=## )/)) {
+    const title = /^## (.+)$/m.exec(section)?.[1].trim();
+    if (title) manualSections.push(`${page.page}.md : « ${title} » est écrite à la main ; la générer ou remonter son texte dans le C#.`);
+  }
 }
 
 // La liste « Données obligatoires » écrite à la main doit correspondre à [RequiredOnCreate] dans l'API publique.
@@ -499,7 +607,7 @@ if (!fs.existsSync(modeTestFile) || fs.readFileSync(modeTestFile, 'utf8') !== mo
 }
 
 // Description OpenAPI 3, publiée avec le site (/api-docs/openapi.json).
-const openApi = buildOpenApi(model, config, isIgnored, vides);
+const openApi = buildOpenApi(modelOpenApi, config, isIgnored, vides);
 const openApiText = JSON.stringify(openApi.document, null, 2) + '\n';
 if (!fs.existsSync(openApiFile) || fs.readFileSync(openApiFile, 'utf8').replace(/\r\n/g, '\n') !== openApiText) {
   outdated.push(path.relative(repo, openApiFile));
@@ -701,11 +809,20 @@ for (const route of model.routes) {
       if (text) checkStyle(text.replace(/`[^`]*`/g, m => m.replace(/./g, ' ')), `${owner}${member ? `.${member}` : ''}`);
     }
   }
+  // Textes des méthodes de contrôleur affichés dans les pages : notes, réponses, titres des navigations et actions.
+  for (const set of route.entitySets) {
+    for (const o of set.operations) {
+      const texts = [o.remarks, o.returns, o.kind === 'navigation' || o.kind === 'custom' ? o.summary : null];
+      for (const text of texts) if (text) checkStyle(text.replace(/`[^`]*`/g, m => m.replace(/./g, ' ')).replace(/\]\([^)]*\)/g, m => m.replace(/./g, ' ')), `${set.controller ?? set.name}.${o.method}`);
+    }
+  }
 }
 // Résumés tautologiques (« Libellé du contrat » pour Contrat.Libelle) : à retirer, ou à remplacer par une vraie information.
 for (const t of tautologies(model)) problems.push(`${t.clrType}.${t.champ} : résumé « ${t.description} » tautologique, le retirer ou dire ce que le nom ne dit pas.`);
 const uniqueStyleIssues = [...new Map(styleIssues.map(s => [`${s.where}|${s.word}`, s])).values()];
 for (const s of uniqueStyleIssues) problems.push(`${s.where} : « ${s.word} », ${s.message}.`);
+for (const s of manualSections) problems.push(s);
+for (const u of untitledOperations) problems.push(`${u} : sans titre, ajouter un <summary> à la méthode du contrôleur (« Lister les … »).`);
 for (const m of requiredMismatches) {
   problems.push(`${m.page} : « Données obligatoires » diffère de l'API publique${m.missing.length ? ` (manquent ${m.missing.join(', ')})` : ''}${m.extra.length ? ` (en trop ${m.extra.join(', ')})` : ''}.`);
 }
@@ -754,6 +871,8 @@ function renderReport() {
   }
   if (!unsorted.length) lines.push('Aucun.', '');
   else lines.push('| Domaine | Entity sets |', '|---|---|', ...[...byNamespace].sort().map(([ns, keys]) => `| ${ns} | ${keys.map(k => `\`${k}\``).join(', ')} |`), '');
+  lines.push('## Méthodes de contrôleur non routées', '', 'Une méthode `Get…` sans navigation du même nom dans le type, ou une action non déclarée dans le modèle OData : aucune URL ne l’atteint, la page ne la montre pas.', '');
+  lines.push(...(unroutedOperations.length ? unroutedOperations.map(u => `- \`${u}\``) : ['Aucune.']), '');
   lines.push('## Opérations absentes d’openapi.json', '', 'Leur URL ne se déduit pas du contrôleur (ni `key` ni `id`) : à décrire à la main ou à router par convention OData.', '');
   lines.push(...(openApi.skipped.length ? openApi.skipped.map(s => `- \`${s}\``) : ['Aucune.']), '');
   return lines.join('\n');

@@ -4,16 +4,26 @@ Tantôt appelé OPCA (Organismes Paritaires Collecteurs Agréés), tantôt appel
 AIMAIRA pour des raisons historiques, l’entité appelée organisme financeur représentent le financeur d’une formation, en
 relation avec une [convention](/reference/ressources/relation-entreprise/convention).
 
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+::: info À savoir
+
+Le code doit être unique au sein de l'entité juridique, sinon rien n'est enregistré.
+
+:::
+
 ## Lister les organismes financeurs
 
 ::: code-group
 
 ```bash [cURL]
-curl 'https://myapi.aimaira.net/GraphV1/OPCA' \
+curl https://myapi.aimaira.net/GraphV1/OPCA \
   -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
+
+### Réponse
 
 ::: code-group
 
@@ -22,68 +32,27 @@ curl 'https://myapi.aimaira.net/GraphV1/OPCA' \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#OPCA",
   "value": [
     {
-      "Id": 2214763,
-      "Nom": "AFDAS",
-      "Code": "OFP1",
-      "EntiteJuridiqueId": 74,
-      "RefClient": 2214756,
+      "Id": 2397726,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "RefClient": 0,
       "AdresseId": 0,
       "EntrepriseId": null,
       "CommentaireId": 0,
       "ContactId": null,
       "NouvelleReference": 0,
-      "LibelleExterne": "AFDAS",
+      "LibelleExterne": "",
       "ClefCFADock": "",
+      "CleAuthentification_DateFinValidite": null,
       "CFADockdossier": false,
       "CFADockfacture": false,
-      "FA13v10": false
-    },
-    {
-      "Id": 2214779,
-      "Nom": "AKTO",
-      "Code": "OFP2",
-      "EntiteJuridiqueId": 74,
-      "RefClient": 2214772,
-      "AdresseId": 0,
-      "EntrepriseId": null,
-      "CommentaireId": 0,
-      "ContactId": null,
-      "NouvelleReference": 0,
-      "LibelleExterne": "AKTO - OPCO DES ENTREPRISES ET DES SALARIÉS À FORTE INTENSITÉ DE MAIN-D’ŒUVRE",
-      "ClefCFADock": "",
-      "CFADockdossier": false,
-      "CFADockfacture": false,
-      "FA13v10": false
-    },
-    {
-      "Id": 2214795,
-      "Nom": "ATLAS",
-      "Code": "OFP3",
-      "EntiteJuridiqueId": 74,
-      "RefClient": 2214788,
-      "AdresseId": 0,
-      "EntrepriseId": null,
-      "CommentaireId": 0,
-      "ContactId": null,
-      "NouvelleReference": 0,
-      "LibelleExterne": "ATLAS",
-      "ClefCFADock": "",
-      "CFADockdossier": false,
-      "CFADockfacture": false,
-      "FA13v10": false
-    },
-    ...
+      "FA13v10": false,
+      "CodeAdressage": null
+    }
   ]
 }
 ```
-
-:::
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
-
-::: info À savoir
-
-Le code doit être unique au sein de l'entité juridique, sinon rien n'est enregistré.
 
 :::
 

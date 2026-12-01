@@ -54,9 +54,6 @@
     },
     {
       "name": "Sélection"
-    },
-    {
-      "name": "Autres"
     }
   ],
   "paths": {
@@ -2710,7 +2707,7 @@
         ],
         "operationId": "Apprenant_list",
         "summary": "Lister les apprenants",
-        "description": "Récupération liste apprenant Un enregistrement refusé faute de `Nom` n'est pas signalé par `Id` à -1 : une création refusée renvoie `Id` à 0, une modification refusée renvoie l'apprenant sans l'avoir enregistré.",
+        "description": "Récupération liste apprenant Un enregistrement refusé faute de `Nom` n'est pas signalé par `Id` à -1 : une création refusée renvoie `Id` à 0, une modification refusée renvoie l'apprenant sans l'avoir enregistré.\n\nLes séquences et les cours auxquels un apprenant est inscrit se lisent sur `InscriptionSequence` et `InscriptionCours`, avec `$filter=ApprenantId eq 2253465`.",
         "parameters": [
           {
             "in": "query",
@@ -2976,7 +2973,7 @@
           "Inscription"
         ],
         "operationId": "Apprenant_getCartes",
-        "summary": "Récupération d'une liste de cartes par apprenant",
+        "summary": "Lister les cartes étudiantes d'un apprenant",
         "parameters": [
           {
             "name": "id",
@@ -3026,7 +3023,7 @@
           "Inscription"
         ],
         "operationId": "Apprenant_Client",
-        "summary": "Client",
+        "summary": "Enregistrer le client d'un apprenant",
         "parameters": [
           {
             "name": "id",
@@ -3065,7 +3062,7 @@
           "Inscription"
         ],
         "operationId": "Apprenant_getConventions",
-        "summary": "Récupération d'une liste de conventions par apprenant",
+        "summary": "Lister les conventions d'un apprenant",
         "parameters": [
           {
             "name": "id",
@@ -3115,7 +3112,7 @@
           "Inscription"
         ],
         "operationId": "Apprenant_getDirectory",
-        "summary": "Directory",
+        "summary": "Récupérer le dossier de fichiers d'un apprenant",
         "parameters": [
           {
             "name": "id",
@@ -3151,7 +3148,7 @@
           "Inscription"
         ],
         "operationId": "Apprenant_EvenementCommuns",
-        "summary": "Recuperation d'une liste d'evenements commun par apprenant GraphV1/Apprenant/1234567/EvenementCommuns",
+        "summary": "Lister les événements communs d'un apprenant",
         "parameters": [
           {
             "name": "id",
@@ -3180,7 +3177,7 @@
           "Inscription"
         ],
         "operationId": "Apprenant_getInscription",
-        "summary": "Récupération d'une liste de cartes par apprenant",
+        "summary": "Récupérer l'inscription d'un apprenant",
         "parameters": [
           {
             "name": "id",
@@ -3216,7 +3213,7 @@
           "Inscription"
         ],
         "operationId": "Apprenant_getInscriptionGroupes",
-        "summary": "InscriptionGroupes",
+        "summary": "Lister les inscriptions aux groupes d'un apprenant",
         "parameters": [
           {
             "name": "id",
@@ -3266,7 +3263,7 @@
           "Inscription"
         ],
         "operationId": "Apprenant_getPhoto",
-        "summary": "Photo",
+        "summary": "Récupérer la photo d'un apprenant",
         "parameters": [
           {
             "name": "id",
@@ -3302,7 +3299,7 @@
           "Inscription"
         ],
         "operationId": "Apprenant_getPlanificationRessources",
-        "summary": "PlanificationRessources",
+        "summary": "Lister les planifications d'un apprenant",
         "parameters": [
           {
             "name": "id",
@@ -3352,7 +3349,7 @@
           "Inscription"
         ],
         "operationId": "Apprenant_getUser",
-        "summary": "User",
+        "summary": "Récupérer le compte utilisateur d'un apprenant",
         "parameters": [
           {
             "name": "id",
@@ -3611,7 +3608,7 @@
           "Admission"
         ],
         "operationId": "AutreCandidature_getAutresCandidatures",
-        "summary": "Récupération liste autre candidature par dossier",
+        "summary": "Lister les autres candidatures d'un dossier",
         "parameters": [
           {
             "name": "id",
@@ -5977,7 +5974,7 @@
           "Admission"
         ],
         "operationId": "Candidat_Client",
-        "summary": "Client",
+        "summary": "Créer le client d'un candidat",
         "parameters": [
           {
             "name": "id",
@@ -6016,7 +6013,7 @@
           "Admission"
         ],
         "operationId": "Candidat_getDirectory",
-        "summary": "Directory",
+        "summary": "Récupérer le répertoire de fichiers d'un candidat",
         "parameters": [
           {
             "name": "id",
@@ -6052,7 +6049,7 @@
           "Admission"
         ],
         "operationId": "Candidat_getDossiers",
-        "summary": "Récupération d'une liste de dossiers d'un candidat",
+        "summary": "Lister les dossiers d'un candidat",
         "parameters": [
           {
             "name": "id",
@@ -6370,7 +6367,7 @@
           "Inscription"
         ],
         "operationId": "Carte_getCartes",
-        "summary": "Récupération d'une liste de cartes par individu",
+        "summary": "Lister les cartes d'un individu",
         "parameters": [
           {
             "name": "id",
@@ -7285,7 +7282,7 @@
         ],
         "operationId": "Client_list",
         "summary": "Lister les clients",
-        "description": "Récupération liste clients pour référence La liste ne renvoie des clients que si la requête filtre sur l'entité liée : `$filter=ReferenceId eq 1234567`. Sans ce filtre, la liste est vide. Une création refusée (`Nom` ou `EntiteJuridiqueId` manquant) renvoie le client avec un `Id` à 0. Une modification refusée (par exemple sans `EntiteJuridiqueId`, alors remis à 0) renvoie le client avec son identifiant et les valeurs envoyées, sans rien enregistrer.",
+        "description": "Récupération liste clients pour référence La liste ne renvoie des clients que si la requête filtre sur l'entité liée : `$filter=ReferenceId eq 1234567`. Sans ce filtre, la liste est vide. Une création refusée (`Nom` ou `EntiteJuridiqueId` manquant) renvoie le client avec un `Id` à 0. Une modification refusée (par exemple sans `EntiteJuridiqueId`, alors remis à 0) renvoie le client avec son identifiant et les valeurs envoyées, sans rien enregistrer. Pour rattacher un client à une `Affaire`, créer un `ClientPourAffaire`.",
         "parameters": [
           {
             "in": "query",
@@ -7820,7 +7817,7 @@
           "Finance"
         ],
         "operationId": "ClientPourAffaire_getBalanceClients",
-        "summary": "Recuperation d'une liste d'evenements commun par apprenant GraphV1/ClientPourAffaire/12823659/BalanceClients",
+        "summary": "Lister les lignes de balance du client sur l'affaire",
         "parameters": [
           {
             "name": "id",
@@ -8128,7 +8125,7 @@
           "Inscription"
         ],
         "operationId": "CommandeCarte_getCommandeCarteLignes",
-        "summary": "Récupération d'une liste de commande carte ligne par commande",
+        "summary": "Lister les lignes d'une commande de cartes",
         "parameters": [
           {
             "name": "id",
@@ -8350,7 +8347,7 @@
           "Inscription"
         ],
         "operationId": "CommandeCarteLigne_getCommandeCarteLignes",
-        "summary": "CommandeCarteLignes",
+        "summary": "Lister les lignes d'une commande de cartes",
         "parameters": [
           {
             "name": "id",
@@ -8387,7 +8384,7 @@
         ],
         "operationId": "Commentaire_list",
         "summary": "Lister les commentaires",
-        "description": "Recuperation d'une liste de commentaires par référence https://graph.aimaira.net/GraphV1/Commentaire",
+        "description": "Recuperation d'une liste de commentaires par référence",
         "parameters": [
           {
             "in": "query",
@@ -9683,7 +9680,7 @@
         ],
         "operationId": "Convention_list",
         "summary": "Lister les conventions",
-        "description": "Récupération d'une Convention avec son code La liste ne renvoie qu'une convention, recherchée par son code (`$filter=Code eq 'CS00000079'`) ; sans ce filtre, elle est vide.",
+        "description": "Récupération d'une Convention avec son code La liste ne renvoie qu'une convention, recherchée par son code (`$filter=Code eq 'CS00000079'`) ; sans ce filtre, elle est vide.\n\nL'organisme financeur d'une convention se rattache en créant un `ConventionOrganismeFinanceur`.\n\nLes échéances d'une convention se listent avec `$filter=ConventionId eq 1234567` : sur `EcheanceApprentissageConvention` pour un contrat d'apprentissage, sur `EcheanceConvention` pour les autres conventions.",
         "parameters": [
           {
             "in": "query",
@@ -9951,7 +9948,7 @@
           "Relation entreprise"
         ],
         "operationId": "Convention_SynchronisationAffaire",
-        "summary": "Synchronisation Affaire",
+        "summary": "Créer les données de facturation d'une convention",
         "parameters": [
           {
             "name": "id",
@@ -10501,7 +10498,7 @@
           "Pédagogie"
         ],
         "operationId": "Cours_getEnseignantsCours",
-        "summary": "Récupération d'une liste d'inscription enseignant par cours",
+        "summary": "Lister les enseignants d'un cours",
         "parameters": [
           {
             "name": "id",
@@ -10551,7 +10548,7 @@
           "Pédagogie"
         ],
         "operationId": "Cours_getGroupes",
-        "summary": "Récupération d'une liste de groupes par cours",
+        "summary": "Lister les groupes d'un cours",
         "parameters": [
           {
             "name": "id",
@@ -10601,7 +10598,7 @@
           "Pédagogie"
         ],
         "operationId": "Cours_getInscriptionsCours",
-        "summary": "Récupération d'une liste d'inscription cours par cours",
+        "summary": "Lister les inscriptions à un cours",
         "parameters": [
           {
             "name": "id",
@@ -10651,7 +10648,7 @@
           "Pédagogie"
         ],
         "operationId": "Cours_getSeances",
-        "summary": "Récupération d'une liste de séances par cours",
+        "summary": "Lister les séances d'un cours",
         "parameters": [
           {
             "name": "id",
@@ -10701,7 +10698,7 @@
           "Pédagogie"
         ],
         "operationId": "Cours_getSequencesCours",
-        "summary": "Récupération liste séquences cours par cours",
+        "summary": "Lister les séquences d'un cours",
         "parameters": [
           {
             "name": "id",
@@ -11190,7 +11187,7 @@
           "Admission"
         ],
         "operationId": "Creneau_getCreneauxForSession",
-        "summary": "Récupération des créneaux par SessionRecrutement",
+        "summary": "Lister les créneaux d'une voie d'admission",
         "parameters": [
           {
             "name": "id",
@@ -14940,6 +14937,7 @@
         ],
         "operationId": "DispositionFinanciere_list",
         "summary": "Lister les frais de formation",
+        "description": "La liste n'est renvoyée que filtrée sur une convention (`$filter=ConventionId eq 1234567`) ; sans ce filtre, elle est vide. `Nom` et `Code` ne sont pas enregistrés.",
         "parameters": [
           {
             "in": "query",
@@ -15913,7 +15911,7 @@
           "Admission"
         ],
         "operationId": "Dossier_getAutresCandidatures",
-        "summary": "Récupération AutresCandidatures par dossier",
+        "summary": "Lister les autres candidatures d'un dossier",
         "parameters": [
           {
             "name": "id",
@@ -15963,7 +15961,7 @@
           "Admission"
         ],
         "operationId": "Dossier_getDirectory",
-        "summary": "Directory",
+        "summary": "Récupérer le répertoire de fichiers d'un dossier",
         "parameters": [
           {
             "name": "id",
@@ -15999,7 +15997,7 @@
           "Admission"
         ],
         "operationId": "Dossier_getDossiers",
-        "summary": "Récupération dossiers par candidat",
+        "summary": "Lister les dossiers d'un candidat",
         "parameters": [
           {
             "name": "id",
@@ -16035,7 +16033,7 @@
           "Admission"
         ],
         "operationId": "Dossier_getExperiencesProfessionnelles",
-        "summary": "Récupération ExperiencesProfessionnelles par dossier",
+        "summary": "Lister les expériences professionnelles d'un dossier",
         "parameters": [
           {
             "name": "id",
@@ -16085,7 +16083,7 @@
           "Admission"
         ],
         "operationId": "Dossier_getNiveauxLangues",
-        "summary": "Récupération NiveauxLangues par dossier",
+        "summary": "Lister les niveaux de langue d'un dossier",
         "parameters": [
           {
             "name": "id",
@@ -16135,7 +16133,7 @@
           "Admission"
         ],
         "operationId": "Dossier_getNiveauxTests",
-        "summary": "Récupération NiveauxTests par dossier",
+        "summary": "Lister les résultats de test d'un dossier",
         "parameters": [
           {
             "name": "id",
@@ -16185,7 +16183,7 @@
           "Admission"
         ],
         "operationId": "Dossier_getOuvertures",
-        "summary": "Récupération Ouvertures par dossier",
+        "summary": "Lister les ouvertures d'un dossier",
         "parameters": [
           {
             "name": "id",
@@ -16235,7 +16233,7 @@
           "Admission"
         ],
         "operationId": "Dossier_getScolarite",
-        "summary": "Récupération Scolarite par dossier",
+        "summary": "Lister les scolarités antérieures d'un dossier",
         "parameters": [
           {
             "name": "id",
@@ -16285,7 +16283,7 @@
           "Admission"
         ],
         "operationId": "Dossier_getSessionRecrutement",
-        "summary": "SessionRecrutement",
+        "summary": "Récupérer la voie d'admission d'un dossier",
         "parameters": [
           {
             "name": "id",
@@ -17746,7 +17744,7 @@
         ],
         "operationId": "EcheancierFacturationApprentissage_list",
         "summary": "Lister les échéanciers de facturation d’apprentissage",
-        "description": "Récupération liste échéanciers d'un programme La liste n'est renvoyée que filtrée sur un programme (`$filter=ProgrammeId eq 1234567`) ; sans ce filtre, elle est vide.",
+        "description": "Récupération liste échéanciers d'un programme La liste n'est renvoyée que filtrée sur un programme (`$filter=ProgrammeId eq 1234567`) ; sans ce filtre, elle est vide. Les échéances d'un échéancier se listent sur `EcheanceFacturationApprentissage` avec `$filter=EcheancierId eq 1234567`.",
         "parameters": [
           {
             "in": "query",
@@ -18889,7 +18887,7 @@
           "Académie"
         ],
         "operationId": "Enseignant_getCampus",
-        "summary": "Récupération des campus d'un enseignant",
+        "summary": "Lister les campus d'un enseignant",
         "parameters": [
           {
             "name": "id",
@@ -18939,7 +18937,7 @@
           "Académie"
         ],
         "operationId": "Enseignant_getCartes",
-        "summary": "Récupération d'une liste de cartes par enseignant",
+        "summary": "Lister les cartes d'un enseignant",
         "parameters": [
           {
             "name": "id",
@@ -18989,7 +18987,7 @@
           "Académie"
         ],
         "operationId": "Enseignant_getDirectory",
-        "summary": "Récupération du répertoire de fichier par enseignant",
+        "summary": "Récupérer le répertoire de fichiers d'un enseignant",
         "parameters": [
           {
             "name": "id",
@@ -19025,7 +19023,7 @@
           "Académie"
         ],
         "operationId": "Enseignant_getEnseignantsCours",
-        "summary": "Récupération d'une liste d'inscription enseignant par enseignant",
+        "summary": "Lister les cours d'un enseignant",
         "parameters": [
           {
             "name": "id",
@@ -19075,7 +19073,7 @@
           "Académie"
         ],
         "operationId": "Enseignant_getEnseignantsTypes",
-        "summary": "Récupération d'une liste d'EnseignantType par enseignant",
+        "summary": "Lister les catégories d'un enseignant",
         "parameters": [
           {
             "name": "id",
@@ -19125,7 +19123,7 @@
           "Académie"
         ],
         "operationId": "Enseignant_getPhoto",
-        "summary": "Récupération d'une photo par enseignant",
+        "summary": "Récupérer la photo d'un enseignant",
         "parameters": [
           {
             "name": "id",
@@ -19161,7 +19159,7 @@
           "Académie"
         ],
         "operationId": "Enseignant_getPlanificationRessources",
-        "summary": "PlanificationRessources",
+        "summary": "Lister les affectations d'un enseignant aux événements du calendrier",
         "parameters": [
           {
             "name": "id",
@@ -19211,7 +19209,7 @@
           "Académie"
         ],
         "operationId": "Enseignant_getUser",
-        "summary": "Récupération d'un user par enseignant",
+        "summary": "Récupérer le compte utilisateur d'un enseignant",
         "parameters": [
           {
             "name": "id",
@@ -19515,7 +19513,7 @@
           "Pédagogie"
         ],
         "operationId": "EnseignantCours_getEnseignantsCours",
-        "summary": "EnseignantsCours",
+        "summary": "Lister les enseignants d'un cours ou les cours d'un enseignant",
         "parameters": [
           {
             "name": "id",
@@ -19722,7 +19720,7 @@
           "Académie"
         ],
         "operationId": "EnseignantType_getEnseignantsTypes",
-        "summary": "Récupération de la liste des EnseignantTypes",
+        "summary": "Lister les catégories d'un enseignant",
         "parameters": [
           {
             "name": "id",
@@ -23046,7 +23044,7 @@
           "Admission"
         ],
         "operationId": "ExperienceProfessionnelle_getExperiencesProfessionnelles",
-        "summary": "Récupération liste experiences professionnelles par dossier",
+        "summary": "Lister les expériences professionnelles d'un dossier",
         "parameters": [
           {
             "name": "id",
@@ -23338,7 +23336,7 @@
           "Fichiers"
         ],
         "operationId": "File_DeleteFileHard",
-        "summary": "Suppression définitive File",
+        "summary": "Supprimer définitivement un fichier",
         "parameters": [
           {
             "name": "id",
@@ -23377,7 +23375,7 @@
           "Fichiers"
         ],
         "operationId": "File_getDescription",
-        "summary": "Récupération d'une Description",
+        "summary": "Récupérer la description d'un fichier",
         "parameters": [
           {
             "name": "id",
@@ -24120,7 +24118,7 @@
           "Pédagogie"
         ],
         "operationId": "Groupe_getGroupes",
-        "summary": "Récupération de la liste des groupes",
+        "summary": "Lister les groupes d'un cours",
         "parameters": [
           {
             "name": "id",
@@ -24156,7 +24154,7 @@
           "Pédagogie"
         ],
         "operationId": "Groupe_getInscriptionGroupes",
-        "summary": "Récupération d'une liste d'inscription groupe par groupe",
+        "summary": "Lister les inscriptions à un groupe",
         "parameters": [
           {
             "name": "id",
@@ -24207,7 +24205,7 @@
         ],
         "operationId": "Inscription_list",
         "summary": "Lister les inscriptions",
-        "description": "Récupération liste d'inscription En création, `Code` est obligatoire, sauf si l'entité juridique numérote les affaires automatiquement (algorithme de code d'affaire `INCREMENT`) : le code envoyé est alors remplacé par le code généré. Une création refusée (`Nom` ou `Code` manquant) renvoie l'affaire avec un `Id` à 0.",
+        "description": "Récupération liste d'inscription Pour lier une inscription à une période, créer une `InscriptionPeriode`.",
         "parameters": [
           {
             "in": "query",
@@ -24304,7 +24302,7 @@
         ],
         "operationId": "Inscription_create",
         "summary": "Créer une inscription",
-        "description": "Ajout InscriptionC:\\Workspace\\Applications Principales\\ApplicationCloudIntegration\\GraphV1\\Controllers\\Scolarite\\InscriptionPeriodeController.cs",
+        "description": "Ajout Inscription",
         "requestBody": {
           "required": true,
           "content": {
@@ -24478,7 +24476,7 @@
           "Inscription"
         ],
         "operationId": "Inscription_getInscriptionPeriodes",
-        "summary": "Récupération des inscriptions périodes par inscription",
+        "summary": "Lister les périodes d'une inscription",
         "parameters": [
           {
             "name": "id",
@@ -24528,7 +24526,7 @@
           "Inscription"
         ],
         "operationId": "Inscription_getInscriptionSequences",
-        "summary": "Recuperation d'une liste d'inscriptions séquence par inscription GraphV1/Inscription/1234567/InscriptionSequence",
+        "summary": "Lister les inscriptions aux séquences d'une inscription",
         "parameters": [
           {
             "name": "id",
@@ -24578,7 +24576,7 @@
           "Inscription"
         ],
         "operationId": "Inscription_getNiveauxLangues",
-        "summary": "Récupération des niveaux langues par inscription",
+        "summary": "Lister les niveaux initiaux en langues d'une inscription",
         "parameters": [
           {
             "name": "id",
@@ -24896,7 +24894,7 @@
           "Pédagogie"
         ],
         "operationId": "InscriptionCours_getApprenantEvaluation",
-        "summary": "Recuperation d'une liste d'apprenant évaluation par inscription cours GraphV1/InscriptionCours/1234567/ApprenantEvaluation",
+        "summary": "Lister les notes d'une inscription à un cours",
         "parameters": [
           {
             "name": "id",
@@ -24946,7 +24944,7 @@
           "Pédagogie"
         ],
         "operationId": "InscriptionCours_getInscriptionsCours",
-        "summary": "InscriptionsCours",
+        "summary": "Lister les inscriptions à un cours",
         "parameters": [
           {
             "name": "id",
@@ -25151,7 +25149,7 @@
           "Pédagogie"
         ],
         "operationId": "InscriptionGroupe_getInscriptionGroupes",
-        "summary": "Récupération d'une liste d'inscription groupe par groupe",
+        "summary": "Lister les inscriptions à un groupe",
         "parameters": [
           {
             "name": "id",
@@ -25456,7 +25454,7 @@
           "Inscription"
         ],
         "operationId": "InscriptionPeriode_getInscription",
-        "summary": "Récupération de l'inscription de l'inscription période",
+        "summary": "Récupérer l'inscription d'une inscription à une période",
         "parameters": [
           {
             "name": "id",
@@ -25493,7 +25491,7 @@
         ],
         "operationId": "InscriptionSequence_list",
         "summary": "Lister les inscriptions aux séquences",
-        "description": "Récupération liste de InscriptionSequence À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres, la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API.",
+        "description": "Récupération liste de InscriptionSequence À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres ni inscription dans le corps de la requête (voir la liste), la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API.",
         "parameters": [
           {
             "in": "query",
@@ -25760,7 +25758,7 @@
           "Pédagogie"
         ],
         "operationId": "InscriptionSequence_getInscriptionCours",
-        "summary": "Recuperation d'une liste d'inscriptions cours par inscription séquence GraphV1/InscriptionSequence/1234567/InscriptionCours",
+        "summary": "Lister les inscriptions aux cours d'une inscription à une séquence",
         "parameters": [
           {
             "name": "id",
@@ -26522,7 +26520,6 @@
         ],
         "operationId": "Localisation_create",
         "summary": "Créer une localisation d’une badgeuse",
-        "description": "Ajout localisation https://graph.aimaira.net/GraphV1/Localisation",
         "requestBody": {
           "required": true,
           "content": {
@@ -27588,7 +27585,7 @@
           "Référentiel"
         ],
         "operationId": "Message_getAttachements",
-        "summary": "Récupération d'une liste d'attachements par message",
+        "summary": "Lister les pièces jointes d'un e-mail sortant",
         "parameters": [
           {
             "name": "id",
@@ -27638,7 +27635,7 @@
           "Référentiel"
         ],
         "operationId": "Message_getRecipients",
-        "summary": "Récupération d'une liste de recipients par message",
+        "summary": "Lister les destinataires d'un e-mail sortant",
         "parameters": [
           {
             "name": "id",
@@ -28031,7 +28028,7 @@
           "Référentiel"
         ],
         "operationId": "messages_Message_getAttachmentsFromMessage",
-        "summary": "Récupération de la liste des pièces jointes d'un message",
+        "summary": "Lister les pièces jointes d'un message",
         "parameters": [
           {
             "name": "id",
@@ -28067,7 +28064,7 @@
           "Référentiel"
         ],
         "operationId": "messages_Message_getMessageTypeFromMessage",
-        "summary": "Récupération du type d'un message",
+        "summary": "Récupérer le type d'un message",
         "parameters": [
           {
             "name": "id",
@@ -28103,7 +28100,7 @@
           "Référentiel"
         ],
         "operationId": "messages_Message_getRecipientsFromMessage",
-        "summary": "Récupération de la liste des destinataires d'un message",
+        "summary": "Lister les destinataires d'un message",
         "parameters": [
           {
             "name": "id",
@@ -31745,7 +31742,7 @@
           "Admission"
         ],
         "operationId": "NiveauLangue_getNiveauxLangues",
-        "summary": "Récupération liste niveaux langues par dossier",
+        "summary": "Lister les niveaux de langue d'un dossier",
         "parameters": [
           {
             "name": "id",
@@ -32391,7 +32388,7 @@
           "Admission"
         ],
         "operationId": "NiveauTest_getNiveauxTests",
-        "summary": "Récupération liste niveaux tests par dossier",
+        "summary": "Lister les résultats de test d'un dossier",
         "parameters": [
           {
             "name": "id",
@@ -33526,7 +33523,7 @@
           "Admission"
         ],
         "operationId": "Ouverture_getOuvertures",
-        "summary": "Récupération liste ouvertures par dossier",
+        "summary": "Lister les ouvertures d'un dossier",
         "parameters": [
           {
             "name": "id",
@@ -33563,7 +33560,7 @@
         ],
         "operationId": "Parcours_list",
         "summary": "Lister les parcours",
-        "description": "Récupération list parcours Un enregistrement refusé renvoie un `Id` négatif (code d'erreur), pas -1.",
+        "description": "Récupération list parcours Un enregistrement refusé renvoie un `Id` négatif (code d'erreur), pas -1.\n\nLes périodes d'un parcours se lisent avec `$expand=ParcoursPeriodes`.",
         "parameters": [
           {
             "in": "query",
@@ -33830,7 +33827,7 @@
           "Inscription"
         ],
         "operationId": "Parcours_getParcoursSequences",
-        "summary": "Récupération d'une liste de parcours séquence par parcours",
+        "summary": "Lister les séquences d'un parcours",
         "parameters": [
           {
             "name": "id",
@@ -34052,7 +34049,7 @@
           "Inscription"
         ],
         "operationId": "ParcoursPeriode_getParcoursPeriodes",
-        "summary": "Récupération d'une liste de parcours périodes par parcours",
+        "summary": "Lister les périodes d'un parcours",
         "parameters": [
           {
             "name": "id",
@@ -35850,7 +35847,7 @@
           "Planification"
         ],
         "operationId": "Planification_getPlanificationsRessource",
-        "summary": "Récupération des planifications ressource par planification",
+        "summary": "Lister les ressources d'un événement du calendrier",
         "parameters": [
           {
             "name": "id",
@@ -35900,7 +35897,7 @@
           "Planification"
         ],
         "operationId": "Planification_getSeances",
-        "summary": "Récupération des séances par planification",
+        "summary": "Lister les séances d'un événement du calendrier",
         "parameters": [
           {
             "name": "id",
@@ -36125,7 +36122,7 @@
           "Planification"
         ],
         "operationId": "PlanificationRessource_getDirectory",
-        "summary": "Directory",
+        "summary": "Récupérer le répertoire des signatures de présence",
         "parameters": [
           {
             "name": "id",
@@ -36161,7 +36158,7 @@
           "Planification"
         ],
         "operationId": "PlanificationRessource_getPlanificationRessources",
-        "summary": "PlanificationRessources",
+        "summary": "Lister les affectations d'une ressource aux événements du calendrier",
         "parameters": [
           {
             "name": "id",
@@ -36197,7 +36194,7 @@
           "Planification"
         ],
         "operationId": "PlanificationRessource_getSignature",
-        "summary": "Signature",
+        "summary": "Récupérer la signature de présence d'une ressource d'événement",
         "parameters": [
           {
             "name": "id",
@@ -36841,7 +36838,7 @@
           "Référentiel"
         ],
         "operationId": "Profil_getProfils",
-        "summary": "Récupération de la liste des profils d'un utilisateur",
+        "summary": "Lister les profils d'un utilisateur",
         "parameters": [
           {
             "name": "id",
@@ -37147,7 +37144,7 @@
           "Core"
         ],
         "operationId": "Programme_getSequences",
-        "summary": "Récupération liste séquences par programme",
+        "summary": "Lister les séquences d'un programme",
         "parameters": [
           {
             "name": "id",
@@ -37197,7 +37194,7 @@
           "Core"
         ],
         "operationId": "Programme_getSpecialites",
-        "summary": "Récupération liste spécialités par programme",
+        "summary": "Lister les spécialités d'un programme",
         "parameters": [
           {
             "name": "id",
@@ -37515,10 +37512,10 @@
     "/ProgrammeRncp": {
       "get": {
         "tags": [
-          "Autres"
+          "Pédagogie"
         ],
         "operationId": "ProgrammeRncp_list",
-        "summary": "Lister les `ProgrammeRncp`",
+        "summary": "Lister les RNCP des programmes",
         "description": "Liste les RNCP d'un programme. La liste se filtre par programme : `$filter=ProgrammeId eq {identifiant}`. Sans filtre, elle est vide. `CodeRncp`, `PublicationJobo`, `EcheanceEnregistrement` et `Etat` viennent du référentiel RNCP : ils sont en lecture seule. `Nom` et `Code` ne sont pas utilisés. Un enregistrement refusé répond 400 avec le motif, ou 404 si le RNCP n'existe pas ; il ne renvoie pas d'`Id` à -1.",
         "parameters": [
           {
@@ -37605,14 +37602,17 @@
               }
             }
           }
+        },
+        "externalDocs": {
+          "url": "https://aimaira.github.io/api-docs/reference/ressources/pedagogie/rncp-d-un-programme"
         }
       },
       "post": {
         "tags": [
-          "Autres"
+          "Pédagogie"
         ],
         "operationId": "ProgrammeRncp_create",
-        "summary": "Créer un `ProgrammeRncp`",
+        "summary": "Créer un RNCP d'un programme",
         "description": "Ajoute un RNCP à un programme. Le RNCP doit exister dans le référentiel RNCP (voir ReferentielCompetenceRncp). ParDefaut à true en fait le RNCP par défaut : le Code RNCP, le Libellé et le Code diplôme du programme sont alors mis à jour.",
         "requestBody": {
           "required": true,
@@ -37646,16 +37646,19 @@
               }
             }
           }
+        },
+        "externalDocs": {
+          "url": "https://aimaira.github.io/api-docs/reference/ressources/pedagogie/rncp-d-un-programme"
         }
       }
     },
     "/ProgrammeRncp/{id}": {
       "delete": {
         "tags": [
-          "Autres"
+          "Pédagogie"
         ],
         "operationId": "ProgrammeRncp_delete",
-        "summary": "Supprimer un `ProgrammeRncp`",
+        "summary": "Supprimer un RNCP d'un programme",
         "description": "Supprime un RNCP de programme. S'il était par défaut, le Code RNCP et le Libellé du programme sont vidés.",
         "parameters": [
           {
@@ -37673,14 +37676,17 @@
           "204": {
             "description": "Supprimé"
           }
+        },
+        "externalDocs": {
+          "url": "https://aimaira.github.io/api-docs/reference/ressources/pedagogie/rncp-d-un-programme"
         }
       },
       "get": {
         "tags": [
-          "Autres"
+          "Pédagogie"
         ],
         "operationId": "ProgrammeRncp_get",
-        "summary": "Récupérer un `ProgrammeRncp` avec son identifiant",
+        "summary": "Récupérer un RNCP d'un programme avec son identifiant",
         "description": "Récupère un RNCP de programme.",
         "parameters": [
           {
@@ -37724,14 +37730,17 @@
           "404": {
             "description": "Réponse de GraphV1 pour un identifiant inconnu (text/plain)."
           }
+        },
+        "externalDocs": {
+          "url": "https://aimaira.github.io/api-docs/reference/ressources/pedagogie/rncp-d-un-programme"
         }
       },
       "put": {
         "tags": [
-          "Autres"
+          "Pédagogie"
         ],
         "operationId": "ProgrammeRncp_update",
-        "summary": "Modifier un `ProgrammeRncp`",
+        "summary": "Modifier un RNCP d'un programme",
         "description": "Modifie un RNCP de programme : Libelle, LibelleEn, CodeDiplome, dates d'exploitation, et ParDefaut à true. Un champ absent garde sa valeur ; Libelle ne peut pas être vide. ParDefaut à false sur le RNCP par défaut est refusé : mettre un autre RNCP du programme par défaut. Pour changer de RNCP, supprimer celui-ci et en ajouter un autre.",
         "parameters": [
           {
@@ -37766,6 +37775,9 @@
               }
             }
           }
+        },
+        "externalDocs": {
+          "url": "https://aimaira.github.io/api-docs/reference/ressources/pedagogie/rncp-d-un-programme"
         }
       }
     },
@@ -38625,7 +38637,7 @@
           "Admission"
         ],
         "operationId": "Qualification_getQualification",
-        "summary": "Récupération liste qualification par candidat",
+        "summary": "Lister les qualifications d'un candidat",
         "parameters": [
           {
             "name": "id",
@@ -40355,10 +40367,10 @@
     "/ReferentielCompetenceRncp": {
       "get": {
         "tags": [
-          "Autres"
+          "Pédagogie"
         ],
         "operationId": "ReferentielCompetenceRncp_list",
-        "summary": "Lister les `ReferentielCompetenceRncp`",
+        "summary": "Lister les fiches RNCP",
         "description": "Recherche un référentiel RNCP par son code. Ressource en lecture seule. Recherche par code : $filter=Code eq 'RNCP35512'. Sans filtre, renvoie une liste vide. `Code` porte le code RNCP ; `Nom` n'est pas utilisé.",
         "parameters": [
           {
@@ -40445,16 +40457,19 @@
               }
             }
           }
+        },
+        "externalDocs": {
+          "url": "https://aimaira.github.io/api-docs/reference/ressources/pedagogie/fiche-rncp"
         }
       }
     },
     "/ReferentielCompetenceRncp/{id}": {
       "get": {
         "tags": [
-          "Autres"
+          "Pédagogie"
         ],
         "operationId": "ReferentielCompetenceRncp_get",
-        "summary": "Récupérer un `ReferentielCompetenceRncp` avec son identifiant",
+        "summary": "Récupérer une fiche RNCP avec son identifiant",
         "description": "Récupère un référentiel RNCP.",
         "parameters": [
           {
@@ -40498,6 +40513,9 @@
           "404": {
             "description": "Réponse de GraphV1 pour un identifiant inconnu (text/plain)."
           }
+        },
+        "externalDocs": {
+          "url": "https://aimaira.github.io/api-docs/reference/ressources/pedagogie/fiche-rncp"
         }
       }
     },
@@ -42179,7 +42197,7 @@
           "Planification"
         ],
         "operationId": "Ressource_getPlanificationRessources",
-        "summary": "PlanificationRessources",
+        "summary": "Lister les affectations d'une ressource aux événements du calendrier",
         "parameters": [
           {
             "name": "id",
@@ -42937,7 +42955,7 @@
           "Admission"
         ],
         "operationId": "Scolarite_getScolarite",
-        "summary": "Récupération liste scolarité par dossier",
+        "summary": "Lister les scolarités antérieures d'un dossier",
         "parameters": [
           {
             "name": "id",
@@ -43246,7 +43264,7 @@
           "Planification"
         ],
         "operationId": "Seance_getGroupes",
-        "summary": "Récupération d'une liste de groupes par séance",
+        "summary": "Lister les groupes d'une séance",
         "parameters": [
           {
             "name": "id",
@@ -43296,7 +43314,7 @@
           "Planification"
         ],
         "operationId": "Seance_getSeances",
-        "summary": "Seances",
+        "summary": "Lister les séances d'un cours",
         "parameters": [
           {
             "name": "id",
@@ -45693,7 +45711,7 @@
           "Sélection"
         ],
         "operationId": "selection_Convocation_AnnulationRendezVous",
-        "summary": "Annulation du rendez-vous de la convocation",
+        "summary": "Annuler le rendez-vous d'une convocation",
         "parameters": [
           {
             "name": "id",
@@ -52548,7 +52566,7 @@
         ],
         "operationId": "Sequence_list",
         "summary": "Lister les séquences",
-        "description": "Récupération liste séquences par programme La liste `GET Sequence` attend le programme dans le corps de la requête GET : `{\"Id\": 1234567}`, où `Id` est l'identifiant du programme. Sans ce corps, le serveur répond 400 ; `$filter` ne remplace pas le corps. Pour lister les séquences d'un programme sans corps, utiliser `GET Programme/1234567/Sequences`.",
+        "description": "Récupération liste séquences par programme La liste `GET Sequence` attend le programme dans le corps de la requête GET : `{\"Id\": 1234567}`, où `Id` est l'identifiant du programme. Sans ce corps, le serveur répond 400 ; `$filter` ne remplace pas le corps. Pour lister les séquences d'un programme sans corps, utiliser `GET Programme/1234567/Sequences`. Les séquences d'une inscription se lisent avec `InscriptionSequence`, en envoyant l'inscription dans le corps de la requête GET : `{\"Id\": 1234567}`.",
         "parameters": [
           {
             "in": "query",
@@ -52818,7 +52836,7 @@
           "Pédagogie"
         ],
         "operationId": "Sequence_getConventions",
-        "summary": "Conventions",
+        "summary": "Lister les conventions d'une séquence",
         "parameters": [
           {
             "name": "id",
@@ -52868,7 +52886,7 @@
           "Pédagogie"
         ],
         "operationId": "Sequence_getSequencesCours",
-        "summary": "Récupération liste séquences cours par cours",
+        "summary": "Lister les cours d'une séquence",
         "parameters": [
           {
             "name": "id",
@@ -53186,7 +53204,7 @@
           "Pédagogie"
         ],
         "operationId": "SequenceCours_getSequencesCours",
-        "summary": "Récupération liste séquences cours par cours",
+        "summary": "Lister les séquences d'un cours",
         "parameters": [
           {
             "name": "id",
@@ -54788,7 +54806,7 @@
           "Admission"
         ],
         "operationId": "SessionRecrutement_getCreneaux",
-        "summary": "Récupération des Creneau liés à une SessionRecrutement",
+        "summary": "Lister les créneaux d'une voie d'admission",
         "parameters": [
           {
             "name": "id",
@@ -65674,7 +65692,7 @@
           "Core"
         ],
         "operationId": "User_AddAuthorizations",
-        "summary": "AddAuthorizations",
+        "summary": "Ajouter des autorisations à un utilisateur",
         "parameters": [
           {
             "name": "id",
@@ -65713,7 +65731,7 @@
           "Core"
         ],
         "operationId": "User_ApplyTemplate",
-        "summary": "ApplyTemplate",
+        "summary": "Appliquer un modèle à un utilisateur",
         "parameters": [
           {
             "name": "id",
@@ -65752,7 +65770,7 @@
           "Core"
         ],
         "operationId": "User_getAuthorizations",
-        "summary": "Authorizations",
+        "summary": "Lister les autorisations d'un utilisateur",
         "parameters": [
           {
             "name": "id",
@@ -65803,7 +65821,7 @@
           "Core"
         ],
         "operationId": "User_getProfils",
-        "summary": "Récupération de la liste des profils d'un utilisateur",
+        "summary": "Lister les profils d'un utilisateur",
         "parameters": [
           {
             "name": "id",
@@ -66312,7 +66330,8 @@
               "PaysId": {
                 "type": "integer",
                 "format": "int64",
-                "nullable": true
+                "nullable": true,
+                "description": "Identifiant du pays de l'adresse : voir `Pays`."
               },
               "DatePeremption": {
                 "type": "string",
@@ -66781,7 +66800,7 @@
                 "description": "Entité liée, renvoyée avec `$expand`."
               }
             },
-            "description": "Individu inscrit à un programme. Un enregistrement refusé faute de `Nom` n'est pas signalé par `Id` à -1 : une création refusée renvoie `Id` à 0, une modification refusée renvoie l'apprenant sans l'avoir enregistré."
+            "description": "Individu inscrit à un programme. Un enregistrement refusé faute de `Nom` n'est pas signalé par `Id` à -1 : une création refusée renvoie `Id` à 0, une modification refusée renvoie l'apprenant sans l'avoir enregistré.\n\nLes séquences et les cours auxquels un apprenant est inscrit se lisent sur `InscriptionSequence` et `InscriptionCours`, avec `$filter=ApprenantId eq 2253465`."
           }
         ]
       },
@@ -68069,7 +68088,7 @@
               "Numero": {
                 "type": "string",
                 "nullable": true,
-                "description": "Numéro du candidat, en général de la forme `C00000`. Généré par le serveur à la création selon l'algorithme de codification du campus : la valeur envoyée est alors ignorée, sauf avec l'algorithme `NONE` qui garde la valeur envoyée."
+                "description": "Numéro du candidat, en général de la forme `C00000`. Généré par le serveur à la création selon l'algorithme de codification du campus : la valeur envoyée est alors ignorée, sauf avec l'algorithme `NONE` qui garde la valeur envoyée. L'algorithme se choisit dans Référentiel / Système / Campus / Code Système / Candidat."
               },
               "Password": {
                 "type": "string",
@@ -68097,7 +68116,7 @@
                 "type": "integer",
                 "format": "int64",
                 "nullable": true,
-                "description": "Identifiant du canal d'acquisition (provenance) du candidat."
+                "description": "Identifiant du canal d'acquisition (provenance) du candidat. Les canaux se paramètrent dans Référentiel / Paramètre / Admission / Canal d'acquisition."
               },
               "ResidencePaysId": {
                 "type": "integer",
@@ -68517,7 +68536,7 @@
                 "description": "Société de facturation (entité juridique) du client."
               }
             },
-            "description": "Client facturé. La liste ne renvoie des clients que si la requête filtre sur l'entité liée : `$filter=ReferenceId eq 1234567`. Sans ce filtre, la liste est vide. Une création refusée (`Nom` ou `EntiteJuridiqueId` manquant) renvoie le client avec un `Id` à 0. Une modification refusée (par exemple sans `EntiteJuridiqueId`, alors remis à 0) renvoie le client avec son identifiant et les valeurs envoyées, sans rien enregistrer."
+            "description": "Client facturé. La liste ne renvoie des clients que si la requête filtre sur l'entité liée : `$filter=ReferenceId eq 1234567`. Sans ce filtre, la liste est vide. Une création refusée (`Nom` ou `EntiteJuridiqueId` manquant) renvoie le client avec un `Id` à 0. Une modification refusée (par exemple sans `EntiteJuridiqueId`, alors remis à 0) renvoie le client avec son identifiant et les valeurs envoyées, sans rien enregistrer. Pour rattacher un client à une `Affaire`, créer un `ClientPourAffaire`."
           }
         ]
       },
@@ -68532,7 +68551,8 @@
               "AffaireId": {
                 "type": "integer",
                 "format": "int64",
-                "nullable": true
+                "nullable": true,
+                "description": "Se reprend en général du champ `AffaireId` d'une `Inscription` ou d'un `Dossier`."
               },
               "ClientId": {
                 "type": "integer",
@@ -70216,7 +70236,7 @@
                 "description": "Adresse e-mail de facturation."
               }
             },
-            "description": "Convention de stage, contrat d'apprentissage ou de professionnalisation. La liste ne renvoie qu'une convention, recherchée par son code (`$filter=Code eq 'CS00000079'`) ; sans ce filtre, elle est vide."
+            "description": "Convention de stage, contrat d'apprentissage ou de professionnalisation. La liste ne renvoie qu'une convention, recherchée par son code (`$filter=Code eq 'CS00000079'`) ; sans ce filtre, elle est vide.\n\nL'organisme financeur d'une convention se rattache en créant un `ConventionOrganismeFinanceur`.\n\nLes échéances d'une convention se listent avec `$filter=ConventionId eq 1234567` : sur `EcheanceApprentissageConvention` pour un contrat d'apprentissage, sur `EcheanceConvention` pour les autres conventions."
           }
         ]
       },
@@ -71426,7 +71446,7 @@
           "Streamid": {
             "type": "string",
             "format": "uuid",
-            "description": "Identifiant du fichier décrit."
+            "description": "Identifiant du fichier décrit : voir `File`."
           },
           "DateCreation": {
             "type": "string",
@@ -71465,7 +71485,7 @@
             "type": "integer",
             "format": "int32",
             "nullable": true,
-            "description": "Statut de validation du document : 0 non validé, 1 validé. Vaut 0 si absent à la création."
+            "description": "Statut de validation du document : 0 non validé, 1 validé. Vaut 0 si absent à la création. Pour valider le document, envoyer 1 avec `DateValidation` et `Valideur`."
           },
           "Valideur": {
             "type": "string",
@@ -71712,7 +71732,7 @@
           "Streamid": {
             "type": "string",
             "format": "uuid",
-            "description": "Identifiant du dossier. À la création, contient l'identifiant du dossier parent ; l'identifiant du dossier créé est renvoyé en réponse. En modification, c'est l'identifiant de l'URL qui est pris en compte."
+            "description": "Identifiant du dossier. À la création, contient l'identifiant du dossier parent (celui du dossier racine pour un dossier à la racine) ; l'identifiant du dossier créé est renvoyé en réponse. En modification, c'est l'identifiant de l'URL qui est pris en compte."
           },
           "Name": {
             "type": "string",
@@ -71762,7 +71782,7 @@
           "Path": {
             "type": "string",
             "nullable": true,
-            "description": "Chemin du dossier, sous la forme `{FileSystemShareName}\\{FilePath}`. Renseigné seulement dans la réponse à une recherche par chemin. Lecture seule.",
+            "description": "Chemin du dossier, sous la forme `{FileSystemShareName}\\{FilePath}`. `FileSystemShareName` se lit sur `Instance` ; `FilePath` est un dossier de l'arborescence de l'interface d'administration, par exemple `A00001`. Le seul `FileSystemShareName` désigne le dossier racine. Renseigné seulement dans la réponse à une recherche par chemin. Lecture seule.",
             "readOnly": true
           },
           "Size": {
@@ -71850,7 +71870,7 @@
                 "description": "Participation obligatoire de l'entreprise, en euros."
               }
             },
-            "description": "Frais de formation d'une convention pour un type de frais (année de formation, mobilité internationale, premier équipement)."
+            "description": "Frais de formation d'une convention pour un type de frais (année de formation, mobilité internationale, premier équipement). La liste n'est renvoyée que filtrée sur une convention (`$filter=ConventionId eq 1234567`) ; sans ce filtre, elle est vide. `Nom` et `Code` ne sont pas enregistrés."
           }
         ]
       },
@@ -72408,7 +72428,7 @@
                 "items": {
                   "$ref": "#/components/schemas/ChampsLibre"
                 },
-                "description": "Champs personnalisés du dossier."
+                "description": "Champs personnalisés du dossier. Chaque champ est identifié par son `Code`. En modification, la liste envoyée remplace toute celle du dossier (une liste vide les supprime tous) ; sans le champ `Parametres`, rien ne change."
               }
             },
             "description": "Dossier de candidature d'un candidat sur une voie d'admission."
@@ -73045,7 +73065,7 @@
                 "description": "Entité juridique qui facture."
               }
             },
-            "description": "Échéancier de facturation modèle d'un programme, pour les contrats de professionnalisation."
+            "description": "Échéancier de facturation modèle d'un programme, pour les contrats de professionnalisation. Les échéances d'un échéancier se listent sur `EcheanceFacturation` avec `$filter=EcheancierId eq 1234567`. Pour un contrat d'apprentissage, voir `EcheancierFacturationApprentissage`."
           }
         ]
       },
@@ -73110,7 +73130,7 @@
                 "description": "Entité juridique qui facture."
               }
             },
-            "description": "Échéancier de facturation modèle d'un programme, pour les contrats d'apprentissage. La liste n'est renvoyée que filtrée sur un programme (`$filter=ProgrammeId eq 1234567`) ; sans ce filtre, elle est vide."
+            "description": "Échéancier de facturation modèle d'un programme, pour les contrats d'apprentissage. La liste n'est renvoyée que filtrée sur un programme (`$filter=ProgrammeId eq 1234567`) ; sans ce filtre, elle est vide. Les échéances d'un échéancier se listent sur `EcheanceFacturationApprentissage` avec `$filter=EcheancierId eq 1234567`."
           }
         ]
       },
@@ -74461,7 +74481,7 @@
                 "description": "Date de finalisation des notes de l'évaluation."
               }
             },
-            "description": "Évaluation d'un cours, notée pour chaque apprenant inscrit. À la création, le serveur crée une note vide pour chaque apprenant inscrit au cours."
+            "description": "Évaluation d'un cours, notée pour chaque apprenant inscrit. À la création, le serveur crée une note vide pour chaque apprenant inscrit au cours.\n\nLes notes d'un apprenant se lisent par son `InscriptionCours` : `GET InscriptionCours/1234567/ApprenantEvaluation` (voir le [cas d'usage](https://aimaira.github.io/api-docs/reference/cas-d-usage/recuperer-les-notes-d-un-apprenant))."
           }
         ]
       },
@@ -75330,7 +75350,7 @@
               "RefSysteme": {
                 "type": "string",
                 "nullable": true,
-                "description": "Référence de l'individu dans un système externe."
+                "description": "Référence de l'individu dans un système externe. Contient en pratique l'identifiant de l'`User` lié à l'individu (son compte de connexion) : pour lier un compte, créer d'abord l'utilisateur, puis passer son identifiant dans ce champ."
               },
               "AutoriseCRM": {
                 "type": "boolean",
@@ -75956,7 +75976,7 @@
                 "description": "Identifiant de l'entité juridique (société de facturation) de l'affaire. Facultatif pour une inscription : s'il est absent, le serveur prend la société de facturation du couple programme / régime, à défaut l'entité juridique du programme."
               }
             },
-            "description": "Dossier d'inscription : lie un apprenant à un programme."
+            "description": "Dossier d'inscription : lie un apprenant à un programme. Pour lier une inscription à une période, créer une `InscriptionPeriode`."
           }
         ]
       },
@@ -76851,7 +76871,7 @@
                 "description": "Inscriptions de l'apprenant aux cours de la séquence."
               }
             },
-            "description": "Inscription d'un apprenant à une séquence, avec ses moyennes, crédits et résultats. À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres, la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API."
+            "description": "Inscription d'un apprenant à une séquence, avec ses moyennes, crédits et résultats. À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres ni inscription dans le corps de la requête (voir la liste), la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API."
           }
         ]
       },
@@ -78522,7 +78542,7 @@
               "Type": {
                 "type": "string",
                 "nullable": true,
-                "description": "Type technique de l'objet. Les valeurs possibles figurent dans le tableau de correspondance des entités et des noms hérités."
+                "description": "Type technique de l'objet. Les valeurs possibles figurent dans le [tableau de correspondance des entités et des noms hérités](https://aimaira.github.io/api-docs/reference/correspondance-entites-noms-herites)."
               }
             },
             "description": "Métadonnées techniques d'un objet d'AIMAIRA, quel que soit son type : dates de création, de modification, de suppression et type. Ressource en lecture seule."
@@ -78809,7 +78829,7 @@
                 "description": "Entité liée, renvoyée avec `$expand`."
               }
             },
-            "description": "Parcours d'un programme : déroulé des périodes et des séquences suivies par les apprenants. Un enregistrement refusé renvoie un `Id` négatif (code d'erreur), pas -1."
+            "description": "Parcours d'un programme : déroulé des périodes et des séquences suivies par les apprenants. Un enregistrement refusé renvoie un `Id` négatif (code d'erreur), pas -1.\n\nLes périodes d'un parcours se lisent avec `$expand=ParcoursPeriodes`."
           }
         ]
       },
@@ -79451,7 +79471,7 @@
                 "description": "Séances rattachées à l'événement."
               }
             },
-            "description": "Événement du calendrier : séance de cours, événement commun ou réservation positionné sur un créneau horaire."
+            "description": "Événement du calendrier : séance de cours, événement commun ou réservation positionné sur un créneau horaire. Ressource commune à tous les types d'événement, donné par `TypePlanificationId` : elle lit, crée, modifie ou supprime un événement sans tenir compte de son type, mais ne liste pas. Chaque type a sa ressource, qui ajoute ses propres champs et permet de lister : `Seance`, `Examen`, `EvenementCommun`, `Reservation`.\n\nLes apprenants, enseignants, salles ou groupes d'un événement sont ses `PlanificationRessource`."
           }
         ]
       },
@@ -79473,7 +79493,7 @@
                 "type": "integer",
                 "format": "int64",
                 "nullable": true,
-                "description": "Identifiant du type de ressource (salle, matériel, apprenant, enseignant, groupe)."
+                "description": "Identifiant du type de ressource (salle, matériel, apprenant, enseignant, groupe). Les types se lisent avec `TypeRessource`."
               },
               "Debut": {
                 "type": "string",
@@ -79909,7 +79929,7 @@
                 "type": "integer",
                 "format": "int64",
                 "nullable": true,
-                "description": "Identifiant de la marque sous laquelle le programme est proposé."
+                "description": "Identifiant de la marque sous laquelle le programme est proposé. Fortement recommandé à la création, sans être obligatoire."
               },
               "diplomeViseEJ20Id": {
                 "type": "integer",
@@ -79934,7 +79954,8 @@
               },
               "CodeAnalytique": {
                 "type": "string",
-                "nullable": true
+                "nullable": true,
+                "description": "Fortement recommandé à la création, sans être obligatoire."
               },
               "Extension": {
                 "type": "string",
@@ -80114,7 +80135,7 @@
                 "items": {
                   "$ref": "#/components/schemas/ChampsLibre"
                 },
-                "description": "Champs personnalisés du programme. Chaque champ est identifié par son `Code` : un code existant prend la nouvelle valeur, un code inconnu est ajouté, les codes absents sont conservés ; une liste vide supprime tous les champs. Les champs `DIPLOM` et `COMPOS` sont toujours ajoutés par le serveur."
+                "description": "Champs personnalisés du programme. Chaque champ est identifié par son `Code` : un code existant prend la nouvelle valeur, un code inconnu est ajouté, les codes absents sont conservés ; une liste vide supprime tous les champs, et sans le champ `Parametres` rien ne change. Les champs `DIPLOM` et `COMPOS` sont toujours ajoutés par le serveur."
               },
               "Sequences": {
                 "type": "array",
@@ -80862,7 +80883,7 @@
                 "items": {
                   "$ref": "#/components/schemas/ChampsLibre"
                 },
-                "description": "Champs personnalisés de la voie d'entrée. Chaque champ est identifié par son `Code` : un code existant prend la nouvelle valeur, un code inconnu est ajouté, les codes absents sont conservés ; une liste vide supprime tous les champs."
+                "description": "Champs personnalisés de la voie d'entrée. Chaque champ est identifié par son `Code` : un code existant prend la nouvelle valeur, un code inconnu est ajouté, les codes absents sont conservés ; une liste vide supprime tous les champs. Sans le champ `Parametres`, les champs personnalisés ne changent pas."
               },
               "EntiteJuridique": {
                 "allOf": [
@@ -81039,7 +81060,7 @@
               "Type": {
                 "type": "string",
                 "nullable": true,
-                "description": "Type de l'objet référencé. Au format du tableau de correspondance des entités et des noms hérités. 100 caractères au plus."
+                "description": "Type de l'objet référencé. Au format du [tableau de correspondance des entités et des noms hérités](https://aimaira.github.io/api-docs/reference/correspondance-entites-noms-herites), par exemple `pedagogie.T_SEQUENCE`. 100 caractères au plus."
               },
               "IdObjet": {
                 "type": "integer",
@@ -86093,7 +86114,7 @@
                 "description": "Entité liée, renvoyée avec `$expand`."
               }
             },
-            "description": "Séquence : période de formation d'un programme, à laquelle les apprenants s'inscrivent et qui regroupe des cours. La liste `GET Sequence` attend le programme dans le corps de la requête GET : `{\"Id\": 1234567}`, où `Id` est l'identifiant du programme. Sans ce corps, le serveur répond 400 ; `$filter` ne remplace pas le corps. Pour lister les séquences d'un programme sans corps, utiliser `GET Programme/1234567/Sequences`."
+            "description": "Séquence : période de formation d'un programme, à laquelle les apprenants s'inscrivent et qui regroupe des cours. La liste `GET Sequence` attend le programme dans le corps de la requête GET : `{\"Id\": 1234567}`, où `Id` est l'identifiant du programme. Sans ce corps, le serveur répond 400 ; `$filter` ne remplace pas le corps. Pour lister les séquences d'un programme sans corps, utiliser `GET Programme/1234567/Sequences`. Les séquences d'une inscription se lisent avec `InscriptionSequence`, en envoyant l'inscription dans le corps de la requête GET : `{\"Id\": 1234567}`."
           }
         ]
       },
@@ -88561,7 +88582,7 @@
               "Password": {
                 "type": "string",
                 "nullable": true,
-                "description": "Mot de passe de l'utilisateur. Chiffré avec la clé publique de l'API, puis encodé en base 64. Obligatoire avec l'authentification `Standalone` : un mot de passe absent ou qui ne peut pas être déchiffré est refusé (réponse -1). Ignoré avec les autres authentifications. Jamais renvoyé en lecture."
+                "description": "Mot de passe de l'utilisateur. Chiffré avec la clé publique de l'API, puis encodé en base 64 (voir [Créer un nouvel utilisateur](https://aimaira.github.io/api-docs/reference/cas-d-usage/creer-un-nouvel-utilisateur)). Obligatoire avec l'authentification `Standalone` : un mot de passe absent ou qui ne peut pas être déchiffré est refusé (réponse -1). Ignoré avec les autres authentifications. Jamais renvoyé en lecture."
               },
               "Prenom": {
                 "type": "string",

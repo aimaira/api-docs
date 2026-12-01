@@ -4,11 +4,13 @@
 
 ::: info À savoir
 
-À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres, la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API.
+À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres ni inscription dans le corps de la requête (voir la liste), la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API.
 
 :::
 
 ## Lister les inscriptions aux séquences
+
+Filtrer sur `ApprenantId` ou `SequenceId`. Sans ces filtres, la liste lit l'inscription dans le corps de la requête GET : `{"Id": 1234567}`, où `Id` est l'identifiant de l'[Inscription](/reference/ressources/inscription/inscription), et renvoie ses inscriptions aux séquences. Sans filtre ni corps, la liste est vide.
 
 ::: code-group
 
@@ -328,5 +330,57 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionSequence/2406136 \
 ### Réponse
 
 La réponse est vide (code HTTP 204).
+
+## Lister les inscriptions aux cours d'une inscription à une séquence
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/InscriptionSequence/2406136/InscriptionCours \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionCours",
+  "value": [
+    {
+      "Id": 2680509,
+      "Nom": "",
+      "Code": "",
+      "ApprenantId": 0,
+      "CoursId": 0,
+      "AppreciationId": 0,
+      "Valide": false,
+      "Rattrape": false,
+      "Note": null,
+      "Bonus": null,
+      "NoteAvantRattrapage": null,
+      "NbAbsencesJustifiees": 0,
+      "NbAbsencesInjustifiees": 0,
+      "NoteECTS": "",
+      "Ponderation": 0,
+      "CreditAvantRattrapage": null,
+      "NbCredits": null,
+      "CreditSurcharge": null,
+      "CreditFinal": null,
+      "DateDesinscription": null,
+      "Precision": "",
+      "DetailValidation": "",
+      "NoteFinale": null,
+      "NoteRetenu": null,
+      "CreditRetenu": null
+    }
+  ]
+}
+```
+
+:::
 
 <!-- reference:end -->

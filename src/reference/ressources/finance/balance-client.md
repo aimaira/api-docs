@@ -1,6 +1,16 @@
 # Balance client
 
-## Lister les lignes de balance d’un client
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+::: info À savoir
+
+En création, `TypePaiementId` ou `CategoriePrestationId` est obligatoire (l'un ou l'autre).
+
+:::
+
+## Lister les lignes de balance client
+
+Pour les lignes d'une affaire, filtrer sur `AffaireId`, par exemple `$filter=AffaireId eq 1234567 and CreditON eq true&$orderby=Date desc` pour ses crédits du plus récent au plus ancien.
 
 ::: code-group
 
@@ -20,83 +30,49 @@ curl https://myapi.aimaira.net/GraphV1/BalanceClient \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#BalanceClient",
   "value": [
     {
-      "Id": 1234567,
-      "Nom": "Chèque bancaire",
-      "Code": null,
-      "Montant": 6000.0,
-      "MontantHT": 6000.0,
-      "TauxTVA": 0.0,
-      "Date": "2024-06-01T00:00:00+02:00",
-      "CreditON": true,
-      "PaiementON": true,
+      "Id": 2589228,
+      "Nom": "",
+      "Code": "",
+      "Montant": 0,
+      "MontantHT": 0,
+      "TauxTVA": 0,
+      "Date": null,
+      "CreditON": false,
+      "PaiementON": false,
       "RejetON": false,
       "ODON": false,
       "OperationId": null,
-      "LibelleOperation": null,
+      "LibelleOperation": "Null",
       "EnNotrePossessionON": false,
-      "Compte": "1234567",
-      "CodeAnalytique": null,
-      "ReferenceTransaction": null,
-      "Detail": null,
-      "ClientId": 1234567,
-      "AffaireId": 1234567,
-      "SessionExportPrelevementId": null,
-      "SessionExportComptaId": null,
-      "FactureId": null,
-      "MailId": null,
-      "MandatSEPAId": null,
-      "TypePaiementId": 2215922,
-      "CategoriePrestationId": null,
-      "PrestationId": null,
-      "LibellePeriode": "2023/2024",
-      "RefBalanceLiee": null,
-      "ModalitePourPrestationId": null,
-      "PeriodeId": 1326,
+      "Compte": "",
+      "CodeAnalytique": "",
+      "ReferenceTransaction": "",
+      "Detail": "",
+      "ClientId": 0,
+      "AffaireId": 0,
+      "SessionExportPrelevementId": 0,
+      "SessionExportComptaId": 0,
+      "FactureId": 0,
+      "MailId": 0,
+      "MandatSEPAId": 0,
+      "TypePaiementId": 0,
+      "CategoriePrestationId": 0,
+      "PrestationId": 0,
+      "LibellePeriode": "",
+      "RefBalanceLiee": 0,
+      "ModalitePourPrestationId": 0,
+      "PeriodeId": 0,
       "Debut": null,
       "Fin": null,
       "Relance1": null,
       "Relance2": null,
       "Relance3": null,
-      "ReferenceDossier": null,
+      "ReferenceDossier": "",
       "NoteDetailId": null
     }
   ]
 }
-
 ```
-
-:::
-
-## Lister les balances client d’une affaire
-
-::: warning Note
-
-L’URL de la requête ci-dessous n'est pas encodée pour en faciliter la lecture. Avant de faire l’appel via cURL ou tout
-autre outil, n’oubliez pas d'encoder correctement les caractères de l’URL.
-
-Par exemple, l'URL de la requête ci-dessous une fois encodée est `https://myapi.aimaira.net/GraphV1/BalanceClient?%24filter%3DAffaireId%20eq%20123456%20and%20CreditON%20eq%20true%26%24orderby%3DDate%20desc`
-
-:::
-
-Il est possible d’utiliser les instructions `$filter` et `$orderby` du protocole OData pour récupérer uniquement les
-lignes de balances clients liées à une [affaire](/reference/ressources/finance/affaire) pour faire les calculs liées aux données financières du [dossier de
-candidature](/reference/ressources/admission/dossier).
-
-::: code-group
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/BalanceClient?$filter=AffaireId eq 123456 and CreditON eq true&$orderby=Date desc \
-  --request GET \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
-
-::: info À savoir
-
-En création, `TypePaiementId` ou `CategoriePrestationId` est obligatoire (l'un ou l'autre).
 
 :::
 

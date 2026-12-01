@@ -2,160 +2,6 @@
 
 Une voie d’admission est considérée comme complète quand elle dispose d’un [Programme][programme], d’une 
 [Période][periode], d’un `Nom`, d’une date de début et d’une date de fin.
-
-## Lister les voies d'admission
-
-::: code-group
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SessionRecrutement \
-    -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionRecrutement",
-  "value": [
-    {
-      "Id": 2253424,
-      "Nom": "Ma voie d’admission",
-      "Code": "",
-      "ProgrammeId": 2215158,
-      "EtablissementId": 0,
-      "Debut": "2023-09-01T00:00:00+02:00",
-      "Fin": "2024-08-31T00:00:00+02:00",
-      "Payant": false,
-      "Frais": 0,
-      "CodesPieces": "",
-      "CodesPiecesOptionnelles": "",
-      "LibelleExterne": "",
-      "ReferenceCRM": "",
-      "ReferenceConcours": null,
-      "CodesTests": "",
-      "LibellePeriodeRentree": "2023/2024",
-      "DebutPeriodeRentree": "2023-09-01T00:00:00+02:00",
-      "FinPeriodeRentree": "2024-08-31T00:00:00+02:00",
-      "CibleId": 0,
-      "PeriodeRentreeId": 1326,
-      "SurveyCandidatId": 0,
-      "SurveyReferentId": 0,
-      "SurveyEvaluateurId": 0,
-      "SessionId": 0
-    }
-  ]
-}
-```
-
-:::
-
-## Créer une voie d'admission
-
-### Champs particuliers
-
-#### `CodesPieces` et `CodesPiecesOptionnelles`
-
-Ces deux champs listent les pièces justificatives demandées au candidat, respectivement obligatoires et facultatives.
-
-Les valeurs attendues sont les **codes** des types de pièce, et non leurs identifiants. Ils sont séparés par le
-caractère `/`, par exemple `NOTES/CV/`. Un code inconnu est ignoré silencieusement : la pièce correspondante n’est
-alors pas demandée au candidat.
-
-#### `Parametres`
-
-Les champs personnalisés de la voie d’admission se lisent avec `GET /SessionRecrutement/{id}/Parametres`. À la création comme à la
-modification, chaque champ envoyé est identifié par son `Code` :
-
-- un code existant prend la nouvelle valeur, un code inconnu est ajouté ;
-- les codes absents de la requête sont conservés ;
-- une liste vide (`"Parametres": []`) supprime tous les champs personnalisés ;
-- sans le champ `Parametres`, les champs personnalisés ne changent pas.
-
-```json
-"Parametres": [
-  { "Code": "CODE_DU_CHAMP", "Valeur": "Nouvelle valeur" }
-]
-```
-
-### Données obligatoires
-
-- `Nom`
-- `ProgrammeId` *(voir [Programme][programme])*
-- `Debut`
-- `Fin`
-
-Fortement recommandées, sans être rejetées si elles sont absentes :
-
-- `Code`
-- `LibelleExterne`
-- `PeriodeRentreeId` *(voir [Période][periode])*
-
-::: code-group
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SessionRecrutement \
-    --request POST \
-    --header 'Content-Type: application/json' \
-    --data '{
-  "Nom": "Ma nouvelle voie d’admission",
-  "Code": "VOIE",
-  "Debut": "2023-09-01T00:00:00+02:00",
-  "Fin": "2024-08-31T00:00:00+02:00",
-  "ProgrammeId": 2215158,
-  "LibelleExterne": "Voie d’admission",
-  "PeriodeRentreeId": 1326
-}' \
-    -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionRecrutement",
-  "value": [
-    {
-      "Id": 2253463,
-      "Nom": "Ma nouvelle voie d’admission",
-      "Code": "VOIE",
-      "ProgrammeId": 2215158,
-      "EtablissementId": 0,
-      "Debut": "2023-09-01T00:00:00+02:00",
-      "Fin": "2024-08-31T00:00:00+02:00",
-      "Payant": false,
-      "Frais": 0,
-      "CodesPieces": "",
-      "CodesPiecesOptionnelles": "",
-      "LibelleExterne": "Voie d’admission",
-      "ReferenceCRM": "",
-      "ReferenceConcours": null,
-      "CodesTests": "",
-      "LibellePeriodeRentree": "2023/2024",
-      "DebutPeriodeRentree": "2023-09-01T00:00:00+02:00",
-      "FinPeriodeRentree": "2024-08-31T00:00:00+02:00",
-      "CibleId": 0,
-      "PeriodeRentreeId": 1326,
-      "SurveyCandidatId": 0,
-      "SurveyReferentId": 0,
-      "SurveyEvaluateurId": 0,
-      "SessionId": 0
-    }
-  ]
-}
-```
-
-:::
-
 [programme]: /reference/ressources/core/programme
 [periode]: /reference/ressources/core/periode
 
@@ -164,6 +10,60 @@ curl https://myapi.aimaira.net/GraphV1/SessionRecrutement \
 ::: info À savoir
 
 Elle est complète quand elle a un programme, une période, un nom, une date de début et une date de fin.
+
+:::
+
+## Lister les voies d’admission
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/SessionRecrutement \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionRecrutement",
+  "value": [
+    {
+      "Id": 2227689,
+      "Nom": "",
+      "Code": "",
+      "ProgrammeId": 0,
+      "EtablissementId": 0,
+      "Debut": null,
+      "Fin": null,
+      "Payant": false,
+      "Frais": 0,
+      "CodesPieces": "",
+      "CodesPiecesOptionnelles": "",
+      "LibelleExterne": "",
+      "LibelleExterneEn": "",
+      "ReferenceCRM": "",
+      "ReferenceConcours": null,
+      "CodesTests": "",
+      "LibellePeriodeRentree": null,
+      "DebutPeriodeRentree": null,
+      "FinPeriodeRentree": null,
+      "CibleId": 0,
+      "PeriodeRentreeId": 0,
+      "SurveyCandidatId": 0,
+      "SurveyReferentId": 0,
+      "SurveyEvaluateurId": 0,
+      "SessionId": 0,
+      "AutreInformation": "",
+      "Parametres": []
+    }
+  ]
+}
+```
 
 :::
 
@@ -192,6 +92,95 @@ curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/2227689 \
   "EtablissementId": 0,
   "Debut": null,
   "Fin": null,
+  "Payant": false,
+  "Frais": 0,
+  "CodesPieces": "",
+  "CodesPiecesOptionnelles": "",
+  "LibelleExterne": "",
+  "LibelleExterneEn": "",
+  "ReferenceCRM": "",
+  "ReferenceConcours": null,
+  "CodesTests": "",
+  "LibellePeriodeRentree": null,
+  "DebutPeriodeRentree": null,
+  "FinPeriodeRentree": null,
+  "CibleId": 0,
+  "PeriodeRentreeId": 0,
+  "SurveyCandidatId": 0,
+  "SurveyReferentId": 0,
+  "SurveyEvaluateurId": 0,
+  "SessionId": 0,
+  "AutreInformation": "",
+  "Parametres": []
+}
+```
+
+:::
+
+## Créer une voie d’admission
+
+Renseigner aussi `Code`, `LibelleExterne` et `PeriodeRentreeId` : ils ne sont pas obligatoires, mais sans période la voie d'admission n'est pas complète.
+
+### Champs particuliers
+
+#### `CodesPieces`
+
+Codes des pièces justificatives obligatoires demandées au candidat. Codes des types de pièce (pas leurs identifiants), séparés par `/`, par exemple `NOTES/CV/`. Un code inconnu est ignoré sans erreur : la pièce n'est alors pas demandée.
+
+#### `CodesPiecesOptionnelles`
+
+Codes des pièces justificatives facultatives demandées au candidat. Même format que `CodesPieces`.
+
+#### `LibelleExterneEn`
+
+Libellé externe de la voie d'admission en anglais. Lecture seule.
+
+#### `ReferenceCRM`
+
+Référence de la voie d'admission dans le CRM. Lecture seule.
+
+#### `ReferenceConcours`
+
+Référence du concours associé. Lecture seule.
+
+### Données obligatoires
+
+- `Nom`, nom ou libellé de la ressource
+- `ProgrammeId`, identifiant du programme de la voie d'admission *(voir [Programme](/reference/ressources/core/programme))*
+- `Debut`, date de début de la voie d'admission
+- `Fin`, date de fin de la voie d'admission
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/SessionRecrutement \
+  --request POST \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Nom": "Nom",
+  "ProgrammeId": 2619888,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00"
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionRecrutement/$entity",
+  "Id": 2227689,
+  "Nom": "Nom",
+  "Code": "",
+  "ProgrammeId": 2619888,
+  "EtablissementId": 0,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "Payant": false,
   "Frais": 0,
   "CodesPieces": "",
@@ -310,5 +299,39 @@ curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/2227689 \
 ### Réponse
 
 La réponse est vide (code HTTP 204).
+
+## Lister les créneaux d'une voie d'admission
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/2227689/Creneaux \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Creneau",
+  "value": [
+    {
+      "Id": 2236212,
+      "Nom": "",
+      "Code": "",
+      "Debut": null,
+      "Ouvert": true,
+      "EntiteJuridiqueId": 0,
+      "PeriodeId": 0
+    }
+  ]
+}
+```
+
+:::
 
 <!-- reference:end -->

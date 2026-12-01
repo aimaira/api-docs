@@ -1,38 +1,5 @@
 # Téléphone
 
-## Créer un téléphone
-
-::: code-group
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Telephone \
-  --request POST \
-  --data '{  
-  "Numero": "0601020304",
-  "IsMobile": true
-}'
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Telephone/$entity",
-  "Id": 2410943,
-  "Nom": "",
-  "Code": "",
-  "Numero": "0601020304",
-  "IsMobile": true
-}
-```
-
-:::
-
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
 ::: info À savoir
@@ -63,6 +30,49 @@ curl https://myapi.aimaira.net/GraphV1/Telephone/2758679 \
   "Nom": "",
   "Code": "",
   "Numero": "",
+  "IsMobile": false
+}
+```
+
+:::
+
+## Créer un téléphone
+
+### Champs particuliers
+
+#### `Numero`
+
+20 caractères au plus.
+
+### Données obligatoires
+
+- `Numero`
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Telephone \
+  --request POST \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Numero": "texte"
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Telephone/$entity",
+  "Id": 2758679,
+  "Nom": "",
+  "Code": "",
+  "Numero": "texte",
   "IsMobile": false
 }
 ```

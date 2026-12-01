@@ -1,13 +1,14 @@
 # Type d’événement du calendrier
 
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
 ## Lister les types d’événements du calendrier
 
 ::: code-group
 
 ```bash [cURL]
 curl https://myapi.aimaira.net/GraphV1/TypePlanification \
-    --request GET \
-    -u 'nomdutilisateur:motdepasse'
+  -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
@@ -18,35 +19,18 @@ curl https://myapi.aimaira.net/GraphV1/TypePlanification \
 
 ```json [JSON]
 {
-    "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypePlanification",
-    "value": [
-        {
-            "Id": 334214,
-            "Nom": "Seance de cours",
-            "Code": "SEANCE"
-        },
-        {
-            "Id": 334215,
-            "Nom": "Examen",
-            "Code": "EXAMEN"
-        },
-        {
-            "Id": 1540986,
-            "Nom": "Evenement commun",
-            "Code": "EVENEMENT"
-        },
-        {
-            "Id": 1540987,
-            "Nom": "Reservation",
-            "Code": "RESERVATIO"
-        }
-    ]
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypePlanification",
+  "value": [
+    {
+      "Id": 2105814,
+      "Nom": "",
+      "Code": ""
+    }
+  ]
 }
 ```
 
 :::
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
 ## Récupérer un type d’événement du calendrier avec son identifiant
 

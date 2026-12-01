@@ -1,5 +1,13 @@
 # Département
 
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+::: info À savoir
+
+Le `Code` est l'acronyme du département (10 caractères au plus).
+
+:::
+
 ## Lister les départements
 
 ::: code-group
@@ -20,34 +28,17 @@ curl https://myapi.aimaira.net/GraphV1/Departement \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Departement",
   "value": [
     {
-      "Id": 3206864,
-      "Nom": "fr",
-      "Code": "PAR",
-      "EntiteJuridiqueId": 2215651,
-      "CodeDroit": "PAR",
-      "NomLg": "fr",
-      "Campus": null
-    },
-    {
-      "Id": 3280313,
-      "Nom": "fr",
-      "Code": "MAR",
-      "EntiteJuridiqueId": 2215683,
-      "CodeDroit": "MAR",
-      "NomLg": "fr",
+      "Id": 2368130,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "CodeDroit": "",
+      "NomLg": "",
       "Campus": null
     }
   ]
 }
 ```
-
-:::
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
-
-::: info À savoir
-
-Le `Code` est l'acronyme du département (10 caractères au plus).
 
 :::
 

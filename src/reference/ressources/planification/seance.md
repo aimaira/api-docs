@@ -356,4 +356,101 @@ curl https://myapi.aimaira.net/GraphV1/Seance/2537902 \
 
 La réponse est vide (code HTTP 204).
 
+## Lister les groupes d'une séance
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Seance/2537902/Groupes \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Groupe",
+  "value": [
+    {
+      "Id": 2251179,
+      "Nom": "",
+      "Code": "",
+      "PeriodeId": 0,
+      "SequenceId": 0,
+      "CoursId": 0,
+      "Capacite": 0,
+      "ReferenceSequences": null,
+      "AppreciationId": null,
+      "Effectif": 0
+    }
+  ]
+}
+```
+
+:::
+
+## Lister les séances d'un cours
+
+L'identifiant attendu est celui du cours, pas d'une séance.
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Seance/2537902/Seances \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Seance",
+  "value": [
+    {
+      "Id": 2537902,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "Debut": null,
+      "Fin": null,
+      "TypePlanificationId": 0,
+      "Enseignants": "",
+      "ReferenceExterne": "",
+      "DateSynchronisation": null,
+      "ReferenceMultiple": "00000000-0000-0000-0000-000000000000",
+      "Annule": false,
+      "Realise": false,
+      "CommentaireInterneId": 0,
+      "CommentaireExterneId": 0,
+      "ProgrammeId": 0,
+      "SequenceId": 0,
+      "Actif": false,
+      "CoursId": 0,
+      "GroupeId": 0,
+      "PlanificationId": 0,
+      "TypeSeanceId": 0,
+      "ModaliteId": 0,
+      "FaceAFace": 0,
+      "NomSalle": "",
+      "NomTypeSeance": "",
+      "NomGroupe": "",
+      "ToolTip": "",
+      "NbPresent": 0,
+      "NbAbsent": 0,
+      "NbTotal": 0
+    }
+  ]
+}
+```
+
+:::
+
 <!-- reference:end -->

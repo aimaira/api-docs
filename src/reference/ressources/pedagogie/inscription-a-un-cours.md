@@ -272,4 +272,49 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionCours/2680509 \
 
 La réponse est vide (code HTTP 204).
 
+## Lister les notes d'une inscription à un cours
+
+Une note à `-1` n'est pas renseignée.
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/InscriptionCours/2680509/ApprenantEvaluation \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ApprenantEvaluation",
+  "value": [
+    {
+      "Id": 2835760,
+      "Nom": "",
+      "Code": "",
+      "IdApprenant": 0,
+      "InscriptionCoursId": 0,
+      "EvaluationId": 0,
+      "Note": 0,
+      "NoteAvantCorrection": 0,
+      "Excuse": false,
+      "Absent": false,
+      "Dispense": false,
+      "DeuxiemeSession": false,
+      "MotifCorrection": "",
+      "MotifExcuse": "",
+      "ReferencePlanification": "",
+      "CodePresence": ""
+    }
+  ]
+}
+```
+
+:::
+
 <!-- reference:end -->

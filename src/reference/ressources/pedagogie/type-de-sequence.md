@@ -1,12 +1,20 @@
 # Type de séquence
 
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+::: info À savoir
+
+Le `Code` fait 10 caractères au plus.
+
+:::
+
 ## Lister les types de séquences
 
 ::: code-group
 
 ```bash [cURL]
 curl https://myapi.aimaira.net/GraphV1/TypeSequence \
-    -u 'nomdutilisateur:motdepasse'
+  -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
@@ -20,46 +28,13 @@ curl https://myapi.aimaira.net/GraphV1/TypeSequence \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeSequence",
   "value": [
     {
-      "Id": 798,
-      "Nom": "Enseignement",
-      "Code": "COURS"
-    },
-    {
-      "Id": 122519,
-      "Nom": "Césure",
-      "Code": "C"
-    },
-    {
-      "Id": 122650,
-      "Nom": "Période en entreprise",
-      "Code": "S"
-    },
-    {
-      "Id": 576079,
-      "Nom": "En université partenaire",
-      "Code": "OUTGOING"
-    },
-    {
-      "Id": 2215053,
-      "Nom": "Parcours",
-      "Code": "PARCOURS"
-    },
-    {
-      "Id": 17044838,
-      "Nom": "Segmenté",
-      "Code": "SEGMENTE"
+      "Id": 2564000,
+      "Nom": "",
+      "Code": ""
     }
   ]
 }
 ```
-
-:::
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
-
-::: info À savoir
-
-Le `Code` fait 10 caractères au plus.
 
 :::
 

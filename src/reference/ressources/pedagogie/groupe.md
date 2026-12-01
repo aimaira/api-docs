@@ -157,4 +157,38 @@ curl https://myapi.aimaira.net/GraphV1/Groupe/2251179 \
 
 La réponse est vide (code HTTP 204).
 
+## Lister les inscriptions à un groupe
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Groupe/2251179/InscriptionGroupes \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionGroupe",
+  "value": [
+    {
+      "Id": 2062939,
+      "Nom": "",
+      "Code": "",
+      "ApprenantId": 0,
+      "GroupeId": 0,
+      "Herite": false,
+      "GroupeFilsId": null
+    }
+  ]
+}
+```
+
+:::
+
 <!-- reference:end -->

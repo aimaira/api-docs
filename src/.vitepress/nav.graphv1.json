@@ -621,6 +621,11 @@
     },
     {
       "section": "pedagogie",
+      "text": "Fiche RNCP",
+      "link": "/reference/ressources/pedagogie/fiche-rncp"
+    },
+    {
+      "section": "pedagogie",
       "text": "Groupe",
       "link": "/reference/ressources/pedagogie/groupe"
     },
@@ -673,6 +678,11 @@
       "section": "pedagogie",
       "text": "Référent école",
       "link": "/reference/ressources/pedagogie/referent-ecole"
+    },
+    {
+      "section": "pedagogie",
+      "text": "RNCP d'un programme",
+      "link": "/reference/ressources/pedagogie/rncp-d-un-programme"
     },
     {
       "section": "pedagogie",

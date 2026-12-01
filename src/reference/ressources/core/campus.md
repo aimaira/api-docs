@@ -9,40 +9,18 @@ distinctes qui doivent maintenant être utilisées indépendamment.
 Cette séparation des entités n’est implémentée que partiellement sur la version actuelle de l’API d’AIMAIRA.
 
 :::
+[entite-juridique]: /reference/ressources/herite/entite-juridique
+[societe-de-facturation]: /reference/ressources/finance/societe-de-facturation
 
-## Récupérer les données d’un campus avec son identifiant
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
-::: code-group
+::: info À savoir
 
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Campus/1234567 \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Campus/$entity",
-  "Id": 1234567,
-  "Code": "CAMPUS_1",
-  "Nom": "Mon campus",
-  "Adresse": {
-    "Voie": "10 rue Henri Barbusse",
-    "CodePostal": "57000",
-    "Ville": "Mulhouse",
-    "Pays": null
-  }
-}
-```
+Ressource en lecture seule.
 
 :::
 
-## Lister tous les Campus
+## Lister les campus
 
 ::: code-group
 
@@ -59,29 +37,13 @@ curl https://myapi.aimaira.net/GraphV1/Campus \
 
 ```json [JSON]
 {
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Campus/$entity",
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Campus",
   "value": [
     {
-      "Id": 1234567,
-      "Code": "CAMPUS_1",
-      "Nom": "Mon campus",
-      "Adresse": {
-        "Voie": "10 rue Henri Barbusse",
-        "CodePostal": "57000",
-        "Ville": "Mulhouse",
-        "Pays": null
-      }
-    },
-    {
-      "Id": 1234569,
-      "Code": "CAMPUS_2",
-      "Nom": "Mon deuxième campus",
-      "Adresse": {
-        "Voie": "6 rue Linus Carl Pauling",
-        "CodePostal": "76000",
-        "Ville": "Rouen",
-        "Pays": null
-      }
+      "Id": 2125248,
+      "Nom": "",
+      "Code": "",
+      "Adresse": null
     }
   ]
 }
@@ -89,14 +51,30 @@ curl https://myapi.aimaira.net/GraphV1/Campus \
 
 :::
 
-[entite-juridique]: /reference/ressources/herite/entite-juridique
-[societe-de-facturation]: /reference/ressources/finance/societe-de-facturation
+## Récupérer un campus avec son identifiant
 
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+::: code-group
 
-::: info À savoir
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Campus/2125248 \
+  -u 'nomdutilisateur:motdepasse'
+```
 
-Ressource en lecture seule.
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Campus/$entity",
+  "Id": 2125248,
+  "Nom": "",
+  "Code": "",
+  "Adresse": null
+}
+```
 
 :::
 

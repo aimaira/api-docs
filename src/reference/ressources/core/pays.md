@@ -1,11 +1,13 @@
 # Pays
 
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
 ## Lister les pays
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Pays
+curl https://myapi.aimaira.net/GraphV1/Pays \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,23 +22,21 @@ curl https://myapi.aimaira.net/GraphV1/Pays
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Pays",
   "value": [
     {
-      "Id": 1155,
-      "Nom": "France",
-      "Code": "FR",
-      "ContinentId": 1,
-      "Nationalite": "française",
-      "Prioritaire": true,
-      "Europeen": true,
-      "CodeSISE": "100",
-      "CodeAlpha3": "FRA"
+      "Id": 2469102,
+      "Nom": "",
+      "Code": "",
+      "ContinentId": 0,
+      "Nationalite": "",
+      "Prioritaire": false,
+      "Europeen": false,
+      "CodeSISE": "",
+      "CodeAlpha3": ""
     }
   ]
 }
 ```
 
 :::
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
 ## Récupérer un pays avec son identifiant
 

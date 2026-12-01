@@ -209,4 +209,22 @@ curl https://myapi.aimaira.net/GraphV1/selection/Convocation/2758079 \
 
 La réponse est vide (code HTTP 204).
 
+## Annuler le rendez-vous d'une convocation
+
+Vide `DateOral` et `CreneauOral`, puis détache de leur organisation d'épreuve tous les résultats d'épreuve du candidat (écrits compris). Le corps de la requête est vide.
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/selection/Convocation/2758079/AnnulationRendezVous \
+  --request POST \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+Une réponse vide (HTTP 200).
+
 <!-- reference:end -->

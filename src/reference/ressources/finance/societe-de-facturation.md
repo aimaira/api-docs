@@ -9,34 +9,18 @@ doivent maintenant être utilisées indépendamment.
 Cette séparation des entités n’est implémentée que partiellement sur la version actuelle de l’API d’AIMAIRA.
 
 :::
+[entite-juridique]: /reference/ressources/herite/entite-juridique
+[campus]: /reference/ressources/core/campus
 
-## Récupérer les données d’une société de facturation avec son identifiant
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
-::: code-group
+::: info À savoir
 
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SocieteFacturation/1234567 \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SocieteFacturation/$entity",
-  "Id": 1234567,
-  "Code": "SOC_FACTU_1",
-  "Nom": "Ma société de facturation"
-}
-```
+Lecture seule.
 
 :::
 
-## Lister toutes les sociétés de facturation
+## Lister les sociétés de facturation
 
 ::: code-group
 
@@ -53,17 +37,12 @@ curl https://myapi.aimaira.net/GraphV1/SocieteFacturation \
 
 ```json [JSON]
 {
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SocieteFacturation/$entity",
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SocieteFacturation",
   "value": [
     {
-      "Id": 1234567,
-      "Code": "SOC_FACTU_1",
-      "Nom": "Ma société de facturation"
-    },
-    {
-      "Id": 1234569,
-      "Code": "SOC_FACTU_2",
-      "Nom": "Ma deuxième société de facturation"
+      "Id": 2691269,
+      "Nom": "",
+      "Code": ""
     }
   ]
 }
@@ -71,15 +50,29 @@ curl https://myapi.aimaira.net/GraphV1/SocieteFacturation \
 
 :::
 
-[entite-juridique]: /reference/ressources/herite/entite-juridique
+## Récupérer une société de facturation avec son identifiant
 
-[campus]: /reference/ressources/core/campus
+::: code-group
 
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/SocieteFacturation/2691269 \
+  -u 'nomdutilisateur:motdepasse'
+```
 
-::: info À savoir
+:::
 
-Lecture seule.
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SocieteFacturation/$entity",
+  "Id": 2691269,
+  "Nom": "",
+  "Code": ""
+}
+```
 
 :::
 

@@ -3,15 +3,16 @@
 L’entité `ProgrammeRegime` représente la liaison entre un [`Programme`](/reference/ressources/core/programme) et un [`RegimeInscription`](/reference/ressources/inscription/regime-de-l-apprenant). Elle porte également
 la liaison vers la [société de facturation](/reference/ressources/finance/societe-de-facturation) et le taux de TVA associé au programme.
 
-## Lister les `ProgrammeRegime`
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
-Il n’est pas possible de lister les `ProgrammeRegime` directement. Il est nécessaire de passer l’identifiant d’un
-programme.
+## Lister les liaisons entre un programme et un régime
+
+Le filtre sur le programme est obligatoire : `$filter=ProgrammeId eq 1234567`. Sans lui, la liste est vide.
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ProgrammeRegime?$filter=ProgrammeId eq 1234567
+curl https://myapi.aimaira.net/GraphV1/ProgrammeRegime \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -26,22 +27,13 @@ curl https://myapi.aimaira.net/GraphV1/ProgrammeRegime?$filter=ProgrammeId eq 12
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ProgrammeRegime",
   "value": [
     {
-      "Id": 2215052,
-      "Nom": "FC hors contrat pro",
+      "Id": 2674154,
+      "Nom": "",
       "Code": "",
-      "EntiteJuridiqueId": 2215046,
-      "ProgrammeId": 1234567,
-      "RegimeInscriptionId": 56647,
-      "TauxTVA": 0.2
-    },
-    {
-      "Id": 2215050,
-      "Nom": "Contrat pro",
-      "Code": "",
-      "EntiteJuridiqueId": 2215046,
-      "ProgrammeId": 1234567,
-      "RegimeInscriptionId": 56648,
-      "TauxTVA": 0.2
+      "EntiteJuridiqueId": 0,
+      "ProgrammeId": 0,
+      "RegimeInscriptionId": 0,
+      "TauxTVA": null
     }
   ]
 }
@@ -49,12 +41,12 @@ curl https://myapi.aimaira.net/GraphV1/ProgrammeRegime?$filter=ProgrammeId eq 12
 
 :::
 
-## Récupérer un `ProgrammeRegime` avec son identifiant
+## Récupérer une liaison entre un programme et un régime avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ProgrammeRegime/2215052
+curl https://myapi.aimaira.net/GraphV1/ProgrammeRegime/2674154 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -66,28 +58,34 @@ curl https://myapi.aimaira.net/GraphV1/ProgrammeRegime/2215052
 
 ```json [JSON]
 {
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ProgrammeRegime",
-  "Id": 2215052,
-  "Nom": "FC hors contrat pro",
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ProgrammeRegime/$entity",
+  "Id": 2674154,
+  "Nom": "",
   "Code": "",
-  "EntiteJuridiqueId": 2215046,
-  "ProgrammeId": 1234567,
-  "RegimeInscriptionId": 56647,
-  "TauxTVA": 0.2
+  "EntiteJuridiqueId": 0,
+  "ProgrammeId": 0,
+  "RegimeInscriptionId": 0,
+  "TauxTVA": null
 }
 ```
 
 :::
 
-## Créer un `ProgrammeRegime`
+## Créer une liaison entre un programme et un régime
+
+### Champs particuliers
+
+#### `TauxTVA`
+
+Taux de TVA appliqué. Fraction décimale (`0.2` pour 20 %), enregistrée avec deux décimales au plus.
 
 ### Données obligatoires
 
-- `Nom`
-- `EntiteJuridiqueId`, l’identifiant de la société de facturation cible
-- `ProgrammeId`
-- `RegimeInscriptionId`
-- `TauxTVA`
+- `Nom`, nom ou libellé de la ressource
+- `EntiteJuridiqueId`, identifiant de la société de facturation cible *(voir [Campus](/reference/ressources/core/campus))*
+- `ProgrammeId`, identifiant du programme lié au régime *(voir [Programme](/reference/ressources/core/programme))*
+- `RegimeInscriptionId`, identifiant du régime de l'apprenant *(voir [Régime de l’apprenant](/reference/ressources/inscription/regime-de-l-apprenant))*
+- `TauxTVA`, taux de TVA appliqué
 
 ::: code-group
 
@@ -96,11 +94,11 @@ curl https://myapi.aimaira.net/GraphV1/ProgrammeRegime \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "Nom": "Apprenti sans contrat",
-  "EntiteJuridiqueId": 2215046,
-  "ProgrammeId": 1234567,
-  "RegimeInscriptionId": 12345678,
-  "TauxTVA": 0.1
+  "Nom": "Nom",
+  "EntiteJuridiqueId": 2064583,
+  "ProgrammeId": 2619888,
+  "RegimeInscriptionId": 2573417,
+  "TauxTVA": 10
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -114,19 +112,17 @@ curl https://myapi.aimaira.net/GraphV1/ProgrammeRegime \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ProgrammeRegime/$entity",
-  "Id": 19387047,
-  "Nom": "Apprenti sans contrat",
+  "Id": 2674154,
+  "Nom": "Nom",
   "Code": "",
-  "EntiteJuridiqueId": 2215046,
-  "ProgrammeId": 1234567,
-  "RegimeInscriptionId": 12345678,
-  "TauxTVA": 0.1
+  "EntiteJuridiqueId": 2064583,
+  "ProgrammeId": 2619888,
+  "RegimeInscriptionId": 2573417,
+  "TauxTVA": 10
 }
 ```
 
 :::
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
 ## Modifier une liaison entre un programme et un régime
 

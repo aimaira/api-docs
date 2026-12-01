@@ -4,7 +4,7 @@
 
 ::: info À savoir
 
-La liste n'est renvoyée que filtrée sur un programme (`$filter=ProgrammeId eq 1234567`) ; sans ce filtre, elle est vide.
+La liste n'est renvoyée que filtrée sur un programme (`$filter=ProgrammeId eq 1234567`) ; sans ce filtre, elle est vide. Les échéances d'un échéancier se listent sur [Échéance de facturation d’apprentissage](/reference/ressources/relation-entreprise/echeance-de-facturation-d-apprentissage) avec `$filter=EcheancierId eq 1234567`.
 
 :::
 

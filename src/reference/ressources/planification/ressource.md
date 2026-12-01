@@ -198,4 +198,56 @@ curl https://myapi.aimaira.net/GraphV1/Ressource/2386180 \
 
 La réponse est vide (code HTTP 204).
 
+## Lister les affectations d'une ressource aux événements du calendrier
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Ressource/2386180/PlanificationRessources \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#PlanificationRessource",
+  "value": [
+    {
+      "Id": 2826677,
+      "Nom": "",
+      "Code": "",
+      "PlanificationId": 0,
+      "TypeRessourceId": 0,
+      "Debut": null,
+      "Fin": null,
+      "PlanificationDebut": null,
+      "PlanificationFin": null,
+      "Presence": false,
+      "Exclusion": false,
+      "Depart": false,
+      "Retard": false,
+      "Reference": 0,
+      "IdProgramme": 0,
+      "IdSequence": 0,
+      "Detail": "",
+      "ControlePresence": null,
+      "MotifId": 0,
+      "ReferenceTraitement": "",
+      "ProvenancePresence": "None",
+      "CommentaireId": 0,
+      "LibelleEtatInscription": "",
+      "RessourceCampusId": 0,
+      "GroupeId": 0
+    }
+  ]
+}
+```
+
+:::
+
 <!-- reference:end -->

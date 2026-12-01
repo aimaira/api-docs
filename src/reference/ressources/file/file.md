@@ -6,12 +6,20 @@ d’administration.
 La valeur du champ `StreamId` correspond au `Streamid` [dossier](/reference/ressources/file/directory) et le champ `stream` correspond contenu du fichier encodé
 en base64.
 
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+::: info À savoir
+
+La lecture ne renvoie rien pour un dossier ni pour un fichier supprimé de la corbeille. La modification (PUT) ne renvoie pas le fichier mais un booléen : `true` si le fichier a été modifié, `false` sinon. La suppression (DELETE) met le fichier à la corbeille ; l'action `File({identifiant})/DeleteFileHard` le supprime définitivement.
+
+:::
+
 ## Récupérer un fichier avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/File/5c4d60ce-7ab2-4ddd-8d89-2c956b012d4a \
+curl https://myapi.aimaira.net/GraphV1/File/2307075 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -24,17 +32,17 @@ curl https://myapi.aimaira.net/GraphV1/File/5c4d60ce-7ab2-4ddd-8d89-2c956b012d4a
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#File/$entity",
-  "Streamid": "1eaf9480-8680-4370-be16-6ce4d67b79fc",
-  "Name": "A00005.jpg",
-  "Creation_time": "2024-05-21T10:17:57.3766667Z",
-  "Update_time": "2024-05-21T10:17:57.3766667Z",
+  "Id": 2307075,
+  "Streamid": "00000000-0000-0000-0000-000000000000",
+  "Name": "",
+  "Creation_time": null,
+  "Update_time": null,
   "Delete_time": null,
-  "Last_access_time": "2024-05-21T10:17:57.3766667Z",
+  "Last_access_time": null,
   "Isdirectory": false,
-  "File_extension": ".jpg",
-  "Size": 3178,
-  "stream": "NjIxNiA6IA0KIC0gTW....................0aW9ubmFpcmUNCg==",
-  "Id": 32
+  "File_extension": "",
+  "Size": 0,
+  "stream": null
 }
 ```
 
@@ -42,16 +50,56 @@ curl https://myapi.aimaira.net/GraphV1/File/5c4d60ce-7ab2-4ddd-8d89-2c956b012d4a
 
 ## Créer un fichier
 
+### Champs particuliers
+
+#### `Streamid`
+
+Identifiant du fichier. À la création, contient l'identifiant du dossier parent ; la réponse renvoie le fichier créé avec son propre identifiant. En modification, c'est l'identifiant de l'URL qui est pris en compte.
+
+#### `Creation_time`
+
+Date et heure de création. Lecture seule.
+
+#### `Update_time`
+
+Date et heure de dernière modification. Lecture seule.
+
+#### `Delete_time`
+
+Date et heure de mise à la corbeille. Lecture seule.
+
+#### `Last_access_time`
+
+Date et heure du dernier accès. Lecture seule.
+
+#### `Isdirectory`
+
+Indique si l'élément est un dossier (toujours faux pour un fichier renvoyé). Lecture seule.
+
+#### `File_extension`
+
+Extension du fichier, point compris. Déduite du nom par le serveur. Lecture seule.
+
+#### `Size`
+
+Taille du fichier en octets. Calculée par le serveur. Lecture seule.
+
+### Données obligatoires
+
+- `Streamid`, identifiant du fichier
+- `Name`, nom du fichier, extension comprise
+- `stream`, contenu du fichier, encodé en base64
+
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/File  \
+curl https://myapi.aimaira.net/GraphV1/File \
   --request POST \
+  --header 'Content-Type: application/json' \
   --data '{
-  "Streamid": "5c4d60ce-7ab2-4ddd-8d89-2c956b012d4a",
-  "Name": "A00005.jpg",
-  "File_extension": ".jpg",
-  "stream": "NjIxNiA6IA0KIC0gTW....................0aW9ubmFpcmUNCg=="
+  "Streamid": "00000000-0000-0000-0000-000000000000",
+  "Name": "texte",
+  "stream": "SGVsbG8="
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -65,27 +113,19 @@ curl https://myapi.aimaira.net/GraphV1/File  \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#File/$entity",
-  "Streamid": "1eaf9480-8680-4370-be16-6ce4d67b79fc",
-  "Name": "A00005.jpg",
-  "Creation_time": "2024-05-21T10:17:57.3766667Z",
-  "Update_time": "2024-05-21T10:17:57.3766667Z",
+  "Id": 2307075,
+  "Streamid": "00000000-0000-0000-0000-000000000000",
+  "Name": "texte",
+  "Creation_time": null,
+  "Update_time": null,
   "Delete_time": null,
-  "Last_access_time": "2024-05-21T10:17:57.3766667Z",
+  "Last_access_time": null,
   "Isdirectory": false,
-  "File_extension": ".jpg",
-  "Size": 3178,
-  "stream": "NjIxNiA6IA0KIC0gTW....................0aW9ubmFpcmUNCg==",
-  "Id": 32
+  "File_extension": "",
+  "Size": 0,
+  "stream": "SGVsbG8="
 }
 ```
-
-:::
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
-
-::: info À savoir
-
-La lecture ne renvoie rien pour un dossier ni pour un fichier supprimé de la corbeille. La modification (PUT) ne renvoie pas le fichier mais un booléen : `true` si le fichier a été modifié, `false` sinon. La suppression (DELETE) met le fichier à la corbeille ; l'action `File({identifiant})/DeleteFileHard` le supprime définitivement.
 
 :::
 
@@ -147,5 +187,53 @@ curl https://myapi.aimaira.net/GraphV1/File/2307075 \
 ### Réponse
 
 La réponse est vide (code HTTP 204).
+
+## Supprimer définitivement un fichier
+
+Place le fichier dans la corbeille s'il n'y est pas déjà, puis le masque aussi de la corbeille. Un dossier est refusé (400) ; un fichier introuvable renvoie 404.
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/File/2307075/DeleteFileHard \
+  --request POST \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+## Récupérer la description d'un fichier
+
+Même résultat que `$expand=Description` sur la lecture du fichier.
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/File/2307075/Description \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Description/$entity",
+  "Streamid": "00000000-0000-0000-0000-000000000000",
+  "DateCreation": null,
+  "DateValidation": null,
+  "Contexte": "",
+  "Regroupement": "",
+  "DossierTemp": "",
+  "DossierCible": "",
+  "Statut": 0,
+  "Valideur": ""
+}
+```
+
+:::
 
 <!-- reference:end -->

@@ -1,12 +1,14 @@
 # État de candidature
 
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
 ## Lister les états de candidature
 
 ::: code-group
 
 ```bash [cURL]
 curl https://myapi.aimaira.net/GraphV1/EtatCandidature \
-	-u 'nomdutilisateur:motdepasse'
+  -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
@@ -20,33 +22,17 @@ curl https://myapi.aimaira.net/GraphV1/EtatCandidature \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EtatCandidature",
   "value": [
     {
-      "Id": 119058,
-      "Nom": "Créé",
-      "Code": "CRE",
-      "LibelleExterne": "Créé",
-      "ReferenceExterne": ""
-    },
-    {
-      "Id": 119059,
-      "Nom": "Finalisé",
-      "Code": "FIN",
-      "LibelleExterne": "Finalisé",
-      "ReferenceExterne": ""
-    },
-    {
-      "Id": 2214748,
-      "Nom": "Débuté",
-      "Code": "DEB",
-      "LibelleExterne": "Débuté",
-      "ReferenceExterne": ""
+      "Id": 2221203,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": "",
+      "ReferenceExterne": null
     }
   ]
 }
 ```
 
 :::
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
 ## Récupérer un état de candidature avec son identifiant
 

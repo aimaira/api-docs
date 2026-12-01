@@ -1,14 +1,23 @@
 # Voie d’entrée
 
 Pour s’afficher dans l’API, une voie d’entrée doit disposer d’une [référence externe][reference-externe].
+[reference-externe]: /reference/ressources/core/reference-externe
 
-## Lister les voies d’entrées
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+::: info À savoir
+
+Un enregistrement refusé renvoie un `Id` négatif (code d'erreur), pas -1.
+
+:::
+
+## Lister les voies d’entrée ou de réinscription
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Recrutement
-    -u 'nomdutilisateur:motdepasse'
+curl https://myapi.aimaira.net/GraphV1/Recrutement \
+  -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
@@ -22,27 +31,28 @@ curl https://myapi.aimaira.net/GraphV1/Recrutement
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Recrutement",
   "value": [
     {
-      "Id": 2215184,
-      "Nom": "23-26 Voie d’entrée",
+      "Id": 2178667,
+      "Nom": "",
       "Code": "",
-      "ProgrammeId": 2215158,
-      "ParcoursId": 2215168,
+      "ProgrammeId": 0,
+      "ParcoursId": 0,
       "TypeRecrutementId": 0,
       "EtablissementId": 0,
-      "TemplateIsic": 0,
+      "TemplateIsic": null,
       "Racine": "",
-      "LibelleExterne": "Inscription Rentrée 2023",
+      "LibelleExterne": "",
+      "LibelleExterneEn": "",
       "PayePar": "",
-      "CodesPieces": "NOTES/",
-      "CodesPiecesOptionnelles": "RQTH/",
-      "Debut": "2023-04-01T00:00:00+02:00",
-      "Fin": "2023-12-01T00:00:00+01:00",
-      "Rentree": "2023-10-02T00:00:00+02:00",
-      "Accompte": 0.0,
-      "Payant": false,
+      "CodesPieces": "",
+      "CodesPiecesOptionnelles": "",
+      "Debut": null,
+      "Fin": null,
+      "Rentree": null,
+      "Accompte": 0,
+      "Payant": true,
       "Reinscription": false,
       "Passage": false,
-      "Diplomant": true,
+      "Diplomant": false,
       "EntiteJuridiqueId": null,
       "DebutFormation": null,
       "FinFormation": null,
@@ -50,109 +60,14 @@ curl https://myapi.aimaira.net/GraphV1/Recrutement
       "EnqueteCTI": false,
       "EnqueteSISEDiplom": "",
       "EnqueteSISECompos": "",
-      "ReferenceExterneId": 2253450,
-      "Parametres": [
-        {
-          "Code": "templatePreInscription"
-        },
-        {
-          "Code": "templateIdentifiant"
-        },
-        {
-          "Code": "templateComplet"
-        },
-        {
-          "Code": "templateConfirmation"
-        },
-        {
-          "Code": "nomContact"
-        },
-        {
-          "Code": "telephoneContact"
-        },
-        {
-          "Code": "mailContact"
-        },
-        {
-          "Code": "templateAcompte"
-        },
-        {
-          "Code": "ouvertAlternance"
-        }
-      ]
+      "CodeAnalytique": null,
+      "ReferenceExterneId": 0,
+      "AutreInformation": "",
+      "Parametres": []
     }
   ]
 }
 ```
-
-:::
-
-## Créer une voie d’entrée
-
-### Champs particuliers
-
-#### `CodesPieces` et `CodesPiecesOptionnelles`
-
-Ces deux champs listent les pièces justificatives demandées au candidat, respectivement obligatoires et facultatives.
-
-Les valeurs attendues sont les **codes** des types de pièce, et non leurs identifiants. Ils sont séparés par le
-caractère `/`, par exemple `NOTES/CV/`. Un code inconnu est ignoré silencieusement : la pièce correspondante n’est
-alors pas demandée au candidat.
-
-#### `Parametres`
-
-Les champs personnalisés de la voie d’entrée se lisent avec `GET /Recrutement/{id}/Parametres`. À la création comme à la
-modification, chaque champ envoyé est identifié par son `Code` :
-
-- un code existant prend la nouvelle valeur, un code inconnu est ajouté ;
-- les codes absents de la requête sont conservés ;
-- une liste vide (`"Parametres": []`) supprime tous les champs personnalisés ;
-- sans le champ `Parametres`, les champs personnalisés ne changent pas.
-
-```json
-"Parametres": [
-  { "Code": "CODE_DU_CHAMP", "Valeur": "Nouvelle valeur" }
-]
-```
-
-### Données obligatoires
-
-- `Nom`
-- `ProgrammeId` *(voir [Programme][programme])*
-- `Debut`
-- `Fin`
-
-::: code-group
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Recrutement \
-    --request POST \
-    --header 'Content-Type: application/json' \
-    --data '{
-  "Nom": "Ma nouvelle voie d’entrée",
-  "ProgrammeId": 2215158,
-  "Debut": "2023-04-01T00:00:00+02:00",
-  "Fin": "2023-12-01T00:00:00+01:00",
-  "ParcoursId": 2215168,
-  "LibelleExterne": "Inscription Rentrée 2023",
-  "Rentree": "2023-10-02T00:00:00+02:00",
-  "Diplomant": true,
-  "CodesPieces": "NOTES/",
-  "CodesPiecesOptionnelles": "RQTH/"
-}' \
-    -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-[programme]: /reference/ressources/core/programme
-[reference-externe]: /reference/ressources/core/reference-externe
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
-
-::: info À savoir
-
-Un enregistrement refusé renvoie un `Id` négatif (code d'erreur), pas -1.
 
 :::
 
@@ -190,6 +105,123 @@ curl https://myapi.aimaira.net/GraphV1/Recrutement/2178667 \
   "CodesPiecesOptionnelles": "",
   "Debut": null,
   "Fin": null,
+  "Rentree": null,
+  "Accompte": 0,
+  "Payant": true,
+  "Reinscription": false,
+  "Passage": false,
+  "Diplomant": false,
+  "EntiteJuridiqueId": null,
+  "DebutFormation": null,
+  "FinFormation": null,
+  "EnqueteSISE": false,
+  "EnqueteCTI": false,
+  "EnqueteSISEDiplom": "",
+  "EnqueteSISECompos": "",
+  "CodeAnalytique": null,
+  "ReferenceExterneId": 0,
+  "AutreInformation": "",
+  "Parametres": []
+}
+```
+
+:::
+
+## Créer une voie d’entrée ou de réinscription
+
+### Champs particuliers
+
+#### `TemplateIsic`
+
+Identifiant du modèle de carte ISIC attribué aux apprenants de la voie d'entrée. La valeur `0` en écriture retire le modèle de carte.
+
+#### `LibelleExterne`
+
+Libellé externe de la voie d'entrée. Vide, il renvoie le nom de la voie d'entrée.
+
+#### `LibelleExterneEn`
+
+Libellé externe de la voie d'entrée en anglais. Non enregistré par le serveur : lecture seule.
+
+#### `CodesPieces`
+
+Codes des types de pièces justificatives obligatoires demandées au candidat. Codes séparés par `/` (ex. `NOTES/CV/`), et non identifiants. Un code inconnu est ignoré.
+
+#### `CodesPiecesOptionnelles`
+
+Codes des types de pièces justificatives facultatives demandées au candidat. Même format que `CodesPieces`.
+
+#### `Payant`
+
+Indique si la voie d'entrée est payante. Vaut `true` par défaut à la création.
+
+#### `EnqueteSISE`
+
+Indique si la voie d'entrée entre dans l'enquête SISE. À la création, remplacé par la valeur du programme.
+
+#### `EnqueteCTI`
+
+Indique si la voie d'entrée entre dans l'enquête CTI. À la création, remplacé par la valeur du programme.
+
+#### `EnqueteSISEDiplom`
+
+Code diplôme (`DIPLOM`) déclaré dans l'enquête SISE. À la création, remplacé par la valeur du programme.
+
+#### `EnqueteSISECompos`
+
+Code composante (`COMPOS`) déclaré dans l'enquête SISE. À la création, remplacé par la valeur du programme.
+
+#### `ReferenceExterneId`
+
+Identifiant de la référence externe de la voie d'entrée. Ignoré en écriture. Voir [Référence externe](/reference/ressources/core/reference-externe).
+
+### Données obligatoires
+
+- `Nom`, nom ou libellé de la ressource
+- `ProgrammeId`, identifiant du programme de la voie d'entrée *(voir [Programme](/reference/ressources/core/programme))*
+- `Debut`, date d'ouverture de la voie d'entrée
+- `Fin`, date de fermeture de la voie d'entrée
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Recrutement \
+  --request POST \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Nom": "Nom",
+  "ProgrammeId": 2619888,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00"
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Recrutement/$entity",
+  "Id": 2178667,
+  "Nom": "Nom",
+  "Code": "",
+  "ProgrammeId": 2619888,
+  "ParcoursId": 0,
+  "TypeRecrutementId": 0,
+  "EtablissementId": 0,
+  "TemplateIsic": null,
+  "Racine": "",
+  "LibelleExterne": "",
+  "LibelleExterneEn": "",
+  "PayePar": "",
+  "CodesPieces": "",
+  "CodesPiecesOptionnelles": "",
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "Rentree": null,
   "Accompte": 0,
   "Payant": true,

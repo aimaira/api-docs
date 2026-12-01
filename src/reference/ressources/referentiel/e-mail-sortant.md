@@ -142,4 +142,60 @@ curl https://myapi.aimaira.net/GraphV1/Message \
 
 :::
 
+## Lister les pièces jointes d'un e-mail sortant
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Message/2608772/Attachements \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Attachement",
+  "value": [
+    {
+      "value": []
+    }
+  ]
+}
+```
+
+:::
+
+## Lister les destinataires d'un e-mail sortant
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Message/2608772/Recipients \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Recipient",
+  "value": [
+    {
+      "value": []
+    }
+  ]
+}
+```
+
+:::
+
 <!-- reference:end -->

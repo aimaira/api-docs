@@ -1,47 +1,25 @@
 # Dossier
 
-## Afficher les informations d’un dossier à partir d’un chemin
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
-### Obtenir le `FileSystemShareName`
+::: info À savoir
 
-Chaque dossier est lié à un système de fichiers. Le nom de ce partage de fichier est disponible dans l’entité `Instance`
-et récupérable via un appel au [point d’entrée Instance][instance].
-
-### Récupérer un dossier de l’arborescence
-
-`FilePath` correspond à un dossier dans l’arborescence disponible dans l’interface d’administration (par exemple 
-A00001).
-
-::: warning Note
-
-Si l’option de requête `$filter=path eq ...` n’est pas spécifiée, ce point d’entrée retourne systématiquement une liste
-vide.
+La liste ne renvoie un dossier que si la requête filtre sur `Path` avec une égalité (`$filter=Path eq 'Partage\Dossier'`) ; sans ce filtre elle est vide. La lecture par identifiant renvoie la liste des dossiers et fichiers contenus dans le dossier. La création (POST) ne renvoie pas le dossier mais son identifiant (`Streamid`) seul ; la modification (PUT) renvoie un booléen : `true` si le dossier a été modifié, `false` sinon.
 
 :::
+
+## Lister les dossiers
 
 ::: code-group
 
 ```bash [cURL]
-curl 'https://myapi.aimaira.net/GraphV1/Directory?$filter=path eq {FileSystemShareName}\{FilePath}'  \
+curl https://myapi.aimaira.net/GraphV1/Directory \
   -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
 
-### Dossier racine
-
-Le dossier racine est récupérable en passant uniquement le `FileSystemShareName` comme suit.
-
-::: code-group
-
-```bash [cURL]
-curl 'https://myapi.aimaira.net/GraphV1/Directory?$filter=path eq {FileSystemShareName}'  \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-#### Réponse
+### Réponse
 
 ::: code-group
 
@@ -50,18 +28,18 @@ curl 'https://myapi.aimaira.net/GraphV1/Directory?$filter=path eq {FileSystemSha
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Directory",
   "value": [
     {
-      "Streamid": "4ad48217-bd62-43bb-82ac-91187c7994ef",
-      "Name": "moncampus",
-      "Creation_time": "2015-07-15T00:00:00+02:00",
+      "Id": 2383368,
+      "Streamid": "00000000-0000-0000-0000-000000000000",
+      "Name": "",
+      "Creation_time": null,
       "Update_time": null,
       "Delete_time": null,
       "Last_access_time": null,
-      "Isdirectory": true,
+      "Isdirectory": false,
       "File_extension": "",
-      "Path": "moncampus",
+      "Path": "",
       "Size": 0,
-      "stream": "",
-      "Id": 2
+      "stream": null
     }
   ]
 }
@@ -69,21 +47,99 @@ curl 'https://myapi.aimaira.net/GraphV1/Directory?$filter=path eq {FileSystemSha
 
 :::
 
-## Créer un dossier
-
-Il est parfois nécessaire de créer un dossier de l’arborescence s’il n’existe pas encore.
-Le champ `Streamid` correspond à l’identifiant du dossier parent. 
-
-Si ce dossier doit être à la racine, le `Streamid` correspond au dossier racine.
+## Récupérer un dossier avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Directory  \
+curl https://myapi.aimaira.net/GraphV1/Directory/2383368 \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Directory/$entity",
+  "Id": 2383368,
+  "Streamid": "00000000-0000-0000-0000-000000000000",
+  "Name": "",
+  "Creation_time": null,
+  "Update_time": null,
+  "Delete_time": null,
+  "Last_access_time": null,
+  "Isdirectory": false,
+  "File_extension": "",
+  "Path": "",
+  "Size": 0,
+  "stream": null
+}
+```
+
+:::
+
+## Créer un dossier
+
+### Champs particuliers
+
+#### `Streamid`
+
+Identifiant du dossier. À la création, contient l'identifiant du dossier parent (celui du dossier racine pour un dossier à la racine) ; l'identifiant du dossier créé est renvoyé en réponse. En modification, c'est l'identifiant de l'URL qui est pris en compte.
+
+#### `Creation_time`
+
+Date et heure de création. Lecture seule.
+
+#### `Update_time`
+
+Date et heure de dernière modification. Lecture seule.
+
+#### `Delete_time`
+
+Date et heure de mise à la corbeille. Lecture seule.
+
+#### `Last_access_time`
+
+Date et heure du dernier accès. Lecture seule.
+
+#### `Isdirectory`
+
+Indique si l'élément est un dossier. Lecture seule.
+
+#### `File_extension`
+
+Extension du fichier, point compris (vide pour un dossier). Lecture seule.
+
+#### `Path`
+
+Chemin du dossier, sous la forme `{FileSystemShareName}\{FilePath}`. `FileSystemShareName` se lit sur [Instance](/reference/ressources/core/instance) ; `FilePath` est un dossier de l'arborescence de l'interface d'administration, par exemple `A00001`. Le seul `FileSystemShareName` désigne le dossier racine. Renseigné seulement dans la réponse à une recherche par chemin. Lecture seule.
+
+#### `Size`
+
+Taille en octets. Lecture seule.
+
+#### `stream`
+
+Contenu du fichier, encodé en base64 (vide pour un dossier). Lecture seule.
+
+### Données obligatoires
+
+- `Streamid`, identifiant du dossier
+- `Name`, nom du dossier ou du fichier
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Directory \
   --request POST \
+  --header 'Content-Type: application/json' \
   --data '{
-  "Name": "A00001",
-  "Streamid": "4ad48217-bd62-43bb-82ac-91187c7994ef"
+  "Streamid": "00000000-0000-0000-0000-000000000000",
+  "Name": "texte"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -96,67 +152,21 @@ curl https://myapi.aimaira.net/GraphV1/Directory  \
 
 ```json [JSON]
 {
-    "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Edm.Guid",
-    "value": "60ab4e78-ff61-4e90-a230-b91346ad17b7"
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Directory/$entity",
+  "Id": 2383368,
+  "Streamid": "00000000-0000-0000-0000-000000000000",
+  "Name": "texte",
+  "Creation_time": null,
+  "Update_time": null,
+  "Delete_time": null,
+  "Last_access_time": null,
+  "Isdirectory": false,
+  "File_extension": "",
+  "Path": "",
+  "Size": 0,
+  "stream": null
 }
 ```
-
-:::
-
-`value` correspond à l’identifiant du dossier créé.
-
-## Lister les dossiers et fichiers d’un dossier
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Directory/e41f31cf-faaa-4afe-a12f-5ec61cc5beaa \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-### Réponse
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Directory",
-  "value": [
-    {
-      "Streamid": "d967ef6f-0b68-42a6-8c30-3f95101e141d",
-      "Name": "A00550.jpg",
-      "Creation_time": "2026-02-16T17:34:16.14Z",
-      "Update_time": "2026-02-16T17:34:16.14Z",
-      "Delete_time": null,
-      "Last_access_time": "2026-02-16T17:34:16.14Z",
-      "Isdirectory": false,
-      "File_extension": ".jpg",
-      "Path": null,
-      "Size": 0,
-      "stream": "",
-      "Id": 133018
-    },
-    {
-      "Streamid": "213de897-28cd-4471-bcd7-e0dea2cbc5d4",
-      "Name": "DossierA",
-      "Creation_time": "2026-02-16T17:34:16.2433333Z",
-      "Update_time": "2026-02-16T17:34:16.2433333Z",
-      "Delete_time": null,
-      "Last_access_time": "2026-02-16T17:34:16.2433333Z",
-      "Isdirectory": true,
-      "File_extension": "",
-      "Path": null,
-      "Size": 0,
-      "stream": "",
-      "Id": 133019
-    }
-  ]
-}
-```
-
-[instance]: /reference/ressources/core/instance
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
-
-::: info À savoir
-
-La liste ne renvoie un dossier que si la requête filtre sur `Path` avec une égalité (`$filter=Path eq 'Partage\Dossier'`) ; sans ce filtre elle est vide. La lecture par identifiant renvoie la liste des dossiers et fichiers contenus dans le dossier. La création (POST) ne renvoie pas le dossier mais son identifiant (`Streamid`) seul ; la modification (PUT) renvoie un booléen : `true` si le dossier a été modifié, `false` sinon.
 
 :::
 

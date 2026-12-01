@@ -1,49 +1,22 @@
 # E-mail
 
-## Créer un e-mail
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+::: info À savoir
+
+Un refus (adresse invalide ou droits insuffisants) renvoie un `Id` négatif, code d'erreur différent de -1 ; un échec de l'enregistrement renvoie l'`Id` d'origine : 0 en création, l'identifiant inchangé en modification.
+
+:::
+
+## Lister les e-mails
+
+Recherche les e-mails d'une adresse : `$filter=Adresse eq 'mon.adresse@email.fr'`. Sans ce filtre, la liste renvoyée est vide.
 
 ::: code-group
 
 ```bash [cURL]
 curl https://myapi.aimaira.net/GraphV1/Mail \
-    --request POST \
-    --header 'Content-Type: application/json' \
-    --data '{
-  "Adresse": "jean.dupont@ecole.fr",
-  "IsDuplicate": false
-}' \
-	-u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Mail/$entity",
-  "Id": 2253448,
-  "Nom": "",
-  "Code": "",
-  "Adresse": "jean.dupont@ecole.fr",
-  "IsDuplicate": false
-}
-```
-
-:::
-
-## Rechercher un e-mail existant
-
-Cet endpoint retourne la liste des e-mails correspondants à l’adresse passée en paramètre.
-
-::: code-group
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Mail?$filter=Adresse eq 'mon.adresse@email.fr' \
-    --header 'Content-Type: application/json' \
-    -u 'nomdutilisateur:motdepasse'
+  -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
@@ -57,23 +30,15 @@ curl https://myapi.aimaira.net/GraphV1/Mail?$filter=Adresse eq 'mon.adresse@emai
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Mail",
   "value": [
     {
-      "Id": 12345678,
+      "Id": 2380782,
       "Nom": "",
       "Code": "",
-      "Adresse": "mon.adresse@email.fr",
+      "Adresse": "",
       "IsDuplicate": false
     }
   ]
 }
 ```
-
-:::
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
-
-::: info À savoir
-
-Un refus (adresse invalide ou droits insuffisants) renvoie un `Id` négatif, code d'erreur différent de -1 ; un échec de l'enregistrement renvoie l'`Id` d'origine : 0 en création, l'identifiant inchangé en modification.
 
 :::
 
@@ -99,6 +64,53 @@ curl https://myapi.aimaira.net/GraphV1/Mail/2380782 \
   "Nom": "",
   "Code": "",
   "Adresse": "",
+  "IsDuplicate": false
+}
+```
+
+:::
+
+## Créer un e-mail
+
+### Champs particuliers
+
+#### `Adresse`
+
+Adresse e-mail. Doit être une adresse e-mail valide, sinon rien n'est enregistré.
+
+#### `IsDuplicate`
+
+Indique si l'adresse e-mail est déjà utilisée ailleurs. Non enregistré : la valeur envoyée est ignorée.
+
+### Données obligatoires
+
+- `Adresse`, adresse e-mail
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Mail \
+  --request POST \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Adresse": "texte"
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Mail/$entity",
+  "Id": 2380782,
+  "Nom": "",
+  "Code": "",
+  "Adresse": "texte",
   "IsDuplicate": false
 }
 ```

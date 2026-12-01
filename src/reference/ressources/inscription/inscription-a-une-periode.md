@@ -371,4 +371,90 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode/2540867 \
 
 La réponse est vide (code HTTP 204).
 
+## Récupérer l'inscription d'une inscription à une période
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode/2540867/Inscription \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Inscription/$entity",
+  "Id": 2503989,
+  "Nom": "",
+  "Code": "",
+  "EntiteJuridiqueId": 0,
+  "Date": null,
+  "CommentaireId": 0,
+  "Contentieux": false,
+  "AffaireId": 0,
+  "ApprenantId": 0,
+  "ProgrammeId": 0,
+  "RecrutementId": 0,
+  "EtatInscriptionId": 0,
+  "RegimeInscriptionId": 0,
+  "DateInscription": null,
+  "DateSortie": null,
+  "OrigineId": 0,
+  "SituationPrecedenteId": 0,
+  "BaccalaureatId": 0,
+  "MentionId": 0,
+  "SpecialiteBaccalaureat1Id": 0,
+  "SpecialiteBaccalaureat2Id": 0,
+  "TypePrepaId": 0,
+  "DernierDiplomeId": 0,
+  "DomaineDiplomeId": 0,
+  "DernierDiplomeLibelle": "",
+  "CPDernierEtablissement": "",
+  "VilleDernierEtablissement": "",
+  "DernierEtablissement": "",
+  "MotifDesinscription": "",
+  "DiplomeRequis": false,
+  "Convention": false,
+  "PieceIdentite": false,
+  "AttestationBourse": false,
+  "ConditionsGenerales": false,
+  "DernierReleveNote": false,
+  "AttestationResponsabiliteCivile": false,
+  "AccompteVerse": false,
+  "ReferenceRecrutement": "",
+  "DateArrivee": null,
+  "LogistiqueArrivee": "",
+  "NoteUrgenceId": 0,
+  "NoteDiversAdministratifId": 0,
+  "MailEcoleId": 0,
+  "AnneeBac": "",
+  "DepartementBac": "",
+  "VilleBac": "",
+  "EtablissementBac": "",
+  "SpecialiteBac": "",
+  "NoteBac": null,
+  "PaysBacId": 0,
+  "PaysDernierEtablissementId": 0,
+  "NumeroDiplome": "",
+  "MentionDiplome": "",
+  "DetailOrigine": "",
+  "DatePremiereConnexion": null,
+  "EtablissementDernierDiplomeId": 0,
+  "ResponseSurveyId": 0,
+  "EtablissementBaccalaureatId": 0,
+  "DateJuryAdmission": null,
+  "DerniereMiseAJourCRM": null,
+  "OffreCrm": "",
+  "EnCoursBac": false,
+  "Numero": ""
+}
+```
+
+:::
+
 <!-- reference:end -->

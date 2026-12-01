@@ -2,92 +2,6 @@
 
 Un cours représente une unité pédagogique à laquelle un [apprenant](/reference/ressources/inscription/apprenant) peut s’inscrire et pour lequel il peut être évalué.
 
-## Récupérer un cours avec son identifiant
-
-::: code-group
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Cours/1234567 \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Cours/$entity",
-  "Id": 1234567,
-  "Nom": "TPDLC_1",
-  "Code": "C00001234-1",
-  "Actif": true,
-  "ReferenceECTSId": 1234566,
-  "EtablissementId": 0,
-  "ConnaissancesId": 0,
-  "PrerequisId": 0,
-  "MethodeId": 0,
-  "PresentationId": 0,
-  "DiversId": 0,
-  "StructureId": 0,
-  "EvaluationId": 0,
-  "Debut": "2024-09-01T00:00:00+02:00",
-  "Fin": "2025-01-14T00:00:00+01:00",
-  "EffectifMax": 0,
-  "VolumeHorairePresentiel": 0.0,
-  "VolumeHorairePersonnel": 0.0,
-  "VolumeHoraireDistanciel": 0.0,
-  "SyllabusComplet": false,
-  "SyllabusPublie": false,
-  "TypeCalculId": 2240738,
-  "CodeDroit": "",
-  "CodeDroitProgramme": "",
-  "LibelleProgramme": "",
-  "Couleur": "",
-  "LibelleExterne": "Transitions de phases dans les cristaux - Partie 1"
-}
-```
-
-:::
-
-## Récupérer les enseignants d’un cours
-
-::: code-group
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Cours/1234567/EnseignantsCours \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Cours(1234567)/EnseignantsCours",
-  "value": [
-    {
-      "Id": 8836006,
-      "Nom": "DUPONT Louis",
-      "Code": "",
-      "EnseignantId": 2552118,
-      "CoursId": 1234567,
-      "Responsable": true,
-      "NbGroupe": 1,
-      "Intervenant": true,
-      "CodesGroupes": "SLS41/"
-    }
-  ]
-}
-```
-
-:::
-
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
 ::: info À savoir
@@ -150,6 +64,61 @@ curl https://myapi.aimaira.net/GraphV1/Cours \
       "ProjetDescriptif": null
     }
   ]
+}
+```
+
+:::
+
+## Récupérer un cours avec son identifiant
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Cours/2051597 \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Cours/$entity",
+  "Id": 2051597,
+  "Nom": "",
+  "Code": "",
+  "Actif": false,
+  "ReferenceECTSId": 0,
+  "EtablissementId": 0,
+  "ConnaissancesId": 0,
+  "PrerequisId": 0,
+  "MethodeId": 0,
+  "PresentationId": 0,
+  "DiversId": 0,
+  "StructureId": 0,
+  "EvaluationId": 0,
+  "Debut": null,
+  "Fin": null,
+  "EffectifMax": 0,
+  "VolumeHorairePresentiel": 0,
+  "VolumeHorairePersonnel": 0,
+  "VolumeHoraireDistanciel": 0,
+  "SyllabusComplet": false,
+  "SyllabusPublie": false,
+  "TypeCalculId": 0,
+  "CodeDroit": "",
+  "CodeDroitProgramme": "",
+  "LibelleProgramme": "",
+  "Couleur": "",
+  "ReferenceExterne": "",
+  "LibelleExterne": "",
+  "TypeProjetId": null,
+  "ProjetEntreprise": null,
+  "ProjetSiret": null,
+  "ProjetDescriptif": null
 }
 ```
 
@@ -352,5 +321,225 @@ curl https://myapi.aimaira.net/GraphV1/Cours/2051597 \
 ### Réponse
 
 La réponse est vide (code HTTP 204).
+
+## Lister les enseignants d'un cours
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Cours/2051597/EnseignantsCours \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EnseignantCours",
+  "value": [
+    {
+      "Id": 2477861,
+      "Nom": "",
+      "Code": "",
+      "EnseignantId": 0,
+      "CoursId": 0,
+      "Responsable": false,
+      "NbGroupe": 0,
+      "Intervenant": true,
+      "CodesGroupes": ""
+    }
+  ]
+}
+```
+
+:::
+
+## Lister les groupes d'un cours
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Cours/2051597/Groupes \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Groupe",
+  "value": [
+    {
+      "Id": 2251179,
+      "Nom": "",
+      "Code": "",
+      "PeriodeId": 0,
+      "SequenceId": 0,
+      "CoursId": 0,
+      "Capacite": 0,
+      "ReferenceSequences": null,
+      "AppreciationId": null,
+      "Effectif": 0
+    }
+  ]
+}
+```
+
+:::
+
+## Lister les inscriptions à un cours
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Cours/2051597/InscriptionsCours \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionCours",
+  "value": [
+    {
+      "Id": 2680509,
+      "Nom": "",
+      "Code": "",
+      "ApprenantId": 0,
+      "CoursId": 0,
+      "AppreciationId": 0,
+      "Valide": false,
+      "Rattrape": false,
+      "Note": null,
+      "Bonus": null,
+      "NoteAvantRattrapage": null,
+      "NbAbsencesJustifiees": 0,
+      "NbAbsencesInjustifiees": 0,
+      "NoteECTS": "",
+      "Ponderation": 0,
+      "CreditAvantRattrapage": null,
+      "NbCredits": null,
+      "CreditSurcharge": null,
+      "CreditFinal": null,
+      "DateDesinscription": null,
+      "Precision": "",
+      "DetailValidation": "",
+      "NoteFinale": null,
+      "NoteRetenu": null,
+      "CreditRetenu": null
+    }
+  ]
+}
+```
+
+:::
+
+## Lister les séances d'un cours
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Cours/2051597/Seances \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Seance",
+  "value": [
+    {
+      "Id": 2537902,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "Debut": null,
+      "Fin": null,
+      "TypePlanificationId": 0,
+      "Enseignants": "",
+      "ReferenceExterne": "",
+      "DateSynchronisation": null,
+      "ReferenceMultiple": "00000000-0000-0000-0000-000000000000",
+      "Annule": false,
+      "Realise": false,
+      "CommentaireInterneId": 0,
+      "CommentaireExterneId": 0,
+      "ProgrammeId": 0,
+      "SequenceId": 0,
+      "Actif": false,
+      "CoursId": 0,
+      "GroupeId": 0,
+      "PlanificationId": 0,
+      "TypeSeanceId": 0,
+      "ModaliteId": 0,
+      "FaceAFace": 0,
+      "NomSalle": "",
+      "NomTypeSeance": "",
+      "NomGroupe": "",
+      "ToolTip": "",
+      "NbPresent": 0,
+      "NbAbsent": 0,
+      "NbTotal": 0
+    }
+  ]
+}
+```
+
+:::
+
+## Lister les séquences d'un cours
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Cours/2051597/SequencesCours \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SequenceCours",
+  "value": [
+    {
+      "Id": 2816298,
+      "Nom": "",
+      "Code": "",
+      "SequenceId": 0,
+      "CoursId": 0,
+      "Obligatoire": false,
+      "Ponderation": null,
+      "Nbcredits": null,
+      "ModuleId": 0,
+      "RegleCalculId": 0
+    }
+  ]
+}
+```
+
+:::
 
 <!-- reference:end -->

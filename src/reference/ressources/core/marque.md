@@ -6,13 +6,15 @@ Pour des raisons historiques, les points d’entrée de l’entité `Marque` son
 
 :::
 
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
 ## Lister les marques
 
 ::: code-group
 
 ```bash [cURL]
 curl https://myapi.aimaira.net/GraphV1/Ecole \
-	-u 'nomdutilisateur:motdepasse'
+  -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
@@ -26,32 +28,20 @@ curl https://myapi.aimaira.net/GraphV1/Ecole \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Ecole",
   "value": [
     {
-      "Id": 2215112,
-      "Nom": "ALPT",
-      "Code": "ALP",
+      "Id": 2121341,
+      "Nom": "",
+      "Code": "",
       "CodeSysteme": "",
-      "LibelleExterne": "ALPT",
-      "CodeAnalytique": "ALP0000000000",
+      "LibelleExterne": "",
+      "CodeAnalytique": "",
       "CodeDroit": "",
-      "Parametres": null
-    },
-    {
-      "Id": 2215530,
-      "Nom": "URNL",
-      "Code": "URN",
-      "CodeSysteme": "",
-      "LibelleExterne": "URNL",
-      "CodeAnalytique": "URN0000000000",
-      "CodeDroit": "",
-      "Parametres": null
+      "Parametres": ""
     }
   ]
 }
 ```
 
 :::
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
 ## Récupérer une marque avec son identifiant
 

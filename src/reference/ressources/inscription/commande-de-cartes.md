@@ -228,4 +228,40 @@ curl https://myapi.aimaira.net/GraphV1/CommandeCarte/2025262 \
 
 La réponse est vide (code HTTP 204).
 
+## Lister les lignes d'une commande de cartes
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/CommandeCarte/2025262/CommandeCarteLignes \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#CommandeCarteLigne",
+  "value": [
+    {
+      "Id": 2880287,
+      "Nom": "",
+      "Code": "",
+      "CommandeId": 0,
+      "IndividuId": 0,
+      "ReferencePorteur": 0,
+      "CarteId": 0,
+      "ValiditeCarteId": 0,
+      "DateRetour": null
+    }
+  ]
+}
+```
+
+:::
+
 <!-- reference:end -->

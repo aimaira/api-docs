@@ -23,13 +23,17 @@ Une référence peut être l'identifiant d'un objet de type:
 * [Réponse à un questionnaire](/reference/ressources/referentiel/reponse-a-un-questionnaire)
 * [Telephone](/reference/ressources/core/telephone)
 
-## Récupérer les commentaires d'une référence
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+## Lister les commentaires
+
+Filtrer sur `Reference`, l'identifiant de l'objet commenté : `$filter=Reference eq 52136478`. Sans ce filtre, la liste renvoyée est vide.
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Commentaire?$filter=Reference eq 52136478 \
-    -u 'nomdutilisateur:motdepasse'
+curl https://myapi.aimaira.net/GraphV1/Commentaire \
+  -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
@@ -40,33 +44,22 @@ curl https://myapi.aimaira.net/GraphV1/Commentaire?$filter=Reference eq 52136478
 
 ```json [JSON]
 {
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Commentaire/$entity",
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Commentaire",
   "value": [
     {
-      "Id": 12564789,
-      "Nom": "NOM",
-      "Code": "CODE",
-      "Date": "2025-01-018T08:00:00.000+01:00",
-      "Auteur": "mail@adresse.fr",
-      "Texte": "Corps du commentaire",
-      "Reference": 52136478
-    },
-    {
-      "Id": 146987452,
-      "Nom": "NOM",
-      "Code": "CODE",
-      "Date": "2025-01-018T08:00:00.000+01:00",
-      "Auteur": "mail@adresse.fr",
-      "Texte": "Corps du commentaire",
-      "Reference": 52136478
+      "Id": 2325293,
+      "Nom": "",
+      "Code": "",
+      "Date": null,
+      "Auteur": "",
+      "Texte": "",
+      "Reference": 0
     }
   ]
 }
 ```
 
 :::
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
 ## Récupérer un commentaire avec son identifiant
 

@@ -74,6 +74,10 @@ Enregistré en majuscules, hormis les particules (de, du, van…). Si `Nom` est 
 
 Enregistré avec une majuscule au début de chaque mot et le reste en minuscules.
 
+#### `RefSysteme`
+
+Référence de l'individu dans un système externe. Contient en pratique l'identifiant de l'[Utilisateur](/reference/ressources/core/utilisateur) lié à l'individu (son compte de connexion) : pour lier un compte, créer d'abord l'utilisateur, puis passer son identifiant dans ce champ.
+
 #### `TiersTemps`
 
 Indique si l'individu bénéficie d'un tiers-temps. Toujours écrit : s'il est omis, il vaut `false` et remplace la valeur existante.

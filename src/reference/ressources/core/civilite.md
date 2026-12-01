@@ -1,12 +1,14 @@
 # Civilité
 
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
 ## Lister les civilités
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Civilite
-    -u 'nomdutilisateur:motdepasse'
+curl https://myapi.aimaira.net/GraphV1/Civilite \
+  -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
@@ -20,33 +22,17 @@ curl https://myapi.aimaira.net/GraphV1/Civilite
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Civilite",
   "value": [
     {
-      "Id": 1539,
-      "Nom": "Mle",
-      "Code": "MLE",
-      "NomLong": "Mademoiselle",
+      "Id": 2464960,
+      "Nom": "",
+      "Code": "",
+      "NomLong": "",
       "GenreMale": false
-    },
-    {
-      "Id": 1540,
-      "Nom": "Mme",
-      "Code": "MME",
-      "NomLong": "Madame",
-      "GenreMale": false
-    },
-    {
-      "Id": 1541,
-      "Nom": "M",
-      "Code": "M",
-      "NomLong": "Monsieur",
-      "GenreMale": true
     }
   ]
 }
 ```
 
 :::
-
-<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
 ## Récupérer une civilité avec son identifiant
 

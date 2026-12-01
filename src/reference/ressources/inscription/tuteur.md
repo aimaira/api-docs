@@ -2,70 +2,6 @@
 
 Un tuteur représente un individu qui est lié à un [apprenant](/reference/ressources/inscription/apprenant).
 
-## Retrouver un tuteur
-
-### Avec son identifiant
-
-La façon la plus simple de retrouver un tuteur est d’utiliser son identifiant.
-
-::: code-group
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Tuteur/1234567 \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-#### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-    "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Tuteur/$entity",
-    "Id": 1234567,
-    "Nom": "",
-    "Code": "",
-    "Login": "",
-    "Prenoms": "",
-    "NomUsage": "",
-    "PrenomUsage": "",
-    "Prenom2": "",
-    "Prenom3": "",
-    "NomJeuneFille": "",
-    "Fonction": "",
-    "VilleNaissance": "",
-    "DepartementNaissance": "",
-    "CodeCommuneNaissance": "",
-    "CiviliteId": 0,
-    "AdresseId": 0,
-    "MailId": 0,
-    "TelephoneId": 0,
-    "MobileId": 0,
-    "Nationalite1Id": 0,
-    "Nationalite2Id": 0,
-    "PaysNaissanceId": 0,
-    "DateNaissance": null,
-    "GenreMale": false,
-    "Handicap": false,
-    "RefSysteme": "",
-    "AutoriseCRM": false,
-    "HasChosenRGPD": false,
-    "HasChosenMarketing": false,
-    "EntrepriseId": 0,
-    "AutoriseON": false,
-    "DiplomeON": false,
-    "CSPId": 0,
-    "Profession": "",
-    "Promotion": "",
-    "Type": null,
-    "NatureTuteurId": 0
-}
-```
-
-:::
-
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
 ::: info À savoir
@@ -140,6 +76,68 @@ curl https://myapi.aimaira.net/GraphV1/Tuteur \
 
 :::
 
+## Récupérer un tuteur avec son identifiant
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Tuteur/2344870 \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Tuteur/$entity",
+  "Id": 2344870,
+  "Nom": "",
+  "Code": "",
+  "Login": "",
+  "Prenoms": "",
+  "NomUsage": "",
+  "PrenomUsage": "",
+  "Prenom2": "",
+  "Prenom3": "",
+  "NomJeuneFille": "",
+  "Fonction": "",
+  "VilleNaissance": "",
+  "DepartementNaissance": "",
+  "CodeCommuneNaissance": "",
+  "CiviliteId": 0,
+  "AdresseId": 0,
+  "MailId": 0,
+  "TelephoneId": 0,
+  "MobileId": 0,
+  "Nationalite1Id": 0,
+  "Nationalite2Id": 0,
+  "PaysNaissanceId": 0,
+  "DateNaissance": null,
+  "GenreMale": false,
+  "Handicap": false,
+  "RefSysteme": "",
+  "AutoriseCRM": false,
+  "HasChosenRGPD": false,
+  "HasChosenMarketing": false,
+  "TiersTemps": false,
+  "TiersTempsPrecision": null,
+  "EntrepriseId": 0,
+  "AutoriseON": false,
+  "DiplomeON": false,
+  "CSPId": 0,
+  "Profession": "",
+  "Promotion": "",
+  "Type": null,
+  "NatureTuteurId": 0
+}
+```
+
+:::
+
 ## Créer un tuteur
 
 ### Champs particuliers
@@ -155,6 +153,10 @@ Enregistré en majuscules, hormis les particules (de, du, van…). Si `Nom` est 
 #### `PrenomUsage`
 
 Enregistré avec une majuscule au début de chaque mot et le reste en minuscules.
+
+#### `RefSysteme`
+
+Référence de l'individu dans un système externe. Contient en pratique l'identifiant de l'[Utilisateur](/reference/ressources/core/utilisateur) lié à l'individu (son compte de connexion) : pour lier un compte, créer d'abord l'utilisateur, puis passer son identifiant dans ce champ.
 
 #### `TiersTemps`
 
