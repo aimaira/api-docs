@@ -22,7 +22,7 @@ curl https://myapi.aimaira.net/GraphV1/SituationPrecedente \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SituationPrecedente",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2679224,
       "Nom": "",
       "Code": ""
     }
@@ -37,7 +37,7 @@ curl https://myapi.aimaira.net/GraphV1/SituationPrecedente \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SituationPrecedente/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SituationPrecedente/2679224 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -50,7 +50,7 @@ curl https://myapi.aimaira.net/GraphV1/SituationPrecedente/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SituationPrecedente/$entity",
-  "Id": 1234567,
+  "Id": 2679224,
   "Nom": "",
   "Code": ""
 }
@@ -60,9 +60,16 @@ curl https://myapi.aimaira.net/GraphV1/SituationPrecedente/1234567 \
 
 ## Créer une situation précédente
 
+### Champs particuliers
+
+#### `Code`
+
+Code de la situation. Un seul caractère : un code plus long est tronqué à son premier caractère.
+
 ### Données obligatoires
 
-- `Code`, code de la ressource
+- `Nom`, nom ou libellé de la ressource
+- `Code`, code de la situation
 
 ::: code-group
 
@@ -71,7 +78,8 @@ curl https://myapi.aimaira.net/GraphV1/SituationPrecedente \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "Code": "CODE"
+  "Nom": "Nom",
+  "Code": "A"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -85,9 +93,9 @@ curl https://myapi.aimaira.net/GraphV1/SituationPrecedente \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SituationPrecedente/$entity",
-  "Id": 1234567,
-  "Nom": "",
-  "Code": "CODE"
+  "Id": 2679224,
+  "Nom": "Nom",
+  "Code": "A"
 }
 ```
 
@@ -95,16 +103,17 @@ curl https://myapi.aimaira.net/GraphV1/SituationPrecedente \
 
 ## Modifier une situation précédente
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SituationPrecedente/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SituationPrecedente/2679224 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Code": "CODE"
+  "Nom": "Nom",
+  "Code": "A"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -118,9 +127,9 @@ curl https://myapi.aimaira.net/GraphV1/SituationPrecedente/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SituationPrecedente/$entity",
-  "Id": 1234567,
-  "Nom": "",
-  "Code": "CODE"
+  "Id": 2679224,
+  "Nom": "Nom",
+  "Code": "A"
 }
 ```
 
@@ -131,7 +140,7 @@ curl https://myapi.aimaira.net/GraphV1/SituationPrecedente/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SituationPrecedente/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SituationPrecedente/2679224 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

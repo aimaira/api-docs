@@ -2,12 +2,18 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+À la création, le serveur crée les notes de l'apprenant pour les évaluations du cours et l'ajoute aux séances planifiées des groupes du cours. La liste `GET InscriptionCours` exige un filtre sur l'apprenant ou sur le cours : `$filter=ApprenantId eq 1234567` ou `$filter=CoursId eq 1234567`. Sans l'un de ces filtres, la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API.
+
+:::
+
 ## Lister les inscriptions aux cours
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/InscriptionCours \
+curl 'https://myapi.aimaira.net/GraphV1/InscriptionCours?$filter=ApprenantId%20eq%202434719' \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -22,7 +28,7 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionCours \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionCours",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2680509,
       "Nom": "",
       "Code": "",
       "ApprenantId": 0,
@@ -30,23 +36,23 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionCours \
       "AppreciationId": 0,
       "Valide": false,
       "Rattrape": false,
-      "Note": 0,
-      "Bonus": 0,
-      "NoteAvantRattrapage": 0,
+      "Note": null,
+      "Bonus": null,
+      "NoteAvantRattrapage": null,
       "NbAbsencesJustifiees": 0,
       "NbAbsencesInjustifiees": 0,
       "NoteECTS": "",
       "Ponderation": 0,
-      "CreditAvantRattrapage": 0,
-      "NbCredits": 0,
-      "CreditSurcharge": 0,
-      "CreditFinal": 0,
+      "CreditAvantRattrapage": null,
+      "NbCredits": null,
+      "CreditSurcharge": null,
+      "CreditFinal": null,
       "DateDesinscription": null,
       "Precision": "",
       "DetailValidation": "",
-      "NoteFinale": 0,
-      "NoteRetenu": 0,
-      "CreditRetenu": 0
+      "NoteFinale": null,
+      "NoteRetenu": null,
+      "CreditRetenu": null
     }
   ]
 }
@@ -59,7 +65,7 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionCours \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/InscriptionCours/1234567 \
+curl https://myapi.aimaira.net/GraphV1/InscriptionCours/2680509 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -72,7 +78,7 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionCours/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionCours/$entity",
-  "Id": 1234567,
+  "Id": 2680509,
   "Nom": "",
   "Code": "",
   "ApprenantId": 0,
@@ -80,23 +86,23 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionCours/1234567 \
   "AppreciationId": 0,
   "Valide": false,
   "Rattrape": false,
-  "Note": 0,
-  "Bonus": 0,
-  "NoteAvantRattrapage": 0,
+  "Note": null,
+  "Bonus": null,
+  "NoteAvantRattrapage": null,
   "NbAbsencesJustifiees": 0,
   "NbAbsencesInjustifiees": 0,
   "NoteECTS": "",
   "Ponderation": 0,
-  "CreditAvantRattrapage": 0,
-  "NbCredits": 0,
-  "CreditSurcharge": 0,
-  "CreditFinal": 0,
+  "CreditAvantRattrapage": null,
+  "NbCredits": null,
+  "CreditSurcharge": null,
+  "CreditFinal": null,
   "DateDesinscription": null,
   "Precision": "",
   "DetailValidation": "",
-  "NoteFinale": 0,
-  "NoteRetenu": 0,
-  "CreditRetenu": 0
+  "NoteFinale": null,
+  "NoteRetenu": null,
+  "CreditRetenu": null
 }
 ```
 
@@ -130,8 +136,8 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionCours \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "ApprenantId": 1234567,
-  "CoursId": 1234567
+  "ApprenantId": 2434719,
+  "CoursId": 2058904
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -145,31 +151,31 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionCours \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionCours/$entity",
-  "Id": 1234567,
+  "Id": 2680509,
   "Nom": "",
   "Code": "",
-  "ApprenantId": 1234567,
-  "CoursId": 1234567,
+  "ApprenantId": 2434719,
+  "CoursId": 2058904,
   "AppreciationId": 0,
   "Valide": false,
   "Rattrape": false,
-  "Note": 0,
-  "Bonus": 0,
-  "NoteAvantRattrapage": 0,
+  "Note": null,
+  "Bonus": null,
+  "NoteAvantRattrapage": null,
   "NbAbsencesJustifiees": 0,
   "NbAbsencesInjustifiees": 0,
   "NoteECTS": "",
   "Ponderation": 0,
-  "CreditAvantRattrapage": 0,
-  "NbCredits": 0,
-  "CreditSurcharge": 0,
-  "CreditFinal": 0,
+  "CreditAvantRattrapage": null,
+  "NbCredits": null,
+  "CreditSurcharge": null,
+  "CreditFinal": null,
   "DateDesinscription": null,
   "Precision": "",
   "DetailValidation": "",
-  "NoteFinale": 0,
-  "NoteRetenu": 0,
-  "CreditRetenu": 0
+  "NoteFinale": null,
+  "NoteRetenu": null,
+  "CreditRetenu": null
 }
 ```
 
@@ -177,17 +183,36 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionCours \
 
 ## Modifier une inscription à un cours
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/InscriptionCours/1234567 \
+curl https://myapi.aimaira.net/GraphV1/InscriptionCours/2680509 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "ApprenantId": 1234567,
-  "CoursId": 1234567
+  "Nom": "",
+  "Code": "",
+  "ApprenantId": 2434719,
+  "CoursId": 2058904,
+  "AppreciationId": 0,
+  "Valide": false,
+  "Rattrape": false,
+  "Note": null,
+  "Bonus": null,
+  "NoteAvantRattrapage": null,
+  "NbAbsencesJustifiees": 0,
+  "NbAbsencesInjustifiees": 0,
+  "NoteECTS": "",
+  "CreditAvantRattrapage": null,
+  "NbCredits": null,
+  "CreditSurcharge": null,
+  "CreditFinal": null,
+  "DateDesinscription": null,
+  "Precision": "",
+  "DetailValidation": "",
+  "NoteFinale": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -201,31 +226,31 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionCours/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionCours/$entity",
-  "Id": 1234567,
+  "Id": 2680509,
   "Nom": "",
   "Code": "",
-  "ApprenantId": 1234567,
-  "CoursId": 1234567,
+  "ApprenantId": 2434719,
+  "CoursId": 2058904,
   "AppreciationId": 0,
   "Valide": false,
   "Rattrape": false,
-  "Note": 0,
-  "Bonus": 0,
-  "NoteAvantRattrapage": 0,
+  "Note": null,
+  "Bonus": null,
+  "NoteAvantRattrapage": null,
   "NbAbsencesJustifiees": 0,
   "NbAbsencesInjustifiees": 0,
   "NoteECTS": "",
   "Ponderation": 0,
-  "CreditAvantRattrapage": 0,
-  "NbCredits": 0,
-  "CreditSurcharge": 0,
-  "CreditFinal": 0,
+  "CreditAvantRattrapage": null,
+  "NbCredits": null,
+  "CreditSurcharge": null,
+  "CreditFinal": null,
   "DateDesinscription": null,
   "Precision": "",
   "DetailValidation": "",
-  "NoteFinale": 0,
-  "NoteRetenu": 0,
-  "CreditRetenu": 0
+  "NoteFinale": null,
+  "NoteRetenu": null,
+  "CreditRetenu": null
 }
 ```
 
@@ -236,7 +261,7 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionCours/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/InscriptionCours/1234567 \
+curl https://myapi.aimaira.net/GraphV1/InscriptionCours/2680509 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

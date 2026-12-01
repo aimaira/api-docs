@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour/1234567 \
+curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour/2086404 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#DemarcheTitreSejour/$entity",
-  "Id": 1234567,
+  "Id": 2086404,
   "Nom": "",
   "Code": "",
   "TypeDemarcheInitialeId": 0,
@@ -30,36 +30,36 @@ curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour/1234567 \
   "NumeroEtranger": "",
   "DateDemarche": null,
   "DateValidation": null,
-  "DocumentInitial": "00000000-0000-0000-0000-000000000000",
+  "DocumentInitial": null,
   "DocumentInitialDebut": null,
   "DocumentInitialFin": null,
   "DocumentInitialValide": false,
-  "DocumentCPAM": "00000000-0000-0000-0000-000000000000",
-  "DocumentCPAM2": "00000000-0000-0000-0000-000000000000",
+  "DocumentCPAM": null,
+  "DocumentCPAM2": null,
   "DocumentCPAM2Valide": false,
   "DocumentCPAMValide": false,
   "DetailDocumentCPAMId": 0,
   "DetailDocumentCPAM2Id": 0,
-  "DocumentAttestationVisa": "00000000-0000-0000-0000-000000000000",
+  "DocumentAttestationVisa": null,
   "DocumentAttestationVisaValide": false,
   "DetailAttestationVisaId": 0,
   "DepotPrefecture": null,
   "RendezVousPrefecture": null,
   "RendezVousConfirme": false,
   "DetailDossierPrefectureId": 0,
-  "Recepisse": "00000000-0000-0000-0000-000000000000",
+  "Recepisse": null,
   "RecepisseDebut": null,
   "RecepisseFin": null,
   "DetailRecepisseId": 0,
   "RecepisseValide": false,
-  "DecisionFavorable": "00000000-0000-0000-0000-000000000000",
+  "DecisionFavorable": null,
   "DecisionFavorableDebut": null,
   "DecisionFavorableFin": null,
   "DetailDecisionFavorableId": 0,
   "DecisionFavorableValide": false,
   "MiseADispoCarte": null,
-  "PrixCarte": 0,
-  "CarteSejour": "00000000-0000-0000-0000-000000000000",
+  "PrixCarte": null,
+  "CarteSejour": null,
   "CarteSejourDebut": null,
   "CarteSejourFin": null,
   "DetailCarteSejourId": 0,
@@ -72,8 +72,8 @@ curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour/1234567 \
   "UploadDecisionFavorableOuvert": false,
   "UploadCarteSejourOuvert": false,
   "TypeDossierPrefectureId": 0,
-  "PrefectureId": 0,
-  "ConfirmationDepot": "00000000-0000-0000-0000-000000000000",
+  "PrefectureId": null,
+  "ConfirmationDepot": null,
   "ConfirmationDepotValide": false,
   "UploadConfirmationDepotOuvert": false
 }
@@ -94,7 +94,7 @@ curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "ApprenantId": 1234567
+  "ApprenantId": 2434719
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -108,46 +108,46 @@ curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#DemarcheTitreSejour/$entity",
-  "Id": 1234567,
+  "Id": 2086404,
   "Nom": "",
   "Code": "",
   "TypeDemarcheInitialeId": 0,
   "DetailDemarcheInitialeId": 0,
   "EtatDemarcheId": 0,
-  "ApprenantId": 1234567,
+  "ApprenantId": 2434719,
   "NumeroEtranger": "",
   "DateDemarche": null,
   "DateValidation": null,
-  "DocumentInitial": "00000000-0000-0000-0000-000000000000",
+  "DocumentInitial": null,
   "DocumentInitialDebut": null,
   "DocumentInitialFin": null,
   "DocumentInitialValide": false,
-  "DocumentCPAM": "00000000-0000-0000-0000-000000000000",
-  "DocumentCPAM2": "00000000-0000-0000-0000-000000000000",
+  "DocumentCPAM": null,
+  "DocumentCPAM2": null,
   "DocumentCPAM2Valide": false,
   "DocumentCPAMValide": false,
   "DetailDocumentCPAMId": 0,
   "DetailDocumentCPAM2Id": 0,
-  "DocumentAttestationVisa": "00000000-0000-0000-0000-000000000000",
+  "DocumentAttestationVisa": null,
   "DocumentAttestationVisaValide": false,
   "DetailAttestationVisaId": 0,
   "DepotPrefecture": null,
   "RendezVousPrefecture": null,
   "RendezVousConfirme": false,
   "DetailDossierPrefectureId": 0,
-  "Recepisse": "00000000-0000-0000-0000-000000000000",
+  "Recepisse": null,
   "RecepisseDebut": null,
   "RecepisseFin": null,
   "DetailRecepisseId": 0,
   "RecepisseValide": false,
-  "DecisionFavorable": "00000000-0000-0000-0000-000000000000",
+  "DecisionFavorable": null,
   "DecisionFavorableDebut": null,
   "DecisionFavorableFin": null,
   "DetailDecisionFavorableId": 0,
   "DecisionFavorableValide": false,
   "MiseADispoCarte": null,
-  "PrixCarte": 0,
-  "CarteSejour": "00000000-0000-0000-0000-000000000000",
+  "PrixCarte": null,
+  "CarteSejour": null,
   "CarteSejourDebut": null,
   "CarteSejourFin": null,
   "DetailCarteSejourId": 0,
@@ -160,8 +160,8 @@ curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour \
   "UploadDecisionFavorableOuvert": false,
   "UploadCarteSejourOuvert": false,
   "TypeDossierPrefectureId": 0,
-  "PrefectureId": 0,
-  "ConfirmationDepot": "00000000-0000-0000-0000-000000000000",
+  "PrefectureId": null,
+  "ConfirmationDepot": null,
   "ConfirmationDepotValide": false,
   "UploadConfirmationDepotOuvert": false
 }
@@ -171,16 +171,70 @@ curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour \
 
 ## Modifier une démarche de titre de séjour
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour/1234567 \
+curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour/2086404 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "ApprenantId": 1234567
+  "Nom": "",
+  "Code": "",
+  "TypeDemarcheInitialeId": 0,
+  "DetailDemarcheInitialeId": 0,
+  "EtatDemarcheId": 0,
+  "ApprenantId": 2434719,
+  "NumeroEtranger": "",
+  "DateDemarche": null,
+  "DateValidation": null,
+  "DocumentInitial": null,
+  "DocumentInitialDebut": null,
+  "DocumentInitialFin": null,
+  "DocumentInitialValide": false,
+  "DocumentCPAM": null,
+  "DocumentCPAM2": null,
+  "DocumentCPAM2Valide": false,
+  "DocumentCPAMValide": false,
+  "DetailDocumentCPAMId": 0,
+  "DetailDocumentCPAM2Id": 0,
+  "DocumentAttestationVisa": null,
+  "DocumentAttestationVisaValide": false,
+  "DetailAttestationVisaId": 0,
+  "DepotPrefecture": null,
+  "RendezVousPrefecture": null,
+  "RendezVousConfirme": false,
+  "DetailDossierPrefectureId": 0,
+  "Recepisse": null,
+  "RecepisseDebut": null,
+  "RecepisseFin": null,
+  "DetailRecepisseId": 0,
+  "RecepisseValide": false,
+  "DecisionFavorable": null,
+  "DecisionFavorableDebut": null,
+  "DecisionFavorableFin": null,
+  "DetailDecisionFavorableId": 0,
+  "DecisionFavorableValide": false,
+  "MiseADispoCarte": null,
+  "PrixCarte": null,
+  "CarteSejour": null,
+  "CarteSejourDebut": null,
+  "CarteSejourFin": null,
+  "DetailCarteSejourId": 0,
+  "CarteSejourValide": false,
+  "PaysNationaliteId": 0,
+  "UploadCPAMOuvert": false,
+  "UploadCPAM2Ouvert": false,
+  "UploadAttestationVisaOuvert": false,
+  "UploadRecepisseOuvert": false,
+  "UploadDecisionFavorableOuvert": false,
+  "UploadCarteSejourOuvert": false,
+  "TypeDossierPrefectureId": 0,
+  "PrefectureId": null,
+  "ConfirmationDepot": null,
+  "ConfirmationDepotValide": false,
+  "UploadConfirmationDepotOuvert": false
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -194,46 +248,46 @@ curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#DemarcheTitreSejour/$entity",
-  "Id": 1234567,
+  "Id": 2086404,
   "Nom": "",
   "Code": "",
   "TypeDemarcheInitialeId": 0,
   "DetailDemarcheInitialeId": 0,
   "EtatDemarcheId": 0,
-  "ApprenantId": 1234567,
+  "ApprenantId": 2434719,
   "NumeroEtranger": "",
   "DateDemarche": null,
   "DateValidation": null,
-  "DocumentInitial": "00000000-0000-0000-0000-000000000000",
+  "DocumentInitial": null,
   "DocumentInitialDebut": null,
   "DocumentInitialFin": null,
   "DocumentInitialValide": false,
-  "DocumentCPAM": "00000000-0000-0000-0000-000000000000",
-  "DocumentCPAM2": "00000000-0000-0000-0000-000000000000",
+  "DocumentCPAM": null,
+  "DocumentCPAM2": null,
   "DocumentCPAM2Valide": false,
   "DocumentCPAMValide": false,
   "DetailDocumentCPAMId": 0,
   "DetailDocumentCPAM2Id": 0,
-  "DocumentAttestationVisa": "00000000-0000-0000-0000-000000000000",
+  "DocumentAttestationVisa": null,
   "DocumentAttestationVisaValide": false,
   "DetailAttestationVisaId": 0,
   "DepotPrefecture": null,
   "RendezVousPrefecture": null,
   "RendezVousConfirme": false,
   "DetailDossierPrefectureId": 0,
-  "Recepisse": "00000000-0000-0000-0000-000000000000",
+  "Recepisse": null,
   "RecepisseDebut": null,
   "RecepisseFin": null,
   "DetailRecepisseId": 0,
   "RecepisseValide": false,
-  "DecisionFavorable": "00000000-0000-0000-0000-000000000000",
+  "DecisionFavorable": null,
   "DecisionFavorableDebut": null,
   "DecisionFavorableFin": null,
   "DetailDecisionFavorableId": 0,
   "DecisionFavorableValide": false,
   "MiseADispoCarte": null,
-  "PrixCarte": 0,
-  "CarteSejour": "00000000-0000-0000-0000-000000000000",
+  "PrixCarte": null,
+  "CarteSejour": null,
   "CarteSejourDebut": null,
   "CarteSejourFin": null,
   "DetailCarteSejourId": 0,
@@ -246,8 +300,8 @@ curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour/1234567 \
   "UploadDecisionFavorableOuvert": false,
   "UploadCarteSejourOuvert": false,
   "TypeDossierPrefectureId": 0,
-  "PrefectureId": 0,
-  "ConfirmationDepot": "00000000-0000-0000-0000-000000000000",
+  "PrefectureId": null,
+  "ConfirmationDepot": null,
   "ConfirmationDepotValide": false,
   "UploadConfirmationDepotOuvert": false
 }
@@ -260,7 +314,7 @@ curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour/1234567 \
+curl https://myapi.aimaira.net/GraphV1/DemarcheTitreSejour/2086404 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

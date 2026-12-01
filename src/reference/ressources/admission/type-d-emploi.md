@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypeEmploi/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypeEmploi/2628775 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeEmploi/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeEmploi/$entity",
-  "Id": 1234567,
+  "Id": 2628775,
   "Nom": "",
   "Code": ""
 }
@@ -52,7 +52,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeEmploi \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeEmploi/$entity",
-  "Id": 1234567,
+  "Id": 2628775,
   "Nom": "Nom",
   "Code": "CODE"
 }
@@ -62,12 +62,12 @@ curl https://myapi.aimaira.net/GraphV1/TypeEmploi \
 
 ## Modifier un type d’emploi
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypeEmploi/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypeEmploi/2628775 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
@@ -86,7 +86,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeEmploi/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeEmploi/$entity",
-  "Id": 1234567,
+  "Id": 2628775,
   "Nom": "Nom",
   "Code": "CODE"
 }
@@ -99,7 +99,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeEmploi/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypeEmploi/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypeEmploi/2628775 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

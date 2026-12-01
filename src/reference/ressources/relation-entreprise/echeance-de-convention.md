@@ -2,12 +2,18 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste exige un filtre sur la convention (`$filter=ConventionId eq 1234567`) ; sans ce filtre, la requête est refusée (HTTP 400).
+
+:::
+
 ## Lister les échéances de convention
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceConvention \
+curl 'https://myapi.aimaira.net/GraphV1/EcheanceConvention?$filter=ConventionId%20eq%202143455' \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -22,7 +28,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceConvention \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceConvention",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2838914,
       "Nom": "",
       "Code": "",
       "ConventionId": 0,
@@ -33,8 +39,8 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceConvention \
       "Taux": 0,
       "Date": null,
       "NoteId": 0,
-      "RefPrestationId": 0,
-      "RefPaiementId": 0,
+      "RefPrestationId": null,
+      "RefPaiementId": null,
       "Compte": "",
       "CodeAnalytique": "",
       "DureeAbsence": 0,
@@ -48,8 +54,8 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceConvention \
       "Libelle": "",
       "LibelleExterne": "",
       "CategoriePrestationId": 0,
-      "PeriodeNom": "",
-      "RefEcheanceLiee": 0
+      "PeriodeNom": null,
+      "RefEcheanceLiee": null
     }
   ]
 }
@@ -62,7 +68,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceConvention \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceConvention/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EcheanceConvention/2838914 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -75,7 +81,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceConvention/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceConvention/$entity",
-  "Id": 1234567,
+  "Id": 2838914,
   "Nom": "",
   "Code": "",
   "ConventionId": 0,
@@ -86,8 +92,8 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceConvention/1234567 \
   "Taux": 0,
   "Date": null,
   "NoteId": 0,
-  "RefPrestationId": 0,
-  "RefPaiementId": 0,
+  "RefPrestationId": null,
+  "RefPaiementId": null,
   "Compte": "",
   "CodeAnalytique": "",
   "DureeAbsence": 0,
@@ -101,8 +107,8 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceConvention/1234567 \
   "Libelle": "",
   "LibelleExterne": "",
   "CategoriePrestationId": 0,
-  "PeriodeNom": "",
-  "RefEcheanceLiee": 0
+  "PeriodeNom": null,
+  "RefEcheanceLiee": null
 }
 ```
 
@@ -149,8 +155,8 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceConvention \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "ConventionId": 1234567,
-  "Date": "2026-09-01T00:00:00+02:00",
+  "ConventionId": 2143455,
+  "Date": "2026-09-01T08:00:00+02:00",
   "Compte": "texte"
 }' \
   -u 'nomdutilisateur:motdepasse'
@@ -165,19 +171,19 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceConvention \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceConvention/$entity",
-  "Id": 1234567,
+  "Id": 2838914,
   "Nom": "",
   "Code": "",
-  "ConventionId": 1234567,
+  "ConventionId": 2143455,
   "EntrepriseId": 0,
-  "OPCAId": 0,
+  "OPCAId": 2106275,
   "NbHeureTheorique": 0,
   "NbHeureReelle": 0,
   "Taux": 0,
-  "Date": "2026-09-01T00:00:00+02:00",
+  "Date": "2026-09-01T08:00:00+02:00",
   "NoteId": 0,
-  "RefPrestationId": 0,
-  "RefPaiementId": 0,
+  "RefPrestationId": null,
+  "RefPaiementId": null,
   "Compte": "texte",
   "CodeAnalytique": "",
   "DureeAbsence": 0,
@@ -191,8 +197,8 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceConvention \
   "Libelle": "",
   "LibelleExterne": "",
   "CategoriePrestationId": 0,
-  "PeriodeNom": "",
-  "RefEcheanceLiee": 0
+  "PeriodeNom": null,
+  "RefEcheanceLiee": null
 }
 ```
 
@@ -200,44 +206,27 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceConvention \
 
 ## Modifier une échéance de convention
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceConvention/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EcheanceConvention/2838914 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "ConventionId": 1234567,
-  "Date": "2026-09-01T00:00:00+02:00",
-  "Compte": "texte"
-}' \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceConvention/$entity",
-  "Id": 1234567,
   "Nom": "",
   "Code": "",
-  "ConventionId": 1234567,
+  "ConventionId": 2143455,
   "EntrepriseId": 0,
-  "OPCAId": 0,
+  "OPCAId": 2106275,
   "NbHeureTheorique": 0,
   "NbHeureReelle": 0,
   "Taux": 0,
-  "Date": "2026-09-01T00:00:00+02:00",
+  "Date": "2026-09-01T08:00:00+02:00",
   "NoteId": 0,
-  "RefPrestationId": 0,
-  "RefPaiementId": 0,
+  "RefPrestationId": null,
+  "RefPaiementId": null,
   "Compte": "texte",
   "CodeAnalytique": "",
   "DureeAbsence": 0,
@@ -251,8 +240,49 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceConvention/1234567 \
   "Libelle": "",
   "LibelleExterne": "",
   "CategoriePrestationId": 0,
-  "PeriodeNom": "",
-  "RefEcheanceLiee": 0
+  "PeriodeNom": null,
+  "RefEcheanceLiee": null
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceConvention/$entity",
+  "Id": 2838914,
+  "Nom": "",
+  "Code": "",
+  "ConventionId": 2143455,
+  "EntrepriseId": 0,
+  "OPCAId": 2106275,
+  "NbHeureTheorique": 0,
+  "NbHeureReelle": 0,
+  "Taux": 0,
+  "Date": "2026-09-01T08:00:00+02:00",
+  "NoteId": 0,
+  "RefPrestationId": null,
+  "RefPaiementId": null,
+  "Compte": "texte",
+  "CodeAnalytique": "",
+  "DureeAbsence": 0,
+  "TauxAbsence": 0,
+  "FactureAbsence": "",
+  "RefPrestationAbsenceId": 0,
+  "RefPaiementAbsenceId": 0,
+  "CompteAbsence": "",
+  "CodeAnalytiqueAbsence": "",
+  "NoteAbsenceId": 0,
+  "Libelle": "",
+  "LibelleExterne": "",
+  "CategoriePrestationId": 0,
+  "PeriodeNom": null,
+  "RefEcheanceLiee": null
 }
 ```
 
@@ -263,7 +293,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceConvention/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceConvention/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EcheanceConvention/2838914 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

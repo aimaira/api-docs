@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Mail/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Mail/2364397 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,10 +20,10 @@ curl https://myapi.aimaira.net/GraphV1/selection/Mail/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Mail/$entity",
-  "Adresse": "",
-  "Id": 1234567,
+  "Id": 2364397,
   "Nom": "",
-  "Code": ""
+  "Code": "",
+  "Adresse": ""
 }
 ```
 
@@ -54,10 +54,10 @@ curl https://myapi.aimaira.net/GraphV1/selection/Mail \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Mail/$entity",
-  "Adresse": "texte",
-  "Id": 1234567,
+  "Id": 2364397,
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "Adresse": "texte"
 }
 ```
 
@@ -65,18 +65,18 @@ curl https://myapi.aimaira.net/GraphV1/selection/Mail \
 
 ## Modifier un e-mail
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Mail/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Mail/2364397 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Adresse": "texte",
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "Adresse": "texte"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -90,10 +90,10 @@ curl https://myapi.aimaira.net/GraphV1/selection/Mail/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Mail/$entity",
-  "Adresse": "texte",
-  "Id": 1234567,
+  "Id": 2364397,
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "Adresse": "texte"
 }
 ```
 
@@ -104,7 +104,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Mail/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Mail/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Mail/2364397 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

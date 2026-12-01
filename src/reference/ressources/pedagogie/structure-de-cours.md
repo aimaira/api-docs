@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/StructureCours/1234567 \
+curl https://myapi.aimaira.net/GraphV1/StructureCours/2830668 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/StructureCours/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#StructureCours/$entity",
-  "Id": 1234567,
+  "Id": 2830668,
   "Nom": "",
   "Code": "",
   "CoursId": 0,
@@ -48,7 +48,7 @@ curl https://myapi.aimaira.net/GraphV1/StructureCours \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "CoursId": 1234567,
+  "CoursId": 2058904,
   "Numero": "texte"
 }' \
   -u 'nomdutilisateur:motdepasse'
@@ -63,10 +63,10 @@ curl https://myapi.aimaira.net/GraphV1/StructureCours \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#StructureCours/$entity",
-  "Id": 1234567,
+  "Id": 2830668,
   "Nom": "",
   "Code": "",
-  "CoursId": 1234567,
+  "CoursId": 2058904,
   "Numero": "texte",
   "Duree": 0,
   "Commentaire": "",
@@ -79,17 +79,23 @@ curl https://myapi.aimaira.net/GraphV1/StructureCours \
 
 ## Modifier une structure de cours
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/StructureCours/1234567 \
+curl https://myapi.aimaira.net/GraphV1/StructureCours/2830668 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "CoursId": 1234567,
-  "Numero": "texte"
+  "Nom": "",
+  "Code": "",
+  "CoursId": 2058904,
+  "Numero": "texte",
+  "Duree": 0,
+  "Commentaire": "",
+  "TypeSeanceId": 0,
+  "ModaliteSeanceId": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -103,10 +109,10 @@ curl https://myapi.aimaira.net/GraphV1/StructureCours/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#StructureCours/$entity",
-  "Id": 1234567,
+  "Id": 2830668,
   "Nom": "",
   "Code": "",
-  "CoursId": 1234567,
+  "CoursId": 2058904,
   "Numero": "texte",
   "Duree": 0,
   "Commentaire": "",
@@ -122,7 +128,7 @@ curl https://myapi.aimaira.net/GraphV1/StructureCours/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/StructureCours/1234567 \
+curl https://myapi.aimaira.net/GraphV1/StructureCours/2830668 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

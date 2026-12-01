@@ -116,20 +116,20 @@ curl https://myapi.aimaira.net/GraphV1/Entreprise
 
 ## Modifier une entreprise
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Entreprise/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Entreprise/2368720 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
   "Code": "CODE",
-  "AdresseId": 1234567,
-  "MailId": 1234567,
-  "TelephoneId": 1234567,
+  "AdresseId": 2084627,
+  "MailId": 2592147,
+  "TelephoneId": 2118074,
   "CaisseRetraite": "texte",
   "CaissePrevoyance": "texte",
   "SIRET": "texte",
@@ -140,14 +140,14 @@ curl https://myapi.aimaira.net/GraphV1/Entreprise/1234567 \
   "IsParticulierEmployeur": false,
   "NumUrssafParticulierEmployeur": "texte",
   "Effectif": "texte",
-  "RefCompte": 0,
-  "FormeJuridiqueId": 1234567,
-  "TauxEntreprise": 0,
+  "RefCompte": 2872366,
+  "FormeJuridiqueId": 2751911,
+  "TauxEntreprise": 10,
   "AutreInformation": "texte",
   "NumeroProjet": "texte",
   "CodeAdressage": "texte",
-  "TypeEmployeurId": 1234567,
-  "SpecifiqueEmployeurId": 1234567
+  "TypeEmployeurId": 2688804,
+  "SpecifiqueEmployeurId": 2475164
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -161,12 +161,12 @@ curl https://myapi.aimaira.net/GraphV1/Entreprise/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Entreprise/$entity",
-  "Id": 1234567,
+  "Id": 2368720,
   "Nom": "Nom",
   "Code": "CODE",
-  "AdresseId": 1234567,
-  "MailId": 1234567,
-  "TelephoneId": 1234567,
+  "AdresseId": 2084627,
+  "MailId": 2592147,
+  "TelephoneId": 2118074,
   "CaisseRetraite": "texte",
   "CaissePrevoyance": "texte",
   "SIRET": "texte",
@@ -177,14 +177,14 @@ curl https://myapi.aimaira.net/GraphV1/Entreprise/1234567 \
   "IsParticulierEmployeur": false,
   "NumUrssafParticulierEmployeur": "texte",
   "Effectif": "texte",
-  "RefCompte": 0,
-  "FormeJuridiqueId": 1234567,
-  "TauxEntreprise": 0,
+  "RefCompte": 2872366,
+  "FormeJuridiqueId": 2751911,
+  "TauxEntreprise": 10,
   "AutreInformation": "texte",
   "NumeroProjet": "texte",
   "CodeAdressage": "texte",
-  "TypeEmployeurId": 1234567,
-  "SpecifiqueEmployeurId": 1234567
+  "TypeEmployeurId": 2688804,
+  "SpecifiqueEmployeurId": 2475164
 }
 ```
 

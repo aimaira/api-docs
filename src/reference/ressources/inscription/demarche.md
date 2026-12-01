@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Demarche/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Demarche/2122172 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,19 +20,19 @@ curl https://myapi.aimaira.net/GraphV1/Demarche/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Demarche/$entity",
-  "Id": 1234567,
+  "Id": 2122172,
   "Nom": "",
   "Code": "",
-  "ApprenantId": 0,
-  "TypeDemarcheId": 0,
-  "EtatDemarcheId": 0,
+  "ApprenantId": null,
+  "TypeDemarcheId": null,
+  "EtatDemarcheId": null,
   "Date": null,
   "DateValidation": null,
   "Debut": null,
   "Fin": null,
-  "Fichier": "00000000-0000-0000-0000-000000000000",
-  "TypeFichier": "",
-  "RefId": 0
+  "Fichier": null,
+  "TypeFichier": null,
+  "RefId": null
 }
 ```
 
@@ -58,8 +58,10 @@ curl https://myapi.aimaira.net/GraphV1/Demarche \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "ApprenantId": 1234567,
-  "TypeDemarcheId": 1234567
+  "ApprenantId": 2434719,
+  "TypeDemarcheId": 2278921,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -73,19 +75,19 @@ curl https://myapi.aimaira.net/GraphV1/Demarche \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Demarche/$entity",
-  "Id": 1234567,
+  "Id": 2122172,
   "Nom": "",
   "Code": "",
-  "ApprenantId": 1234567,
-  "TypeDemarcheId": 1234567,
-  "EtatDemarcheId": 0,
+  "ApprenantId": 2434719,
+  "TypeDemarcheId": 2278921,
+  "EtatDemarcheId": null,
   "Date": null,
   "DateValidation": null,
-  "Debut": null,
-  "Fin": null,
-  "Fichier": "00000000-0000-0000-0000-000000000000",
-  "TypeFichier": "",
-  "RefId": 0
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "Fichier": null,
+  "TypeFichier": null,
+  "RefId": null
 }
 ```
 
@@ -93,17 +95,27 @@ curl https://myapi.aimaira.net/GraphV1/Demarche \
 
 ## Modifier une démarche
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Demarche/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Demarche/2122172 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "ApprenantId": 1234567,
-  "TypeDemarcheId": 1234567
+  "Nom": "",
+  "Code": "",
+  "ApprenantId": 2434719,
+  "TypeDemarcheId": 2278921,
+  "EtatDemarcheId": null,
+  "Date": null,
+  "DateValidation": null,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "Fichier": null,
+  "TypeFichier": null,
+  "RefId": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -117,19 +129,19 @@ curl https://myapi.aimaira.net/GraphV1/Demarche/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Demarche/$entity",
-  "Id": 1234567,
+  "Id": 2122172,
   "Nom": "",
   "Code": "",
-  "ApprenantId": 1234567,
-  "TypeDemarcheId": 1234567,
-  "EtatDemarcheId": 0,
+  "ApprenantId": 2434719,
+  "TypeDemarcheId": 2278921,
+  "EtatDemarcheId": null,
   "Date": null,
   "DateValidation": null,
-  "Debut": null,
-  "Fin": null,
-  "Fichier": "00000000-0000-0000-0000-000000000000",
-  "TypeFichier": "",
-  "RefId": 0
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "Fichier": null,
+  "TypeFichier": null,
+  "RefId": null
 }
 ```
 
@@ -140,7 +152,7 @@ curl https://myapi.aimaira.net/GraphV1/Demarche/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Demarche/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Demarche/2122172 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

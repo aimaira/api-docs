@@ -22,12 +22,12 @@ curl https://myapi.aimaira.net/GraphV1/selection/Statut \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Statut",
   "value": [
     {
-      "Code": "",
+      "Id": 2097397,
       "Nom": "",
+      "Code": "",
       "IdLink": 0,
       "Type": "Admission",
-      "Ref": "",
-      "Id": 1234567
+      "Ref": ""
     }
   ]
 }
@@ -40,7 +40,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Statut \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Statut/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Statut/2097397 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -53,12 +53,12 @@ curl https://myapi.aimaira.net/GraphV1/selection/Statut/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Statut/$entity",
-  "Code": "",
+  "Id": 2097397,
   "Nom": "",
+  "Code": "",
   "IdLink": 0,
   "Type": "Admission",
-  "Ref": "",
-  "Id": 1234567
+  "Ref": ""
 }
 ```
 
@@ -99,12 +99,12 @@ curl https://myapi.aimaira.net/GraphV1/selection/Statut \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Statut/$entity",
-  "Code": "CODE",
+  "Id": 2097397,
   "Nom": "Nom",
+  "Code": "CODE",
   "IdLink": 0,
   "Type": "Admission",
-  "Ref": "",
-  "Id": 1234567
+  "Ref": ""
 }
 ```
 
@@ -112,17 +112,20 @@ curl https://myapi.aimaira.net/GraphV1/selection/Statut \
 
 ## Modifier un statut
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Statut/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Statut/2097397 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "Nom",
   "Code": "CODE",
-  "Nom": "Nom"
+  "IdLink": 0,
+  "Type": "Admission",
+  "Ref": ""
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -136,12 +139,12 @@ curl https://myapi.aimaira.net/GraphV1/selection/Statut/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Statut/$entity",
-  "Code": "CODE",
+  "Id": 2097397,
   "Nom": "Nom",
+  "Code": "CODE",
   "IdLink": 0,
   "Type": "Admission",
-  "Ref": "",
-  "Id": 1234567
+  "Ref": ""
 }
 ```
 
@@ -152,7 +155,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Statut/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Statut/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Statut/2097397 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

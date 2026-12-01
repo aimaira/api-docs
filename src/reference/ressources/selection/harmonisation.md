@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Harmonisation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Harmonisation/2396374 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,12 +20,12 @@ curl https://myapi.aimaira.net/GraphV1/selection/Harmonisation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Harmonisation/$entity",
+  "Id": 2396374,
+  "Nom": "",
+  "Code": "",
   "EpreuveId": 0,
   "OrganisationEpreuveId": 0,
-  "PointHarmonisation": 0,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "PointHarmonisation": 0
 }
 ```
 
@@ -45,8 +45,8 @@ curl https://myapi.aimaira.net/GraphV1/selection/Harmonisation \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "EpreuveId": 1234567,
-  "OrganisationEpreuveId": 1234567
+  "EpreuveId": 2338732,
+  "OrganisationEpreuveId": 2490522
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -60,12 +60,12 @@ curl https://myapi.aimaira.net/GraphV1/selection/Harmonisation \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Harmonisation/$entity",
-  "EpreuveId": 1234567,
-  "OrganisationEpreuveId": 1234567,
-  "PointHarmonisation": 0,
-  "Id": 1234567,
+  "Id": 2396374,
   "Nom": "",
-  "Code": ""
+  "Code": "",
+  "EpreuveId": 2338732,
+  "OrganisationEpreuveId": 2490522,
+  "PointHarmonisation": 0
 }
 ```
 
@@ -73,17 +73,20 @@ curl https://myapi.aimaira.net/GraphV1/selection/Harmonisation \
 
 ## Modifier une harmonisation
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Harmonisation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Harmonisation/2396374 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "EpreuveId": 1234567,
-  "OrganisationEpreuveId": 1234567
+  "Nom": "",
+  "Code": "",
+  "EpreuveId": 2338732,
+  "OrganisationEpreuveId": 2490522,
+  "PointHarmonisation": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -97,12 +100,12 @@ curl https://myapi.aimaira.net/GraphV1/selection/Harmonisation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Harmonisation/$entity",
-  "EpreuveId": 1234567,
-  "OrganisationEpreuveId": 1234567,
-  "PointHarmonisation": 0,
-  "Id": 1234567,
+  "Id": 2396374,
   "Nom": "",
-  "Code": ""
+  "Code": "",
+  "EpreuveId": 2338732,
+  "OrganisationEpreuveId": 2490522,
+  "PointHarmonisation": 0
 }
 ```
 
@@ -113,7 +116,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Harmonisation/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Harmonisation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Harmonisation/2396374 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

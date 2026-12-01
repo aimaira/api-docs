@@ -59,7 +59,7 @@ curl https://myapi.aimaira.net/GraphV1/Description  \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Description/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Description/2556265 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -72,6 +72,7 @@ curl https://myapi.aimaira.net/GraphV1/Description/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Description/$entity",
+  "Id": 2556265,
   "Streamid": "00000000-0000-0000-0000-000000000000",
   "DateCreation": null,
   "DateValidation": null,

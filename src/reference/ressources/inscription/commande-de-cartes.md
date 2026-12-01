@@ -22,14 +22,14 @@ curl https://myapi.aimaira.net/GraphV1/CommandeCarte \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#CommandeCarte",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2025262,
       "Nom": "",
       "Code": "",
       "EntiteJuridiqueId": 0,
       "DateCommande": null,
       "DateRetourIsic": null,
       "DateEnvoiIsic": null,
-      "Status": 0,
+      "Status": 2,
       "Validite": "",
       "ReferenceCommande": "",
       "TemplateNom": "",
@@ -49,7 +49,7 @@ curl https://myapi.aimaira.net/GraphV1/CommandeCarte \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/CommandeCarte/1234567 \
+curl https://myapi.aimaira.net/GraphV1/CommandeCarte/2025262 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -62,14 +62,14 @@ curl https://myapi.aimaira.net/GraphV1/CommandeCarte/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#CommandeCarte/$entity",
-  "Id": 1234567,
+  "Id": 2025262,
   "Nom": "",
   "Code": "",
   "EntiteJuridiqueId": 0,
   "DateCommande": null,
   "DateRetourIsic": null,
   "DateEnvoiIsic": null,
-  "Status": 0,
+  "Status": 2,
   "Validite": "",
   "ReferenceCommande": "",
   "TemplateNom": "",
@@ -111,18 +111,18 @@ curl https://myapi.aimaira.net/GraphV1/CommandeCarte \
   --data '{
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567,
-  "DateCommande": "2026-09-01T00:00:00+02:00",
-  "DateRetourIsic": "2026-09-01T00:00:00+02:00",
-  "DateEnvoiIsic": "2026-09-01T00:00:00+02:00",
-  "Status": 0,
+  "EntiteJuridiqueId": 2064583,
+  "DateCommande": "2026-09-01T08:00:00+02:00",
+  "DateRetourIsic": "2026-09-01T08:00:00+02:00",
+  "DateEnvoiIsic": "2026-09-01T08:00:00+02:00",
+  "Status": 1,
   "Validite": "texte",
   "ReferenceCommande": "texte",
   "TemplateNom": "texte",
   "EmailDemandeur": "texte",
-  "TypeCommandeId": 1234567,
-  "Retry": 0,
-  "IsicStatus": 0
+  "TypeCommandeId": 2619752,
+  "Retry": 1,
+  "IsicStatus": 1
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -136,21 +136,21 @@ curl https://myapi.aimaira.net/GraphV1/CommandeCarte \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#CommandeCarte/$entity",
-  "Id": 1234567,
+  "Id": 2025262,
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567,
-  "DateCommande": "2026-09-01T00:00:00+02:00",
-  "DateRetourIsic": "2026-09-01T00:00:00+02:00",
-  "DateEnvoiIsic": "2026-09-01T00:00:00+02:00",
-  "Status": 0,
+  "EntiteJuridiqueId": 2064583,
+  "DateCommande": "2026-09-01T08:00:00+02:00",
+  "DateRetourIsic": "2026-09-01T08:00:00+02:00",
+  "DateEnvoiIsic": "2026-09-01T08:00:00+02:00",
+  "Status": 1,
   "Validite": "texte",
   "ReferenceCommande": "texte",
   "TemplateNom": "texte",
   "EmailDemandeur": "texte",
-  "TypeCommandeId": 1234567,
-  "Retry": 0,
-  "IsicStatus": 0
+  "TypeCommandeId": 2619752,
+  "Retry": 1,
+  "IsicStatus": 1
 }
 ```
 
@@ -158,29 +158,27 @@ curl https://myapi.aimaira.net/GraphV1/CommandeCarte \
 
 ## Modifier une commande de cartes
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/CommandeCarte/1234567 \
+curl https://myapi.aimaira.net/GraphV1/CommandeCarte/2025262 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567,
-  "DateCommande": "2026-09-01T00:00:00+02:00",
-  "DateRetourIsic": "2026-09-01T00:00:00+02:00",
-  "DateEnvoiIsic": "2026-09-01T00:00:00+02:00",
-  "Status": 0,
+  "EntiteJuridiqueId": 2064583,
+  "DateCommande": "2026-09-01T08:00:00+02:00",
+  "DateRetourIsic": "2026-09-01T08:00:00+02:00",
+  "DateEnvoiIsic": "2026-09-01T08:00:00+02:00",
+  "Status": 1,
   "Validite": "texte",
   "ReferenceCommande": "texte",
   "TemplateNom": "texte",
   "EmailDemandeur": "texte",
-  "TypeCommandeId": 1234567,
-  "Retry": 0,
-  "IsicStatus": 0
+  "IsicStatus": 1
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -194,21 +192,21 @@ curl https://myapi.aimaira.net/GraphV1/CommandeCarte/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#CommandeCarte/$entity",
-  "Id": 1234567,
+  "Id": 2025262,
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567,
-  "DateCommande": "2026-09-01T00:00:00+02:00",
-  "DateRetourIsic": "2026-09-01T00:00:00+02:00",
-  "DateEnvoiIsic": "2026-09-01T00:00:00+02:00",
-  "Status": 0,
+  "EntiteJuridiqueId": 2064583,
+  "DateCommande": "2026-09-01T08:00:00+02:00",
+  "DateRetourIsic": "2026-09-01T08:00:00+02:00",
+  "DateEnvoiIsic": "2026-09-01T08:00:00+02:00",
+  "Status": 1,
   "Validite": "texte",
   "ReferenceCommande": "texte",
   "TemplateNom": "texte",
   "EmailDemandeur": "texte",
-  "TypeCommandeId": 1234567,
-  "Retry": 0,
-  "IsicStatus": 0
+  "TypeCommandeId": 2619752,
+  "Retry": 1,
+  "IsicStatus": 1
 }
 ```
 
@@ -219,7 +217,7 @@ curl https://myapi.aimaira.net/GraphV1/CommandeCarte/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/CommandeCarte/1234567 \
+curl https://myapi.aimaira.net/GraphV1/CommandeCarte/2025262 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

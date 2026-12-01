@@ -2,12 +2,18 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Lecture seule : la création et la modification ne sont pas disponibles.
+
+:::
+
 ## Récupérer une facture avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Facture/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Facture/2338899 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +26,7 @@ curl https://myapi.aimaira.net/GraphV1/Facture/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Facture/$entity",
-  "Id": 1234567,
+  "Id": 2338899,
   "Nom": "",
   "Code": "",
   "Date": null,
@@ -34,8 +40,8 @@ curl https://myapi.aimaira.net/GraphV1/Facture/1234567 \
   "Commentaire": "",
   "ModalitePaiementId": 0,
   "TypePaiementId": 0,
-  "OperationId": 0,
-  "LibelleOperation": ""
+  "OperationId": null,
+  "LibelleOperation": "Null"
 }
 ```
 
@@ -46,7 +52,7 @@ curl https://myapi.aimaira.net/GraphV1/Facture/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Facture/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Facture/2338899 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

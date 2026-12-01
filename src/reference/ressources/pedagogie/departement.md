@@ -45,12 +45,18 @@ curl https://myapi.aimaira.net/GraphV1/Departement \
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Le `Code` est l'acronyme du département (10 caractères au plus).
+
+:::
+
 ## Récupérer un département avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Departement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Departement/2368130 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -63,13 +69,13 @@ curl https://myapi.aimaira.net/GraphV1/Departement/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Departement/$entity",
-  "Id": 1234567,
+  "Id": 2368130,
   "Nom": "",
   "Code": "",
   "EntiteJuridiqueId": 0,
   "CodeDroit": "",
   "NomLg": "",
-  "Campus": ""
+  "Campus": null
 }
 ```
 
@@ -87,7 +93,7 @@ Campus du département. Lecture seule.
 
 - `Nom`, nom ou libellé de la ressource
 - `Code`, code de la ressource
-- `EntiteJuridiqueId`, identifiant de l'entité juridique du département *(voir [Entité juridique](/reference/ressources/herite/entite-juridique))*
+- `EntiteJuridiqueId`, identifiant de l'entité juridique du département *(voir [Campus](/reference/ressources/core/campus))*
 - `CodeDroit`, code de droits d'accès du département (10 caractères au plus)
 
 ::: code-group
@@ -99,7 +105,7 @@ curl https://myapi.aimaira.net/GraphV1/Departement \
   --data '{
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567,
+  "EntiteJuridiqueId": 2064583,
   "CodeDroit": "texte"
 }' \
   -u 'nomdutilisateur:motdepasse'
@@ -114,13 +120,13 @@ curl https://myapi.aimaira.net/GraphV1/Departement \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Departement/$entity",
-  "Id": 1234567,
+  "Id": 2368130,
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567,
+  "EntiteJuridiqueId": 2064583,
   "CodeDroit": "texte",
   "NomLg": "",
-  "Campus": ""
+  "Campus": null
 }
 ```
 
@@ -128,19 +134,20 @@ curl https://myapi.aimaira.net/GraphV1/Departement \
 
 ## Modifier un département
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Departement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Departement/2368130 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567,
-  "CodeDroit": "texte"
+  "EntiteJuridiqueId": 2064583,
+  "CodeDroit": "texte",
+  "NomLg": ""
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -154,13 +161,13 @@ curl https://myapi.aimaira.net/GraphV1/Departement/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Departement/$entity",
-  "Id": 1234567,
+  "Id": 2368130,
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567,
+  "EntiteJuridiqueId": 2064583,
   "CodeDroit": "texte",
   "NomLg": "",
-  "Campus": ""
+  "Campus": null
 }
 ```
 
@@ -171,7 +178,7 @@ curl https://myapi.aimaira.net/GraphV1/Departement/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Departement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Departement/2368130 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

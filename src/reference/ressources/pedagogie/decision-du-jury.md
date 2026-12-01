@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/DecisionJury/1234567 \
+curl https://myapi.aimaira.net/GraphV1/DecisionJury/2592915 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,11 +20,11 @@ curl https://myapi.aimaira.net/GraphV1/DecisionJury/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#DecisionJury/$entity",
-  "Id": 1234567,
+  "Id": 2592915,
   "Nom": "",
   "Code": "",
   "NumeroOrdre": 0,
-  "LibelleExterne": ""
+  "LibelleExterne": null
 }
 ```
 
@@ -34,6 +34,7 @@ curl https://myapi.aimaira.net/GraphV1/DecisionJury/1234567 \
 
 ### Données obligatoires
 
+- `Nom`, nom ou libellé de la ressource
 - `Code`, code de la ressource
 
 ::: code-group
@@ -43,6 +44,7 @@ curl https://myapi.aimaira.net/GraphV1/DecisionJury \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "Nom",
   "Code": "CODE"
 }' \
   -u 'nomdutilisateur:motdepasse'
@@ -57,11 +59,11 @@ curl https://myapi.aimaira.net/GraphV1/DecisionJury \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#DecisionJury/$entity",
-  "Id": 1234567,
-  "Nom": "",
+  "Id": 2592915,
+  "Nom": "Nom",
   "Code": "CODE",
   "NumeroOrdre": 0,
-  "LibelleExterne": ""
+  "LibelleExterne": null
 }
 ```
 
@@ -69,16 +71,19 @@ curl https://myapi.aimaira.net/GraphV1/DecisionJury \
 
 ## Modifier une décision du jury
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/DecisionJury/1234567 \
+curl https://myapi.aimaira.net/GraphV1/DecisionJury/2592915 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Code": "CODE"
+  "Nom": "Nom",
+  "Code": "CODE",
+  "NumeroOrdre": 0,
+  "LibelleExterne": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -92,11 +97,11 @@ curl https://myapi.aimaira.net/GraphV1/DecisionJury/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#DecisionJury/$entity",
-  "Id": 1234567,
-  "Nom": "",
+  "Id": 2592915,
+  "Nom": "Nom",
   "Code": "CODE",
   "NumeroOrdre": 0,
-  "LibelleExterne": ""
+  "LibelleExterne": null
 }
 ```
 
@@ -107,7 +112,7 @@ curl https://myapi.aimaira.net/GraphV1/DecisionJury/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/DecisionJury/1234567 \
+curl https://myapi.aimaira.net/GraphV1/DecisionJury/2592915 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

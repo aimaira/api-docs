@@ -42,7 +42,22 @@ const capitalize = text => text.charAt(0).toUpperCase() + text.slice(1);
  * @param {(key: string) => boolean} isIgnored
  * @returns {{ document: object, skipped: string[] }}
  */
-export function buildOpenApi(model, config, isIgnored) {
+/**
+ * Réponses du GET par identifiant, avec le comportement mesuré sur une instance pour un identifiant inconnu
+ * (reference/entites-vides.json, produit par scripts/entites-vides.mjs) : entité vide, ou erreur.
+ */
+function reponsesGet(vide, entityResponse) {
+  if (vide?.erreur) {
+    const type = vide.erreur.type.split(';')[0];
+    return { 200: entityResponse('Trouvé.'), [vide.erreur.statut]: { description: `Réponse de GraphV1 pour un identifiant inconnu (${type}).` } };
+  }
+  if (!vide) return { 200: entityResponse('Trouvé.') };
+  const id = vide.entite?.Id;
+  const precision = id === undefined ? 'une entité vide' : `une entité vide, avec \`Id\` à ${id}`;
+  return { 200: entityResponse(`Trouvé. Un identifiant inconnu renvoie ${precision}.`) };
+}
+
+export function buildOpenApi(model, config, isIgnored, vides = {}) {
   const skipped = [];
   const schemas = {};
   const paths = {};
@@ -74,6 +89,8 @@ export function buildOpenApi(model, config, isIgnored) {
     const text = [property.description, property.remarks].filter(Boolean).join(' ');
     if (text) schema.description = text;
     else if (property.kind === 'navigation') schema.description = 'Entité liée, renvoyée avec `$expand`.';
+    // « Lecture seule » des remarques du modèle : les générateurs de client ne lisent que readOnly.
+    if (/lecture seule/i.test(property.remarks ?? '')) schema.readOnly = true;
     return schema;
   }
 
@@ -84,11 +101,19 @@ export function buildOpenApi(model, config, isIgnored) {
         schemas[name] = { type: 'string', enum: type.members.map(m => m.name) };
         continue;
       }
+      // Champs hérités que ce type redocumente (inheritedDocs) : redéclarés ici avec leur description propre.
+      const inherited = type.baseType ? members(route, type.baseType) : new Map();
+      const redocumented = (type.inheritedDocs ?? []).filter(d => inherited.has(d.name)).map(d => {
+        const base = inherited.get(d.name);
+        const p = d.description ? { ...base, description: d.description, remarks: d.remarks ?? null } : { ...base, remarks: d.remarks ?? base.remarks };
+        return [d.name, propertySchema(route, p)];
+      });
       const own = {
         type: 'object',
-        properties: Object.fromEntries((type.properties ?? []).map(p => [p.name, propertySchema(route, p)])),
+        properties: Object.fromEntries([...(type.properties ?? []).map(p => [p.name, propertySchema(route, p)]), ...redocumented]),
       };
-      if (type.description) own.description = type.description;
+      const typeText = [type.description, type.remarks].filter(Boolean).join(' ');
+      if (typeText) own.description = typeText;
       schemas[name] = type.baseType && route.types[type.baseType] ? { allOf: [ref(route, type.baseType), own] } : own;
     }
   }
@@ -124,7 +149,7 @@ export function buildOpenApi(model, config, isIgnored) {
         description,
         content: { 'application/json': { schema: { type: 'object', properties: { ...context, '@odata.count': { type: 'integer' }, value: { type: 'array', items } } } } },
       });
-      const docs = page ? { externalDocs: { url: `reference/ressources/${page.page}` } } : {};
+      const docs = page ? { externalDocs: { url: `${config.siteUrl}/reference/ressources/${page.page}` } } : {};
 
       const add = (path, verb, operation, name) => {
         const fullPath = `${prefix}/${set.name}${path}`;
@@ -142,13 +167,16 @@ export function buildOpenApi(model, config, isIgnored) {
         const scalarId = o.parameters.includes('key') || o.parameters.includes('id');
         const description = o.summary ? { description: o.summary } : {};
         if (o.kind === 'collection' && verb === 'get') {
-          add('', 'get', { summary: capitalize(`lister ${n.les}`), ...description, parameters: Object.values(QUERY).map(q => ({ in: 'query', ...q })), responses: { 200: listResponse(entityRef, 'Liste') } }, 'list');
+          // Les remarques du type portent les contraintes de liste (filtre obligatoire, liste vide sans filtre…).
+          const typeRemarks = typeChain(route, set.entityType).reverse().find(t => t.remarks)?.remarks;
+          const listDescription = [o.summary, typeRemarks].filter(Boolean).join(' ');
+          add('', 'get', { summary: capitalize(`lister ${n.les}`), ...(listDescription ? { description: listDescription } : {}), parameters: Object.values(QUERY).map(q => ({ in: 'query', ...q })), responses: { 200: listResponse(entityRef, 'Liste') } }, 'list');
         } else if (o.kind === 'collection' && verb === 'post') {
-          add('', 'post', { summary: capitalize(`créer ${n.un}`), ...description, requestBody: { required: true, content: { 'application/json': { schema: createBody } } }, responses: { 201: entityResponse('Créé') } }, 'create');
+          add('', 'post', { summary: capitalize(`créer ${n.un}`), ...description, requestBody: { required: true, content: { 'application/json': { schema: createBody } } }, responses: { 200: entityResponse('Créé. Une écriture refusée répond le plus souvent 200 aussi : seul un `Id` positif prouve la réussite.') } }, 'create');
         } else if ((o.kind === 'entity' || o.kind === 'collection') && scalarId && verb === 'get') {
-          add('/{id}', 'get', { summary: capitalize(`récupérer ${n.un} avec ${n.possessif} identifiant`), ...description, parameters: [keyParameter, { in: 'query', ...QUERY.select }, { in: 'query', ...QUERY.expand }], responses: { 200: entityResponse('Trouvé'), 404: { description: 'Introuvable' } } }, 'get');
+          add('/{id}', 'get', { summary: capitalize(`récupérer ${n.un} avec ${n.possessif} identifiant`), ...description, parameters: [keyParameter, { in: 'query', ...QUERY.select }, { in: 'query', ...QUERY.expand }], responses: reponsesGet(vides[key], entityResponse) }, 'get');
         } else if ((o.kind === 'entity' || o.kind === 'collection') && scalarId && (verb === 'put' || verb === 'patch')) {
-          add('/{id}', verb, { summary: capitalize(`${verb === 'put' ? 'modifier' : 'modifier partiellement'} ${n.un}`), ...description, parameters: [keyParameter], requestBody: { required: true, content: { 'application/json': { schema: entityRef } } }, responses: { 200: entityResponse('Modifié') } }, verb === 'put' ? 'update' : 'patch');
+          add('/{id}', verb, { summary: capitalize(`${verb === 'put' ? 'modifier' : 'modifier partiellement'} ${n.un}`), ...description, parameters: [keyParameter], requestBody: { required: true, content: { 'application/json': { schema: entityRef } } }, responses: { 200: entityResponse('Modifié. Une écriture refusée répond le plus souvent 200 aussi : seul un `Id` positif prouve la réussite.') } }, verb === 'put' ? 'update' : 'patch');
         } else if ((o.kind === 'entity' || o.kind === 'collection') && scalarId && verb === 'delete') {
           add('/{id}', 'delete', { summary: capitalize(`supprimer ${n.un}`), ...description, parameters: [keyParameter], responses: { 204: { description: 'Supprimé' } } }, 'delete');
         } else if (o.kind === 'navigation' && o.parameters.includes('key')) {
@@ -182,11 +210,15 @@ export function buildOpenApi(model, config, isIgnored) {
         + 'les listes acceptent les options de requête `$filter`, `$select`, `$expand`, `$orderby`, `$top`, `$skip` et `$count`.',
     },
     servers: [{ url: config.baseUrl }],
-    security: [{ basic: [] }],
+    // L'un ou l'autre : HTTP Basic, ou clé d'API dans l'en-tête X-ApiKey.
+    security: [{ basic: [] }, { cleApi: [] }],
     tags,
     paths: Object.fromEntries(Object.entries(paths).sort(([a], [b]) => a.localeCompare(b))),
     components: {
-      securitySchemes: { basic: { type: 'http', scheme: 'basic' } },
+      securitySchemes: {
+        basic: { type: 'http', scheme: 'basic' },
+        cleApi: { type: 'apiKey', in: 'header', name: 'X-ApiKey' },
+      },
       schemas: Object.fromEntries(Object.entries(schemas).sort(([a], [b]) => a.localeCompare(b))),
     },
   };

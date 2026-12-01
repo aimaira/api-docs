@@ -22,10 +22,10 @@ curl https://myapi.aimaira.net/GraphV1/messages/MessageType \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/messages/$metadata#MessageType",
   "value": [
     {
-      "Type": "None",
-      "Id": 1234567,
+      "Id": 2815045,
       "Nom": "",
-      "Code": ""
+      "Code": "",
+      "Type": "None"
     }
   ]
 }
@@ -38,7 +38,7 @@ curl https://myapi.aimaira.net/GraphV1/messages/MessageType \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/messages/MessageType/1234567 \
+curl https://myapi.aimaira.net/GraphV1/messages/MessageType/2815045 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -51,10 +51,10 @@ curl https://myapi.aimaira.net/GraphV1/messages/MessageType/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/messages/$metadata#MessageType/$entity",
-  "Type": "None",
-  "Id": 1234567,
+  "Id": 2815045,
   "Nom": "",
-  "Code": ""
+  "Code": "",
+  "Type": "None"
 }
 ```
 
@@ -85,10 +85,10 @@ curl https://myapi.aimaira.net/GraphV1/messages/MessageType \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/messages/$metadata#MessageType/$entity",
-  "Type": "None",
-  "Id": 1234567,
+  "Id": 2815045,
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "Type": "None"
 }
 ```
 
@@ -96,18 +96,18 @@ curl https://myapi.aimaira.net/GraphV1/messages/MessageType \
 
 ## Modifier un type de message
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/messages/MessageType/1234567 \
+curl https://myapi.aimaira.net/GraphV1/messages/MessageType/2815045 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Type": "None",
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "Type": "None"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -121,10 +121,10 @@ curl https://myapi.aimaira.net/GraphV1/messages/MessageType/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/messages/$metadata#MessageType/$entity",
-  "Type": "None",
-  "Id": 1234567,
+  "Id": 2815045,
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "Type": "None"
 }
 ```
 
@@ -135,7 +135,7 @@ curl https://myapi.aimaira.net/GraphV1/messages/MessageType/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/messages/MessageType/1234567 \
+curl https://myapi.aimaira.net/GraphV1/messages/MessageType/2815045 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

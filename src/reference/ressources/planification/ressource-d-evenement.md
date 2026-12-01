@@ -201,7 +201,7 @@ Date et heure de fin de l'événement du calendrier. Reprise de l'événement, i
 
 #### `Presence`
 
-Indique si la ressource est présente. Vaut `true` si absent à la création.
+Indique si la ressource est présente. Vaut `true` si absent à la création ; absent en modification, la valeur enregistrée est conservée.
 
 #### `IdProgramme`
 
@@ -232,9 +232,11 @@ curl https://myapi.aimaira.net/GraphV1/PlanificationRessource \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "PlanificationId": 1234567,
-  "TypeRessourceId": 1234567,
-  "Reference": 0
+  "PlanificationId": 2188243,
+  "TypeRessourceId": 2399169,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "Reference": 2515546
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -248,20 +250,20 @@ curl https://myapi.aimaira.net/GraphV1/PlanificationRessource \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#PlanificationRessource/$entity",
-  "Id": 1234567,
+  "Id": 2826677,
   "Nom": "",
   "Code": "",
-  "PlanificationId": 1234567,
-  "TypeRessourceId": 1234567,
-  "Debut": null,
-  "Fin": null,
+  "PlanificationId": 2188243,
+  "TypeRessourceId": 2399169,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "PlanificationDebut": null,
   "PlanificationFin": null,
   "Presence": false,
   "Exclusion": false,
   "Depart": false,
   "Retard": false,
-  "Reference": 0,
+  "Reference": 2515546,
   "IdProgramme": 0,
   "IdSequence": 0,
   "Detail": "",
@@ -283,7 +285,7 @@ curl https://myapi.aimaira.net/GraphV1/PlanificationRessource \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/PlanificationRessource/1234567 \
+curl https://myapi.aimaira.net/GraphV1/PlanificationRessource/2826677 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

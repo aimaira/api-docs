@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Note/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Note/2114666 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,10 +20,10 @@ curl https://myapi.aimaira.net/GraphV1/selection/Note/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Note/$entity",
-  "Notes": "",
-  "Id": 1234567,
+  "Id": 2114666,
   "Nom": "",
-  "Code": ""
+  "Code": "",
+  "Notes": ""
 }
 ```
 
@@ -56,10 +56,10 @@ curl https://myapi.aimaira.net/GraphV1/selection/Note \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Note/$entity",
-  "Notes": "texte",
-  "Id": 1234567,
+  "Id": 2114666,
   "Nom": "",
-  "Code": ""
+  "Code": "",
+  "Notes": "texte"
 }
 ```
 
@@ -67,15 +67,17 @@ curl https://myapi.aimaira.net/GraphV1/selection/Note \
 
 ## Modifier une note
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Note/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Note/2114666 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "",
+  "Code": "",
   "Notes": "texte"
 }' \
   -u 'nomdutilisateur:motdepasse'
@@ -90,10 +92,10 @@ curl https://myapi.aimaira.net/GraphV1/selection/Note/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Note/$entity",
-  "Notes": "texte",
-  "Id": 1234567,
+  "Id": 2114666,
   "Nom": "",
-  "Code": ""
+  "Code": "",
+  "Notes": "texte"
 }
 ```
 
@@ -104,7 +106,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Note/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Note/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Note/2114666 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

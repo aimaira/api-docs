@@ -1,4 +1,4 @@
-# Issue - État d’inscription
+# Issue / État d’inscription
 
 ## Lister les issues - états d’inscription
 
@@ -214,7 +214,7 @@ curl https://myapi.aimaira.net/GraphV1/EtatInscription
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EtatInscription/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EtatInscription/2420929 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -227,16 +227,16 @@ curl https://myapi.aimaira.net/GraphV1/EtatInscription/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EtatInscription/$entity",
-  "Id": 1234567,
+  "Id": 2420929,
   "Nom": "",
   "Code": "",
   "ApprenantON": false,
   "NumeroOrdre": 0,
-  "EtatInduitId": 0,
+  "EtatInduitId": null,
   "SuiviInscription": false,
   "SuiviReinscription": false,
   "OuvreAccesIntranet": false,
-  "ReferenceExterne": "",
+  "ReferenceExterne": null,
   "LibelleIssue": ""
 }
 ```
@@ -247,6 +247,7 @@ curl https://myapi.aimaira.net/GraphV1/EtatInscription/1234567 \
 
 ### Données obligatoires
 
+- `Nom`, nom ou libellé de la ressource
 - `Code`, code de la ressource
 
 ::: code-group
@@ -256,6 +257,7 @@ curl https://myapi.aimaira.net/GraphV1/EtatInscription \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "Nom",
   "Code": "CODE"
 }' \
   -u 'nomdutilisateur:motdepasse'
@@ -270,16 +272,16 @@ curl https://myapi.aimaira.net/GraphV1/EtatInscription \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EtatInscription/$entity",
-  "Id": 1234567,
-  "Nom": "",
+  "Id": 2420929,
+  "Nom": "Nom",
   "Code": "CODE",
   "ApprenantON": false,
   "NumeroOrdre": 0,
-  "EtatInduitId": 0,
+  "EtatInduitId": null,
   "SuiviInscription": false,
   "SuiviReinscription": false,
   "OuvreAccesIntranet": false,
-  "ReferenceExterne": "",
+  "ReferenceExterne": null,
   "LibelleIssue": ""
 }
 ```
@@ -288,16 +290,25 @@ curl https://myapi.aimaira.net/GraphV1/EtatInscription \
 
 ## Modifier une issue - état d’inscription
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EtatInscription/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EtatInscription/2420929 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Code": "CODE"
+  "Nom": "Nom",
+  "Code": "CODE",
+  "ApprenantON": false,
+  "NumeroOrdre": 0,
+  "EtatInduitId": null,
+  "SuiviInscription": false,
+  "SuiviReinscription": false,
+  "OuvreAccesIntranet": false,
+  "ReferenceExterne": null,
+  "LibelleIssue": ""
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -311,16 +322,16 @@ curl https://myapi.aimaira.net/GraphV1/EtatInscription/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EtatInscription/$entity",
-  "Id": 1234567,
-  "Nom": "",
+  "Id": 2420929,
+  "Nom": "Nom",
   "Code": "CODE",
   "ApprenantON": false,
   "NumeroOrdre": 0,
-  "EtatInduitId": 0,
+  "EtatInduitId": null,
   "SuiviInscription": false,
   "SuiviReinscription": false,
   "OuvreAccesIntranet": false,
-  "ReferenceExterne": "",
+  "ReferenceExterne": null,
   "LibelleIssue": ""
 }
 ```
@@ -332,7 +343,7 @@ curl https://myapi.aimaira.net/GraphV1/EtatInscription/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EtatInscription/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EtatInscription/2420929 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

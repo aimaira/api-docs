@@ -2,6 +2,12 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Ressource en lecture seule.
+
+:::
+
 ## Lister les profils des utilisateurs
 
 ::: code-group
@@ -22,8 +28,9 @@ curl https://myapi.aimaira.net/GraphV1/UserProfil \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#UserProfil",
   "value": [
     {
-      "Code": "",
-      "Nom": ""
+      "Id": 2130736,
+      "Nom": "",
+      "Code": ""
     }
   ]
 }

@@ -2,12 +2,18 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste ne renvoie des réservations que si la requête filtre sur un intervalle de `Debut`, sous la forme exacte de deux conditions jointes par `and`, la borne de début en premier : `$filter=Debut ge 2025-09-01T00:00:00Z and Debut le 2025-09-30T23:59:59Z`. Sans ce filtre, la liste est vide.
+
+:::
+
 ## Lister les réservations
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Reservation \
+curl 'https://myapi.aimaira.net/GraphV1/Reservation?$filter=Debut%20ge%202026-09-01T00:00:00Z%20and%20Debut%20le%202026-09-30T23:59:59Z' \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -22,7 +28,7 @@ curl https://myapi.aimaira.net/GraphV1/Reservation \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Reservation",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2307897,
       "Nom": "",
       "Code": "",
       "EntiteJuridiqueId": 0,
@@ -32,16 +38,16 @@ curl https://myapi.aimaira.net/GraphV1/Reservation \
       "Enseignants": "",
       "ReferenceExterne": "",
       "DateSynchronisation": null,
-      "ReferenceMultiple": "00000000-0000-0000-0000-000000000000",
+      "ReferenceMultiple": null,
       "Annule": false,
       "Realise": false,
       "CommentaireInterneId": 0,
       "CommentaireExterneId": 0,
-      "ProgrammeId": 0,
-      "SequenceId": 0,
-      "Referent": "",
+      "ProgrammeId": null,
+      "SequenceId": null,
+      "Referent": null,
       "PlanificationId": 0,
-      "AdresseReferentId": 0,
+      "AdresseReferentId": null,
       "Confirme": false
     }
   ]
@@ -55,7 +61,7 @@ curl https://myapi.aimaira.net/GraphV1/Reservation \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Reservation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Reservation/2307897 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -68,7 +74,7 @@ curl https://myapi.aimaira.net/GraphV1/Reservation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Reservation/$entity",
-  "Id": 1234567,
+  "Id": 2307897,
   "Nom": "",
   "Code": "",
   "EntiteJuridiqueId": 0,
@@ -78,16 +84,16 @@ curl https://myapi.aimaira.net/GraphV1/Reservation/1234567 \
   "Enseignants": "",
   "ReferenceExterne": "",
   "DateSynchronisation": null,
-  "ReferenceMultiple": "00000000-0000-0000-0000-000000000000",
+  "ReferenceMultiple": null,
   "Annule": false,
   "Realise": false,
   "CommentaireInterneId": 0,
   "CommentaireExterneId": 0,
-  "ProgrammeId": 0,
-  "SequenceId": 0,
-  "Referent": "",
+  "ProgrammeId": null,
+  "SequenceId": null,
+  "Referent": null,
   "PlanificationId": 0,
-  "AdresseReferentId": 0,
+  "AdresseReferentId": null,
   "Confirme": false
 }
 ```
@@ -100,11 +106,15 @@ curl https://myapi.aimaira.net/GraphV1/Reservation/1234567 \
 
 #### `Debut`
 
-Date et heure de début de l'événement. Format ISO 8601.
+Date et heure de début de l'événement. Facultatif pour une réservation : aucun contrôle ne l'exige à la création.
 
 #### `Fin`
 
-Date et heure de fin de l'événement. Format ISO 8601.
+Date et heure de fin de l'événement. Facultatif pour une réservation : aucun contrôle ne l'exige à la création.
+
+#### `TypePlanificationId`
+
+Identifiant du type d'événement du calendrier (séance, examen, événement commun, réservation…). Facultatif pour une réservation : si absent à la création, le serveur pose le type « Réservation ». Voir [Type d’événement du calendrier](/reference/ressources/planification/type-d-evenement).
 
 #### `Enseignants`
 
@@ -132,7 +142,7 @@ Identifiant de l'événement du calendrier porté par la réservation. Si absent
 
 ### Données obligatoires
 
-- `EntiteJuridiqueId`, identifiant du campus de l'événement *(voir [Entité juridique](/reference/ressources/herite/entite-juridique))*
+- `EntiteJuridiqueId`, identifiant du campus de l'événement *(voir [Campus](/reference/ressources/core/campus))*
 - `Referent`, nom du référent de la réservation
 
 ::: code-group
@@ -142,7 +152,9 @@ curl https://myapi.aimaira.net/GraphV1/Reservation \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "EntiteJuridiqueId": 1234567,
+  "EntiteJuridiqueId": 2064583,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "Referent": "texte"
 }' \
   -u 'nomdutilisateur:motdepasse'
@@ -157,26 +169,26 @@ curl https://myapi.aimaira.net/GraphV1/Reservation \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Reservation/$entity",
-  "Id": 1234567,
+  "Id": 2307897,
   "Nom": "",
   "Code": "",
-  "EntiteJuridiqueId": 1234567,
-  "Debut": null,
-  "Fin": null,
-  "TypePlanificationId": 0,
+  "EntiteJuridiqueId": 2064583,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "TypePlanificationId": 2226315,
   "Enseignants": "",
   "ReferenceExterne": "",
   "DateSynchronisation": null,
-  "ReferenceMultiple": "00000000-0000-0000-0000-000000000000",
+  "ReferenceMultiple": null,
   "Annule": false,
   "Realise": false,
   "CommentaireInterneId": 0,
   "CommentaireExterneId": 0,
-  "ProgrammeId": 0,
-  "SequenceId": 0,
+  "ProgrammeId": null,
+  "SequenceId": null,
   "Referent": "texte",
-  "PlanificationId": 0,
-  "AdresseReferentId": 0,
+  "PlanificationId": 2188243,
+  "AdresseReferentId": null,
   "Confirme": false
 }
 ```
@@ -185,17 +197,32 @@ curl https://myapi.aimaira.net/GraphV1/Reservation \
 
 ## Modifier une réservation
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Reservation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Reservation/2307897 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "EntiteJuridiqueId": 1234567,
-  "Referent": "texte"
+  "Nom": "",
+  "Code": "",
+  "EntiteJuridiqueId": 2064583,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "TypePlanificationId": 2226315,
+  "ReferenceExterne": "",
+  "DateSynchronisation": null,
+  "ReferenceMultiple": null,
+  "Annule": false,
+  "Realise": false,
+  "CommentaireInterneId": 0,
+  "CommentaireExterneId": 0,
+  "Referent": "texte",
+  "PlanificationId": 2188243,
+  "AdresseReferentId": null,
+  "Confirme": false
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -209,26 +236,26 @@ curl https://myapi.aimaira.net/GraphV1/Reservation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Reservation/$entity",
-  "Id": 1234567,
+  "Id": 2307897,
   "Nom": "",
   "Code": "",
-  "EntiteJuridiqueId": 1234567,
-  "Debut": null,
-  "Fin": null,
-  "TypePlanificationId": 0,
+  "EntiteJuridiqueId": 2064583,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "TypePlanificationId": 2226315,
   "Enseignants": "",
   "ReferenceExterne": "",
   "DateSynchronisation": null,
-  "ReferenceMultiple": "00000000-0000-0000-0000-000000000000",
+  "ReferenceMultiple": null,
   "Annule": false,
   "Realise": false,
   "CommentaireInterneId": 0,
   "CommentaireExterneId": 0,
-  "ProgrammeId": 0,
-  "SequenceId": 0,
+  "ProgrammeId": null,
+  "SequenceId": null,
   "Referent": "texte",
-  "PlanificationId": 0,
-  "AdresseReferentId": 0,
+  "PlanificationId": 2188243,
+  "AdresseReferentId": null,
   "Confirme": false
 }
 ```
@@ -240,7 +267,7 @@ curl https://myapi.aimaira.net/GraphV1/Reservation/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Reservation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Reservation/2307897 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

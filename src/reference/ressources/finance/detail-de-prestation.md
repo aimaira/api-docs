@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/DetailPrestation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/DetailPrestation/2803931 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/DetailPrestation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#DetailPrestation/$entity",
-  "Id": 1234567,
+  "Id": 2803931,
   "Nom": "",
   "Code": "",
   "MontantHT": 0,
@@ -29,7 +29,7 @@ curl https://myapi.aimaira.net/GraphV1/DetailPrestation/1234567 \
   "Compte": "",
   "CodeAnalytique": "",
   "PrestationId": 0,
-  "PeriodeId": 0
+  "PeriodeId": null
 }
 ```
 
@@ -54,7 +54,7 @@ curl https://myapi.aimaira.net/GraphV1/DetailPrestation \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "PrestationId": 1234567
+  "PrestationId": 2524007
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -68,7 +68,7 @@ curl https://myapi.aimaira.net/GraphV1/DetailPrestation \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#DetailPrestation/$entity",
-  "Id": 1234567,
+  "Id": 2803931,
   "Nom": "",
   "Code": "",
   "MontantHT": 0,
@@ -76,8 +76,8 @@ curl https://myapi.aimaira.net/GraphV1/DetailPrestation \
   "CreditON": false,
   "Compte": "",
   "CodeAnalytique": "",
-  "PrestationId": 1234567,
-  "PeriodeId": 0
+  "PrestationId": 2524007,
+  "PeriodeId": null
 }
 ```
 
@@ -85,16 +85,24 @@ curl https://myapi.aimaira.net/GraphV1/DetailPrestation \
 
 ## Modifier un détail de prestation
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/DetailPrestation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/DetailPrestation/2803931 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "PrestationId": 1234567
+  "Nom": "",
+  "Code": "",
+  "MontantHT": 0,
+  "Date": null,
+  "CreditON": false,
+  "Compte": "",
+  "CodeAnalytique": "",
+  "PrestationId": 2524007,
+  "PeriodeId": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -108,7 +116,7 @@ curl https://myapi.aimaira.net/GraphV1/DetailPrestation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#DetailPrestation/$entity",
-  "Id": 1234567,
+  "Id": 2803931,
   "Nom": "",
   "Code": "",
   "MontantHT": 0,
@@ -116,8 +124,8 @@ curl https://myapi.aimaira.net/GraphV1/DetailPrestation/1234567 \
   "CreditON": false,
   "Compte": "",
   "CodeAnalytique": "",
-  "PrestationId": 1234567,
-  "PeriodeId": 0
+  "PrestationId": 2524007,
+  "PeriodeId": null
 }
 ```
 
@@ -128,7 +136,7 @@ curl https://myapi.aimaira.net/GraphV1/DetailPrestation/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/DetailPrestation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/DetailPrestation/2803931 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

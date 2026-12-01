@@ -22,7 +22,7 @@ curl https://myapi.aimaira.net/GraphV1/Mention \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Mention",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2696213,
       "Nom": "",
       "Code": ""
     }
@@ -37,7 +37,7 @@ curl https://myapi.aimaira.net/GraphV1/Mention \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Mention/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Mention/2696213 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -50,7 +50,7 @@ curl https://myapi.aimaira.net/GraphV1/Mention/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Mention/$entity",
-  "Id": 1234567,
+  "Id": 2696213,
   "Nom": "",
   "Code": ""
 }
@@ -60,6 +60,10 @@ curl https://myapi.aimaira.net/GraphV1/Mention/1234567 \
 
 ## Créer une mention
 
+### Données obligatoires
+
+- `Nom`, nom ou libellé de la ressource
+
 ::: code-group
 
 ```bash [cURL]
@@ -67,8 +71,7 @@ curl https://myapi.aimaira.net/GraphV1/Mention \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "Nom": "Nom",
-  "Code": "CODE"
+  "Nom": "Nom"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -82,9 +85,9 @@ curl https://myapi.aimaira.net/GraphV1/Mention \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Mention/$entity",
-  "Id": 1234567,
+  "Id": 2696213,
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": ""
 }
 ```
 
@@ -92,17 +95,17 @@ curl https://myapi.aimaira.net/GraphV1/Mention \
 
 ## Modifier une mention
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Mention/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Mention/2696213 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": ""
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -116,9 +119,9 @@ curl https://myapi.aimaira.net/GraphV1/Mention/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Mention/$entity",
-  "Id": 1234567,
+  "Id": 2696213,
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": ""
 }
 ```
 
@@ -129,7 +132,7 @@ curl https://myapi.aimaira.net/GraphV1/Mention/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Mention/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Mention/2696213 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

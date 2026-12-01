@@ -22,7 +22,7 @@ curl https://myapi.aimaira.net/GraphV1/Motif \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Motif",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2243800,
       "Nom": "",
       "Code": "",
       "EntiteJuridiqueId": 0,
@@ -43,7 +43,7 @@ curl https://myapi.aimaira.net/GraphV1/Motif \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Motif/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Motif/2243800 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -56,7 +56,7 @@ curl https://myapi.aimaira.net/GraphV1/Motif/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Motif/$entity",
-  "Id": 1234567,
+  "Id": 2243800,
   "Nom": "",
   "Code": "",
   "EntiteJuridiqueId": 0,
@@ -71,6 +71,12 @@ curl https://myapi.aimaira.net/GraphV1/Motif/1234567 \
 :::
 
 ## Créer un motif d’absence
+
+### Champs particuliers
+
+#### `Code`
+
+Code de la ressource. Doit être unique parmi les motifs du campus.
 
 ### Données obligatoires
 
@@ -87,7 +93,7 @@ curl https://myapi.aimaira.net/GraphV1/Motif \
   --data '{
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567
+  "EntiteJuridiqueId": 2064583
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -101,10 +107,10 @@ curl https://myapi.aimaira.net/GraphV1/Motif \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Motif/$entity",
-  "Id": 1234567,
+  "Id": 2243800,
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567,
+  "EntiteJuridiqueId": 2064583,
   "LibelleExterne": "",
   "Excuse": false,
   "Exclusion": false,
@@ -117,18 +123,23 @@ curl https://myapi.aimaira.net/GraphV1/Motif \
 
 ## Modifier un motif d’absence
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Motif/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Motif/2243800 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567
+  "EntiteJuridiqueId": 2064583,
+  "LibelleExterne": "",
+  "Excuse": false,
+  "Exclusion": false,
+  "Depart": false,
+  "Retard": false
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -142,10 +153,10 @@ curl https://myapi.aimaira.net/GraphV1/Motif/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Motif/$entity",
-  "Id": 1234567,
+  "Id": 2243800,
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567,
+  "EntiteJuridiqueId": 2064583,
   "LibelleExterne": "",
   "Excuse": false,
   "Exclusion": false,
@@ -161,7 +172,7 @@ curl https://myapi.aimaira.net/GraphV1/Motif/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Motif/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Motif/2243800 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

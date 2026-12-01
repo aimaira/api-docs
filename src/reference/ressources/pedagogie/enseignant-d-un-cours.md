@@ -2,6 +2,12 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+À l'enregistrement, l'enseignant est aussi ajouté aux carnets de bord du cours. La liste `GET EnseignantCours` attend le cours dans le corps de la requête GET : `{"Id": 1234567}`, où `Id` est l'identifiant du cours. Sans ce corps, le serveur répond 400 ; `$filter` ne remplace pas le corps. Sans corps, utiliser `GET Cours/1234567/EnseignantsCours` (enseignants d'un cours) ou `GET Enseignant/1234567/EnseignantsCours` (cours d'un enseignant).
+
+:::
+
 ## Lister les enseignants des cours
 
 ::: code-group
@@ -22,14 +28,14 @@ curl https://myapi.aimaira.net/GraphV1/EnseignantCours \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EnseignantCours",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2477861,
       "Nom": "",
       "Code": "",
       "EnseignantId": 0,
       "CoursId": 0,
       "Responsable": false,
       "NbGroupe": 0,
-      "Intervenant": false,
+      "Intervenant": true,
       "CodesGroupes": ""
     }
   ]
@@ -43,7 +49,7 @@ curl https://myapi.aimaira.net/GraphV1/EnseignantCours \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EnseignantCours/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EnseignantCours/2477861 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -56,14 +62,14 @@ curl https://myapi.aimaira.net/GraphV1/EnseignantCours/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EnseignantCours/$entity",
-  "Id": 1234567,
+  "Id": 2477861,
   "Nom": "",
   "Code": "",
   "EnseignantId": 0,
   "CoursId": 0,
   "Responsable": false,
   "NbGroupe": 0,
-  "Intervenant": false,
+  "Intervenant": true,
   "CodesGroupes": ""
 }
 ```
@@ -84,8 +90,8 @@ curl https://myapi.aimaira.net/GraphV1/EnseignantCours \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "EnseignantId": 1234567,
-  "CoursId": 1234567
+  "EnseignantId": 2071848,
+  "CoursId": 2058904
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -99,14 +105,14 @@ curl https://myapi.aimaira.net/GraphV1/EnseignantCours \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EnseignantCours/$entity",
-  "Id": 1234567,
+  "Id": 2477861,
   "Nom": "",
   "Code": "",
-  "EnseignantId": 1234567,
-  "CoursId": 1234567,
+  "EnseignantId": 2071848,
+  "CoursId": 2058904,
   "Responsable": false,
   "NbGroupe": 0,
-  "Intervenant": false,
+  "Intervenant": true,
   "CodesGroupes": ""
 }
 ```
@@ -115,17 +121,23 @@ curl https://myapi.aimaira.net/GraphV1/EnseignantCours \
 
 ## Modifier un enseignant d’un cours
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EnseignantCours/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EnseignantCours/2477861 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "EnseignantId": 1234567,
-  "CoursId": 1234567
+  "Nom": "",
+  "Code": "",
+  "EnseignantId": 2071848,
+  "CoursId": 2058904,
+  "Responsable": false,
+  "NbGroupe": 0,
+  "Intervenant": true,
+  "CodesGroupes": ""
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -139,14 +151,14 @@ curl https://myapi.aimaira.net/GraphV1/EnseignantCours/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EnseignantCours/$entity",
-  "Id": 1234567,
+  "Id": 2477861,
   "Nom": "",
   "Code": "",
-  "EnseignantId": 1234567,
-  "CoursId": 1234567,
+  "EnseignantId": 2071848,
+  "CoursId": 2058904,
   "Responsable": false,
   "NbGroupe": 0,
-  "Intervenant": false,
+  "Intervenant": true,
   "CodesGroupes": ""
 }
 ```
@@ -158,7 +170,7 @@ curl https://myapi.aimaira.net/GraphV1/EnseignantCours/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EnseignantCours/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EnseignantCours/2477861 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

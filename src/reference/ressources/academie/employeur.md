@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Employeur/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Employeur/2573305 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/Employeur/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Employeur/$entity",
-  "Id": 1234567,
+  "Id": 2573305,
   "Nom": "",
   "Code": "",
   "Login": "",
@@ -50,7 +50,7 @@ curl https://myapi.aimaira.net/GraphV1/Employeur/1234567 \
   "HasChosenRGPD": false,
   "HasChosenMarketing": false,
   "TiersTemps": false,
-  "TiersTempsPrecision": "",
+  "TiersTempsPrecision": null,
   "IndividuId": 0,
   "NumeroURSSAF": "",
   "EntrepriseId": 0
@@ -103,15 +103,15 @@ curl https://myapi.aimaira.net/GraphV1/Employeur \
   "VilleNaissance": "texte",
   "DepartementNaissance": "texte",
   "CodeCommuneNaissance": "texte",
-  "CiviliteId": 1234567,
-  "AdresseId": 1234567,
-  "MailId": 1234567,
-  "TelephoneId": 1234567,
-  "MobileId": 1234567,
-  "Nationalite1Id": 1234567,
-  "Nationalite2Id": 1234567,
-  "PaysNaissanceId": 1234567,
-  "DateNaissance": "2026-09-01T00:00:00+02:00",
+  "CiviliteId": 2178269,
+  "AdresseId": 2084627,
+  "MailId": 2592147,
+  "TelephoneId": 2118074,
+  "MobileId": 2304762,
+  "Nationalite1Id": 2398857,
+  "Nationalite2Id": 2222856,
+  "PaysNaissanceId": 2241674,
+  "DateNaissance": "2026-09-01T08:00:00+02:00",
   "GenreMale": false,
   "Handicap": false,
   "RefSysteme": "texte",
@@ -120,9 +120,9 @@ curl https://myapi.aimaira.net/GraphV1/Employeur \
   "HasChosenMarketing": false,
   "TiersTemps": false,
   "TiersTempsPrecision": "texte",
-  "IndividuId": 1234567,
+  "IndividuId": 2209238,
   "NumeroURSSAF": "texte",
-  "EntrepriseId": 1234567
+  "EntrepriseId": 2698637
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -136,7 +136,7 @@ curl https://myapi.aimaira.net/GraphV1/Employeur \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Employeur/$entity",
-  "Id": 1234567,
+  "Id": 2573305,
   "Nom": "Nom",
   "Code": "CODE",
   "Login": "texte",
@@ -150,15 +150,15 @@ curl https://myapi.aimaira.net/GraphV1/Employeur \
   "VilleNaissance": "texte",
   "DepartementNaissance": "texte",
   "CodeCommuneNaissance": "texte",
-  "CiviliteId": 1234567,
-  "AdresseId": 1234567,
-  "MailId": 1234567,
-  "TelephoneId": 1234567,
-  "MobileId": 1234567,
-  "Nationalite1Id": 1234567,
-  "Nationalite2Id": 1234567,
-  "PaysNaissanceId": 1234567,
-  "DateNaissance": "2026-09-01T00:00:00+02:00",
+  "CiviliteId": 2178269,
+  "AdresseId": 2084627,
+  "MailId": 2592147,
+  "TelephoneId": 2118074,
+  "MobileId": 2304762,
+  "Nationalite1Id": 2398857,
+  "Nationalite2Id": 2222856,
+  "PaysNaissanceId": 2241674,
+  "DateNaissance": "2026-09-01T08:00:00+02:00",
   "GenreMale": false,
   "Handicap": false,
   "RefSysteme": "texte",
@@ -167,9 +167,9 @@ curl https://myapi.aimaira.net/GraphV1/Employeur \
   "HasChosenMarketing": false,
   "TiersTemps": false,
   "TiersTempsPrecision": "texte",
-  "IndividuId": 1234567,
+  "IndividuId": 2209238,
   "NumeroURSSAF": "texte",
-  "EntrepriseId": 1234567
+  "EntrepriseId": 2698637
 }
 ```
 
@@ -177,12 +177,12 @@ curl https://myapi.aimaira.net/GraphV1/Employeur \
 
 ## Modifier un employeur
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Employeur/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Employeur/2573305 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
@@ -199,15 +199,15 @@ curl https://myapi.aimaira.net/GraphV1/Employeur/1234567 \
   "VilleNaissance": "texte",
   "DepartementNaissance": "texte",
   "CodeCommuneNaissance": "texte",
-  "CiviliteId": 1234567,
-  "AdresseId": 1234567,
-  "MailId": 1234567,
-  "TelephoneId": 1234567,
-  "MobileId": 1234567,
-  "Nationalite1Id": 1234567,
-  "Nationalite2Id": 1234567,
-  "PaysNaissanceId": 1234567,
-  "DateNaissance": "2026-09-01T00:00:00+02:00",
+  "CiviliteId": 2178269,
+  "AdresseId": 2084627,
+  "MailId": 2592147,
+  "TelephoneId": 2118074,
+  "MobileId": 2304762,
+  "Nationalite1Id": 2398857,
+  "Nationalite2Id": 2222856,
+  "PaysNaissanceId": 2241674,
+  "DateNaissance": "2026-09-01T08:00:00+02:00",
   "GenreMale": false,
   "Handicap": false,
   "RefSysteme": "texte",
@@ -216,9 +216,9 @@ curl https://myapi.aimaira.net/GraphV1/Employeur/1234567 \
   "HasChosenMarketing": false,
   "TiersTemps": false,
   "TiersTempsPrecision": "texte",
-  "IndividuId": 1234567,
+  "IndividuId": 2209238,
   "NumeroURSSAF": "texte",
-  "EntrepriseId": 1234567
+  "EntrepriseId": 2698637
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -232,7 +232,7 @@ curl https://myapi.aimaira.net/GraphV1/Employeur/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Employeur/$entity",
-  "Id": 1234567,
+  "Id": 2573305,
   "Nom": "Nom",
   "Code": "CODE",
   "Login": "texte",
@@ -246,15 +246,15 @@ curl https://myapi.aimaira.net/GraphV1/Employeur/1234567 \
   "VilleNaissance": "texte",
   "DepartementNaissance": "texte",
   "CodeCommuneNaissance": "texte",
-  "CiviliteId": 1234567,
-  "AdresseId": 1234567,
-  "MailId": 1234567,
-  "TelephoneId": 1234567,
-  "MobileId": 1234567,
-  "Nationalite1Id": 1234567,
-  "Nationalite2Id": 1234567,
-  "PaysNaissanceId": 1234567,
-  "DateNaissance": "2026-09-01T00:00:00+02:00",
+  "CiviliteId": 2178269,
+  "AdresseId": 2084627,
+  "MailId": 2592147,
+  "TelephoneId": 2118074,
+  "MobileId": 2304762,
+  "Nationalite1Id": 2398857,
+  "Nationalite2Id": 2222856,
+  "PaysNaissanceId": 2241674,
+  "DateNaissance": "2026-09-01T08:00:00+02:00",
   "GenreMale": false,
   "Handicap": false,
   "RefSysteme": "texte",
@@ -263,9 +263,9 @@ curl https://myapi.aimaira.net/GraphV1/Employeur/1234567 \
   "HasChosenMarketing": false,
   "TiersTemps": false,
   "TiersTempsPrecision": "texte",
-  "IndividuId": 1234567,
+  "IndividuId": 2209238,
   "NumeroURSSAF": "texte",
-  "EntrepriseId": 1234567
+  "EntrepriseId": 2698637
 }
 ```
 
@@ -276,7 +276,7 @@ curl https://myapi.aimaira.net/GraphV1/Employeur/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Employeur/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Employeur/2573305 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

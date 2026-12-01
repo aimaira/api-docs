@@ -2,12 +2,18 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste ne renvoie des rattachements que si la requête filtre sur l'entité rattachée : `$filter=ReferenceId eq 1234567`. Sans ce filtre, la liste est vide.
+
+:::
+
 ## Lister les prestations rattachées aux entités
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/PrestationReference \
+curl 'https://myapi.aimaira.net/GraphV1/PrestationReference?$filter=ReferenceId%20eq%202735415' \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -22,7 +28,7 @@ curl https://myapi.aimaira.net/GraphV1/PrestationReference \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#PrestationReference",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2049439,
       "Nom": "",
       "Code": "",
       "ReferenceId": 0,
@@ -34,7 +40,7 @@ curl https://myapi.aimaira.net/GraphV1/PrestationReference \
       "LibelleReference": "",
       "DisplayLibelleReference": "",
       "DisplayLibelleReferenceSpecifique": "",
-      "Compatible": false
+      "Compatible": true
     }
   ]
 }
@@ -47,7 +53,7 @@ curl https://myapi.aimaira.net/GraphV1/PrestationReference \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/PrestationReference/1234567 \
+curl https://myapi.aimaira.net/GraphV1/PrestationReference/2049439 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -60,7 +66,7 @@ curl https://myapi.aimaira.net/GraphV1/PrestationReference/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#PrestationReference/$entity",
-  "Id": 1234567,
+  "Id": 2049439,
   "Nom": "",
   "Code": "",
   "ReferenceId": 0,
@@ -72,7 +78,7 @@ curl https://myapi.aimaira.net/GraphV1/PrestationReference/1234567 \
   "LibelleReference": "",
   "DisplayLibelleReference": "",
   "DisplayLibelleReferenceSpecifique": "",
-  "Compatible": false
+  "Compatible": true
 }
 ```
 
@@ -117,7 +123,7 @@ curl https://myapi.aimaira.net/GraphV1/PrestationReference \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "PrestationId": 1234567
+  "PrestationId": 2524007
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -131,11 +137,11 @@ curl https://myapi.aimaira.net/GraphV1/PrestationReference \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#PrestationReference/$entity",
-  "Id": 1234567,
+  "Id": 2049439,
   "Nom": "",
   "Code": "",
   "ReferenceId": 0,
-  "PrestationId": 1234567,
+  "PrestationId": 2524007,
   "Automatique": false,
   "Optionnelle": false,
   "OptionnelleCochee": false,
@@ -143,7 +149,7 @@ curl https://myapi.aimaira.net/GraphV1/PrestationReference \
   "LibelleReference": "",
   "DisplayLibelleReference": "",
   "DisplayLibelleReferenceSpecifique": "",
-  "Compatible": false
+  "Compatible": true
 }
 ```
 
@@ -151,16 +157,23 @@ curl https://myapi.aimaira.net/GraphV1/PrestationReference \
 
 ## Modifier une prestation rattachée à une entité
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/PrestationReference/1234567 \
+curl https://myapi.aimaira.net/GraphV1/PrestationReference/2049439 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "PrestationId": 1234567
+  "Nom": "",
+  "Code": "",
+  "ReferenceId": 0,
+  "PrestationId": 2524007,
+  "Automatique": false,
+  "Optionnelle": false,
+  "OptionnelleCochee": false,
+  "LibelleReference": ""
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -174,11 +187,11 @@ curl https://myapi.aimaira.net/GraphV1/PrestationReference/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#PrestationReference/$entity",
-  "Id": 1234567,
+  "Id": 2049439,
   "Nom": "",
   "Code": "",
   "ReferenceId": 0,
-  "PrestationId": 1234567,
+  "PrestationId": 2524007,
   "Automatique": false,
   "Optionnelle": false,
   "OptionnelleCochee": false,
@@ -186,7 +199,7 @@ curl https://myapi.aimaira.net/GraphV1/PrestationReference/1234567 \
   "LibelleReference": "",
   "DisplayLibelleReference": "",
   "DisplayLibelleReferenceSpecifique": "",
-  "Compatible": false
+  "Compatible": true
 }
 ```
 
@@ -197,7 +210,7 @@ curl https://myapi.aimaira.net/GraphV1/PrestationReference/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/PrestationReference/1234567 \
+curl https://myapi.aimaira.net/GraphV1/PrestationReference/2049439 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

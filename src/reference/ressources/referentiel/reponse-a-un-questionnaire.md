@@ -2,12 +2,18 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Une réponse finalisée n'est plus modifiable, sauf si son questionnaire l'autorise : les modifications envoyées sont alors ignorées. Aucune liste n'est proposée, même filtrée : une réponse se lit uniquement par son identifiant (`ResponseSurvey/1234567`), et une lecture sans identifiant renvoie une erreur.
+
+:::
+
 ## Récupérer une réponse à un questionnaire avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ResponseSurvey/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ResponseSurvey/2194216 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +26,7 @@ curl https://myapi.aimaira.net/GraphV1/ResponseSurvey/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ResponseSurvey/$entity",
-  "Id": 1234567,
+  "Id": 2194216,
   "Nom": "",
   "Code": "",
   "JsonResponse": "",
@@ -47,12 +53,12 @@ curl https://myapi.aimaira.net/GraphV1/ResponseSurvey \
   "Nom": "Nom",
   "Code": "CODE",
   "JsonResponse": "texte",
-  "RefId": 1234567,
-  "UserID": 0,
+  "RefId": 2140271,
+  "UserID": 1,
   "JsonSurvey": "texte",
-  "DateComplete": "2026-09-01T00:00:00+02:00",
-  "LastUpdate": "2026-09-01T00:00:00+02:00",
-  "SurveyId": 1234567
+  "DateComplete": "2026-09-01T08:00:00+02:00",
+  "LastUpdate": "2026-09-01T08:00:00+02:00",
+  "SurveyId": 2852778
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -66,16 +72,16 @@ curl https://myapi.aimaira.net/GraphV1/ResponseSurvey \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ResponseSurvey/$entity",
-  "Id": 1234567,
+  "Id": 2194216,
   "Nom": "Nom",
   "Code": "CODE",
   "JsonResponse": "texte",
-  "RefId": 1234567,
-  "UserID": 0,
+  "RefId": 2140271,
+  "UserID": 1,
   "JsonSurvey": "texte",
-  "DateComplete": "2026-09-01T00:00:00+02:00",
-  "LastUpdate": "2026-09-01T00:00:00+02:00",
-  "SurveyId": 1234567
+  "DateComplete": "2026-09-01T08:00:00+02:00",
+  "LastUpdate": "2026-09-01T08:00:00+02:00",
+  "SurveyId": 2852778
 }
 ```
 
@@ -83,24 +89,24 @@ curl https://myapi.aimaira.net/GraphV1/ResponseSurvey \
 
 ## Modifier une réponse à un questionnaire
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ResponseSurvey/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ResponseSurvey/2194216 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
   "Code": "CODE",
   "JsonResponse": "texte",
-  "RefId": 1234567,
-  "UserID": 0,
+  "RefId": 2140271,
+  "UserID": 1,
   "JsonSurvey": "texte",
-  "DateComplete": "2026-09-01T00:00:00+02:00",
-  "LastUpdate": "2026-09-01T00:00:00+02:00",
-  "SurveyId": 1234567
+  "DateComplete": "2026-09-01T08:00:00+02:00",
+  "LastUpdate": "2026-09-01T08:00:00+02:00",
+  "SurveyId": 2852778
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -114,16 +120,16 @@ curl https://myapi.aimaira.net/GraphV1/ResponseSurvey/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ResponseSurvey/$entity",
-  "Id": 1234567,
+  "Id": 2194216,
   "Nom": "Nom",
   "Code": "CODE",
   "JsonResponse": "texte",
-  "RefId": 1234567,
-  "UserID": 0,
+  "RefId": 2140271,
+  "UserID": 1,
   "JsonSurvey": "texte",
-  "DateComplete": "2026-09-01T00:00:00+02:00",
-  "LastUpdate": "2026-09-01T00:00:00+02:00",
-  "SurveyId": 1234567
+  "DateComplete": "2026-09-01T08:00:00+02:00",
+  "LastUpdate": "2026-09-01T08:00:00+02:00",
+  "SurveyId": 2852778
 }
 ```
 
@@ -134,7 +140,7 @@ curl https://myapi.aimaira.net/GraphV1/ResponseSurvey/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ResponseSurvey/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ResponseSurvey/2194216 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

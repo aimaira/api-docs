@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/messages/Recipient/1234567 \
+curl https://myapi.aimaira.net/GraphV1/messages/Recipient/2755309 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,6 +20,9 @@ curl https://myapi.aimaira.net/GraphV1/messages/Recipient/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/messages/$metadata#Recipient/$entity",
+  "Id": 2755309,
+  "Nom": "",
+  "Code": "",
   "MessageId": 0,
   "Type": "None",
   "IndividuId": 0,
@@ -27,10 +30,7 @@ curl https://myapi.aimaira.net/GraphV1/messages/Recipient/1234567 \
   "Numero": "",
   "DateDelivrance": null,
   "DateOuverture": null,
-  "ExternalMessageId": "",
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "ExternalMessageId": ""
 }
 ```
 
@@ -55,7 +55,7 @@ curl https://myapi.aimaira.net/GraphV1/messages/Recipient \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "MessageId": 1234567
+  "MessageId": 2181193
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -69,17 +69,17 @@ curl https://myapi.aimaira.net/GraphV1/messages/Recipient \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/messages/$metadata#Recipient/$entity",
-  "MessageId": 1234567,
+  "Id": 2755309,
+  "Nom": "",
+  "Code": "",
+  "MessageId": 2181193,
   "Type": "None",
   "IndividuId": 0,
   "Adresse": "",
   "Numero": "",
   "DateDelivrance": null,
   "DateOuverture": null,
-  "ExternalMessageId": "",
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "ExternalMessageId": ""
 }
 ```
 
@@ -87,16 +87,24 @@ curl https://myapi.aimaira.net/GraphV1/messages/Recipient \
 
 ## Modifier un destinataire
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/messages/Recipient/1234567 \
+curl https://myapi.aimaira.net/GraphV1/messages/Recipient/2755309 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "MessageId": 1234567
+  "Nom": "",
+  "Code": "",
+  "MessageId": 2181193,
+  "Type": "None",
+  "IndividuId": 0,
+  "Adresse": "",
+  "DateDelivrance": null,
+  "DateOuverture": null,
+  "ExternalMessageId": ""
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -110,17 +118,17 @@ curl https://myapi.aimaira.net/GraphV1/messages/Recipient/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/messages/$metadata#Recipient/$entity",
-  "MessageId": 1234567,
+  "Id": 2755309,
+  "Nom": "",
+  "Code": "",
+  "MessageId": 2181193,
   "Type": "None",
   "IndividuId": 0,
   "Adresse": "",
   "Numero": "",
   "DateDelivrance": null,
   "DateOuverture": null,
-  "ExternalMessageId": "",
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "ExternalMessageId": ""
 }
 ```
 
@@ -131,7 +139,7 @@ curl https://myapi.aimaira.net/GraphV1/messages/Recipient/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/messages/Recipient/1234567 \
+curl https://myapi.aimaira.net/GraphV1/messages/Recipient/2755309 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

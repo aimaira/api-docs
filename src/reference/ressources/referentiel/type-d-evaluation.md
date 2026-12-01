@@ -2,6 +2,12 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Ressource en lecture seule.
+
+:::
+
 ## Lister les types d’évaluation
 
 ::: code-group
@@ -22,9 +28,9 @@ curl https://myapi.aimaira.net/GraphV1/TypeEvaluation \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeEvaluation",
   "value": [
     {
-      "Id": 1234567,
-      "Code": "",
+      "Id": 2601031,
       "Nom": "",
+      "Code": "",
       "Detaillable": false,
       "DiffusionImmediate": false
     }

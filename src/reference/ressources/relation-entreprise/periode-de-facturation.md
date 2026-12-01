@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/PeriodeFacturation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/PeriodeFacturation/2899743 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/PeriodeFacturation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#PeriodeFacturation/$entity",
-  "Id": 1234567,
+  "Id": 2899743,
   "Nom": "",
   "Code": "",
   "ConventionId": 0,
@@ -46,7 +46,7 @@ curl https://myapi.aimaira.net/GraphV1/PeriodeFacturation \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "ConventionId": 1234567
+  "ConventionId": 2143455
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -60,10 +60,10 @@ curl https://myapi.aimaira.net/GraphV1/PeriodeFacturation \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#PeriodeFacturation/$entity",
-  "Id": 1234567,
+  "Id": 2899743,
   "Nom": "",
   "Code": "",
-  "ConventionId": 1234567,
+  "ConventionId": 2143455,
   "LibellePeriode": "",
   "NbHeureFormation": 0,
   "NbHeureEnseignement": 0,
@@ -75,16 +75,22 @@ curl https://myapi.aimaira.net/GraphV1/PeriodeFacturation \
 
 ## Modifier une période de facturation
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/PeriodeFacturation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/PeriodeFacturation/2899743 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "ConventionId": 1234567
+  "Nom": "",
+  "Code": "",
+  "ConventionId": 2143455,
+  "LibellePeriode": "",
+  "NbHeureFormation": 0,
+  "NbHeureEnseignement": 0,
+  "CoutFormation": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -98,10 +104,10 @@ curl https://myapi.aimaira.net/GraphV1/PeriodeFacturation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#PeriodeFacturation/$entity",
-  "Id": 1234567,
+  "Id": 2899743,
   "Nom": "",
   "Code": "",
-  "ConventionId": 1234567,
+  "ConventionId": 2143455,
   "LibellePeriode": "",
   "NbHeureFormation": 0,
   "NbHeureEnseignement": 0,
@@ -116,7 +122,7 @@ curl https://myapi.aimaira.net/GraphV1/PeriodeFacturation/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/PeriodeFacturation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/PeriodeFacturation/2899743 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

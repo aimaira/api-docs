@@ -22,8 +22,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Session \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Session",
   "value": [
     {
-      "Code": "",
+      "Id": 2013442,
       "Nom": "",
+      "Code": "",
       "LibelleExterne": "",
       "ConcoursId": 0,
       "DateDebut": null,
@@ -37,10 +38,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Session \
       "DebutChoix": null,
       "FinChoix": null,
       "DelaiChangementChoix": 0,
-      "CollecteVoeuxOuverteJureTypeUn": false,
-      "CollecteVoeuxOuverteJureTypeDeux": false,
-      "CollecteVoeuxOuverteJureTypeTrois": false,
-      "Id": 1234567
+      "CollecteVoeuxOuverteJureTypeUn": true,
+      "CollecteVoeuxOuverteJureTypeDeux": true,
+      "CollecteVoeuxOuverteJureTypeTrois": true
     }
   ]
 }
@@ -53,7 +53,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Session \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Session/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Session/2013442 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -66,8 +66,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Session/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Session/$entity",
-  "Code": "",
+  "Id": 2013442,
   "Nom": "",
+  "Code": "",
   "LibelleExterne": "",
   "ConcoursId": 0,
   "DateDebut": null,
@@ -81,10 +82,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Session/1234567 \
   "DebutChoix": null,
   "FinChoix": null,
   "DelaiChangementChoix": 0,
-  "CollecteVoeuxOuverteJureTypeUn": false,
-  "CollecteVoeuxOuverteJureTypeDeux": false,
-  "CollecteVoeuxOuverteJureTypeTrois": false,
-  "Id": 1234567
+  "CollecteVoeuxOuverteJureTypeUn": true,
+  "CollecteVoeuxOuverteJureTypeDeux": true,
+  "CollecteVoeuxOuverteJureTypeTrois": true
 }
 ```
 
@@ -107,7 +107,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Session \
   --data '{
   "Code": "CODE",
   "Nom": "Nom",
-  "ConcoursId": 1234567
+  "ConcoursId": 2079762
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -121,10 +121,11 @@ curl https://myapi.aimaira.net/GraphV1/selection/Session \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Session/$entity",
-  "Code": "CODE",
+  "Id": 2013442,
   "Nom": "Nom",
+  "Code": "CODE",
   "LibelleExterne": "",
-  "ConcoursId": 1234567,
+  "ConcoursId": 2079762,
   "DateDebut": null,
   "DateFin": null,
   "IdLink": 0,
@@ -136,10 +137,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Session \
   "DebutChoix": null,
   "FinChoix": null,
   "DelaiChangementChoix": 0,
-  "CollecteVoeuxOuverteJureTypeUn": false,
-  "CollecteVoeuxOuverteJureTypeDeux": false,
-  "CollecteVoeuxOuverteJureTypeTrois": false,
-  "Id": 1234567
+  "CollecteVoeuxOuverteJureTypeUn": true,
+  "CollecteVoeuxOuverteJureTypeDeux": true,
+  "CollecteVoeuxOuverteJureTypeTrois": true
 }
 ```
 
@@ -147,18 +147,33 @@ curl https://myapi.aimaira.net/GraphV1/selection/Session \
 
 ## Modifier une session
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Session/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Session/2013442 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Code": "CODE",
   "Nom": "Nom",
-  "ConcoursId": 1234567
+  "Code": "CODE",
+  "LibelleExterne": "",
+  "ConcoursId": 2079762,
+  "DateDebut": null,
+  "DateFin": null,
+  "IdLink": 0,
+  "DateJury": null,
+  "DateLimDosLP": null,
+  "DateLimDosLA": null,
+  "DateAdmLA": null,
+  "DateLimNotesBac": null,
+  "DebutChoix": null,
+  "FinChoix": null,
+  "DelaiChangementChoix": 0,
+  "CollecteVoeuxOuverteJureTypeUn": true,
+  "CollecteVoeuxOuverteJureTypeDeux": true,
+  "CollecteVoeuxOuverteJureTypeTrois": true
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -172,10 +187,11 @@ curl https://myapi.aimaira.net/GraphV1/selection/Session/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Session/$entity",
-  "Code": "CODE",
+  "Id": 2013442,
   "Nom": "Nom",
+  "Code": "CODE",
   "LibelleExterne": "",
-  "ConcoursId": 1234567,
+  "ConcoursId": 2079762,
   "DateDebut": null,
   "DateFin": null,
   "IdLink": 0,
@@ -187,10 +203,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Session/1234567 \
   "DebutChoix": null,
   "FinChoix": null,
   "DelaiChangementChoix": 0,
-  "CollecteVoeuxOuverteJureTypeUn": false,
-  "CollecteVoeuxOuverteJureTypeDeux": false,
-  "CollecteVoeuxOuverteJureTypeTrois": false,
-  "Id": 1234567
+  "CollecteVoeuxOuverteJureTypeUn": true,
+  "CollecteVoeuxOuverteJureTypeDeux": true,
+  "CollecteVoeuxOuverteJureTypeTrois": true
 }
 ```
 
@@ -201,7 +216,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Session/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Session/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Session/2013442 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

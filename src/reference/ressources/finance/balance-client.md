@@ -94,12 +94,18 @@ curl https://myapi.aimaira.net/GraphV1/BalanceClient?$filter=AffaireId eq 123456
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+En création, `TypePaiementId` ou `CategoriePrestationId` est obligatoire (l'un ou l'autre).
+
+:::
+
 ## Récupérer une ligne de balance client avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/BalanceClient/1234567 \
+curl https://myapi.aimaira.net/GraphV1/BalanceClient/2589228 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -112,7 +118,7 @@ curl https://myapi.aimaira.net/GraphV1/BalanceClient/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#BalanceClient/$entity",
-  "Id": 1234567,
+  "Id": 2589228,
   "Nom": "",
   "Code": "",
   "Montant": 0,
@@ -123,8 +129,8 @@ curl https://myapi.aimaira.net/GraphV1/BalanceClient/1234567 \
   "PaiementON": false,
   "RejetON": false,
   "ODON": false,
-  "OperationId": 0,
-  "LibelleOperation": "",
+  "OperationId": null,
+  "LibelleOperation": "Null",
   "EnNotrePossessionON": false,
   "Compte": "",
   "CodeAnalytique": "",
@@ -150,7 +156,7 @@ curl https://myapi.aimaira.net/GraphV1/BalanceClient/1234567 \
   "Relance2": null,
   "Relance3": null,
   "ReferenceDossier": "",
-  "NoteDetailId": 0
+  "NoteDetailId": null
 }
 ```
 
@@ -225,9 +231,11 @@ curl https://myapi.aimaira.net/GraphV1/BalanceClient \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "Date": "2026-09-01T00:00:00+02:00",
-  "ClientId": 1234567,
-  "AffaireId": 1234567
+  "Date": "2026-09-01T08:00:00+02:00",
+  "ClientId": 2314915,
+  "AffaireId": 2238518,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -241,26 +249,26 @@ curl https://myapi.aimaira.net/GraphV1/BalanceClient \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#BalanceClient/$entity",
-  "Id": 1234567,
+  "Id": 2589228,
   "Nom": "",
   "Code": "",
   "Montant": 0,
   "MontantHT": 0,
   "TauxTVA": 0,
-  "Date": "2026-09-01T00:00:00+02:00",
+  "Date": "2026-09-01T08:00:00+02:00",
   "CreditON": false,
   "PaiementON": false,
   "RejetON": false,
   "ODON": false,
-  "OperationId": 0,
-  "LibelleOperation": "",
+  "OperationId": null,
+  "LibelleOperation": "Null",
   "EnNotrePossessionON": false,
   "Compte": "",
   "CodeAnalytique": "",
   "ReferenceTransaction": "",
   "Detail": "",
-  "ClientId": 1234567,
-  "AffaireId": 1234567,
+  "ClientId": 2314915,
+  "AffaireId": 2238518,
   "SessionExportPrelevementId": 0,
   "SessionExportComptaId": 0,
   "FactureId": 0,
@@ -272,14 +280,14 @@ curl https://myapi.aimaira.net/GraphV1/BalanceClient \
   "LibellePeriode": "",
   "RefBalanceLiee": 0,
   "ModalitePourPrestationId": 0,
-  "PeriodeId": 0,
-  "Debut": null,
-  "Fin": null,
+  "PeriodeId": 2507678,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "Relance1": null,
   "Relance2": null,
   "Relance3": null,
   "ReferenceDossier": "",
-  "NoteDetailId": 0
+  "NoteDetailId": null
 }
 ```
 
@@ -287,18 +295,51 @@ curl https://myapi.aimaira.net/GraphV1/BalanceClient \
 
 ## Modifier une ligne de balance client
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/BalanceClient/1234567 \
+curl https://myapi.aimaira.net/GraphV1/BalanceClient/2589228 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Date": "2026-09-01T00:00:00+02:00",
-  "ClientId": 1234567,
-  "AffaireId": 1234567
+  "Nom": "",
+  "Code": "",
+  "Montant": 0,
+  "MontantHT": 0,
+  "TauxTVA": 0,
+  "Date": "2026-09-01T08:00:00+02:00",
+  "CreditON": false,
+  "PaiementON": false,
+  "RejetON": false,
+  "ODON": false,
+  "OperationId": null,
+  "EnNotrePossessionON": false,
+  "Compte": "",
+  "CodeAnalytique": "",
+  "ReferenceTransaction": "",
+  "Detail": "",
+  "ClientId": 2314915,
+  "AffaireId": 2238518,
+  "SessionExportPrelevementId": 0,
+  "SessionExportComptaId": 0,
+  "FactureId": 0,
+  "MailId": 0,
+  "MandatSEPAId": 0,
+  "TypePaiementId": 0,
+  "CategoriePrestationId": 0,
+  "PrestationId": 0,
+  "LibellePeriode": "",
+  "RefBalanceLiee": 0,
+  "ModalitePourPrestationId": 0,
+  "PeriodeId": 2507678,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "Relance1": null,
+  "Relance2": null,
+  "Relance3": null,
+  "NoteDetailId": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -312,26 +353,26 @@ curl https://myapi.aimaira.net/GraphV1/BalanceClient/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#BalanceClient/$entity",
-  "Id": 1234567,
+  "Id": 2589228,
   "Nom": "",
   "Code": "",
   "Montant": 0,
   "MontantHT": 0,
   "TauxTVA": 0,
-  "Date": "2026-09-01T00:00:00+02:00",
+  "Date": "2026-09-01T08:00:00+02:00",
   "CreditON": false,
   "PaiementON": false,
   "RejetON": false,
   "ODON": false,
-  "OperationId": 0,
-  "LibelleOperation": "",
+  "OperationId": null,
+  "LibelleOperation": "Null",
   "EnNotrePossessionON": false,
   "Compte": "",
   "CodeAnalytique": "",
   "ReferenceTransaction": "",
   "Detail": "",
-  "ClientId": 1234567,
-  "AffaireId": 1234567,
+  "ClientId": 2314915,
+  "AffaireId": 2238518,
   "SessionExportPrelevementId": 0,
   "SessionExportComptaId": 0,
   "FactureId": 0,
@@ -343,14 +384,14 @@ curl https://myapi.aimaira.net/GraphV1/BalanceClient/1234567 \
   "LibellePeriode": "",
   "RefBalanceLiee": 0,
   "ModalitePourPrestationId": 0,
-  "PeriodeId": 0,
-  "Debut": null,
-  "Fin": null,
+  "PeriodeId": 2507678,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "Relance1": null,
   "Relance2": null,
   "Relance3": null,
   "ReferenceDossier": "",
-  "NoteDetailId": 0
+  "NoteDetailId": null
 }
 ```
 
@@ -361,7 +402,7 @@ curl https://myapi.aimaira.net/GraphV1/BalanceClient/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/BalanceClient/1234567 \
+curl https://myapi.aimaira.net/GraphV1/BalanceClient/2589228 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Scolarite/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Scolarite/2829177 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,29 +20,8 @@ curl https://myapi.aimaira.net/GraphV1/Scolarite/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Scolarite/$entity",
-  "Id": 1234567,
-  "Nom": "",
-  "Code": "",
-  "DossierId": 0,
-  "Debut": null,
-  "Fin": null,
-  "Diplome": "",
-  "Etablissement": "",
-  "CibleMarche": false,
-  "EtablissementPartenaire": false,
-  "AdresseId": 0,
-  "DiplomeON": false,
-  "CodeUai": "",
-  "DomaineId": 0,
-  "DiplomePrepareId": 0,
-  "ResultatAcademiqueId": 0,
-  "ScolariteSecondaire": false,
-  "DateObtentionDiplome": null,
-  "CanCandidate": false,
-  "Subject": "",
-  "EtablissementRang": 0,
-  "CGE": false,
-  "ComplementaryRank": 0
+  "Id": 2829177,
+  "value": []
 }
 ```
 
@@ -71,7 +50,9 @@ curl https://myapi.aimaira.net/GraphV1/Scolarite \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "DossierId": 1234567
+  "DossierId": 2460967,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -85,29 +66,11 @@ curl https://myapi.aimaira.net/GraphV1/Scolarite \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Scolarite/$entity",
-  "Id": 1234567,
-  "Nom": "",
-  "Code": "",
-  "DossierId": 1234567,
-  "Debut": null,
-  "Fin": null,
-  "Diplome": "",
-  "Etablissement": "",
-  "CibleMarche": false,
-  "EtablissementPartenaire": false,
-  "AdresseId": 0,
-  "DiplomeON": false,
-  "CodeUai": "",
-  "DomaineId": 0,
-  "DiplomePrepareId": 0,
-  "ResultatAcademiqueId": 0,
-  "ScolariteSecondaire": false,
-  "DateObtentionDiplome": null,
-  "CanCandidate": false,
-  "Subject": "",
-  "EtablissementRang": 0,
-  "CGE": false,
-  "ComplementaryRank": 0
+  "Id": 2829177,
+  "value": [],
+  "DossierId": 2460967,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00"
 }
 ```
 
@@ -115,16 +78,18 @@ curl https://myapi.aimaira.net/GraphV1/Scolarite \
 
 ## Modifier une scolarité antérieure
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Scolarite/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Scolarite/2829177 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "DossierId": 1234567
+  "DossierId": 2460967,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -138,29 +103,11 @@ curl https://myapi.aimaira.net/GraphV1/Scolarite/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Scolarite/$entity",
-  "Id": 1234567,
-  "Nom": "",
-  "Code": "",
-  "DossierId": 1234567,
-  "Debut": null,
-  "Fin": null,
-  "Diplome": "",
-  "Etablissement": "",
-  "CibleMarche": false,
-  "EtablissementPartenaire": false,
-  "AdresseId": 0,
-  "DiplomeON": false,
-  "CodeUai": "",
-  "DomaineId": 0,
-  "DiplomePrepareId": 0,
-  "ResultatAcademiqueId": 0,
-  "ScolariteSecondaire": false,
-  "DateObtentionDiplome": null,
-  "CanCandidate": false,
-  "Subject": "",
-  "EtablissementRang": 0,
-  "CGE": false,
-  "ComplementaryRank": 0
+  "Id": 2829177,
+  "value": [],
+  "DossierId": 2460967,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00"
 }
 ```
 
@@ -171,7 +118,7 @@ curl https://myapi.aimaira.net/GraphV1/Scolarite/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Scolarite/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Scolarite/2829177 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

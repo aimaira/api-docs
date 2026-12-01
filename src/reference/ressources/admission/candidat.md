@@ -128,12 +128,18 @@ le lister depuis l’API et de l’afficher dans l’interface d’administratio
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Une création refusée (par exemple sans `Nom`, ou sans `Numero` avec l'algorithme `NONE`) renvoie le candidat avec l'identifiant 0 ; une modification refusée le renvoie sans l'avoir enregistré. L'identifiant -1 signale un manque de droits.
+
+:::
+
 ## Récupérer un candidat avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Candidat/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Candidat/2683835 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -146,7 +152,7 @@ curl https://myapi.aimaira.net/GraphV1/Candidat/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Candidat/$entity",
-  "Id": 1234567,
+  "Id": 2683835,
   "Nom": "",
   "Code": "",
   "Login": "",
@@ -176,7 +182,7 @@ curl https://myapi.aimaira.net/GraphV1/Candidat/1234567 \
   "HasChosenRGPD": false,
   "HasChosenMarketing": false,
   "TiersTemps": false,
-  "TiersTempsPrecision": "",
+  "TiersTempsPrecision": null,
   "Numero": "",
   "Password": "",
   "Tuteur1Id": 0,
@@ -192,30 +198,15 @@ curl https://myapi.aimaira.net/GraphV1/Candidat/1234567 \
 
 ## Modifier un candidat
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Candidat/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Candidat/2683835 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Nom": "Nom"
-}' \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Candidat/$entity",
-  "Id": 1234567,
   "Nom": "Nom",
   "Code": "",
   "Login": "",
@@ -245,7 +236,59 @@ curl https://myapi.aimaira.net/GraphV1/Candidat/1234567 \
   "HasChosenRGPD": false,
   "HasChosenMarketing": false,
   "TiersTemps": false,
-  "TiersTempsPrecision": "",
+  "TiersTempsPrecision": null,
+  "Numero": "",
+  "Password": "",
+  "Tuteur1Id": 0,
+  "IndividuId": 0,
+  "Tuteur2Id": 0,
+  "CanalAcquisitionId": 0,
+  "ResidencePaysId": 0,
+  "ResidenceProvinceId": 0
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Candidat/$entity",
+  "Id": 2683835,
+  "Nom": "Nom",
+  "Code": "",
+  "Login": "",
+  "Prenoms": "",
+  "NomUsage": "",
+  "PrenomUsage": "",
+  "Prenom2": "",
+  "Prenom3": "",
+  "NomJeuneFille": "",
+  "Fonction": "",
+  "VilleNaissance": "",
+  "DepartementNaissance": "",
+  "CodeCommuneNaissance": "",
+  "CiviliteId": 0,
+  "AdresseId": 0,
+  "MailId": 0,
+  "TelephoneId": 0,
+  "MobileId": 0,
+  "Nationalite1Id": 0,
+  "Nationalite2Id": 0,
+  "PaysNaissanceId": 0,
+  "DateNaissance": null,
+  "GenreMale": false,
+  "Handicap": false,
+  "RefSysteme": "",
+  "AutoriseCRM": false,
+  "HasChosenRGPD": false,
+  "HasChosenMarketing": false,
+  "TiersTemps": false,
+  "TiersTempsPrecision": null,
   "Numero": "",
   "Password": "",
   "Tuteur1Id": 0,
@@ -264,7 +307,7 @@ curl https://myapi.aimaira.net/GraphV1/Candidat/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Candidat/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Candidat/2683835 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

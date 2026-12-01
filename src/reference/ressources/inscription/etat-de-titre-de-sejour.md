@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EtatTitreSejour/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EtatTitreSejour/2098307 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/EtatTitreSejour/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EtatTitreSejour/$entity",
-  "Id": 1234567,
+  "Id": 2098307,
   "Nom": "",
   "Code": ""
 }
@@ -55,7 +55,7 @@ curl https://myapi.aimaira.net/GraphV1/EtatTitreSejour \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EtatTitreSejour/$entity",
-  "Id": 1234567,
+  "Id": 2098307,
   "Nom": "",
   "Code": "CODE"
 }
@@ -65,15 +65,16 @@ curl https://myapi.aimaira.net/GraphV1/EtatTitreSejour \
 
 ## Modifier un état de titre de séjour
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EtatTitreSejour/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EtatTitreSejour/2098307 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "",
   "Code": "CODE"
 }' \
   -u 'nomdutilisateur:motdepasse'
@@ -88,7 +89,7 @@ curl https://myapi.aimaira.net/GraphV1/EtatTitreSejour/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EtatTitreSejour/$entity",
-  "Id": 1234567,
+  "Id": 2098307,
   "Nom": "",
   "Code": "CODE"
 }
@@ -101,7 +102,7 @@ curl https://myapi.aimaira.net/GraphV1/EtatTitreSejour/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EtatTitreSejour/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EtatTitreSejour/2098307 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

@@ -2,6 +2,12 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Seuls `From`, `To`, `Message`, `Provenance` et `NumProvider` sont pris en compte à la création, qui ne renvoie pas le SMS mais seulement son identifiant (`NumSMS`, nombre entier). Il n'y a ni lecture, ni liste, ni modification, ni suppression.
+
+:::
+
 ## Créer un SMS
 
 ### Champs particuliers
@@ -65,7 +71,7 @@ curl https://myapi.aimaira.net/GraphV1/Sms \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "NumProvider": 0
+  "NumProvider": 1
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -79,6 +85,7 @@ curl https://myapi.aimaira.net/GraphV1/Sms \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Sms/$entity",
+  "Id": 2439050,
   "NumSMS": 0,
   "From": "",
   "To": "",
@@ -91,7 +98,7 @@ curl https://myapi.aimaira.net/GraphV1/Sms \
   "DateReponse": null,
   "Provenance": "",
   "Utilisateur": "",
-  "NumProvider": 0,
+  "NumProvider": 1,
   "MessageId": "",
   "DLR": 0,
   "Cost": 0,

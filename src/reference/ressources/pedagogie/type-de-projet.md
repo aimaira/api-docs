@@ -2,6 +2,12 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Un enregistrement refusé répond 400 avec le motif, ou 404 si le type de projet n'existe pas ; il ne renvoie pas d'`Id` à -1.
+
+:::
+
 ## Lister les types de projet
 
 ::: code-group
@@ -22,7 +28,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeProjet \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeProjet",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2750863,
       "Code": "",
       "Libelle": "",
       "LibelleEn": "",
@@ -40,7 +46,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeProjet \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypeProjet/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypeProjet/2750863 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -53,7 +59,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeProjet/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeProjet/$entity",
-  "Id": 1234567,
+  "Id": 2750863,
   "Code": "",
   "Libelle": "",
   "LibelleEn": "",
@@ -107,7 +113,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeProjet \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeProjet/$entity",
-  "Id": 1234567,
+  "Id": 2750863,
   "Code": "CODE",
   "Libelle": "texte",
   "LibelleEn": "",
@@ -120,17 +126,20 @@ curl https://myapi.aimaira.net/GraphV1/TypeProjet \
 
 ## Modifier un type de projet
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypeProjet/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypeProjet/2750863 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Code": "CODE",
-  "Libelle": "texte"
+  "Libelle": "texte",
+  "LibelleEn": "",
+  "LibelleExterne": "",
+  "LibelleExterneEn": ""
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -144,7 +153,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeProjet/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeProjet/$entity",
-  "Id": 1234567,
+  "Id": 2750863,
   "Code": "CODE",
   "Libelle": "texte",
   "LibelleEn": "",
@@ -160,7 +169,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeProjet/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypeProjet/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypeProjet/2750863 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

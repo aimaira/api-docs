@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Adresse/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Adresse/2289831 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,6 +20,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Adresse/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Adresse/$entity",
+  "Id": 2289831,
+  "Nom": "",
+  "Code": "",
   "Adresse1": "",
   "Adresse2": "",
   "Adresse3": "",
@@ -28,10 +31,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Adresse/1234567 \
   "Ville": "",
   "Cedex": "",
   "PaysId": 0,
-  "DatePeremption": null,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "DatePeremption": null
 }
 ```
 
@@ -53,8 +53,8 @@ curl https://myapi.aimaira.net/GraphV1/selection/Adresse \
   "CodePostal": "texte",
   "Ville": "texte",
   "Cedex": "texte",
-  "PaysId": 1234567,
-  "DatePeremption": "2026-09-01T00:00:00+02:00",
+  "PaysId": 2513811,
+  "DatePeremption": "2026-09-01T08:00:00+02:00",
   "Nom": "Nom",
   "Code": "CODE"
 }' \
@@ -70,6 +70,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Adresse \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Adresse/$entity",
+  "Id": 2289831,
+  "Nom": "Nom",
+  "Code": "CODE",
   "Adresse1": "texte",
   "Adresse2": "texte",
   "Adresse3": "texte",
@@ -77,11 +80,8 @@ curl https://myapi.aimaira.net/GraphV1/selection/Adresse \
   "CodePostal": "texte",
   "Ville": "texte",
   "Cedex": "texte",
-  "PaysId": 1234567,
-  "DatePeremption": "2026-09-01T00:00:00+02:00",
-  "Id": 1234567,
-  "Nom": "Nom",
-  "Code": "CODE"
+  "PaysId": 2513811,
+  "DatePeremption": "2026-09-01T08:00:00+02:00"
 }
 ```
 
@@ -89,15 +89,17 @@ curl https://myapi.aimaira.net/GraphV1/selection/Adresse \
 
 ## Modifier une adresse
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Adresse/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Adresse/2289831 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "Nom",
+  "Code": "CODE",
   "Adresse1": "texte",
   "Adresse2": "texte",
   "Adresse3": "texte",
@@ -105,10 +107,8 @@ curl https://myapi.aimaira.net/GraphV1/selection/Adresse/1234567 \
   "CodePostal": "texte",
   "Ville": "texte",
   "Cedex": "texte",
-  "PaysId": 1234567,
-  "DatePeremption": "2026-09-01T00:00:00+02:00",
-  "Nom": "Nom",
-  "Code": "CODE"
+  "PaysId": 2513811,
+  "DatePeremption": "2026-09-01T08:00:00+02:00"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -122,6 +122,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Adresse/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Adresse/$entity",
+  "Id": 2289831,
+  "Nom": "Nom",
+  "Code": "CODE",
   "Adresse1": "texte",
   "Adresse2": "texte",
   "Adresse3": "texte",
@@ -129,11 +132,8 @@ curl https://myapi.aimaira.net/GraphV1/selection/Adresse/1234567 \
   "CodePostal": "texte",
   "Ville": "texte",
   "Cedex": "texte",
-  "PaysId": 1234567,
-  "DatePeremption": "2026-09-01T00:00:00+02:00",
-  "Id": 1234567,
-  "Nom": "Nom",
-  "Code": "CODE"
+  "PaysId": 2513811,
+  "DatePeremption": "2026-09-01T08:00:00+02:00"
 }
 ```
 
@@ -144,7 +144,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Adresse/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Adresse/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Adresse/2289831 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

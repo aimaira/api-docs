@@ -363,16 +363,6 @@ const nav = [
                     },
                     {
                         collapsed: true,
-                        text: 'Référentiel',
-                        items: [
-                            {
-                                text: 'Modèle d’utilisateur',
-                                link: '/reference/ressources/referentiel/modele-utilisateur',
-                            }
-                        ]
-                    },
-                    {
-                        collapsed: true,
                         text: 'Relation entreprise',
                         items: [
                             {
@@ -394,7 +384,15 @@ const nav = [
 // Pages de ressources générées depuis le modèle de GraphV1 (npm run reference) : ajoutées au menu si elles n’y sont pas déjà.
 function addGeneratedPages(items) {
     const links = new Set();
-    const collect = entries => entries.forEach(e => { if (e.link) links.add(e.link); if (e.items) collect(e.items); });
+    // Une page référencée ici prend le titre de sa page (nav.graphv1.json), comme dans l'index de la page Référence.
+    const titles = Object.fromEntries(generated.pages.map(p => [p.link, p.text]));
+    const collect = entries => entries.forEach(e => {
+        if (e.link) {
+            links.add(e.link);
+            if (titles[e.link]) e.text = titles[e.link];
+        }
+        if (e.items) collect(e.items);
+    });
     collect(items);
     const resources = items.find(e => e.text === 'Référence')?.items.find(e => e.text === 'Ressources');
     if (!resources) return;

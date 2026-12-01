@@ -83,20 +83,26 @@ curl https://myapi.aimaira.net/GraphV1/File  \
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La lecture ne renvoie rien pour un dossier ni pour un fichier supprimé de la corbeille. La modification (PUT) ne renvoie pas le fichier mais un booléen : `true` si le fichier a été modifié, `false` sinon. La suppression (DELETE) met le fichier à la corbeille ; l'action `File({identifiant})/DeleteFileHard` le supprime définitivement.
+
+:::
+
 ## Modifier un fichier
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/File/1234567 \
+curl https://myapi.aimaira.net/GraphV1/File/2307075 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Streamid": "00000000-0000-0000-0000-000000000000",
   "Name": "texte",
-  "stream": {}
+  "stream": "SGVsbG8="
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -110,6 +116,7 @@ curl https://myapi.aimaira.net/GraphV1/File/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#File/$entity",
+  "Id": 2307075,
   "Streamid": "00000000-0000-0000-0000-000000000000",
   "Name": "texte",
   "Creation_time": null,
@@ -119,8 +126,7 @@ curl https://myapi.aimaira.net/GraphV1/File/1234567 \
   "Isdirectory": false,
   "File_extension": "",
   "Size": 0,
-  "stream": {},
-  "Id": 1234567
+  "stream": "SGVsbG8="
 }
 ```
 
@@ -131,7 +137,7 @@ curl https://myapi.aimaira.net/GraphV1/File/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/File/1234567 \
+curl https://myapi.aimaira.net/GraphV1/File/2307075 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Civilite/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Civilite/2180243 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,12 +20,12 @@ curl https://myapi.aimaira.net/GraphV1/selection/Civilite/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Civilite/$entity",
+  "Id": 2180243,
   "Nom": "",
+  "Code": "",
   "NomLong": "",
   "GenreMale": false,
-  "IdLink": 0,
-  "Id": 1234567,
-  "Code": ""
+  "IdLink": 0
 }
 ```
 
@@ -58,12 +58,12 @@ curl https://myapi.aimaira.net/GraphV1/selection/Civilite \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Civilite/$entity",
+  "Id": 2180243,
   "Nom": "Nom",
+  "Code": "",
   "NomLong": "",
   "GenreMale": false,
-  "IdLink": 0,
-  "Id": 1234567,
-  "Code": ""
+  "IdLink": 0
 }
 ```
 
@@ -71,16 +71,20 @@ curl https://myapi.aimaira.net/GraphV1/selection/Civilite \
 
 ## Modifier une civilité
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Civilite/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Civilite/2180243 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Nom": "Nom"
+  "Nom": "Nom",
+  "Code": "",
+  "NomLong": "",
+  "GenreMale": false,
+  "IdLink": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -94,12 +98,12 @@ curl https://myapi.aimaira.net/GraphV1/selection/Civilite/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Civilite/$entity",
+  "Id": 2180243,
   "Nom": "Nom",
+  "Code": "",
   "NomLong": "",
   "GenreMale": false,
-  "IdLink": 0,
-  "Id": 1234567,
-  "Code": ""
+  "IdLink": 0
 }
 ```
 
@@ -110,7 +114,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Civilite/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Civilite/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Civilite/2180243 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

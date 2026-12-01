@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/NiveauLangueInitial/1234567 \
+curl https://myapi.aimaira.net/GraphV1/NiveauLangueInitial/2825451 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/NiveauLangueInitial/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NiveauLangueInitial/$entity",
-  "Id": 1234567,
+  "Id": 2825451,
   "Nom": "",
   "Code": "",
   "InscriptionId": 0,
@@ -37,6 +37,7 @@ curl https://myapi.aimaira.net/GraphV1/NiveauLangueInitial/1234567 \
 ### Données obligatoires
 
 - `InscriptionId`, identifiant de l'inscription concernée *(voir [Inscription](/reference/ressources/inscription/inscription))*
+- `LangueEnseignementId`, identifiant de la langue évaluée *(voir [Langue d’enseignement](/reference/ressources/referentiel/langue-d-enseignement))*
 
 ::: code-group
 
@@ -45,7 +46,8 @@ curl https://myapi.aimaira.net/GraphV1/NiveauLangueInitial \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "InscriptionId": 1234567
+  "InscriptionId": 2783568,
+  "LangueEnseignementId": 2667600
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -59,11 +61,11 @@ curl https://myapi.aimaira.net/GraphV1/NiveauLangueInitial \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NiveauLangueInitial/$entity",
-  "Id": 1234567,
+  "Id": 2825451,
   "Nom": "",
   "Code": "",
-  "InscriptionId": 1234567,
-  "LangueEnseignementId": 0,
+  "InscriptionId": 2783568,
+  "LangueEnseignementId": 2667600,
   "NiveauEcrit": "",
   "NiveauOral": ""
 }
@@ -73,16 +75,21 @@ curl https://myapi.aimaira.net/GraphV1/NiveauLangueInitial \
 
 ## Modifier un niveau de langue initial
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/NiveauLangueInitial/1234567 \
+curl https://myapi.aimaira.net/GraphV1/NiveauLangueInitial/2825451 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "InscriptionId": 1234567
+  "Nom": "",
+  "Code": "",
+  "InscriptionId": 2783568,
+  "LangueEnseignementId": 2667600,
+  "NiveauEcrit": "",
+  "NiveauOral": ""
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -96,11 +103,11 @@ curl https://myapi.aimaira.net/GraphV1/NiveauLangueInitial/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NiveauLangueInitial/$entity",
-  "Id": 1234567,
+  "Id": 2825451,
   "Nom": "",
   "Code": "",
-  "InscriptionId": 1234567,
-  "LangueEnseignementId": 0,
+  "InscriptionId": 2783568,
+  "LangueEnseignementId": 2667600,
   "NiveauEcrit": "",
   "NiveauOral": ""
 }
@@ -113,7 +120,7 @@ curl https://myapi.aimaira.net/GraphV1/NiveauLangueInitial/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/NiveauLangueInitial/1234567 \
+curl https://myapi.aimaira.net/GraphV1/NiveauLangueInitial/2825451 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

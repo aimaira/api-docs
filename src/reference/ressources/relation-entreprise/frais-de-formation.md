@@ -211,7 +211,7 @@ curl "https://myapi.aimaira.net/GraphV1/DispositionFinanciere/18442040" \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/DispositionFinanciere/1234567 \
+curl https://myapi.aimaira.net/GraphV1/DispositionFinanciere/2373860 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -224,17 +224,17 @@ curl https://myapi.aimaira.net/GraphV1/DispositionFinanciere/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#DispositionFinanciere/$entity",
-  "Id": 1234567,
+  "Id": 2373860,
   "Nom": "",
   "Code": "",
   "Annee": "None",
   "ConventionId": 0,
-  "CoutAnnuelFormation": 0,
-  "CoutContratOpco": 0,
-  "ResteChargeEntreprise": 0,
+  "CoutAnnuelFormation": null,
+  "CoutContratOpco": null,
+  "ResteChargeEntreprise": null,
   "TypeFrais": "None",
-  "MajorationRQTH": 0,
-  "ParticipationObligatoireEntreprise": 0
+  "MajorationRQTH": null,
+  "ParticipationObligatoireEntreprise": null
 }
 ```
 
@@ -242,16 +242,25 @@ curl https://myapi.aimaira.net/GraphV1/DispositionFinanciere/1234567 \
 
 ## Modifier des frais de formation
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/DispositionFinanciere/1234567 \
+curl https://myapi.aimaira.net/GraphV1/DispositionFinanciere/2373860 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "ConventionId": 1234567
+  "Nom": "",
+  "Code": "",
+  "Annee": "None",
+  "ConventionId": 2143455,
+  "CoutAnnuelFormation": null,
+  "CoutContratOpco": null,
+  "ResteChargeEntreprise": null,
+  "TypeFrais": "None",
+  "MajorationRQTH": null,
+  "ParticipationObligatoireEntreprise": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -265,17 +274,17 @@ curl https://myapi.aimaira.net/GraphV1/DispositionFinanciere/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#DispositionFinanciere/$entity",
-  "Id": 1234567,
+  "Id": 2373860,
   "Nom": "",
   "Code": "",
   "Annee": "None",
-  "ConventionId": 1234567,
-  "CoutAnnuelFormation": 0,
-  "CoutContratOpco": 0,
-  "ResteChargeEntreprise": 0,
+  "ConventionId": 2143455,
+  "CoutAnnuelFormation": null,
+  "CoutContratOpco": null,
+  "ResteChargeEntreprise": null,
   "TypeFrais": "None",
-  "MajorationRQTH": 0,
-  "ParticipationObligatoireEntreprise": 0
+  "MajorationRQTH": null,
+  "ParticipationObligatoireEntreprise": null
 }
 ```
 
@@ -286,7 +295,7 @@ curl https://myapi.aimaira.net/GraphV1/DispositionFinanciere/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/DispositionFinanciere/1234567 \
+curl https://myapi.aimaira.net/GraphV1/DispositionFinanciere/2373860 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

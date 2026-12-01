@@ -2,12 +2,18 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste ne renvoie des événements que si la requête filtre sur un intervalle de `Debut`, sous la forme exacte de deux conditions jointes par `and`, la borne de début en premier : `$filter=Debut ge 2025-09-01T00:00:00Z and Debut le 2025-09-30T23:59:59Z`. Sans ce filtre, la liste est vide.
+
+:::
+
 ## Lister les événements communs
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EvenementCommun \
+curl 'https://myapi.aimaira.net/GraphV1/EvenementCommun?$filter=Debut%20ge%202026-09-01T00:00:00Z%20and%20Debut%20le%202026-09-30T23:59:59Z' \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -22,7 +28,7 @@ curl https://myapi.aimaira.net/GraphV1/EvenementCommun \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EvenementCommun",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2343267,
       "Nom": "",
       "Code": "",
       "EntiteJuridiqueId": 0,
@@ -32,7 +38,7 @@ curl https://myapi.aimaira.net/GraphV1/EvenementCommun \
       "Enseignants": "",
       "ReferenceExterne": "",
       "DateSynchronisation": null,
-      "ReferenceMultiple": "00000000-0000-0000-0000-000000000000",
+      "ReferenceMultiple": null,
       "Annule": false,
       "Realise": false,
       "CommentaireInterneId": 0,
@@ -52,7 +58,7 @@ curl https://myapi.aimaira.net/GraphV1/EvenementCommun \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EvenementCommun/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EvenementCommun/2343267 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -65,7 +71,7 @@ curl https://myapi.aimaira.net/GraphV1/EvenementCommun/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EvenementCommun/$entity",
-  "Id": 1234567,
+  "Id": 2343267,
   "Nom": "",
   "Code": "",
   "EntiteJuridiqueId": 0,
@@ -75,7 +81,7 @@ curl https://myapi.aimaira.net/GraphV1/EvenementCommun/1234567 \
   "Enseignants": "",
   "ReferenceExterne": "",
   "DateSynchronisation": null,
-  "ReferenceMultiple": "00000000-0000-0000-0000-000000000000",
+  "ReferenceMultiple": null,
   "Annule": false,
   "Realise": false,
   "CommentaireInterneId": 0,
@@ -94,11 +100,15 @@ curl https://myapi.aimaira.net/GraphV1/EvenementCommun/1234567 \
 
 #### `Debut`
 
-Date et heure de début de l'événement. Format ISO 8601.
+Date et heure de début de l'événement. Facultatif pour un événement commun : aucun contrôle ne l'exige à la création.
 
 #### `Fin`
 
-Date et heure de fin de l'événement. Format ISO 8601.
+Date et heure de fin de l'événement. Facultatif pour un événement commun : aucun contrôle ne l'exige à la création.
+
+#### `TypePlanificationId`
+
+Identifiant du type d'événement du calendrier (séance, examen, événement commun, réservation…). Facultatif pour un événement commun : si absent à la création, le serveur pose le type « Événement commun ». Voir [Type d’événement du calendrier](/reference/ressources/planification/type-d-evenement).
 
 #### `Enseignants`
 
@@ -112,13 +122,9 @@ Référence de l'événement dans un système externe. Si un autre événement p
 
 Identifiant commun aux événements liés entre eux. Les événements qui partagent la même valeur s'affichent comme liés dans la planification.
 
-#### `ProgrammeId`
-
-Identifiant du programme associé à l'événement. Non enregistré à l'écriture. Lecture seule. Voir [Programme](/reference/ressources/core/programme).
-
 #### `SequenceId`
 
-Identifiant de la séquence associée à l'événement. Non enregistré à l'écriture. Lecture seule. Voir [Séquence](/reference/ressources/pedagogie/sequence).
+Identifiant de la séquence de l'événement commun. Non enregistré à l'écriture. Lecture seule. Voir [Séquence](/reference/ressources/pedagogie/sequence).
 
 #### `GroupeId`
 
@@ -126,8 +132,8 @@ Identifiant du groupe de l'événement commun. Non enregistré à l'écriture. L
 
 ### Données obligatoires
 
-- `EntiteJuridiqueId`, identifiant du campus de l'événement *(voir [Entité juridique](/reference/ressources/herite/entite-juridique))*
-- `ProgrammeId`, identifiant du programme associé à l'événement *(voir [Programme](/reference/ressources/core/programme))*
+- `EntiteJuridiqueId`, identifiant du campus de l'événement *(voir [Campus](/reference/ressources/core/campus))*
+- `ProgrammeId`, identifiant du programme de l'événement commun *(voir [Programme](/reference/ressources/core/programme))*
 
 ::: code-group
 
@@ -136,8 +142,10 @@ curl https://myapi.aimaira.net/GraphV1/EvenementCommun \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "EntiteJuridiqueId": 1234567,
-  "ProgrammeId": 1234567
+  "EntiteJuridiqueId": 2064583,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "ProgrammeId": 2619888
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -151,22 +159,22 @@ curl https://myapi.aimaira.net/GraphV1/EvenementCommun \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EvenementCommun/$entity",
-  "Id": 1234567,
+  "Id": 2343267,
   "Nom": "",
   "Code": "",
-  "EntiteJuridiqueId": 1234567,
-  "Debut": null,
-  "Fin": null,
-  "TypePlanificationId": 0,
+  "EntiteJuridiqueId": 2064583,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "TypePlanificationId": 2226315,
   "Enseignants": "",
   "ReferenceExterne": "",
   "DateSynchronisation": null,
-  "ReferenceMultiple": "00000000-0000-0000-0000-000000000000",
+  "ReferenceMultiple": null,
   "Annule": false,
   "Realise": false,
   "CommentaireInterneId": 0,
   "CommentaireExterneId": 0,
-  "ProgrammeId": 1234567,
+  "ProgrammeId": 2619888,
   "SequenceId": 0,
   "GroupeId": 0
 }
@@ -176,17 +184,29 @@ curl https://myapi.aimaira.net/GraphV1/EvenementCommun \
 
 ## Modifier un événement commun
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EvenementCommun/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EvenementCommun/2343267 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "EntiteJuridiqueId": 1234567,
-  "ProgrammeId": 1234567
+  "Nom": "",
+  "Code": "",
+  "EntiteJuridiqueId": 2064583,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "TypePlanificationId": 2226315,
+  "ReferenceExterne": "",
+  "DateSynchronisation": null,
+  "ReferenceMultiple": null,
+  "Annule": false,
+  "Realise": false,
+  "CommentaireInterneId": 0,
+  "CommentaireExterneId": 0,
+  "ProgrammeId": 2619888
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -200,22 +220,22 @@ curl https://myapi.aimaira.net/GraphV1/EvenementCommun/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EvenementCommun/$entity",
-  "Id": 1234567,
+  "Id": 2343267,
   "Nom": "",
   "Code": "",
-  "EntiteJuridiqueId": 1234567,
-  "Debut": null,
-  "Fin": null,
-  "TypePlanificationId": 0,
+  "EntiteJuridiqueId": 2064583,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "TypePlanificationId": 2226315,
   "Enseignants": "",
   "ReferenceExterne": "",
   "DateSynchronisation": null,
-  "ReferenceMultiple": "00000000-0000-0000-0000-000000000000",
+  "ReferenceMultiple": null,
   "Annule": false,
   "Realise": false,
   "CommentaireInterneId": 0,
   "CommentaireExterneId": 0,
-  "ProgrammeId": 1234567,
+  "ProgrammeId": 2619888,
   "SequenceId": 0,
   "GroupeId": 0
 }
@@ -228,7 +248,7 @@ curl https://myapi.aimaira.net/GraphV1/EvenementCommun/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EvenementCommun/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EvenementCommun/2343267 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

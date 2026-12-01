@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/BalanceEnseignant/1234567 \
+curl https://myapi.aimaira.net/GraphV1/BalanceEnseignant/2146975 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/BalanceEnseignant/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#BalanceEnseignant/$entity",
-  "Id": 1234567,
+  "Id": 2146975,
   "Nom": "",
   "Code": "",
   "Quantite": 0,
@@ -35,8 +35,8 @@ curl https://myapi.aimaira.net/GraphV1/BalanceEnseignant/1234567 \
   "CreditON": false,
   "PaiementON": false,
   "RejetON": false,
-  "OperationId": 0,
-  "libelleOperation": "",
+  "OperationId": null,
+  "libelleOperation": "Null",
   "EchuON": false,
   "Compte": "",
   "CompteC": "",
@@ -151,8 +151,8 @@ curl https://myapi.aimaira.net/GraphV1/BalanceEnseignant \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "Quantite": 0,
-  "Date": "2026-09-01T00:00:00+02:00"
+  "Quantite": 10,
+  "Date": "2026-09-01T08:00:00+02:00"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -166,10 +166,10 @@ curl https://myapi.aimaira.net/GraphV1/BalanceEnseignant \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#BalanceEnseignant/$entity",
-  "Id": 1234567,
+  "Id": 2146975,
   "Nom": "",
   "Code": "",
-  "Quantite": 0,
+  "Quantite": 10,
   "MontantUnitaire": 0,
   "MontantUnitaireHT": 0,
   "TauxTVA": 0,
@@ -177,12 +177,12 @@ curl https://myapi.aimaira.net/GraphV1/BalanceEnseignant \
   "MontantCredit": 0,
   "MontantDebit": 0,
   "MontantTVA": 0,
-  "Date": "2026-09-01T00:00:00+02:00",
+  "Date": "2026-09-01T08:00:00+02:00",
   "CreditON": false,
   "PaiementON": false,
   "RejetON": false,
-  "OperationId": 0,
-  "libelleOperation": "",
+  "OperationId": null,
+  "libelleOperation": "Null",
   "EchuON": false,
   "Compte": "",
   "CompteC": "",
@@ -207,17 +207,39 @@ curl https://myapi.aimaira.net/GraphV1/BalanceEnseignant \
 
 ## Modifier une balance enseignant
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/BalanceEnseignant/1234567 \
+curl https://myapi.aimaira.net/GraphV1/BalanceEnseignant/2146975 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Quantite": 0,
-  "Date": "2026-09-01T00:00:00+02:00"
+  "Nom": "",
+  "Code": "",
+  "Quantite": 10,
+  "MontantUnitaire": 0,
+  "MontantUnitaireHT": 0,
+  "TauxTVA": 0,
+  "Date": "2026-09-01T08:00:00+02:00",
+  "CreditON": false,
+  "PaiementON": false,
+  "RejetON": false,
+  "EchuON": false,
+  "Compte": "",
+  "CodeAnalytique": "",
+  "Detail": "",
+  "EnseignantId": 0,
+  "SessionExportVirementId": 0,
+  "SessionExportComptaId": 0,
+  "Facture": "",
+  "MailId": 0,
+  "MandatSEPAId": 0,
+  "TypePaiementId": 0,
+  "TypePrestationRHId": 0,
+  "RefBalanceLiee": 0,
+  "PeriodeId": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -231,10 +253,10 @@ curl https://myapi.aimaira.net/GraphV1/BalanceEnseignant/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#BalanceEnseignant/$entity",
-  "Id": 1234567,
+  "Id": 2146975,
   "Nom": "",
   "Code": "",
-  "Quantite": 0,
+  "Quantite": 10,
   "MontantUnitaire": 0,
   "MontantUnitaireHT": 0,
   "TauxTVA": 0,
@@ -242,12 +264,12 @@ curl https://myapi.aimaira.net/GraphV1/BalanceEnseignant/1234567 \
   "MontantCredit": 0,
   "MontantDebit": 0,
   "MontantTVA": 0,
-  "Date": "2026-09-01T00:00:00+02:00",
+  "Date": "2026-09-01T08:00:00+02:00",
   "CreditON": false,
   "PaiementON": false,
   "RejetON": false,
-  "OperationId": 0,
-  "libelleOperation": "",
+  "OperationId": null,
+  "libelleOperation": "Null",
   "EchuON": false,
   "Compte": "",
   "CompteC": "",
@@ -275,7 +297,7 @@ curl https://myapi.aimaira.net/GraphV1/BalanceEnseignant/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/BalanceEnseignant/1234567 \
+curl https://myapi.aimaira.net/GraphV1/BalanceEnseignant/2146975 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

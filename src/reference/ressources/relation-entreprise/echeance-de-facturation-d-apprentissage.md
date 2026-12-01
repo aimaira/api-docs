@@ -2,12 +2,18 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste exige un filtre sur l'échéancier (`$filter=EcheancierId eq 1234567`) ; sans ce filtre, la requête est refusée (HTTP 400).
+
+:::
+
 ## Lister les échéances de facturation d’apprentissage
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage \
+curl 'https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage?$filter=EcheancierId%20eq%202755287' \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -22,7 +28,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceFacturationApprentissage",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2796943,
       "Nom": "",
       "Code": "",
       "EcheancierId": 0,
@@ -48,7 +54,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage/2796943 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -61,7 +67,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage/1234567 
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceFacturationApprentissage/$entity",
-  "Id": 1234567,
+  "Id": 2796943,
   "Nom": "",
   "Code": "",
   "EcheancierId": 0,
@@ -94,7 +100,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "EcheancierId": 1234567,
+  "EcheancierId": 2755287,
   "Compte": "texte"
 }' \
   -u 'nomdutilisateur:motdepasse'
@@ -109,10 +115,10 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceFacturationApprentissage/$entity",
-  "Id": 1234567,
+  "Id": 2796943,
   "Nom": "",
   "Code": "",
-  "EcheancierId": 1234567,
+  "EcheancierId": 2755287,
   "Libelle": "",
   "Pourcentage": 0,
   "Montant": 0,
@@ -130,17 +136,28 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage \
 
 ## Modifier une échéance de facturation d’apprentissage
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage/2796943 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "EcheancierId": 1234567,
-  "Compte": "texte"
+  "Nom": "",
+  "Code": "",
+  "EcheancierId": 2755287,
+  "Libelle": "",
+  "Pourcentage": 0,
+  "Montant": 0,
+  "Date": null,
+  "Compte": "texte",
+  "CodeAnalytique": "",
+  "LibelleExterne": "",
+  "CategoriePrestationId": 0,
+  "PeriodeNom": "",
+  "IsEntreprise": false
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -154,10 +171,10 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage/1234567 
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceFacturationApprentissage/$entity",
-  "Id": 1234567,
+  "Id": 2796943,
   "Nom": "",
   "Code": "",
-  "EcheancierId": 1234567,
+  "EcheancierId": 2755287,
   "Libelle": "",
   "Pourcentage": 0,
   "Montant": 0,
@@ -178,7 +195,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage/1234567 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage/2796943 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

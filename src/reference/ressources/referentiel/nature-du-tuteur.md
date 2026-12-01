@@ -22,7 +22,7 @@ curl https://myapi.aimaira.net/GraphV1/NatureTuteur \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NatureTuteur",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2091597,
       "Nom": "",
       "Code": ""
     }
@@ -37,7 +37,7 @@ curl https://myapi.aimaira.net/GraphV1/NatureTuteur \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/NatureTuteur/1234567 \
+curl https://myapi.aimaira.net/GraphV1/NatureTuteur/2091597 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -50,7 +50,7 @@ curl https://myapi.aimaira.net/GraphV1/NatureTuteur/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NatureTuteur/$entity",
-  "Id": 1234567,
+  "Id": 2091597,
   "Nom": "",
   "Code": ""
 }
@@ -82,7 +82,7 @@ curl https://myapi.aimaira.net/GraphV1/NatureTuteur \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NatureTuteur/$entity",
-  "Id": 1234567,
+  "Id": 2091597,
   "Nom": "Nom",
   "Code": "CODE"
 }
@@ -92,12 +92,12 @@ curl https://myapi.aimaira.net/GraphV1/NatureTuteur \
 
 ## Modifier une nature du tuteur
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/NatureTuteur/1234567 \
+curl https://myapi.aimaira.net/GraphV1/NatureTuteur/2091597 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
@@ -116,7 +116,7 @@ curl https://myapi.aimaira.net/GraphV1/NatureTuteur/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NatureTuteur/$entity",
-  "Id": 1234567,
+  "Id": 2091597,
   "Nom": "Nom",
   "Code": "CODE"
 }
@@ -129,7 +129,7 @@ curl https://myapi.aimaira.net/GraphV1/NatureTuteur/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/NatureTuteur/1234567 \
+curl https://myapi.aimaira.net/GraphV1/NatureTuteur/2091597 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

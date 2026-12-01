@@ -196,12 +196,18 @@ curl https://myapi.aimaira.net/GraphV1/Remuneration/4394565 \
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste n'est renvoyée que filtrée sur une convention (`$filter=ConventionId eq 1234567`) ; sans ce filtre, elle est vide. En modification, l'enregistrement est remplacé par le corps de la requête : un champ non transmis est vidé.
+
+:::
+
 ## Récupérer une rémunération de l’apprenant avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Remuneration/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Remuneration/2178116 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -214,19 +220,19 @@ curl https://myapi.aimaira.net/GraphV1/Remuneration/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Remuneration/$entity",
-  "Id": 1234567,
+  "Id": 2178116,
   "Nom": "",
   "Code": "",
   "Debut1": null,
   "Fin1": null,
-  "Pourcentage1": 0,
-  "SalaireMin1": "",
+  "Pourcentage1": null,
+  "SalaireMin1": null,
   "Debut2": null,
   "Fin2": null,
-  "Pourcentage2": 0,
-  "SalaireMin2": "",
+  "Pourcentage2": null,
+  "SalaireMin2": null,
   "Annee": 0,
-  "ConventionId": 0
+  "ConventionId": null
 }
 ```
 
@@ -237,7 +243,7 @@ curl https://myapi.aimaira.net/GraphV1/Remuneration/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Remuneration/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Remuneration/2178116 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

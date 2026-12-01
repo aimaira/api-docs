@@ -56,3 +56,13 @@ curl https://myapi.aimaira.net/GraphV1/UserTemplate \
 ```
 
 :::
+
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+::: info À savoir
+
+Ressource en lecture seule. Les modèles se créent dans l'interface d'administration.
+
+:::
+
+<!-- reference:end -->

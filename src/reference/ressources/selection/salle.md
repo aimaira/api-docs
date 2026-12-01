@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Salle/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Salle/2246853 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,13 +20,13 @@ curl https://myapi.aimaira.net/GraphV1/selection/Salle/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Salle/$entity",
-  "Code": "",
+  "Id": 2246853,
   "Nom": "",
+  "Code": "",
   "Etage": "",
   "NbPLace": 0,
   "IdSysteme": 0,
-  "EcoleId": 0,
-  "Id": 1234567
+  "EcoleId": 0
 }
 ```
 
@@ -67,13 +67,13 @@ curl https://myapi.aimaira.net/GraphV1/selection/Salle \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Salle/$entity",
-  "Code": "CODE",
+  "Id": 2246853,
   "Nom": "Nom",
+  "Code": "CODE",
   "Etage": "",
   "NbPLace": 0,
   "IdSysteme": 0,
-  "EcoleId": 0,
-  "Id": 1234567
+  "EcoleId": 0
 }
 ```
 
@@ -81,17 +81,21 @@ curl https://myapi.aimaira.net/GraphV1/selection/Salle \
 
 ## Modifier une salle
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Salle/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Salle/2246853 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "Nom",
   "Code": "CODE",
-  "Nom": "Nom"
+  "Etage": "",
+  "NbPLace": 0,
+  "IdSysteme": 0,
+  "EcoleId": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -105,13 +109,13 @@ curl https://myapi.aimaira.net/GraphV1/selection/Salle/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Salle/$entity",
-  "Code": "CODE",
+  "Id": 2246853,
   "Nom": "Nom",
+  "Code": "CODE",
   "Etage": "",
   "NbPLace": 0,
   "IdSysteme": 0,
-  "EcoleId": 0,
-  "Id": 1234567
+  "EcoleId": 0
 }
 ```
 
@@ -122,7 +126,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Salle/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Salle/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Salle/2246853 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

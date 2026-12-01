@@ -2,12 +2,18 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres, la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API.
+
+:::
+
 ## Lister les inscriptions aux séquences
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/InscriptionSequence \
+curl 'https://myapi.aimaira.net/GraphV1/InscriptionSequence?$filter=ApprenantId%20eq%202434719' \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -22,15 +28,15 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionSequence \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionSequence",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2406136,
       "Nom": "",
       "Code": "",
       "ApprenantId": 0,
       "SequenceId": 0,
       "RedoublementPartiel": false,
       "PourcentageCorrectionNote": 0,
-      "PointsCorrectionNote": 0,
-      "CreditBonus": 0,
+      "PointsCorrectionNote": null,
+      "CreditBonus": null,
       "CreditJury": 0,
       "Precision": "",
       "AppreciationId": 0,
@@ -41,22 +47,22 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionSequence \
       "DateDesinscription": null,
       "RelanceApprenant": false,
       "ContentieuxApprenant": false,
-      "Note": 0,
-      "NoteAvantRattrapage": 0,
+      "Note": null,
+      "NoteAvantRattrapage": null,
       "Valide": false,
       "Rattrape": false,
-      "NbCredits": 0,
-      "DetailValidation": "",
-      "SommePonderation": 0,
-      "NoteFinale": 0,
-      "CreditFinal": 0,
-      "NoteSurcharge": 0,
-      "CreditAvantRattrapage": 0,
-      "CreditSurcharge": 0,
-      "NoteRetenu": 0,
-      "CreditRetenu": 0,
+      "NbCredits": null,
+      "DetailValidation": null,
+      "SommePonderation": null,
+      "NoteFinale": null,
+      "CreditFinal": null,
+      "NoteSurcharge": null,
+      "CreditAvantRattrapage": null,
+      "CreditSurcharge": null,
+      "NoteRetenu": null,
+      "CreditRetenu": null,
       "DecisionJuryId": 0,
-      "CreditMax": 0
+      "CreditMax": null
     }
   ]
 }
@@ -69,7 +75,7 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionSequence \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/InscriptionSequence/1234567 \
+curl https://myapi.aimaira.net/GraphV1/InscriptionSequence/2406136 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -82,15 +88,15 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionSequence/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionSequence/$entity",
-  "Id": 1234567,
+  "Id": 2406136,
   "Nom": "",
   "Code": "",
   "ApprenantId": 0,
   "SequenceId": 0,
   "RedoublementPartiel": false,
   "PourcentageCorrectionNote": 0,
-  "PointsCorrectionNote": 0,
-  "CreditBonus": 0,
+  "PointsCorrectionNote": null,
+  "CreditBonus": null,
   "CreditJury": 0,
   "Precision": "",
   "AppreciationId": 0,
@@ -101,22 +107,22 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionSequence/1234567 \
   "DateDesinscription": null,
   "RelanceApprenant": false,
   "ContentieuxApprenant": false,
-  "Note": 0,
-  "NoteAvantRattrapage": 0,
+  "Note": null,
+  "NoteAvantRattrapage": null,
   "Valide": false,
   "Rattrape": false,
-  "NbCredits": 0,
-  "DetailValidation": "",
-  "SommePonderation": 0,
-  "NoteFinale": 0,
-  "CreditFinal": 0,
-  "NoteSurcharge": 0,
-  "CreditAvantRattrapage": 0,
-  "CreditSurcharge": 0,
-  "NoteRetenu": 0,
-  "CreditRetenu": 0,
+  "NbCredits": null,
+  "DetailValidation": null,
+  "SommePonderation": null,
+  "NoteFinale": null,
+  "CreditFinal": null,
+  "NoteSurcharge": null,
+  "CreditAvantRattrapage": null,
+  "CreditSurcharge": null,
+  "NoteRetenu": null,
+  "CreditRetenu": null,
   "DecisionJuryId": 0,
-  "CreditMax": 0
+  "CreditMax": null
 }
 ```
 
@@ -158,8 +164,8 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionSequence \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "ApprenantId": 1234567,
-  "SequenceId": 1234567
+  "ApprenantId": 2434719,
+  "SequenceId": 2608789
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -173,15 +179,15 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionSequence \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionSequence/$entity",
-  "Id": 1234567,
+  "Id": 2406136,
   "Nom": "",
   "Code": "",
-  "ApprenantId": 1234567,
-  "SequenceId": 1234567,
+  "ApprenantId": 2434719,
+  "SequenceId": 2608789,
   "RedoublementPartiel": false,
   "PourcentageCorrectionNote": 0,
-  "PointsCorrectionNote": 0,
-  "CreditBonus": 0,
+  "PointsCorrectionNote": null,
+  "CreditBonus": null,
   "CreditJury": 0,
   "Precision": "",
   "AppreciationId": 0,
@@ -192,22 +198,22 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionSequence \
   "DateDesinscription": null,
   "RelanceApprenant": false,
   "ContentieuxApprenant": false,
-  "Note": 0,
-  "NoteAvantRattrapage": 0,
+  "Note": null,
+  "NoteAvantRattrapage": null,
   "Valide": false,
   "Rattrape": false,
-  "NbCredits": 0,
-  "DetailValidation": "",
-  "SommePonderation": 0,
-  "NoteFinale": 0,
-  "CreditFinal": 0,
-  "NoteSurcharge": 0,
-  "CreditAvantRattrapage": 0,
-  "CreditSurcharge": 0,
-  "NoteRetenu": 0,
-  "CreditRetenu": 0,
+  "NbCredits": null,
+  "DetailValidation": null,
+  "SommePonderation": null,
+  "NoteFinale": null,
+  "CreditFinal": null,
+  "NoteSurcharge": null,
+  "CreditAvantRattrapage": null,
+  "CreditSurcharge": null,
+  "NoteRetenu": null,
+  "CreditRetenu": null,
   "DecisionJuryId": 0,
-  "CreditMax": 0
+  "CreditMax": null
 }
 ```
 
@@ -215,17 +221,45 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionSequence \
 
 ## Modifier une inscription à une séquence
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/InscriptionSequence/1234567 \
+curl https://myapi.aimaira.net/GraphV1/InscriptionSequence/2406136 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "ApprenantId": 1234567,
-  "SequenceId": 1234567
+  "Nom": "",
+  "Code": "",
+  "ApprenantId": 2434719,
+  "SequenceId": 2608789,
+  "RedoublementPartiel": false,
+  "PourcentageCorrectionNote": 0,
+  "PointsCorrectionNote": null,
+  "CreditBonus": null,
+  "CreditJury": 0,
+  "Precision": "",
+  "AppreciationId": 0,
+  "EtatCandidatureParcoursId": 0,
+  "ReponseSurveyCandidatureId": 0,
+  "ValidationInfosPerso": null,
+  "ValidationGlobale": null,
+  "DateDesinscription": null,
+  "Note": null,
+  "NoteAvantRattrapage": null,
+  "Valide": false,
+  "Rattrape": false,
+  "NbCredits": null,
+  "DetailValidation": null,
+  "SommePonderation": null,
+  "NoteFinale": null,
+  "CreditFinal": null,
+  "NoteSurcharge": null,
+  "CreditAvantRattrapage": null,
+  "CreditSurcharge": null,
+  "DecisionJuryId": 0,
+  "CreditMax": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -239,15 +273,15 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionSequence/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionSequence/$entity",
-  "Id": 1234567,
+  "Id": 2406136,
   "Nom": "",
   "Code": "",
-  "ApprenantId": 1234567,
-  "SequenceId": 1234567,
+  "ApprenantId": 2434719,
+  "SequenceId": 2608789,
   "RedoublementPartiel": false,
   "PourcentageCorrectionNote": 0,
-  "PointsCorrectionNote": 0,
-  "CreditBonus": 0,
+  "PointsCorrectionNote": null,
+  "CreditBonus": null,
   "CreditJury": 0,
   "Precision": "",
   "AppreciationId": 0,
@@ -258,22 +292,22 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionSequence/1234567 \
   "DateDesinscription": null,
   "RelanceApprenant": false,
   "ContentieuxApprenant": false,
-  "Note": 0,
-  "NoteAvantRattrapage": 0,
+  "Note": null,
+  "NoteAvantRattrapage": null,
   "Valide": false,
   "Rattrape": false,
-  "NbCredits": 0,
-  "DetailValidation": "",
-  "SommePonderation": 0,
-  "NoteFinale": 0,
-  "CreditFinal": 0,
-  "NoteSurcharge": 0,
-  "CreditAvantRattrapage": 0,
-  "CreditSurcharge": 0,
-  "NoteRetenu": 0,
-  "CreditRetenu": 0,
+  "NbCredits": null,
+  "DetailValidation": null,
+  "SommePonderation": null,
+  "NoteFinale": null,
+  "CreditFinal": null,
+  "NoteSurcharge": null,
+  "CreditAvantRattrapage": null,
+  "CreditSurcharge": null,
+  "NoteRetenu": null,
+  "CreditRetenu": null,
   "DecisionJuryId": 0,
-  "CreditMax": 0
+  "CreditMax": null
 }
 ```
 
@@ -284,7 +318,7 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionSequence/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/InscriptionSequence/1234567 \
+curl https://myapi.aimaira.net/GraphV1/InscriptionSequence/2406136 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/NiveauTest/1234567 \
+curl https://myapi.aimaira.net/GraphV1/NiveauTest/2880183 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,14 +20,14 @@ curl https://myapi.aimaira.net/GraphV1/NiveauTest/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NiveauTest/$entity",
-  "Id": 1234567,
+  "Id": 2880183,
   "Nom": "",
   "Code": "",
   "DossierId": 0,
   "TestId": 0,
   "Resultat": "",
   "DatePassage": null,
-  "GrilleEvaluation": 0
+  "GrilleEvaluation": null
 }
 ```
 
@@ -47,8 +47,8 @@ curl https://myapi.aimaira.net/GraphV1/NiveauTest \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "DossierId": 1234567,
-  "TestId": 1234567
+  "DossierId": 2460967,
+  "TestId": 2265920
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -62,14 +62,14 @@ curl https://myapi.aimaira.net/GraphV1/NiveauTest \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NiveauTest/$entity",
-  "Id": 1234567,
+  "Id": 2880183,
   "Nom": "",
   "Code": "",
-  "DossierId": 1234567,
-  "TestId": 1234567,
+  "DossierId": 2460967,
+  "TestId": 2265920,
   "Resultat": "",
   "DatePassage": null,
-  "GrilleEvaluation": 0
+  "GrilleEvaluation": null
 }
 ```
 
@@ -77,17 +77,22 @@ curl https://myapi.aimaira.net/GraphV1/NiveauTest \
 
 ## Modifier un résultat de test
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/NiveauTest/1234567 \
+curl https://myapi.aimaira.net/GraphV1/NiveauTest/2880183 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "DossierId": 1234567,
-  "TestId": 1234567
+  "Nom": "",
+  "Code": "",
+  "DossierId": 2460967,
+  "TestId": 2265920,
+  "Resultat": "",
+  "DatePassage": null,
+  "GrilleEvaluation": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -101,14 +106,14 @@ curl https://myapi.aimaira.net/GraphV1/NiveauTest/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NiveauTest/$entity",
-  "Id": 1234567,
+  "Id": 2880183,
   "Nom": "",
   "Code": "",
-  "DossierId": 1234567,
-  "TestId": 1234567,
+  "DossierId": 2460967,
+  "TestId": 2265920,
   "Resultat": "",
   "DatePassage": null,
-  "GrilleEvaluation": 0
+  "GrilleEvaluation": null
 }
 ```
 
@@ -119,7 +124,7 @@ curl https://myapi.aimaira.net/GraphV1/NiveauTest/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/NiveauTest/1234567 \
+curl https://myapi.aimaira.net/GraphV1/NiveauTest/2880183 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

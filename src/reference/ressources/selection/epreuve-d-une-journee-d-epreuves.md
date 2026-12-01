@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/EpreuveOrganisation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/EpreuveOrganisation/2434966 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,6 +20,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveOrganisation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#EpreuveOrganisation/$entity",
+  "Id": 2434966,
+  "Nom": "",
+  "Code": "",
   "EpreuveId": 0,
   "OrganisationId": 0,
   "Debut": null,
@@ -31,10 +34,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveOrganisation/1234567 \
   "NbJuryEnregistreTypeDeux": 0,
   "NbJuryEnregistreTypeTrois": 0,
   "NbrMaximumCandidats": 0,
-  "NbrCandidatsEnregistres": 0,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "NbrCandidatsEnregistres": 0
 }
 ```
 
@@ -75,18 +75,18 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveOrganisation \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "EpreuveId": 1234567,
-  "OrganisationId": 1234567,
-  "Debut": {},
-  "Fin": {},
-  "NbJuryTypeUn": 0,
-  "NbJuryTypeDeux": 0,
-  "NbJuryTypeTrois": 0,
-  "NbJuryEnregistreTypeUn": 0,
-  "NbJuryEnregistreTypeDeux": 0,
-  "NbJuryEnregistreTypeTrois": 0,
-  "NbrMaximumCandidats": 0,
-  "NbrCandidatsEnregistres": 0,
+  "EpreuveId": 2338732,
+  "OrganisationId": 2581098,
+  "Debut": "PT1H30M",
+  "Fin": "PT1H30M",
+  "NbJuryTypeUn": 1,
+  "NbJuryTypeDeux": 1,
+  "NbJuryTypeTrois": 1,
+  "NbJuryEnregistreTypeUn": 1,
+  "NbJuryEnregistreTypeDeux": 1,
+  "NbJuryEnregistreTypeTrois": 1,
+  "NbrMaximumCandidats": 1,
+  "NbrCandidatsEnregistres": 1,
   "Nom": "Nom",
   "Code": "CODE"
 }' \
@@ -102,21 +102,21 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveOrganisation \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#EpreuveOrganisation/$entity",
-  "EpreuveId": 1234567,
-  "OrganisationId": 1234567,
-  "Debut": {},
-  "Fin": {},
-  "NbJuryTypeUn": 0,
-  "NbJuryTypeDeux": 0,
-  "NbJuryTypeTrois": 0,
-  "NbJuryEnregistreTypeUn": 0,
-  "NbJuryEnregistreTypeDeux": 0,
-  "NbJuryEnregistreTypeTrois": 0,
-  "NbrMaximumCandidats": 0,
-  "NbrCandidatsEnregistres": 0,
-  "Id": 1234567,
+  "Id": 2434966,
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "EpreuveId": 2338732,
+  "OrganisationId": 2581098,
+  "Debut": "PT1H30M",
+  "Fin": "PT1H30M",
+  "NbJuryTypeUn": 1,
+  "NbJuryTypeDeux": 1,
+  "NbJuryTypeTrois": 1,
+  "NbJuryEnregistreTypeUn": 1,
+  "NbJuryEnregistreTypeDeux": 1,
+  "NbJuryEnregistreTypeTrois": 1,
+  "NbrMaximumCandidats": 1,
+  "NbrCandidatsEnregistres": 1
 }
 ```
 
@@ -124,29 +124,25 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveOrganisation \
 
 ## Modifier une épreuve d’une journée d’épreuves
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/EpreuveOrganisation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/EpreuveOrganisation/2434966 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "EpreuveId": 1234567,
-  "OrganisationId": 1234567,
-  "Debut": {},
-  "Fin": {},
-  "NbJuryTypeUn": 0,
-  "NbJuryTypeDeux": 0,
-  "NbJuryTypeTrois": 0,
-  "NbJuryEnregistreTypeUn": 0,
-  "NbJuryEnregistreTypeDeux": 0,
-  "NbJuryEnregistreTypeTrois": 0,
-  "NbrMaximumCandidats": 0,
-  "NbrCandidatsEnregistres": 0,
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "EpreuveId": 2338732,
+  "OrganisationId": 2581098,
+  "Debut": "PT1H30M",
+  "Fin": "PT1H30M",
+  "NbJuryTypeUn": 1,
+  "NbJuryTypeDeux": 1,
+  "NbJuryTypeTrois": 1,
+  "NbrMaximumCandidats": 1
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -160,21 +156,21 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveOrganisation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#EpreuveOrganisation/$entity",
-  "EpreuveId": 1234567,
-  "OrganisationId": 1234567,
-  "Debut": {},
-  "Fin": {},
-  "NbJuryTypeUn": 0,
-  "NbJuryTypeDeux": 0,
-  "NbJuryTypeTrois": 0,
-  "NbJuryEnregistreTypeUn": 0,
-  "NbJuryEnregistreTypeDeux": 0,
-  "NbJuryEnregistreTypeTrois": 0,
-  "NbrMaximumCandidats": 0,
-  "NbrCandidatsEnregistres": 0,
-  "Id": 1234567,
+  "Id": 2434966,
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "EpreuveId": 2338732,
+  "OrganisationId": 2581098,
+  "Debut": "PT1H30M",
+  "Fin": "PT1H30M",
+  "NbJuryTypeUn": 1,
+  "NbJuryTypeDeux": 1,
+  "NbJuryTypeTrois": 1,
+  "NbJuryEnregistreTypeUn": 1,
+  "NbJuryEnregistreTypeDeux": 1,
+  "NbJuryEnregistreTypeTrois": 1,
+  "NbrMaximumCandidats": 1,
+  "NbrCandidatsEnregistres": 1
 }
 ```
 
@@ -185,7 +181,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveOrganisation/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/EpreuveOrganisation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/EpreuveOrganisation/2434966 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

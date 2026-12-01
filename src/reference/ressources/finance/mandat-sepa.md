@@ -67,12 +67,18 @@ curl https://myapi.aimaira.net/GraphV1/MandatSEPA \
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste ne renvoie des mandats que si la requête filtre sur le client : `$filter=ClientId eq 1234567`. Sans ce filtre, la liste est vide.
+
+:::
+
 ## Lister les mandats SEPA
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/MandatSEPA \
+curl 'https://myapi.aimaira.net/GraphV1/MandatSEPA?$filter=ClientId%20eq%202314915' \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -87,7 +93,7 @@ curl https://myapi.aimaira.net/GraphV1/MandatSEPA \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#MandatSEPA",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2824539,
       "Nom": "",
       "Code": "",
       "ClientId": 0,
@@ -101,7 +107,7 @@ curl https://myapi.aimaira.net/GraphV1/MandatSEPA \
       "DateUpload": null,
       "DateValidation": null,
       "GuidFichier": "00000000-0000-0000-0000-000000000000",
-      "FirstON": false,
+      "FirstON": true,
       "Remboursement": false
     }
   ]
@@ -115,7 +121,7 @@ curl https://myapi.aimaira.net/GraphV1/MandatSEPA \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/MandatSEPA/1234567 \
+curl https://myapi.aimaira.net/GraphV1/MandatSEPA/2824539 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -128,7 +134,7 @@ curl https://myapi.aimaira.net/GraphV1/MandatSEPA/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#MandatSEPA/$entity",
-  "Id": 1234567,
+  "Id": 2824539,
   "Nom": "",
   "Code": "",
   "ClientId": 0,
@@ -142,7 +148,7 @@ curl https://myapi.aimaira.net/GraphV1/MandatSEPA/1234567 \
   "DateUpload": null,
   "DateValidation": null,
   "GuidFichier": "00000000-0000-0000-0000-000000000000",
-  "FirstON": false,
+  "FirstON": true,
   "Remboursement": false
 }
 ```
@@ -151,19 +157,30 @@ curl https://myapi.aimaira.net/GraphV1/MandatSEPA/1234567 \
 
 ## Modifier un mandat SEPA
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/MandatSEPA/1234567 \
+curl https://myapi.aimaira.net/GraphV1/MandatSEPA/2824539 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "ClientId": 1234567,
+  "Nom": "",
+  "Code": "",
+  "ClientId": 2314915,
   "Compte": "texte",
   "BIC": "texte",
-  "Titulaire": "texte"
+  "RUM": "",
+  "Titulaire": "texte",
+  "Banque": "",
+  "Date": null,
+  "DateFirstDowload": null,
+  "DateUpload": null,
+  "DateValidation": null,
+  "GuidFichier": "00000000-0000-0000-0000-000000000000",
+  "FirstON": true,
+  "Remboursement": false
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -177,10 +194,10 @@ curl https://myapi.aimaira.net/GraphV1/MandatSEPA/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#MandatSEPA/$entity",
-  "Id": 1234567,
+  "Id": 2824539,
   "Nom": "",
   "Code": "",
-  "ClientId": 1234567,
+  "ClientId": 2314915,
   "Compte": "texte",
   "BIC": "texte",
   "RUM": "",
@@ -191,7 +208,7 @@ curl https://myapi.aimaira.net/GraphV1/MandatSEPA/1234567 \
   "DateUpload": null,
   "DateValidation": null,
   "GuidFichier": "00000000-0000-0000-0000-000000000000",
-  "FirstON": false,
+  "FirstON": true,
   "Remboursement": false
 }
 ```
@@ -203,7 +220,7 @@ curl https://myapi.aimaira.net/GraphV1/MandatSEPA/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/MandatSEPA/1234567 \
+curl https://myapi.aimaira.net/GraphV1/MandatSEPA/2824539 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

@@ -2,12 +2,20 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste ne renvoie des séances que si la requête filtre sur un intervalle de `Debut`, sous la forme exacte de deux conditions jointes par `and`, la borne de début en premier : `$filter=Debut ge 2025-09-01T00:00:00Z and Debut le 2025-09-30T23:59:59Z`. Sans ce filtre, la liste est vide.
+
+:::
+
 ## Lister les séances
+
+Avec le filtre sur `Debut`, `$select` renvoie une erreur 400 : demandez les champs complets.
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Seance \
+curl 'https://myapi.aimaira.net/GraphV1/Seance?$filter=Debut%20ge%202026-09-01T00:00:00Z%20and%20Debut%20le%202026-09-30T23:59:59Z' \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -22,7 +30,7 @@ curl https://myapi.aimaira.net/GraphV1/Seance \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Seance",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2537902,
       "Nom": "",
       "Code": "",
       "EntiteJuridiqueId": 0,
@@ -65,7 +73,7 @@ curl https://myapi.aimaira.net/GraphV1/Seance \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Seance/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Seance/2537902 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -78,7 +86,7 @@ curl https://myapi.aimaira.net/GraphV1/Seance/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Seance/$entity",
-  "Id": 1234567,
+  "Id": 2537902,
   "Nom": "",
   "Code": "",
   "EntiteJuridiqueId": 0,
@@ -126,9 +134,13 @@ Date et heure de début de l'événement. Format ISO 8601.
 
 Date et heure de fin de l'événement. Format ISO 8601.
 
+#### `TypePlanificationId`
+
+Identifiant du type d'événement du calendrier (séance, examen, événement commun, réservation…). Facultatif pour une séance : si absent à la création, le serveur pose le type « Séance de cours » (code `SEANCE`). Voir [Type d’événement du calendrier](/reference/ressources/planification/type-d-evenement).
+
 #### `Enseignants`
 
-Enseignants affectés à l'événement. Calculé par le serveur et non enregistré à l'écriture. Lecture seule.
+Noms des enseignants affectés à la séance. Renseigné seulement à la lecture d'une séance par son identifiant. Lecture seule.
 
 #### `ReferenceExterne`
 
@@ -184,7 +196,7 @@ Nombre total d'apprenants attendus à la séance. Renseigné seulement à la lec
 
 ### Données obligatoires
 
-- `EntiteJuridiqueId`, identifiant du campus de l'événement *(voir [Entité juridique](/reference/ressources/herite/entite-juridique))*
+- `EntiteJuridiqueId`, identifiant du campus de l'événement *(voir [Campus](/reference/ressources/core/campus))*
 - `Debut`, date et heure de début de l'événement
 - `Fin`, date et heure de fin de l'événement
 - `CoursId`, identifiant du cours de la séance *(voir [Cours](/reference/ressources/pedagogie/cours))*
@@ -196,10 +208,10 @@ curl https://myapi.aimaira.net/GraphV1/Seance \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "EntiteJuridiqueId": 1234567,
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00",
-  "CoursId": 1234567
+  "EntiteJuridiqueId": 2064583,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "CoursId": 2058904
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -213,13 +225,13 @@ curl https://myapi.aimaira.net/GraphV1/Seance \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Seance/$entity",
-  "Id": 1234567,
+  "Id": 2537902,
   "Nom": "",
   "Code": "",
-  "EntiteJuridiqueId": 1234567,
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00",
-  "TypePlanificationId": 0,
+  "EntiteJuridiqueId": 2064583,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "TypePlanificationId": 2226315,
   "Enseignants": "",
   "ReferenceExterne": "",
   "DateSynchronisation": null,
@@ -230,10 +242,10 @@ curl https://myapi.aimaira.net/GraphV1/Seance \
   "CommentaireExterneId": 0,
   "ProgrammeId": 0,
   "SequenceId": 0,
-  "Actif": false,
-  "CoursId": 1234567,
+  "Actif": true,
+  "CoursId": 2058904,
   "GroupeId": 0,
-  "PlanificationId": 0,
+  "PlanificationId": 2188243,
   "TypeSeanceId": 0,
   "ModaliteId": 0,
   "FaceAFace": 0,
@@ -251,19 +263,34 @@ curl https://myapi.aimaira.net/GraphV1/Seance \
 
 ## Modifier une séance
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Seance/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Seance/2537902 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "EntiteJuridiqueId": 1234567,
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00",
-  "CoursId": 1234567
+  "Nom": "",
+  "Code": "",
+  "EntiteJuridiqueId": 2064583,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "TypePlanificationId": 2226315,
+  "ReferenceExterne": "",
+  "DateSynchronisation": null,
+  "ReferenceMultiple": "00000000-0000-0000-0000-000000000000",
+  "Annule": false,
+  "Realise": false,
+  "CommentaireInterneId": 0,
+  "CommentaireExterneId": 0,
+  "CoursId": 2058904,
+  "GroupeId": 0,
+  "PlanificationId": 2188243,
+  "TypeSeanceId": 0,
+  "ModaliteId": 0,
+  "FaceAFace": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -277,13 +304,13 @@ curl https://myapi.aimaira.net/GraphV1/Seance/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Seance/$entity",
-  "Id": 1234567,
+  "Id": 2537902,
   "Nom": "",
   "Code": "",
-  "EntiteJuridiqueId": 1234567,
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00",
-  "TypePlanificationId": 0,
+  "EntiteJuridiqueId": 2064583,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "TypePlanificationId": 2226315,
   "Enseignants": "",
   "ReferenceExterne": "",
   "DateSynchronisation": null,
@@ -294,10 +321,10 @@ curl https://myapi.aimaira.net/GraphV1/Seance/1234567 \
   "CommentaireExterneId": 0,
   "ProgrammeId": 0,
   "SequenceId": 0,
-  "Actif": false,
-  "CoursId": 1234567,
+  "Actif": true,
+  "CoursId": 2058904,
   "GroupeId": 0,
-  "PlanificationId": 0,
+  "PlanificationId": 2188243,
   "TypeSeanceId": 0,
   "ModaliteId": 0,
   "FaceAFace": 0,
@@ -318,7 +345,7 @@ curl https://myapi.aimaira.net/GraphV1/Seance/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Seance/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Seance/2537902 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

@@ -154,14 +154,20 @@ curl https://myapi.aimaira.net/GraphV1/Directory/e41f31cf-faaa-4afe-a12f-5ec61cc
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste ne renvoie un dossier que si la requête filtre sur `Path` avec une égalité (`$filter=Path eq 'Partage\Dossier'`) ; sans ce filtre elle est vide. La lecture par identifiant renvoie la liste des dossiers et fichiers contenus dans le dossier. La création (POST) ne renvoie pas le dossier mais son identifiant (`Streamid`) seul ; la modification (PUT) renvoie un booléen : `true` si le dossier a été modifié, `false` sinon.
+
+:::
+
 ## Modifier un dossier
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Directory/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Directory/2383368 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
@@ -180,6 +186,7 @@ curl https://myapi.aimaira.net/GraphV1/Directory/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Directory/$entity",
+  "Id": 2383368,
   "Streamid": "00000000-0000-0000-0000-000000000000",
   "Name": "texte",
   "Creation_time": null,
@@ -190,8 +197,7 @@ curl https://myapi.aimaira.net/GraphV1/Directory/1234567 \
   "File_extension": "",
   "Path": "",
   "Size": 0,
-  "stream": null,
-  "Id": 1234567
+  "stream": null
 }
 ```
 
@@ -202,7 +208,7 @@ curl https://myapi.aimaira.net/GraphV1/Directory/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Directory/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Directory/2383368 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

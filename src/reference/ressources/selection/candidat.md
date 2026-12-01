@@ -31,6 +31,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Candidat",
   "value": [
     {
+      "Id": 2095104,
+      "Nom": "",
+      "Code": "",
       "Numero": "",
       "DernierEtablissementId": 0,
       "StatutId": 0,
@@ -75,9 +78,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat \
       "TiersTemps": false,
       "DernierDiplome": "",
       "ContactVisioId": 0,
-      "MoyenneAdmissibilite": 0,
-      "MoyenneAdmission": 0,
-      "MoyenneFinale": 0,
+      "MoyenneAdmissibilite": null,
+      "MoyenneAdmission": null,
+      "MoyenneFinale": null,
       "Login": "",
       "Prenoms": "",
       "NomUsage": "",
@@ -86,7 +89,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat \
       "Fonction": "",
       "VilleNaissance": "",
       "DepartementNaissance": "",
-      "CodeCommuneNaissance": "",
+      "CodeCommuneNaissance": null,
       "CiviliteId": 0,
       "AdresseId": 0,
       "MailId": 0,
@@ -99,10 +102,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat \
       "GenreMale": false,
       "Handicap": false,
       "RefSysteme": "",
-      "AutoriseCRM": false,
-      "Id": 1234567,
-      "Nom": "",
-      "Code": ""
+      "AutoriseCRM": null
     }
   ]
 }
@@ -115,7 +115,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Candidat/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Candidat/2095104 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -128,6 +128,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Candidat/$entity",
+  "Id": 2095104,
+  "Nom": "",
+  "Code": "",
   "Numero": "",
   "DernierEtablissementId": 0,
   "StatutId": 0,
@@ -172,9 +175,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat/1234567 \
   "TiersTemps": false,
   "DernierDiplome": "",
   "ContactVisioId": 0,
-  "MoyenneAdmissibilite": 0,
-  "MoyenneAdmission": 0,
-  "MoyenneFinale": 0,
+  "MoyenneAdmissibilite": null,
+  "MoyenneAdmission": null,
+  "MoyenneFinale": null,
   "Login": "",
   "Prenoms": "",
   "NomUsage": "",
@@ -183,7 +186,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat/1234567 \
   "Fonction": "",
   "VilleNaissance": "",
   "DepartementNaissance": "",
-  "CodeCommuneNaissance": "",
+  "CodeCommuneNaissance": null,
   "CiviliteId": 0,
   "AdresseId": 0,
   "MailId": 0,
@@ -196,10 +199,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat/1234567 \
   "GenreMale": false,
   "Handicap": false,
   "RefSysteme": "",
-  "AutoriseCRM": false,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "AutoriseCRM": null
 }
 ```
 
@@ -278,6 +278,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Candidat/$entity",
+  "Id": 2095104,
+  "Nom": "",
+  "Code": "",
   "Numero": "texte",
   "DernierEtablissementId": 0,
   "StatutId": 0,
@@ -322,9 +325,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat \
   "TiersTemps": false,
   "DernierDiplome": "",
   "ContactVisioId": 0,
-  "MoyenneAdmissibilite": 0,
-  "MoyenneAdmission": 0,
-  "MoyenneFinale": 0,
+  "MoyenneAdmissibilite": null,
+  "MoyenneAdmission": null,
+  "MoyenneFinale": null,
   "Login": "",
   "Prenoms": "",
   "NomUsage": "",
@@ -333,7 +336,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat \
   "Fonction": "",
   "VilleNaissance": "",
   "DepartementNaissance": "",
-  "CodeCommuneNaissance": "",
+  "CodeCommuneNaissance": null,
   "CiviliteId": 0,
   "AdresseId": 0,
   "MailId": 0,
@@ -346,10 +349,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat \
   "GenreMale": false,
   "Handicap": false,
   "RefSysteme": "",
-  "AutoriseCRM": false,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "AutoriseCRM": null
 }
 ```
 
@@ -357,16 +357,83 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat \
 
 ## Modifier un candidat
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Candidat/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Candidat/2095104 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Numero": "texte"
+  "Nom": "",
+  "Code": "",
+  "Numero": "texte",
+  "DernierEtablissementId": 0,
+  "StatutId": 0,
+  "AdresseParentId": 0,
+  "TelephonePereId": 0,
+  "TelephoneMereId": 0,
+  "ProfessionPere": "",
+  "ProfessionMere": "",
+  "BaccalaureatId": 0,
+  "MentionId": 0,
+  "EstBoursier": false,
+  "AnneeObtention": "",
+  "EnCoursObtention": false,
+  "LangueMaternelle": "",
+  "Echelon": "",
+  "TelephoneInternationalId": 0,
+  "NiveauLv1Id": 0,
+  "NiveauLv2Id": 0,
+  "NiveauLv3Id": 0,
+  "Lv1": "",
+  "Lv2": "",
+  "Lv3": "",
+  "Orientation1ComplementId": 0,
+  "Orientation2ComplementId": 0,
+  "Orientation3ComplementId": 0,
+  "Orientation4ComplementId": 0,
+  "Orientation5ComplementId": 0,
+  "BaccalaureatAutreId": 0,
+  "IdLink": 0,
+  "NumeroDossier": "",
+  "Annee": "",
+  "RangAdmissibilite": 0,
+  "RangAdmission": 0,
+  "RangFinal": 0,
+  "StatutAdmissibiliteId": 0,
+  "CentreExamenId": 0,
+  "CohorteId": 0,
+  "EpreuveOptionId": 0,
+  "NationaliteId": 0,
+  "DateImport": null,
+  "DateReceptionDossier": null,
+  "TiersTemps": false,
+  "DernierDiplome": "",
+  "ContactVisioId": 0,
+  "Login": "",
+  "Prenoms": "",
+  "NomUsage": "",
+  "PrenomUsage": "",
+  "NomJeuneFille": "",
+  "Fonction": "",
+  "VilleNaissance": "",
+  "DepartementNaissance": "",
+  "CodeCommuneNaissance": null,
+  "CiviliteId": 0,
+  "AdresseId": 0,
+  "MailId": 0,
+  "TelephoneId": 0,
+  "MobileId": 0,
+  "Nationalite1Id": 0,
+  "Nationalite2Id": 0,
+  "PaysNaissanceId": 0,
+  "DateNaissance": null,
+  "GenreMale": false,
+  "Handicap": false,
+  "RefSysteme": "",
+  "AutoriseCRM": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -380,6 +447,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Candidat/$entity",
+  "Id": 2095104,
+  "Nom": "",
+  "Code": "",
   "Numero": "texte",
   "DernierEtablissementId": 0,
   "StatutId": 0,
@@ -424,9 +494,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat/1234567 \
   "TiersTemps": false,
   "DernierDiplome": "",
   "ContactVisioId": 0,
-  "MoyenneAdmissibilite": 0,
-  "MoyenneAdmission": 0,
-  "MoyenneFinale": 0,
+  "MoyenneAdmissibilite": null,
+  "MoyenneAdmission": null,
+  "MoyenneFinale": null,
   "Login": "",
   "Prenoms": "",
   "NomUsage": "",
@@ -435,7 +505,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat/1234567 \
   "Fonction": "",
   "VilleNaissance": "",
   "DepartementNaissance": "",
-  "CodeCommuneNaissance": "",
+  "CodeCommuneNaissance": null,
   "CiviliteId": 0,
   "AdresseId": 0,
   "MailId": 0,
@@ -448,10 +518,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat/1234567 \
   "GenreMale": false,
   "Handicap": false,
   "RefSysteme": "",
-  "AutoriseCRM": false,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "AutoriseCRM": null
 }
 ```
 
@@ -462,7 +529,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Candidat/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Candidat/2095104 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

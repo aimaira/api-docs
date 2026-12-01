@@ -22,11 +22,11 @@ curl https://myapi.aimaira.net/GraphV1/selection/CentreExamen \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#CentreExamen",
   "value": [
     {
-      "Code": "",
+      "Id": 2136721,
       "Nom": "",
+      "Code": "",
       "EcoleId": 0,
-      "IdLink": 0,
-      "Id": 1234567
+      "IdLink": 0
     }
   ]
 }
@@ -39,7 +39,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/CentreExamen \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/CentreExamen/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/CentreExamen/2136721 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -52,11 +52,11 @@ curl https://myapi.aimaira.net/GraphV1/selection/CentreExamen/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#CentreExamen/$entity",
-  "Code": "",
+  "Id": 2136721,
   "Nom": "",
+  "Code": "",
   "EcoleId": 0,
-  "IdLink": 0,
-  "Id": 1234567
+  "IdLink": 0
 }
 ```
 
@@ -91,11 +91,11 @@ curl https://myapi.aimaira.net/GraphV1/selection/CentreExamen \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#CentreExamen/$entity",
-  "Code": "CODE",
+  "Id": 2136721,
   "Nom": "Nom",
+  "Code": "CODE",
   "EcoleId": 0,
-  "IdLink": 0,
-  "Id": 1234567
+  "IdLink": 0
 }
 ```
 
@@ -103,17 +103,19 @@ curl https://myapi.aimaira.net/GraphV1/selection/CentreExamen \
 
 ## Modifier un centre d’examen
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/CentreExamen/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/CentreExamen/2136721 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "Nom",
   "Code": "CODE",
-  "Nom": "Nom"
+  "EcoleId": 0,
+  "IdLink": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -127,11 +129,11 @@ curl https://myapi.aimaira.net/GraphV1/selection/CentreExamen/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#CentreExamen/$entity",
-  "Code": "CODE",
+  "Id": 2136721,
   "Nom": "Nom",
+  "Code": "CODE",
   "EcoleId": 0,
-  "IdLink": 0,
-  "Id": 1234567
+  "IdLink": 0
 }
 ```
 
@@ -142,7 +144,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/CentreExamen/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/CentreExamen/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/CentreExamen/2136721 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

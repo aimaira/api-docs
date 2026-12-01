@@ -150,12 +150,18 @@ curl https://myapi.aimaira.net/GraphV1/Recrutement \
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Un enregistrement refusé renvoie un `Id` négatif (code d'erreur), pas -1.
+
+:::
+
 ## Récupérer une voie d’entrée ou de réinscription avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Recrutement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Recrutement/2178667 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -168,14 +174,14 @@ curl https://myapi.aimaira.net/GraphV1/Recrutement/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Recrutement/$entity",
-  "Id": 1234567,
+  "Id": 2178667,
   "Nom": "",
   "Code": "",
   "ProgrammeId": 0,
   "ParcoursId": 0,
   "TypeRecrutementId": 0,
   "EtablissementId": 0,
-  "TemplateIsic": 0,
+  "TemplateIsic": null,
   "Racine": "",
   "LibelleExterne": "",
   "LibelleExterneEn": "",
@@ -186,20 +192,21 @@ curl https://myapi.aimaira.net/GraphV1/Recrutement/1234567 \
   "Fin": null,
   "Rentree": null,
   "Accompte": 0,
-  "Payant": false,
+  "Payant": true,
   "Reinscription": false,
   "Passage": false,
   "Diplomant": false,
-  "EntiteJuridiqueId": 0,
+  "EntiteJuridiqueId": null,
   "DebutFormation": null,
   "FinFormation": null,
   "EnqueteSISE": false,
   "EnqueteCTI": false,
   "EnqueteSISEDiplom": "",
   "EnqueteSISECompos": "",
-  "CodeAnalytique": "",
+  "CodeAnalytique": null,
   "ReferenceExterneId": 0,
-  "AutreInformation": ""
+  "AutreInformation": "",
+  "Parametres": []
 }
 ```
 
@@ -207,19 +214,45 @@ curl https://myapi.aimaira.net/GraphV1/Recrutement/1234567 \
 
 ## Modifier une voie d’entrée ou de réinscription
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Recrutement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Recrutement/2178667 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "ProgrammeId": 1234567,
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00"
+  "Code": "",
+  "ProgrammeId": 2619888,
+  "ParcoursId": 0,
+  "TypeRecrutementId": 0,
+  "EtablissementId": 0,
+  "TemplateIsic": null,
+  "Racine": "",
+  "LibelleExterne": "",
+  "PayePar": "",
+  "CodesPieces": "",
+  "CodesPiecesOptionnelles": "",
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "Rentree": null,
+  "Accompte": 0,
+  "Payant": true,
+  "Reinscription": false,
+  "Passage": false,
+  "Diplomant": false,
+  "EntiteJuridiqueId": null,
+  "DebutFormation": null,
+  "FinFormation": null,
+  "EnqueteSISE": false,
+  "EnqueteCTI": false,
+  "EnqueteSISEDiplom": "",
+  "EnqueteSISECompos": "",
+  "CodeAnalytique": null,
+  "ReferenceExterneId": 0,
+  "AutreInformation": ""
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -233,38 +266,39 @@ curl https://myapi.aimaira.net/GraphV1/Recrutement/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Recrutement/$entity",
-  "Id": 1234567,
+  "Id": 2178667,
   "Nom": "Nom",
   "Code": "",
-  "ProgrammeId": 1234567,
+  "ProgrammeId": 2619888,
   "ParcoursId": 0,
   "TypeRecrutementId": 0,
   "EtablissementId": 0,
-  "TemplateIsic": 0,
+  "TemplateIsic": null,
   "Racine": "",
   "LibelleExterne": "",
   "LibelleExterneEn": "",
   "PayePar": "",
   "CodesPieces": "",
   "CodesPiecesOptionnelles": "",
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00",
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "Rentree": null,
   "Accompte": 0,
-  "Payant": false,
+  "Payant": true,
   "Reinscription": false,
   "Passage": false,
   "Diplomant": false,
-  "EntiteJuridiqueId": 0,
+  "EntiteJuridiqueId": null,
   "DebutFormation": null,
   "FinFormation": null,
   "EnqueteSISE": false,
   "EnqueteCTI": false,
   "EnqueteSISEDiplom": "",
   "EnqueteSISECompos": "",
-  "CodeAnalytique": "",
+  "CodeAnalytique": null,
   "ReferenceExterneId": 0,
-  "AutreInformation": ""
+  "AutreInformation": "",
+  "Parametres": []
 }
 ```
 
@@ -275,7 +309,7 @@ curl https://myapi.aimaira.net/GraphV1/Recrutement/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Recrutement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Recrutement/2178667 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

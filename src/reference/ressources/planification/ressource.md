@@ -2,6 +2,12 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste renvoie les ressources du campus de l'utilisateur ; elle peut être filtrée sur `TypeRessourceId`.
+
+:::
+
 ## Lister les ressources
 
 ::: code-group
@@ -22,7 +28,7 @@ curl https://myapi.aimaira.net/GraphV1/Ressource \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Ressource",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2386180,
       "Nom": "",
       "Code": "",
       "EntiteJuridiqueId": 0,
@@ -30,10 +36,10 @@ curl https://myapi.aimaira.net/GraphV1/Ressource \
       "Reference": "",
       "Capacite": 0,
       "Etage": 0,
-      "LibelleExterne": "",
+      "LibelleExterne": null,
       "InformationComplementaireId": 0,
-      "TypeSalleId": 0,
-      "BatimentId": 0
+      "TypeSalleId": null,
+      "BatimentId": null
     }
   ]
 }
@@ -46,7 +52,7 @@ curl https://myapi.aimaira.net/GraphV1/Ressource \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Ressource/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Ressource/2386180 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -59,7 +65,7 @@ curl https://myapi.aimaira.net/GraphV1/Ressource/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Ressource/$entity",
-  "Id": 1234567,
+  "Id": 2386180,
   "Nom": "",
   "Code": "",
   "EntiteJuridiqueId": 0,
@@ -67,10 +73,10 @@ curl https://myapi.aimaira.net/GraphV1/Ressource/1234567 \
   "Reference": "",
   "Capacite": 0,
   "Etage": 0,
-  "LibelleExterne": "",
+  "LibelleExterne": null,
   "InformationComplementaireId": 0,
-  "TypeSalleId": 0,
-  "BatimentId": 0
+  "TypeSalleId": null,
+  "BatimentId": null
 }
 ```
 
@@ -81,7 +87,7 @@ curl https://myapi.aimaira.net/GraphV1/Ressource/1234567 \
 ### Données obligatoires
 
 - `Nom`, nom ou libellé de la ressource
-- `EntiteJuridiqueId`, identifiant du campus de la ressource *(voir [Entité juridique](/reference/ressources/herite/entite-juridique))*
+- `EntiteJuridiqueId`, identifiant du campus de la ressource *(voir [Campus](/reference/ressources/core/campus))*
 - `TypeRessourceId`, identifiant du type de ressource (salle, matériel…) *(voir [Type de ressource](/reference/ressources/planification/type-de-ressource))*
 
 ::: code-group
@@ -92,8 +98,8 @@ curl https://myapi.aimaira.net/GraphV1/Ressource \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "EntiteJuridiqueId": 1234567,
-  "TypeRessourceId": 1234567
+  "EntiteJuridiqueId": 2064583,
+  "TypeRessourceId": 2399169
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -107,18 +113,18 @@ curl https://myapi.aimaira.net/GraphV1/Ressource \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Ressource/$entity",
-  "Id": 1234567,
+  "Id": 2386180,
   "Nom": "Nom",
   "Code": "",
-  "EntiteJuridiqueId": 1234567,
-  "TypeRessourceId": 1234567,
+  "EntiteJuridiqueId": 2064583,
+  "TypeRessourceId": 2399169,
   "Reference": "",
   "Capacite": 0,
   "Etage": 0,
-  "LibelleExterne": "",
+  "LibelleExterne": null,
   "InformationComplementaireId": 0,
-  "TypeSalleId": 0,
-  "BatimentId": 0
+  "TypeSalleId": null,
+  "BatimentId": null
 }
 ```
 
@@ -126,18 +132,26 @@ curl https://myapi.aimaira.net/GraphV1/Ressource \
 
 ## Modifier une ressource
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Ressource/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Ressource/2386180 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "EntiteJuridiqueId": 1234567,
-  "TypeRessourceId": 1234567
+  "Code": "",
+  "EntiteJuridiqueId": 2064583,
+  "TypeRessourceId": 2399169,
+  "Reference": "",
+  "Capacite": 0,
+  "Etage": 0,
+  "LibelleExterne": null,
+  "InformationComplementaireId": 0,
+  "TypeSalleId": null,
+  "BatimentId": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -151,18 +165,18 @@ curl https://myapi.aimaira.net/GraphV1/Ressource/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Ressource/$entity",
-  "Id": 1234567,
+  "Id": 2386180,
   "Nom": "Nom",
   "Code": "",
-  "EntiteJuridiqueId": 1234567,
-  "TypeRessourceId": 1234567,
+  "EntiteJuridiqueId": 2064583,
+  "TypeRessourceId": 2399169,
   "Reference": "",
   "Capacite": 0,
   "Etage": 0,
-  "LibelleExterne": "",
+  "LibelleExterne": null,
   "InformationComplementaireId": 0,
-  "TypeSalleId": 0,
-  "BatimentId": 0
+  "TypeSalleId": null,
+  "BatimentId": null
 }
 ```
 
@@ -173,7 +187,7 @@ curl https://myapi.aimaira.net/GraphV1/Ressource/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Ressource/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Ressource/2386180 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

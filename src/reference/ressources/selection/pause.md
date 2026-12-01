@@ -22,12 +22,12 @@ curl https://myapi.aimaira.net/GraphV1/selection/Pause \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Pause",
   "value": [
     {
-      "Debut": null,
-      "Fin": null,
-      "EpreuveId": 0,
-      "Id": 1234567,
+      "Id": 2033320,
       "Nom": "",
-      "Code": ""
+      "Code": "",
+      "Debut": "PT0S",
+      "Fin": "PT0S",
+      "EpreuveId": 0
     }
   ]
 }
@@ -40,7 +40,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Pause \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Pause/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Pause/2033320 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -53,12 +53,12 @@ curl https://myapi.aimaira.net/GraphV1/selection/Pause/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Pause/$entity",
-  "Debut": null,
-  "Fin": null,
-  "EpreuveId": 0,
-  "Id": 1234567,
+  "Id": 2033320,
   "Nom": "",
-  "Code": ""
+  "Code": "",
+  "Debut": "PT0S",
+  "Fin": "PT0S",
+  "EpreuveId": 0
 }
 ```
 
@@ -87,7 +87,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Pause \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "EpreuveId": 1234567
+  "Debut": "PT1H30M",
+  "Fin": "PT1H30M",
+  "EpreuveId": 2338732
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -101,12 +103,12 @@ curl https://myapi.aimaira.net/GraphV1/selection/Pause \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Pause/$entity",
-  "Debut": null,
-  "Fin": null,
-  "EpreuveId": 1234567,
-  "Id": 1234567,
+  "Id": 2033320,
   "Nom": "",
-  "Code": ""
+  "Code": "",
+  "Debut": "PT1H30M",
+  "Fin": "PT1H30M",
+  "EpreuveId": 2338732
 }
 ```
 
@@ -114,16 +116,20 @@ curl https://myapi.aimaira.net/GraphV1/selection/Pause \
 
 ## Modifier une pause
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Pause/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Pause/2033320 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "EpreuveId": 1234567
+  "Nom": "",
+  "Code": "",
+  "Debut": "PT1H30M",
+  "Fin": "PT1H30M",
+  "EpreuveId": 2338732
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -137,12 +143,12 @@ curl https://myapi.aimaira.net/GraphV1/selection/Pause/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Pause/$entity",
-  "Debut": null,
-  "Fin": null,
-  "EpreuveId": 1234567,
-  "Id": 1234567,
+  "Id": 2033320,
   "Nom": "",
-  "Code": ""
+  "Code": "",
+  "Debut": "PT1H30M",
+  "Fin": "PT1H30M",
+  "EpreuveId": 2338732
 }
 ```
 
@@ -153,7 +159,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Pause/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Pause/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Pause/2033320 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

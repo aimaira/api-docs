@@ -138,9 +138,7 @@ En plus des données obligatoires et des données à copier, les données suivan
 ### Données obligatoires
 
 - `Nom`
-- `Prenoms`
 - `EntiteJuridiqueId`, l’identifiant de la [société de facturation][societe-de-facturation] souhaitée
-- `NatureClientId`, l’identifiant de la [nature du client][nature-du-client] souhaitée
 
 ::: danger Note
 
@@ -257,12 +255,18 @@ Afin de lier un `Client` et une [`Affaire`][affaire], il faut créer un [`Client
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste ne renvoie des clients que si la requête filtre sur l'entité liée : `$filter=ReferenceId eq 1234567`. Sans ce filtre, la liste est vide. Une création refusée (`Nom` ou `EntiteJuridiqueId` manquant) renvoie le client avec un `Id` à 0. Une modification refusée (par exemple sans `EntiteJuridiqueId`, alors remis à 0) renvoie le client avec son identifiant et les valeurs envoyées, sans rien enregistrer.
+
+:::
+
 ## Récupérer un client avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Client/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Client/2631678 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -275,7 +279,7 @@ curl https://myapi.aimaira.net/GraphV1/Client/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Client/$entity",
-  "Id": 1234567,
+  "Id": 2631678,
   "Nom": "",
   "Code": "",
   "Login": "",
@@ -305,15 +309,15 @@ curl https://myapi.aimaira.net/GraphV1/Client/1234567 \
   "HasChosenRGPD": false,
   "HasChosenMarketing": false,
   "TiersTemps": false,
-  "TiersTempsPrecision": "",
+  "TiersTempsPrecision": null,
   "EntrepriseId": 0,
-  "SignataireId": 0,
+  "SignataireId": null,
   "Douteux": false,
   "EntiteJuridiqueId": 0,
   "NatureClientId": 0,
-  "ReferenceId": 0,
-  "ContactId": 0,
-  "TVAintracommunautaire": ""
+  "ReferenceId": null,
+  "ContactId": null,
+  "TVAintracommunautaire": null
 }
 ```
 
@@ -321,37 +325,19 @@ curl https://myapi.aimaira.net/GraphV1/Client/1234567 \
 
 ## Modifier un client
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Client/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Client/2631678 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "Prenoms": "texte",
-  "EntiteJuridiqueId": 1234567,
-  "NatureClientId": 1234567
-}' \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Client/$entity",
-  "Id": 1234567,
-  "Nom": "Nom",
   "Code": "",
   "Login": "",
-  "Prenoms": "texte",
+  "Prenoms": "",
   "NomUsage": "",
   "PrenomUsage": "",
   "Prenom2": "",
@@ -377,15 +363,67 @@ curl https://myapi.aimaira.net/GraphV1/Client/1234567 \
   "HasChosenRGPD": false,
   "HasChosenMarketing": false,
   "TiersTemps": false,
-  "TiersTempsPrecision": "",
+  "TiersTempsPrecision": null,
   "EntrepriseId": 0,
-  "SignataireId": 0,
+  "SignataireId": null,
   "Douteux": false,
-  "EntiteJuridiqueId": 1234567,
-  "NatureClientId": 1234567,
-  "ReferenceId": 0,
-  "ContactId": 0,
-  "TVAintracommunautaire": ""
+  "EntiteJuridiqueId": 2064583,
+  "NatureClientId": 0,
+  "ReferenceId": null,
+  "ContactId": null,
+  "TVAintracommunautaire": null
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Client/$entity",
+  "Id": 2631678,
+  "Nom": "Nom",
+  "Code": "",
+  "Login": "",
+  "Prenoms": "",
+  "NomUsage": "",
+  "PrenomUsage": "",
+  "Prenom2": "",
+  "Prenom3": "",
+  "NomJeuneFille": "",
+  "Fonction": "",
+  "VilleNaissance": "",
+  "DepartementNaissance": "",
+  "CodeCommuneNaissance": "",
+  "CiviliteId": 0,
+  "AdresseId": 0,
+  "MailId": 0,
+  "TelephoneId": 0,
+  "MobileId": 0,
+  "Nationalite1Id": 0,
+  "Nationalite2Id": 0,
+  "PaysNaissanceId": 0,
+  "DateNaissance": null,
+  "GenreMale": false,
+  "Handicap": false,
+  "RefSysteme": "",
+  "AutoriseCRM": false,
+  "HasChosenRGPD": false,
+  "HasChosenMarketing": false,
+  "TiersTemps": false,
+  "TiersTempsPrecision": null,
+  "EntrepriseId": 0,
+  "SignataireId": null,
+  "Douteux": false,
+  "EntiteJuridiqueId": 2064583,
+  "NatureClientId": 0,
+  "ReferenceId": null,
+  "ContactId": null,
+  "TVAintracommunautaire": null
 }
 ```
 
@@ -396,7 +434,7 @@ curl https://myapi.aimaira.net/GraphV1/Client/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Client/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Client/2631678 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

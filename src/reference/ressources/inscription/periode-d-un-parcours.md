@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ParcoursPeriode/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ParcoursPeriode/2220650 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/ParcoursPeriode/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ParcoursPeriode/$entity",
-  "Id": 1234567,
+  "Id": 2220650,
   "Nom": "",
   "Code": "",
   "ParcoursId": 0,
@@ -57,9 +57,9 @@ curl https://myapi.aimaira.net/GraphV1/ParcoursPeriode \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "ParcoursId": 1234567,
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00"
+  "ParcoursId": 2205927,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -73,15 +73,15 @@ curl https://myapi.aimaira.net/GraphV1/ParcoursPeriode \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ParcoursPeriode/$entity",
-  "Id": 1234567,
+  "Id": 2220650,
   "Nom": "",
   "Code": "",
-  "ParcoursId": 1234567,
+  "ParcoursId": 2205927,
   "PeriodeId": 0,
   "AnneeScolaire": 0,
   "LibellePeriode": "",
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00",
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "LibellePeriodeSpecifique": "",
   "SpecialiteId": 0
 }
@@ -91,18 +91,24 @@ curl https://myapi.aimaira.net/GraphV1/ParcoursPeriode \
 
 ## Modifier une période d’un parcours
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ParcoursPeriode/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ParcoursPeriode/2220650 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "ParcoursId": 1234567,
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00"
+  "Nom": "",
+  "Code": "",
+  "ParcoursId": 2205927,
+  "PeriodeId": 0,
+  "AnneeScolaire": 0,
+  "LibellePeriode": "",
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "SpecialiteId": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -116,15 +122,15 @@ curl https://myapi.aimaira.net/GraphV1/ParcoursPeriode/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ParcoursPeriode/$entity",
-  "Id": 1234567,
+  "Id": 2220650,
   "Nom": "",
   "Code": "",
-  "ParcoursId": 1234567,
+  "ParcoursId": 2205927,
   "PeriodeId": 0,
   "AnneeScolaire": 0,
   "LibellePeriode": "",
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00",
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "LibellePeriodeSpecifique": "",
   "SpecialiteId": 0
 }
@@ -137,7 +143,7 @@ curl https://myapi.aimaira.net/GraphV1/ParcoursPeriode/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ParcoursPeriode/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ParcoursPeriode/2220650 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

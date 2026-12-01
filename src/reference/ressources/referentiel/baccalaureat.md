@@ -22,11 +22,11 @@ curl https://myapi.aimaira.net/GraphV1/Baccalaureat \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Baccalaureat",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2488069,
       "Nom": "",
       "Code": "",
       "DateFin": null,
-      "PaysId": 0
+      "PaysId": null
     }
   ]
 }
@@ -39,7 +39,7 @@ curl https://myapi.aimaira.net/GraphV1/Baccalaureat \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Baccalaureat/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Baccalaureat/2488069 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -52,11 +52,11 @@ curl https://myapi.aimaira.net/GraphV1/Baccalaureat/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Baccalaureat/$entity",
-  "Id": 1234567,
+  "Id": 2488069,
   "Nom": "",
   "Code": "",
   "DateFin": null,
-  "PaysId": 0
+  "PaysId": null
 }
 ```
 
@@ -97,11 +97,11 @@ curl https://myapi.aimaira.net/GraphV1/Baccalaureat \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Baccalaureat/$entity",
-  "Id": 1234567,
+  "Id": 2488069,
   "Nom": "Nom",
   "Code": "CODE",
   "DateFin": null,
-  "PaysId": 0
+  "PaysId": 2513811
 }
 ```
 
@@ -109,17 +109,19 @@ curl https://myapi.aimaira.net/GraphV1/Baccalaureat \
 
 ## Modifier un baccalauréat
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Baccalaureat/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Baccalaureat/2488069 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "DateFin": null,
+  "PaysId": 2513811
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -133,11 +135,11 @@ curl https://myapi.aimaira.net/GraphV1/Baccalaureat/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Baccalaureat/$entity",
-  "Id": 1234567,
+  "Id": 2488069,
   "Nom": "Nom",
   "Code": "CODE",
   "DateFin": null,
-  "PaysId": 0
+  "PaysId": 2513811
 }
 ```
 
@@ -148,7 +150,7 @@ curl https://myapi.aimaira.net/GraphV1/Baccalaureat/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Baccalaureat/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Baccalaureat/2488069 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

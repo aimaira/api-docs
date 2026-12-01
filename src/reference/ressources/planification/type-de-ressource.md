@@ -22,7 +22,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeRessource \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeRessource",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2625100,
       "Nom": "",
       "Code": ""
     }
@@ -37,7 +37,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeRessource \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypeRessource/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypeRessource/2625100 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -50,7 +50,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeRessource/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeRessource/$entity",
-  "Id": 1234567,
+  "Id": 2625100,
   "Nom": "",
   "Code": ""
 }
@@ -59,6 +59,11 @@ curl https://myapi.aimaira.net/GraphV1/TypeRessource/1234567 \
 :::
 
 ## Créer un type de ressource
+
+### Données obligatoires
+
+- `Nom`, nom ou libellé de la ressource
+- `Code`, code de la ressource
 
 ::: code-group
 
@@ -82,7 +87,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeRessource \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeRessource/$entity",
-  "Id": 1234567,
+  "Id": 2625100,
   "Nom": "Nom",
   "Code": "CODE"
 }
@@ -92,12 +97,12 @@ curl https://myapi.aimaira.net/GraphV1/TypeRessource \
 
 ## Modifier un type de ressource
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypeRessource/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypeRessource/2625100 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
@@ -116,7 +121,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeRessource/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeRessource/$entity",
-  "Id": 1234567,
+  "Id": 2625100,
   "Nom": "Nom",
   "Code": "CODE"
 }
@@ -129,7 +134,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeRessource/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypeRessource/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypeRessource/2625100 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

@@ -192,7 +192,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheancierFacturation \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "ProgrammeId": 1234567
+  "ProgrammeId": 2619888
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -206,10 +206,10 @@ curl https://myapi.aimaira.net/GraphV1/EcheancierFacturation \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheancierFacturation/$entity",
-  "Id": 1234567,
+  "Id": 2034332,
   "Nom": "Nom",
   "Code": "",
-  "ProgrammeId": 1234567,
+  "ProgrammeId": 2619888,
   "EntiteFacturationId": 0
 }
 ```
@@ -218,17 +218,19 @@ curl https://myapi.aimaira.net/GraphV1/EcheancierFacturation \
 
 ## Modifier un échéancier de facturation
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheancierFacturation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EcheancierFacturation/2034332 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "ProgrammeId": 1234567
+  "Code": "",
+  "ProgrammeId": 2619888,
+  "EntiteFacturationId": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -242,10 +244,10 @@ curl https://myapi.aimaira.net/GraphV1/EcheancierFacturation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheancierFacturation/$entity",
-  "Id": 1234567,
+  "Id": 2034332,
   "Nom": "Nom",
   "Code": "",
-  "ProgrammeId": 1234567,
+  "ProgrammeId": 2619888,
   "EntiteFacturationId": 0
 }
 ```
@@ -257,7 +259,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheancierFacturation/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheancierFacturation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EcheancierFacturation/2034332 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

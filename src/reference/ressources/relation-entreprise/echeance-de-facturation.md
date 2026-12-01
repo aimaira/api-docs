@@ -2,12 +2,18 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste exige un filtre sur l'échéancier (`$filter=EcheancierId eq 1234567`) ; sans ce filtre, la requête est refusée (HTTP 400).
+
+:::
+
 ## Lister les échéances de facturation
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation \
+curl 'https://myapi.aimaira.net/GraphV1/EcheanceFacturation?$filter=EcheancierId%20eq%202755287' \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -22,7 +28,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceFacturation",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2793633,
       "Nom": "",
       "Code": "",
       "EcheancierId": 0,
@@ -35,7 +41,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation \
       "Libelle": "",
       "LibelleExterne": "",
       "CategoriePrestationId": 0,
-      "PeriodeNom": ""
+      "PeriodeNom": null
     }
   ]
 }
@@ -48,7 +54,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation/2793633 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -61,7 +67,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceFacturation/$entity",
-  "Id": 1234567,
+  "Id": 2793633,
   "Nom": "",
   "Code": "",
   "EcheancierId": 0,
@@ -74,7 +80,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation/1234567 \
   "Libelle": "",
   "LibelleExterne": "",
   "CategoriePrestationId": 0,
-  "PeriodeNom": ""
+  "PeriodeNom": null
 }
 ```
 
@@ -95,8 +101,8 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "EcheancierId": 1234567,
-  "Date": "2026-09-01T00:00:00+02:00",
+  "EcheancierId": 2755287,
+  "Date": "2026-09-01T08:00:00+02:00",
   "Compte": "texte"
 }' \
   -u 'nomdutilisateur:motdepasse'
@@ -111,20 +117,20 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceFacturation/$entity",
-  "Id": 1234567,
+  "Id": 2793633,
   "Nom": "",
   "Code": "",
-  "EcheancierId": 1234567,
+  "EcheancierId": 2755287,
   "NbHeureTheorique": 0,
   "NbHeureReelle": 0,
-  "Date": "2026-09-01T00:00:00+02:00",
+  "Date": "2026-09-01T08:00:00+02:00",
   "NoteId": 0,
   "Compte": "texte",
   "CodeAnalytique": "",
   "Libelle": "",
   "LibelleExterne": "",
   "CategoriePrestationId": 0,
-  "PeriodeNom": ""
+  "PeriodeNom": null
 }
 ```
 
@@ -132,18 +138,28 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation \
 
 ## Modifier une échéance de facturation
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation/2793633 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "EcheancierId": 1234567,
-  "Date": "2026-09-01T00:00:00+02:00",
-  "Compte": "texte"
+  "Nom": "",
+  "Code": "",
+  "EcheancierId": 2755287,
+  "NbHeureTheorique": 0,
+  "NbHeureReelle": 0,
+  "Date": "2026-09-01T08:00:00+02:00",
+  "NoteId": 0,
+  "Compte": "texte",
+  "CodeAnalytique": "",
+  "Libelle": "",
+  "LibelleExterne": "",
+  "CategoriePrestationId": 0,
+  "PeriodeNom": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -157,20 +173,20 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceFacturation/$entity",
-  "Id": 1234567,
+  "Id": 2793633,
   "Nom": "",
   "Code": "",
-  "EcheancierId": 1234567,
+  "EcheancierId": 2755287,
   "NbHeureTheorique": 0,
   "NbHeureReelle": 0,
-  "Date": "2026-09-01T00:00:00+02:00",
+  "Date": "2026-09-01T08:00:00+02:00",
   "NoteId": 0,
   "Compte": "texte",
   "CodeAnalytique": "",
   "Libelle": "",
   "LibelleExterne": "",
   "CategoriePrestationId": 0,
-  "PeriodeNom": ""
+  "PeriodeNom": null
 }
 ```
 
@@ -181,7 +197,7 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation/2793633 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Mutuelle/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Mutuelle/2222466 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/Mutuelle/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Mutuelle/$entity",
-  "Id": 1234567,
+  "Id": 2222466,
   "Nom": "",
   "Code": "",
   "EntiteJuridiqueId": 0,

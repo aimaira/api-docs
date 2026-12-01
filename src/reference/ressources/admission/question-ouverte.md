@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/QuestionOuverte/1234567 \
+curl https://myapi.aimaira.net/GraphV1/QuestionOuverte/2358393 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/QuestionOuverte/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#QuestionOuverte/$entity",
-  "Id": 1234567,
+  "Id": 2358393,
   "Nom": "",
   "Code": "",
   "SessionRecrutementId": 0,
@@ -43,7 +43,7 @@ curl https://myapi.aimaira.net/GraphV1/QuestionOuverte \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "SessionRecrutementId": 1234567
+  "SessionRecrutementId": 2013068
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -57,10 +57,10 @@ curl https://myapi.aimaira.net/GraphV1/QuestionOuverte \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#QuestionOuverte/$entity",
-  "Id": 1234567,
+  "Id": 2358393,
   "Nom": "",
   "Code": "",
-  "SessionRecrutementId": 1234567,
+  "SessionRecrutementId": 2013068,
   "Obligatoire": false
 }
 ```
@@ -69,16 +69,19 @@ curl https://myapi.aimaira.net/GraphV1/QuestionOuverte \
 
 ## Modifier une question ouverte
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/QuestionOuverte/1234567 \
+curl https://myapi.aimaira.net/GraphV1/QuestionOuverte/2358393 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "SessionRecrutementId": 1234567
+  "Nom": "",
+  "Code": "",
+  "SessionRecrutementId": 2013068,
+  "Obligatoire": false
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -92,10 +95,10 @@ curl https://myapi.aimaira.net/GraphV1/QuestionOuverte/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#QuestionOuverte/$entity",
-  "Id": 1234567,
+  "Id": 2358393,
   "Nom": "",
   "Code": "",
-  "SessionRecrutementId": 1234567,
+  "SessionRecrutementId": 2013068,
   "Obligatoire": false
 }
 ```
@@ -107,7 +110,7 @@ curl https://myapi.aimaira.net/GraphV1/QuestionOuverte/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/QuestionOuverte/1234567 \
+curl https://myapi.aimaira.net/GraphV1/QuestionOuverte/2358393 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

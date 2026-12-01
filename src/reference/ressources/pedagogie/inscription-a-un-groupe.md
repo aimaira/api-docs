@@ -2,12 +2,18 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La création exige `ApprenantId` ou `GroupeFilsId`. À l'enregistrement, le serveur met à jour les apprenants des séances planifiées du groupe.
+
+:::
+
 ## Récupérer une inscription à un groupe avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/InscriptionGroupe/1234567 \
+curl https://myapi.aimaira.net/GraphV1/InscriptionGroupe/2062939 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,13 +26,13 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionGroupe/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionGroupe/$entity",
-  "Id": 1234567,
+  "Id": 2062939,
   "Nom": "",
   "Code": "",
   "ApprenantId": 0,
   "GroupeId": 0,
   "Herite": false,
-  "GroupeFilsId": 0
+  "GroupeFilsId": null
 }
 ```
 
@@ -51,7 +57,7 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionGroupe \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "GroupeId": 1234567
+  "GroupeId": 2676646
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -65,13 +71,13 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionGroupe \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionGroupe/$entity",
-  "Id": 1234567,
+  "Id": 2062939,
   "Nom": "",
   "Code": "",
   "ApprenantId": 0,
-  "GroupeId": 1234567,
+  "GroupeId": 2676646,
   "Herite": false,
-  "GroupeFilsId": 0
+  "GroupeFilsId": null
 }
 ```
 
@@ -79,16 +85,20 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionGroupe \
 
 ## Modifier une inscription à un groupe
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/InscriptionGroupe/1234567 \
+curl https://myapi.aimaira.net/GraphV1/InscriptionGroupe/2062939 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "GroupeId": 1234567
+  "Nom": "",
+  "Code": "",
+  "ApprenantId": 0,
+  "GroupeId": 2676646,
+  "GroupeFilsId": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -102,13 +112,13 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionGroupe/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionGroupe/$entity",
-  "Id": 1234567,
+  "Id": 2062939,
   "Nom": "",
   "Code": "",
   "ApprenantId": 0,
-  "GroupeId": 1234567,
+  "GroupeId": 2676646,
   "Herite": false,
-  "GroupeFilsId": 0
+  "GroupeFilsId": null
 }
 ```
 
@@ -119,7 +129,7 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionGroupe/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/InscriptionGroupe/1234567 \
+curl https://myapi.aimaira.net/GraphV1/InscriptionGroupe/2062939 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

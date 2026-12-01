@@ -74,3 +74,13 @@ curl https://myapi.aimaira.net/GraphV1/SocieteFacturation \
 [entite-juridique]: /reference/ressources/herite/entite-juridique
 
 [campus]: /reference/ressources/core/campus
+
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+::: info À savoir
+
+Lecture seule.
+
+:::
+
+<!-- reference:end -->

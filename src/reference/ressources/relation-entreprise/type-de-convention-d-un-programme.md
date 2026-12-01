@@ -22,13 +22,13 @@ curl https://myapi.aimaira.net/GraphV1/ProgrammeTypeConvention \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ProgrammeTypeConvention",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2324074,
       "Nom": "",
       "Code": "",
       "ProgrammeId": 0,
       "TypeConventionId": 0,
       "EntiteJuridiqueId": 0,
-      "TauxTva": 0
+      "TauxTva": null
     }
   ]
 }
@@ -41,7 +41,7 @@ curl https://myapi.aimaira.net/GraphV1/ProgrammeTypeConvention \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ProgrammeTypeConvention/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ProgrammeTypeConvention/2324074 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -54,13 +54,13 @@ curl https://myapi.aimaira.net/GraphV1/ProgrammeTypeConvention/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ProgrammeTypeConvention/$entity",
-  "Id": 1234567,
+  "Id": 2324074,
   "Nom": "",
   "Code": "",
   "ProgrammeId": 0,
   "TypeConventionId": 0,
   "EntiteJuridiqueId": 0,
-  "TauxTva": 0
+  "TauxTva": null
 }
 ```
 
@@ -80,8 +80,8 @@ curl https://myapi.aimaira.net/GraphV1/ProgrammeTypeConvention \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "ProgrammeId": 1234567,
-  "TypeConventionId": 1234567
+  "ProgrammeId": 2619888,
+  "TypeConventionId": 2505879
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -95,13 +95,13 @@ curl https://myapi.aimaira.net/GraphV1/ProgrammeTypeConvention \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ProgrammeTypeConvention/$entity",
-  "Id": 1234567,
+  "Id": 2324074,
   "Nom": "",
   "Code": "",
-  "ProgrammeId": 1234567,
-  "TypeConventionId": 1234567,
+  "ProgrammeId": 2619888,
+  "TypeConventionId": 2505879,
   "EntiteJuridiqueId": 0,
-  "TauxTva": 0
+  "TauxTva": null
 }
 ```
 
@@ -109,17 +109,21 @@ curl https://myapi.aimaira.net/GraphV1/ProgrammeTypeConvention \
 
 ## Modifier un type de convention d’un programme
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ProgrammeTypeConvention/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ProgrammeTypeConvention/2324074 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "ProgrammeId": 1234567,
-  "TypeConventionId": 1234567
+  "Nom": "",
+  "Code": "",
+  "ProgrammeId": 2619888,
+  "TypeConventionId": 2505879,
+  "EntiteJuridiqueId": 0,
+  "TauxTva": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -133,13 +137,13 @@ curl https://myapi.aimaira.net/GraphV1/ProgrammeTypeConvention/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ProgrammeTypeConvention/$entity",
-  "Id": 1234567,
+  "Id": 2324074,
   "Nom": "",
   "Code": "",
-  "ProgrammeId": 1234567,
-  "TypeConventionId": 1234567,
+  "ProgrammeId": 2619888,
+  "TypeConventionId": 2505879,
   "EntiteJuridiqueId": 0,
-  "TauxTva": 0
+  "TauxTva": null
 }
 ```
 
@@ -150,7 +154,7 @@ curl https://myapi.aimaira.net/GraphV1/ProgrammeTypeConvention/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ProgrammeTypeConvention/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ProgrammeTypeConvention/2324074 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SessionRattrapage/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SessionRattrapage/2574288 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionRattrapage/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionRattrapage/$entity",
-  "Id": 1234567,
+  "Id": 2574288,
   "Nom": "",
   "Code": "",
   "CoursId": 0,
@@ -46,7 +46,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionRattrapage \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "CoursId": 1234567
+  "CoursId": 2058904
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -60,10 +60,10 @@ curl https://myapi.aimaira.net/GraphV1/SessionRattrapage \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionRattrapage/$entity",
-  "Id": 1234567,
+  "Id": 2574288,
   "Nom": "Nom",
   "Code": "",
-  "CoursId": 1234567,
+  "CoursId": 2058904,
   "Date": null,
   "RattrapagePublie": false
 }
@@ -73,17 +73,20 @@ curl https://myapi.aimaira.net/GraphV1/SessionRattrapage \
 
 ## Modifier une session de rattrapage
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SessionRattrapage/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SessionRattrapage/2574288 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "CoursId": 1234567
+  "Code": "",
+  "CoursId": 2058904,
+  "Date": null,
+  "RattrapagePublie": false
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -97,10 +100,10 @@ curl https://myapi.aimaira.net/GraphV1/SessionRattrapage/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionRattrapage/$entity",
-  "Id": 1234567,
+  "Id": 2574288,
   "Nom": "Nom",
   "Code": "",
-  "CoursId": 1234567,
+  "CoursId": 2058904,
   "Date": null,
   "RattrapagePublie": false
 }
@@ -113,7 +116,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionRattrapage/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SessionRattrapage/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SessionRattrapage/2574288 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

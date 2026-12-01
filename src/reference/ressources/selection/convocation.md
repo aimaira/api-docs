@@ -22,19 +22,19 @@ curl https://myapi.aimaira.net/GraphV1/selection/Convocation \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Convocation",
   "value": [
     {
+      "Id": 2758079,
+      "Nom": "",
+      "Code": "",
       "CandidatId": 0,
       "SessionId": 0,
       "ConcoursId": 0,
       "Date": null,
       "DateOral": null,
       "DateEnvoi": null,
-      "Creneau": "",
-      "CreneauOral": "",
+      "Creneau": null,
+      "CreneauOral": null,
       "Moyenne": 0,
-      "ComplementOrganisation": "",
-      "Id": 1234567,
-      "Nom": "",
-      "Code": ""
+      "ComplementOrganisation": null
     }
   ]
 }
@@ -47,7 +47,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Convocation \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Convocation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Convocation/2758079 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -60,19 +60,19 @@ curl https://myapi.aimaira.net/GraphV1/selection/Convocation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Convocation/$entity",
+  "Id": 2758079,
+  "Nom": "",
+  "Code": "",
   "CandidatId": 0,
   "SessionId": 0,
   "ConcoursId": 0,
   "Date": null,
   "DateOral": null,
   "DateEnvoi": null,
-  "Creneau": "",
-  "CreneauOral": "",
+  "Creneau": null,
+  "CreneauOral": null,
   "Moyenne": 0,
-  "ComplementOrganisation": "",
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "ComplementOrganisation": null
 }
 ```
 
@@ -106,8 +106,8 @@ curl https://myapi.aimaira.net/GraphV1/selection/Convocation \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "CandidatId": 1234567,
-  "SessionId": 1234567
+  "CandidatId": 2159126,
+  "SessionId": 2300634
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -121,19 +121,19 @@ curl https://myapi.aimaira.net/GraphV1/selection/Convocation \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Convocation/$entity",
-  "CandidatId": 1234567,
-  "SessionId": 1234567,
-  "ConcoursId": 0,
+  "Id": 2758079,
+  "Nom": "",
+  "Code": "",
+  "CandidatId": 2159126,
+  "SessionId": 2300634,
+  "ConcoursId": 2079762,
   "Date": null,
   "DateOral": null,
   "DateEnvoi": null,
-  "Creneau": "",
-  "CreneauOral": "",
+  "Creneau": null,
+  "CreneauOral": null,
   "Moyenne": 0,
-  "ComplementOrganisation": "",
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "ComplementOrganisation": null
 }
 ```
 
@@ -141,17 +141,27 @@ curl https://myapi.aimaira.net/GraphV1/selection/Convocation \
 
 ## Modifier une convocation
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Convocation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Convocation/2758079 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "CandidatId": 1234567,
-  "SessionId": 1234567
+  "Nom": "",
+  "Code": "",
+  "CandidatId": 2159126,
+  "SessionId": 2300634,
+  "ConcoursId": 2079762,
+  "Date": null,
+  "DateOral": null,
+  "DateEnvoi": null,
+  "Creneau": null,
+  "CreneauOral": null,
+  "Moyenne": 0,
+  "ComplementOrganisation": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -165,19 +175,19 @@ curl https://myapi.aimaira.net/GraphV1/selection/Convocation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Convocation/$entity",
-  "CandidatId": 1234567,
-  "SessionId": 1234567,
-  "ConcoursId": 0,
+  "Id": 2758079,
+  "Nom": "",
+  "Code": "",
+  "CandidatId": 2159126,
+  "SessionId": 2300634,
+  "ConcoursId": 2079762,
   "Date": null,
   "DateOral": null,
   "DateEnvoi": null,
-  "Creneau": "",
-  "CreneauOral": "",
+  "Creneau": null,
+  "CreneauOral": null,
   "Moyenne": 0,
-  "ComplementOrganisation": "",
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "ComplementOrganisation": null
 }
 ```
 
@@ -188,7 +198,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Convocation/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Convocation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Convocation/2758079 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

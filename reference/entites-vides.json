@@ -1,0 +1,4234 @@
+{
+  "Adresse": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Adresse1": "",
+      "Adresse2": "",
+      "Adresse3": "",
+      "Adresse4": "",
+      "CodePostal": "",
+      "Ville": "",
+      "Cedex": "",
+      "PaysId": 0,
+      "DatePeremption": null
+    }
+  },
+  "Affaire": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "Date": null,
+      "CommentaireId": 0,
+      "Contentieux": false
+    }
+  },
+  "Agent": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Login": "",
+      "Prenoms": "",
+      "NomUsage": "",
+      "PrenomUsage": "",
+      "Prenom2": "",
+      "Prenom3": "",
+      "NomJeuneFille": "",
+      "Fonction": "",
+      "VilleNaissance": "",
+      "DepartementNaissance": "",
+      "CodeCommuneNaissance": "",
+      "CiviliteId": 0,
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "MobileId": 0,
+      "Nationalite1Id": 0,
+      "Nationalite2Id": 0,
+      "PaysNaissanceId": 0,
+      "DateNaissance": null,
+      "GenreMale": false,
+      "Handicap": false,
+      "RefSysteme": "",
+      "AutoriseCRM": false,
+      "HasChosenRGPD": false,
+      "HasChosenMarketing": false,
+      "TiersTemps": false,
+      "TiersTempsPrecision": null,
+      "Actif": false,
+      "IndividuId": 0,
+      "EntrepriseId": 0,
+      "EntiteJuridiqueId": 0
+    }
+  },
+  "AgentPays": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "AgentId": 0,
+      "PaysId": 0
+    }
+  },
+  "AlgoCodeAffaire": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "AlgoCodeApprenant": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "AlgoCodeClient": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "AlgoCodeCompte": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "AlgoCodeConvention": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "AlgoCodeCours": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "AlgoCodeDossier": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "AlgoCodeEnseignant": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "AlgoCodeFacture": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "AlgoCodeRecrutement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "AlgoRUM": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "Apprenant": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Login": "",
+      "Prenoms": "",
+      "NomUsage": "",
+      "PrenomUsage": "",
+      "Prenom2": "",
+      "Prenom3": "",
+      "NomJeuneFille": "",
+      "Fonction": "",
+      "VilleNaissance": "",
+      "DepartementNaissance": "",
+      "CodeCommuneNaissance": "",
+      "CiviliteId": 0,
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "MobileId": 0,
+      "Nationalite1Id": 0,
+      "Nationalite2Id": 0,
+      "PaysNaissanceId": 0,
+      "DateNaissance": null,
+      "GenreMale": false,
+      "Handicap": false,
+      "RefSysteme": "",
+      "AutoriseCRM": false,
+      "HasChosenRGPD": false,
+      "HasChosenMarketing": false,
+      "TiersTemps": false,
+      "TiersTempsPrecision": null,
+      "Tuteur1Id": 0,
+      "Tuteur2Id": 0,
+      "EntrepriseId": 0,
+      "ReferenceExterneId": 0,
+      "IndividuId": 0,
+      "NumeroIne": null,
+      "NumeroInsee": "",
+      "Photo": null,
+      "RestreintPedagogie": false,
+      "RestreintFinance": false,
+      "ESI": ""
+    }
+  },
+  "Attachement": {
+    "entite": {
+      "value": []
+    }
+  },
+  "AutreCandidature": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "DossierId": 0,
+      "AdresseId": 0,
+      "Diplome": "",
+      "Etablissement": ""
+    }
+  },
+  "AutreLieuFormation": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "AdresseId": 0,
+      "PaysId": 0,
+      "Libelle": null,
+      "LibelleExterne": null,
+      "Siret": null,
+      "Uai": null,
+      "Mail": null,
+      "Telephone": null
+    }
+  },
+  "Avertissement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ApprenantId": 0,
+      "Resultat": "",
+      "Date": null,
+      "Valide": false,
+      "TypeAvertissementId": 0
+    }
+  },
+  "Baccalaureat": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "DateFin": null,
+      "PaysId": null
+    }
+  },
+  "BalanceClient": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Montant": 0,
+      "MontantHT": 0,
+      "TauxTVA": 0,
+      "Date": null,
+      "CreditON": false,
+      "PaiementON": false,
+      "RejetON": false,
+      "ODON": false,
+      "OperationId": null,
+      "LibelleOperation": "Null",
+      "EnNotrePossessionON": false,
+      "Compte": "",
+      "CodeAnalytique": "",
+      "ReferenceTransaction": "",
+      "Detail": "",
+      "ClientId": 0,
+      "AffaireId": 0,
+      "SessionExportPrelevementId": 0,
+      "SessionExportComptaId": 0,
+      "FactureId": 0,
+      "MailId": 0,
+      "MandatSEPAId": 0,
+      "TypePaiementId": 0,
+      "CategoriePrestationId": 0,
+      "PrestationId": 0,
+      "LibellePeriode": "",
+      "RefBalanceLiee": 0,
+      "ModalitePourPrestationId": 0,
+      "PeriodeId": 0,
+      "Debut": null,
+      "Fin": null,
+      "Relance1": null,
+      "Relance2": null,
+      "Relance3": null,
+      "ReferenceDossier": "",
+      "NoteDetailId": null
+    }
+  },
+  "BalanceEnseignant": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Quantite": 0,
+      "MontantUnitaire": 0,
+      "MontantUnitaireHT": 0,
+      "TauxTVA": 0,
+      "Montant": 0,
+      "MontantCredit": 0,
+      "MontantDebit": 0,
+      "MontantTVA": 0,
+      "Date": null,
+      "CreditON": false,
+      "PaiementON": false,
+      "RejetON": false,
+      "OperationId": null,
+      "libelleOperation": "Null",
+      "EchuON": false,
+      "Compte": "",
+      "CompteC": "",
+      "CompteD": "",
+      "CodeAnalytique": "",
+      "Detail": "",
+      "EnseignantId": 0,
+      "SessionExportVirementId": 0,
+      "SessionExportComptaId": 0,
+      "Facture": "",
+      "MailId": 0,
+      "MandatSEPAId": 0,
+      "TypePaiementId": 0,
+      "TypePrestationRHId": 0,
+      "EstGele": false,
+      "RefBalanceLiee": 0,
+      "PeriodeId": 0
+    }
+  },
+  "Banque": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "Compte": "",
+      "BIC": "",
+      "Titulaire": "",
+      "NomBanque": "",
+      "ICS": "",
+      "EstPrevelement": false,
+      "EstRemboursement": false
+    }
+  },
+  "Batiment": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "Bibliographie": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "CoursId": 0,
+      "TypeReferenceBibliographiqueId": 0
+    }
+  },
+  "CSP": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "Campus": {
+    "erreur": {
+      "statut": 400,
+      "type": "text/plain; charset=utf-8",
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Sequence contains no elements\",\"Target\":null,\"Details\":null}"
+    }
+  },
+  "CanalAcquisition": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": "",
+      "ReferenceExterne": ""
+    }
+  },
+  "Candidat": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Login": "",
+      "Prenoms": "",
+      "NomUsage": "",
+      "PrenomUsage": "",
+      "Prenom2": "",
+      "Prenom3": "",
+      "NomJeuneFille": "",
+      "Fonction": "",
+      "VilleNaissance": "",
+      "DepartementNaissance": "",
+      "CodeCommuneNaissance": "",
+      "CiviliteId": 0,
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "MobileId": 0,
+      "Nationalite1Id": 0,
+      "Nationalite2Id": 0,
+      "PaysNaissanceId": 0,
+      "DateNaissance": null,
+      "GenreMale": false,
+      "Handicap": false,
+      "RefSysteme": "",
+      "AutoriseCRM": false,
+      "HasChosenRGPD": false,
+      "HasChosenMarketing": false,
+      "TiersTemps": false,
+      "TiersTempsPrecision": null,
+      "Numero": "",
+      "Password": "",
+      "Tuteur1Id": 0,
+      "IndividuId": 0,
+      "Tuteur2Id": 0,
+      "CanalAcquisitionId": 0,
+      "ResidencePaysId": 0,
+      "ResidenceProvinceId": 0
+    }
+  },
+  "Carte": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "IndividuId": 0,
+      "DateCommande": null,
+      "DateRetour": null,
+      "DateRemise": null,
+      "CSN": "",
+      "NumeroISIC": "",
+      "ReferenceCommande": "",
+      "TemplateNom": "",
+      "ReferencePorteur": 0,
+      "Active": false,
+      "Reference": "00000000-0000-0000-0000-000000000000",
+      "Validite": []
+    }
+  },
+  "CategoriePrestation": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "NomLong": ""
+    }
+  },
+  "Cible": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0
+    }
+  },
+  "CibleSessionRecrutement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "CibleId": 0,
+      "SessionRecrutementId": 0
+    }
+  },
+  "Civilite": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "NomLong": "",
+      "GenreMale": false
+    }
+  },
+  "Client": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Login": "",
+      "Prenoms": "",
+      "NomUsage": "",
+      "PrenomUsage": "",
+      "Prenom2": "",
+      "Prenom3": "",
+      "NomJeuneFille": "",
+      "Fonction": "",
+      "VilleNaissance": "",
+      "DepartementNaissance": "",
+      "CodeCommuneNaissance": "",
+      "CiviliteId": 0,
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "MobileId": 0,
+      "Nationalite1Id": 0,
+      "Nationalite2Id": 0,
+      "PaysNaissanceId": 0,
+      "DateNaissance": null,
+      "GenreMale": false,
+      "Handicap": false,
+      "RefSysteme": "",
+      "AutoriseCRM": false,
+      "HasChosenRGPD": false,
+      "HasChosenMarketing": false,
+      "TiersTemps": false,
+      "TiersTempsPrecision": null,
+      "EntrepriseId": 0,
+      "SignataireId": null,
+      "Douteux": false,
+      "EntiteJuridiqueId": 0,
+      "NatureClientId": 0,
+      "ReferenceId": null,
+      "ContactId": null,
+      "TVAintracommunautaire": null
+    }
+  },
+  "ClientPourAffaire": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "AffaireId": 0,
+      "ClientId": 0,
+      "Principal": false,
+      "Contentieux": false,
+      "HorsReleve": false,
+      "SituationParticuliere": false,
+      "Solde": null,
+      "TauxTVA": 0,
+      "NotePourFactureId": 0,
+      "ApprenantId": 0,
+      "EntiteJuridiqueId": null,
+      "Relance": false
+    }
+  },
+  "CommandeCarte": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "DateCommande": null,
+      "DateRetourIsic": null,
+      "DateEnvoiIsic": null,
+      "Status": 2,
+      "Validite": "",
+      "ReferenceCommande": "",
+      "TemplateNom": "",
+      "EmailDemandeur": "",
+      "TypeCommandeId": 0,
+      "Retry": 0,
+      "IsicStatus": 0
+    }
+  },
+  "CommandeCarteLigne": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "CommandeId": 0,
+      "IndividuId": 0,
+      "ReferencePorteur": 0,
+      "CarteId": 0,
+      "ValiditeCarteId": 0,
+      "DateRetour": null
+    }
+  },
+  "Commentaire": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Date": null,
+      "Auteur": "",
+      "Texte": "",
+      "Reference": 0
+    }
+  },
+  "Compte": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntrepriseId": 0,
+      "EntiteJuridiqueId": 0
+    }
+  },
+  "CompteAnalytique": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0
+    }
+  },
+  "CompteComptable": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0
+    }
+  },
+  "Contact": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Login": "",
+      "Prenoms": "",
+      "NomUsage": "",
+      "PrenomUsage": "",
+      "Prenom2": "",
+      "Prenom3": "",
+      "NomJeuneFille": "",
+      "Fonction": "",
+      "VilleNaissance": "",
+      "DepartementNaissance": "",
+      "CodeCommuneNaissance": "",
+      "CiviliteId": 0,
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "MobileId": 0,
+      "Nationalite1Id": 0,
+      "Nationalite2Id": 0,
+      "PaysNaissanceId": 0,
+      "DateNaissance": null,
+      "GenreMale": false,
+      "Handicap": false,
+      "RefSysteme": "",
+      "AutoriseCRM": false,
+      "HasChosenRGPD": false,
+      "HasChosenMarketing": false,
+      "TiersTemps": false,
+      "TiersTempsPrecision": null,
+      "CompteId": 0,
+      "IndividuId": 0
+    }
+  },
+  "Continent": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "Contrat": {
+    "erreur": {
+      "statut": 400,
+      "type": "text/plain; charset=utf-8",
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Error mapping types.\\r\\n\\r\\nMapping types:\\r\\nEnt_Contrat -> Contrat\\r\\nMyApplication.Entities.RH.Ent_Contrat -> GraphV1.Models.RH.Contrat\\r\\n\\r\\nType Map configuration:\\r\\nEnt_Contrat -> Contrat\\r\\nMyApplication.Entities.RH.Ent_Contrat -> GraphV1.Models.RH.Contrat\\r\\n\\r\\nDestination Member:\\r\\nEtatContrat\\r\\n\",\"Target\":null,\"Details\":null}"
+    }
+  },
+  "Convention": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ProvenanceOffreId": 0,
+      "FonctionExerceId": 0,
+      "TypeContratApprentissageId": 0,
+      "TypeContratProfessionnalisationId": null,
+      "DiplomePlusEleveProfessionnalisationId": 0,
+      "DernierDiplomePrepareProfessionalisationId": 0,
+      "DiplomeViseId": 0,
+      "DernierDiplomePrepareId": 0,
+      "DiplomePlusEleveId": 0,
+      "DerniereClasseId": 0,
+      "SituationAvantContratApprentissageId": 0,
+      "SituationAvantContratProfessionnalisationId": 0,
+      "RythmeProfessionnalisationId": null,
+      "RythmeApprentissageId": 0,
+      "TypeDerogationId": 0,
+      "ApprenantId": 0,
+      "SequenceId": 0,
+      "EnseignantId": 0,
+      "EntrepriseId": 0,
+      "SignataireId": 0,
+      "MaitreId": 0,
+      "MaitreBisId": 0,
+      "ReferentId": 0,
+      "Remuneration": 0,
+      "CoutFormation": 0,
+      "CoutFormationOrganismeFinanceur": 0,
+      "CoutFormationResteChargeEntreprise": 0,
+      "EstLieuDeFormationPrincipal": true,
+      "AutreLieuFormationId": 0,
+      "MissionId": 0,
+      "DateRupture": null,
+      "DateFinMaintienFormation": null,
+      "MotifRuptureId": 0,
+      "DateDebutSaisie": null,
+      "Avenant": false,
+      "ConventionOrigineId": 0,
+      "DateValidationApprenant": null,
+      "DateValidationEcole": null,
+      "DateValidationEnseignant": null,
+      "DateValidationEntreprise": null,
+      "DateValidationMaitre": null,
+      "DateDebut": null,
+      "DateFin": null,
+      "TypeConventionId": 0,
+      "MinimumSocialProfessionnalisationId": 0,
+      "EtatConventionId": 0,
+      "NbJourPeriodeEssai": 0,
+      "DureePoleEmploi": 0,
+      "ClassificationEmploi": "",
+      "Subrogation": false,
+      "InscritPoleEmploi": false,
+      "NbHeureFormation": 0,
+      "NbHeureFormationDistancielle": null,
+      "NbHeureEnseignement": 0,
+      "NbHeureOPCA": 0,
+      "NbHeureEntreprise": 0,
+      "NumeroPoleEmploi": "",
+      "Poste": "",
+      "NiveauPoste": "",
+      "CoeficientHierarchique": "",
+      "ReferenceId": 0,
+      "NatureContratId": 0,
+      "OrganismeFormation": "",
+      "TypeQualification": "",
+      "OrigineContratId": 0,
+      "ReferentEcoleId": 0,
+      "CompetencesAcquerirId": 0,
+      "NbJourConges": "",
+      "NbJourPresence": 0,
+      "AvantageAccordId": 0,
+      "RemunerationHoraire": 0,
+      "StageEtranger": false,
+      "RemunerationNette": false,
+      "CasParticulierId": 0,
+      "CommentaireId": 0,
+      "DureeEffective": 0,
+      "DureeEffectiveHeure": 0,
+      "DebutFormation": null,
+      "FinFormation": null,
+      "Devise": "Euro",
+      "PeriodeConventionId": null,
+      "NombreOrganismeFormation": 0,
+      "OrganismeFormationInterne": false,
+      "IdMotifAvenant": 0,
+      "MotifAvenant": null,
+      "TauxEntreprise": 0,
+      "TauxOPCA": 0,
+      "TravailHandicape": false,
+      "ExtensionBOE": false,
+      "EquivalenceJeunes": false,
+      "InscritListeSportive": false,
+      "QuotiteTempsTravail": null,
+      "ProjetEntreprise": false,
+      "RegimeSocial": "",
+      "AssuranceChomage": false,
+      "AvantageAutre": "",
+      "AvantageLogement": null,
+      "AvantageNourriture": null,
+      "CaisseRetraite": "",
+      "NumContrat": "",
+      "NumCommande": "",
+      "DateFinEssai": null,
+      "DateAvenant": null,
+      "TravailDangereux": false,
+      "AttesteEnsembleDoc": false,
+      "LanId": 0,
+      "IdClasseAnneeDerniere": null,
+      "IdDepartement": null,
+      "IntitulePrecisDiplomeCERFA": null,
+      "CodeRNCP": null,
+      "CodeDIPLOM": null,
+      "DateConclusion": null,
+      "ModeContractuelId": 0,
+      "DateDebutPratique": null,
+      "AdresseFacturationId": 0,
+      "TelephoneFacturationId": 0,
+      "MailFacturationId": 0,
+      "ContactFacturation": null,
+      "FonctionFacturation": null,
+      "StatutCFADOCK": null,
+      "DateMajStatutCFADOCK": null,
+      "DernierDiplomeLibelle": null
+    }
+  },
+  "ConventionOrganismeFinanceur": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "Cours": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Actif": false,
+      "ReferenceECTSId": 0,
+      "EtablissementId": 0,
+      "ConnaissancesId": 0,
+      "PrerequisId": 0,
+      "MethodeId": 0,
+      "PresentationId": 0,
+      "DiversId": 0,
+      "StructureId": 0,
+      "EvaluationId": 0,
+      "Debut": null,
+      "Fin": null,
+      "EffectifMax": 0,
+      "VolumeHorairePresentiel": 0,
+      "VolumeHorairePersonnel": 0,
+      "VolumeHoraireDistanciel": 0,
+      "SyllabusComplet": false,
+      "SyllabusPublie": false,
+      "TypeCalculId": 0,
+      "CodeDroit": "",
+      "CodeDroitProgramme": "",
+      "LibelleProgramme": "",
+      "Couleur": "",
+      "ReferenceExterne": "",
+      "LibelleExterne": "",
+      "TypeProjetId": null,
+      "ProjetEntreprise": null,
+      "ProjetSiret": null,
+      "ProjetDescriptif": null
+    }
+  },
+  "CoursOutgoing": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "SequenceOutgoingId": 0,
+      "Valide": false,
+      "CreditObtenu": null,
+      "Credit": null,
+      "Note": ""
+    }
+  },
+  "Creneau": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Debut": null,
+      "Ouvert": true,
+      "EntiteJuridiqueId": 0,
+      "PeriodeId": 0
+    }
+  },
+  "CreneauSessionRecrutement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "CreneauId": 0,
+      "SessionRecrutementId": 0
+    }
+  },
+  "Cycle": {
+    "entite": {
+      "@odata.type": "#GraphV1.Cycle",
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0
+    }
+  },
+  "DecisionJury": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "NumeroOrdre": 0,
+      "LibelleExterne": null
+    }
+  },
+  "Demarche": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ApprenantId": null,
+      "TypeDemarcheId": null,
+      "EtatDemarcheId": null,
+      "Date": null,
+      "DateValidation": null,
+      "Debut": null,
+      "Fin": null,
+      "Fichier": null,
+      "TypeFichier": null,
+      "RefId": null
+    }
+  },
+  "DemarcheTitreSejour": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "TypeDemarcheInitialeId": 0,
+      "DetailDemarcheInitialeId": 0,
+      "EtatDemarcheId": 0,
+      "ApprenantId": 0,
+      "NumeroEtranger": "",
+      "DateDemarche": null,
+      "DateValidation": null,
+      "DocumentInitial": null,
+      "DocumentInitialDebut": null,
+      "DocumentInitialFin": null,
+      "DocumentInitialValide": false,
+      "DocumentCPAM": null,
+      "DocumentCPAM2": null,
+      "DocumentCPAM2Valide": false,
+      "DocumentCPAMValide": false,
+      "DetailDocumentCPAMId": 0,
+      "DetailDocumentCPAM2Id": 0,
+      "DocumentAttestationVisa": null,
+      "DocumentAttestationVisaValide": false,
+      "DetailAttestationVisaId": 0,
+      "DepotPrefecture": null,
+      "RendezVousPrefecture": null,
+      "RendezVousConfirme": false,
+      "DetailDossierPrefectureId": 0,
+      "Recepisse": null,
+      "RecepisseDebut": null,
+      "RecepisseFin": null,
+      "DetailRecepisseId": 0,
+      "RecepisseValide": false,
+      "DecisionFavorable": null,
+      "DecisionFavorableDebut": null,
+      "DecisionFavorableFin": null,
+      "DetailDecisionFavorableId": 0,
+      "DecisionFavorableValide": false,
+      "MiseADispoCarte": null,
+      "PrixCarte": null,
+      "CarteSejour": null,
+      "CarteSejourDebut": null,
+      "CarteSejourFin": null,
+      "DetailCarteSejourId": 0,
+      "CarteSejourValide": false,
+      "PaysNationaliteId": 0,
+      "UploadCPAMOuvert": false,
+      "UploadCPAM2Ouvert": false,
+      "UploadAttestationVisaOuvert": false,
+      "UploadRecepisseOuvert": false,
+      "UploadDecisionFavorableOuvert": false,
+      "UploadCarteSejourOuvert": false,
+      "TypeDossierPrefectureId": 0,
+      "PrefectureId": null,
+      "ConfirmationDepot": null,
+      "ConfirmationDepotValide": false,
+      "UploadConfirmationDepotOuvert": false
+    }
+  },
+  "Departement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "CodeDroit": "",
+      "NomLg": "",
+      "Campus": null
+    }
+  },
+  "DernierDiplome": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "DerniereClasse": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": ""
+    }
+  },
+  "Description": {
+    "erreur": {
+      "statut": 404,
+      "type": "text/html",
+      "corps": "The resource you are looking for has been removed, had its name changed, or is temporarily unavailable."
+    }
+  },
+  "DetailBalance": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "PaiementON": true
+    }
+  },
+  "DetailPrestation": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "MontantHT": 0,
+      "Date": null,
+      "CreditON": false,
+      "Compte": "",
+      "CodeAnalytique": "",
+      "PrestationId": 0,
+      "PeriodeId": null
+    }
+  },
+  "DetailTitreSejour": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "TypeTitreSejourId": 0,
+      "TemplateMailId": 0
+    }
+  },
+  "DiplomeApprentissage": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": "",
+      "Niveau": 0
+    }
+  },
+  "DiplomePrepare": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "NomLong": "",
+      "EnseignementSup": false,
+      "CGE": false
+    }
+  },
+  "DiplomeProfessionnalisation": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "Directory": {
+    "erreur": {
+      "statut": 404,
+      "type": "text/html",
+      "corps": "The resource you are looking for has been removed, had its name changed, or is temporarily unavailable."
+    }
+  },
+  "DispositionFinanciere": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Annee": "None",
+      "ConventionId": 0,
+      "CoutAnnuelFormation": null,
+      "CoutContratOpco": null,
+      "ResteChargeEntreprise": null,
+      "TypeFrais": "None",
+      "MajorationRQTH": null,
+      "ParticipationObligatoireEntreprise": null
+    }
+  },
+  "Domaine": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "NomLong": ""
+    }
+  },
+  "DomaineDiplome": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "Dossier": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "AffaireId": 0,
+      "CandidatId": 0,
+      "SessionRecrutementId": 0,
+      "EtatCandidatureId": 0,
+      "DateDebut": null,
+      "DateFin": null,
+      "DateEvaluation": null,
+      "DecisionId": null,
+      "DateDecision": null,
+      "AnneeBac": "",
+      "NoteBac": null,
+      "SpecialiteBac": "",
+      "SpecialiteBaccalaureatGeneral1Id": null,
+      "SpecialiteBaccalaureatGeneral2Id": null,
+      "EtablissementBac": "",
+      "EtablissementVilleBac": "",
+      "EtablissementNumeroUAIBac": "",
+      "NumeroINEBac": "",
+      "EnCoursBac": false,
+      "PaysIdBac": null,
+      "BaccalaureatId": null,
+      "MentionId": null,
+      "InscriptionId": null,
+      "CreneauId": null,
+      "SituationActuelleId": null,
+      "DernierDiplomeId": null,
+      "Numero": null,
+      "ReferenceCRM": "",
+      "Referent1Id": null,
+      "Referent2Id": null,
+      "SessionId": null,
+      "ReponseQuestionnaireCandidatId": null,
+      "ReponseQuestionnaireReferent1Id": null,
+      "ReponseQuestionnaireReferent2Id": null,
+      "ReponseQuestionnaireEvaluateurId": null,
+      "CreneauLibre": null,
+      "AgentId": null,
+      "NiveauEtudeId": null,
+      "EvaluateurId": null,
+      "PourcentageAvancement": 0,
+      "Parametres": []
+    }
+  },
+  "Echeance": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "MontantHT": 0,
+      "Date": null,
+      "CreditON": false,
+      "Compte": "",
+      "CodeAnalytique": "",
+      "ModalitePourPrestationId": 0,
+      "LibellePeriode": "",
+      "Debut": null,
+      "Fin": null
+    }
+  },
+  "EcheanceApprentissageConvention": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "EcheanceConvention": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ConventionId": 0,
+      "EntrepriseId": 0,
+      "OPCAId": 0,
+      "NbHeureTheorique": 0,
+      "NbHeureReelle": 0,
+      "Taux": 0,
+      "Date": null,
+      "NoteId": 0,
+      "RefPrestationId": null,
+      "RefPaiementId": null,
+      "Compte": "",
+      "CodeAnalytique": "",
+      "DureeAbsence": 0,
+      "TauxAbsence": 0,
+      "FactureAbsence": "",
+      "RefPrestationAbsenceId": 0,
+      "RefPaiementAbsenceId": 0,
+      "CompteAbsence": "",
+      "CodeAnalytiqueAbsence": "",
+      "NoteAbsenceId": 0,
+      "Libelle": "",
+      "LibelleExterne": "",
+      "CategoriePrestationId": 0,
+      "PeriodeNom": null,
+      "RefEcheanceLiee": null
+    }
+  },
+  "EcheanceFacturation": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EcheancierId": 0,
+      "NbHeureTheorique": 0,
+      "NbHeureReelle": 0,
+      "Date": null,
+      "NoteId": 0,
+      "Compte": "",
+      "CodeAnalytique": "",
+      "Libelle": "",
+      "LibelleExterne": "",
+      "CategoriePrestationId": 0,
+      "PeriodeNom": null
+    }
+  },
+  "EcheanceFacturationApprentissage": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "EcheancierFacturation": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ProgrammeId": 0,
+      "EntiteFacturationId": 0
+    }
+  },
+  "EcheancierFacturationApprentissage": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ProgrammeId": 0,
+      "EntiteFacturationId": 0,
+      "MontantTotal": 0,
+      "MontantFraisPedagogique": 0,
+      "MontantPoe": 0,
+      "MontantFraisAnnexe": 0
+    }
+  },
+  "EchelonBourse": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "Ecole": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "Employeur": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Login": "",
+      "Prenoms": "",
+      "NomUsage": "",
+      "PrenomUsage": "",
+      "Prenom2": "",
+      "Prenom3": "",
+      "NomJeuneFille": "",
+      "Fonction": "",
+      "VilleNaissance": "",
+      "DepartementNaissance": "",
+      "CodeCommuneNaissance": "",
+      "CiviliteId": 0,
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "MobileId": 0,
+      "Nationalite1Id": 0,
+      "Nationalite2Id": 0,
+      "PaysNaissanceId": 0,
+      "DateNaissance": null,
+      "GenreMale": false,
+      "Handicap": false,
+      "RefSysteme": "",
+      "AutoriseCRM": false,
+      "HasChosenRGPD": false,
+      "HasChosenMarketing": false,
+      "TiersTemps": false,
+      "TiersTempsPrecision": null,
+      "IndividuId": 0,
+      "NumeroURSSAF": "",
+      "EntrepriseId": 0
+    }
+  },
+  "Enseignant": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Login": "",
+      "Prenoms": "",
+      "NomUsage": "",
+      "PrenomUsage": "",
+      "Prenom2": "",
+      "Prenom3": "",
+      "NomJeuneFille": "",
+      "Fonction": "",
+      "VilleNaissance": "",
+      "DepartementNaissance": "",
+      "CodeCommuneNaissance": "",
+      "CiviliteId": 0,
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "MobileId": 0,
+      "Nationalite1Id": 0,
+      "Nationalite2Id": 0,
+      "PaysNaissanceId": 0,
+      "DateNaissance": null,
+      "GenreMale": false,
+      "Handicap": false,
+      "RefSysteme": "",
+      "AutoriseCRM": false,
+      "HasChosenRGPD": false,
+      "HasChosenMarketing": false,
+      "TiersTemps": false,
+      "TiersTempsPrecision": null,
+      "EntrepriseId": 0,
+      "EntiteJuridiqueId": 0,
+      "IndividuId": 0,
+      "DiplomeON": false,
+      "DoctoratON": false,
+      "Profession": "",
+      "Promotion": "",
+      "Discipline": "",
+      "NumeroINSEE": "",
+      "NumeroURSSAF": "",
+      "NumeroSIREN": "",
+      "NumeroTVAintraCommunautaire": "",
+      "DernierDiplome": "",
+      "MatriculeRH": "",
+      "NumeroRCS": "",
+      "RepresentantCiviliteId": 0,
+      "RepresentantNom": "",
+      "RepresentantPrenom": "",
+      "MailEcoleId": 0,
+      "BatimentId": null,
+      "Photo": null
+    }
+  },
+  "EnseignantCours": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EnseignantId": 0,
+      "CoursId": 0,
+      "Responsable": false,
+      "NbGroupe": 0,
+      "Intervenant": true,
+      "CodesGroupes": ""
+    }
+  },
+  "EnseignantType": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EnseignantId": 0,
+      "TypeEnseignantId": 0
+    }
+  },
+  "EntiteJuridique": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Acronyme": "",
+      "NumeroTVAIntracommunautaire": "",
+      "SIRET": "",
+      "CodeAPE": "",
+      "CodeNAF": "",
+      "CodeMedecineTravail": "",
+      "CodeURSSAF": "",
+      "AdresseId": 0,
+      "TelephoneId": 0,
+      "MailId": 0,
+      "FaxId": 0,
+      "NomDomaine": "",
+      "MerchantID": "",
+      "AlgoCodeClientId": 0,
+      "AlgoCodeFactureId": 0,
+      "AlgoCodeAffaireId": 0,
+      "AlgoCodeApprenantId": 0,
+      "AlgoCodeRecrutementId": 0,
+      "AlgoCodeEnseignantId": 0,
+      "AlgoCodeCompteId": 0,
+      "AlgoCodeCoursId": 0,
+      "AlgoRUMId": 0,
+      "AlgoCodeDossierId": 0,
+      "AlgoCodeConventionId": 0,
+      "ISICAPIKey": "",
+      "NumeroActivite": "",
+      "NumeroUai": "",
+      "FileSystemRoot": "",
+      "FileSystemSharename": "",
+      "NomSysteme": "",
+      "Comptable": true,
+      "Pedagogique": true,
+      "MailDefaut": null,
+      "SIREN": null,
+      "Capital": 0,
+      "FormeJuridique": null,
+      "IdSocieteFacturationParDefaut": 0,
+      "CodeAnalytique": null,
+      "CleTableauBordApprentissage": null,
+      "NumeroRCS": null,
+      "TypeCfaId": 0,
+      "IsiPortalGroupId": null,
+      "Color": null,
+      "PrefetRegion": null,
+      "MentionRecouvrement": null,
+      "MentionPenalitesRetard": null,
+      "MentionEscompte": null,
+      "Parametres": []
+    }
+  },
+  "Entreprise": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "CaisseRetraite": "",
+      "CaissePrevoyance": "",
+      "SIRET": "",
+      "NAF": "",
+      "TVAintracommunautaire": "",
+      "ConventionCollective": "",
+      "IDCC": "",
+      "IsParticulierEmployeur": false,
+      "NumUrssafParticulierEmployeur": "",
+      "Effectif": "",
+      "RefCompte": 0,
+      "FormeJuridiqueId": 0,
+      "TauxEntreprise": 0,
+      "AutreInformation": "",
+      "NumeroProjet": null,
+      "CodeAdressage": null,
+      "TypeEmployeurId": 0,
+      "SpecifiqueEmployeurId": 0
+    }
+  },
+  "Etablissement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0
+    }
+  },
+  "EtatCandidature": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": "",
+      "ReferenceExterne": null
+    }
+  },
+  "EtatConvention": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Ordre": 0,
+      "MailUserId": null,
+      "MailInformationId": null,
+      "AfficheSuiviTransmission": false,
+      "EnvoiCfadock": false,
+      "ProgrammeTypeConventionId": null,
+      "EtatEcheancierApprentissageInitialId": null
+    }
+  },
+  "EtatDemarche": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "EtatInscription": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ApprenantON": false,
+      "NumeroOrdre": 0,
+      "EtatInduitId": null,
+      "SuiviInscription": false,
+      "SuiviReinscription": false,
+      "OuvreAccesIntranet": false,
+      "ReferenceExterne": null,
+      "LibelleIssue": ""
+    }
+  },
+  "EtatTitreSejour": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "Evaluateur": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Login": "",
+      "Prenoms": "",
+      "NomUsage": "",
+      "PrenomUsage": "",
+      "Prenom2": "",
+      "Prenom3": "",
+      "NomJeuneFille": "",
+      "Fonction": "",
+      "VilleNaissance": "",
+      "DepartementNaissance": "",
+      "CodeCommuneNaissance": "",
+      "CiviliteId": 0,
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "MobileId": 0,
+      "Nationalite1Id": 0,
+      "Nationalite2Id": 0,
+      "PaysNaissanceId": 0,
+      "DateNaissance": null,
+      "GenreMale": false,
+      "Handicap": false,
+      "RefSysteme": "",
+      "AutoriseCRM": false,
+      "HasChosenRGPD": false,
+      "HasChosenMarketing": false,
+      "TiersTemps": false,
+      "TiersTempsPrecision": null,
+      "IndividuId": 0,
+      "EntiteJuridiqueId": 0,
+      "EntrepriseId": 0
+    }
+  },
+  "Evaluation": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "CoursId": 0,
+      "TypeEvaluationId": 0,
+      "NotesPubliees": false,
+      "Ponderation": 0,
+      "Excusable": false,
+      "Anonyme": false,
+      "Duree": 0,
+      "IdEvaluationParent": 0,
+      "DateFinalisation": null
+    }
+  },
+  "Evenement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "CodeTerminal": "",
+      "CodeCarte": null,
+      "Date": "0001-01-01T00:00:00Z",
+      "DateReception": "0001-01-01T00:00:00Z",
+      "Traite": false,
+      "Ignore": false,
+      "DateTraitement": null,
+      "Resultat": 0
+    }
+  },
+  "EvenementCRM": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "TypeEvenementCRMId": 0,
+      "Debut": "2026-12-01T14:03:04.7525753+01:00",
+      "Fin": null
+    }
+  },
+  "EvenementCommun": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "Debut": null,
+      "Fin": null,
+      "TypePlanificationId": 0,
+      "Enseignants": "",
+      "ReferenceExterne": "",
+      "DateSynchronisation": null,
+      "ReferenceMultiple": null,
+      "Annule": false,
+      "Realise": false,
+      "CommentaireInterneId": 0,
+      "CommentaireExterneId": 0,
+      "ProgrammeId": 0,
+      "SequenceId": 0,
+      "GroupeId": 0
+    }
+  },
+  "Examen": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "Debut": null,
+      "Fin": null,
+      "TypePlanificationId": 0,
+      "Enseignants": "",
+      "ReferenceExterne": "",
+      "DateSynchronisation": null,
+      "ReferenceMultiple": null,
+      "Annule": false,
+      "Realise": false,
+      "CommentaireInterneId": 0,
+      "CommentaireExterneId": 0,
+      "ProgrammeId": null,
+      "SequenceId": null,
+      "CoursId": 0,
+      "EvaluationId": 0,
+      "PlanificationId": 0
+    }
+  },
+  "ExperienceProfessionnelle": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "DossierId": 0,
+      "Debut": null,
+      "Fin": null,
+      "Position": "",
+      "Entreprise": "",
+      "MissionsId": 0,
+      "TypeEmploiId": 0,
+      "PaysId": 0,
+      "Mois": null,
+      "Internationale": false
+    }
+  },
+  "Facture": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Date": null,
+      "DateTermine": null,
+      "Montant": 0,
+      "ExportComptaON": false,
+      "Numero": "",
+      "NomClient": "",
+      "ClientId": 0,
+      "AffaireId": 0,
+      "Commentaire": "",
+      "ModalitePaiementId": 0,
+      "TypePaiementId": 0,
+      "OperationId": null,
+      "LibelleOperation": "Null"
+    }
+  },
+  "File": {
+    "erreur": {
+      "statut": 404,
+      "type": "text/html",
+      "corps": "The resource you are looking for has been removed, had its name changed, or is temporarily unavailable."
+    }
+  },
+  "FonctionExerce": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": ""
+    }
+  },
+  "FormeJuridique": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "AppellationInsee": ""
+    }
+  },
+  "Groupe": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "PeriodeId": 0,
+      "SequenceId": 0,
+      "CoursId": 0,
+      "Capacite": 0,
+      "ReferenceSequences": null,
+      "AppreciationId": null,
+      "Effectif": 0
+    }
+  },
+  "Inscription": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "Date": null,
+      "CommentaireId": 0,
+      "Contentieux": false,
+      "AffaireId": 0,
+      "ApprenantId": 0,
+      "ProgrammeId": 0,
+      "RecrutementId": 0,
+      "EtatInscriptionId": 0,
+      "RegimeInscriptionId": 0,
+      "DateInscription": null,
+      "DateSortie": null,
+      "OrigineId": 0,
+      "SituationPrecedenteId": 0,
+      "BaccalaureatId": 0,
+      "MentionId": 0,
+      "SpecialiteBaccalaureat1Id": 0,
+      "SpecialiteBaccalaureat2Id": 0,
+      "TypePrepaId": 0,
+      "DernierDiplomeId": 0,
+      "DomaineDiplomeId": 0,
+      "DernierDiplomeLibelle": "",
+      "CPDernierEtablissement": "",
+      "VilleDernierEtablissement": "",
+      "DernierEtablissement": "",
+      "MotifDesinscription": "",
+      "DiplomeRequis": false,
+      "Convention": false,
+      "PieceIdentite": false,
+      "AttestationBourse": false,
+      "ConditionsGenerales": false,
+      "DernierReleveNote": false,
+      "AttestationResponsabiliteCivile": false,
+      "AccompteVerse": false,
+      "ReferenceRecrutement": "",
+      "DateArrivee": null,
+      "LogistiqueArrivee": "",
+      "NoteUrgenceId": 0,
+      "NoteDiversAdministratifId": 0,
+      "MailEcoleId": 0,
+      "AnneeBac": "",
+      "DepartementBac": "",
+      "VilleBac": "",
+      "EtablissementBac": "",
+      "SpecialiteBac": "",
+      "NoteBac": null,
+      "PaysBacId": 0,
+      "PaysDernierEtablissementId": 0,
+      "NumeroDiplome": "",
+      "MentionDiplome": "",
+      "DetailOrigine": "",
+      "DatePremiereConnexion": null,
+      "EtablissementDernierDiplomeId": 0,
+      "ResponseSurveyId": 0,
+      "EtablissementBaccalaureatId": 0,
+      "DateJuryAdmission": null,
+      "DerniereMiseAJourCRM": null,
+      "OffreCrm": "",
+      "EnCoursBac": false,
+      "Numero": ""
+    }
+  },
+  "InscriptionCours": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ApprenantId": 0,
+      "CoursId": 0,
+      "AppreciationId": 0,
+      "Valide": false,
+      "Rattrape": false,
+      "Note": null,
+      "Bonus": null,
+      "NoteAvantRattrapage": null,
+      "NbAbsencesJustifiees": 0,
+      "NbAbsencesInjustifiees": 0,
+      "NoteECTS": "",
+      "Ponderation": 0,
+      "CreditAvantRattrapage": null,
+      "NbCredits": null,
+      "CreditSurcharge": null,
+      "CreditFinal": null,
+      "DateDesinscription": null,
+      "Precision": "",
+      "DetailValidation": "",
+      "NoteFinale": null,
+      "NoteRetenu": null,
+      "CreditRetenu": null
+    }
+  },
+  "InscriptionGroupe": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ApprenantId": 0,
+      "GroupeId": 0,
+      "Herite": false,
+      "GroupeFilsId": null
+    }
+  },
+  "InscriptionPeriode": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "InscriptionId": 0,
+      "DecisionJuryId": 0,
+      "PeriodeId": 0,
+      "RegimeInscriptionId": 0,
+      "DateInscriptionMutuelle": null,
+      "EchelonBourseId": 0,
+      "MutuelleId": 0,
+      "Issue": "",
+      "MotifExonerationMutuelle": "",
+      "Boursier": false,
+      "AttestationBourse": false,
+      "AttestationExonerationSS": false,
+      "Cesure": false,
+      "Redoublant": false,
+      "AnneeScolaire": 0,
+      "DateEnvoiCertificat": null,
+      "DateEnvoiBulletin": null,
+      "DateFinResponsabiliteCivile": null,
+      "EtatInscriptionId": 0,
+      "RecrutementId": 0,
+      "SpecialiteId": 0,
+      "DateReinscription": null,
+      "LibellePeriode": "",
+      "Debut": null,
+      "Fin": null,
+      "DisplayLibellePeriode": "",
+      "LibellePeriodeSpecifique": "",
+      "CVEC": "",
+      "CVECnomrenseigne": "",
+      "CVECNumeroINE": null,
+      "ModalitePaiementId": 0,
+      "TypePaiementAcompteId": null,
+      "TypePaiementId": 0,
+      "AlternanceSouhaitee": false,
+      "FraisValider": false,
+      "Acompte": null,
+      "DatePremiereConnexionReinscriptionIntranet": null,
+      "LastRecrutementId": 0
+    }
+  },
+  "InscriptionSequence": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ApprenantId": 0,
+      "SequenceId": 0,
+      "RedoublementPartiel": false,
+      "PourcentageCorrectionNote": 0,
+      "PointsCorrectionNote": null,
+      "CreditBonus": null,
+      "CreditJury": 0,
+      "Precision": "",
+      "AppreciationId": 0,
+      "EtatCandidatureParcoursId": 0,
+      "ReponseSurveyCandidatureId": 0,
+      "ValidationInfosPerso": null,
+      "ValidationGlobale": null,
+      "DateDesinscription": null,
+      "RelanceApprenant": false,
+      "ContentieuxApprenant": false,
+      "Note": null,
+      "NoteAvantRattrapage": null,
+      "Valide": false,
+      "Rattrape": false,
+      "NbCredits": null,
+      "DetailValidation": null,
+      "SommePonderation": null,
+      "NoteFinale": null,
+      "CreditFinal": null,
+      "NoteSurcharge": null,
+      "CreditAvantRattrapage": null,
+      "CreditSurcharge": null,
+      "NoteRetenu": null,
+      "CreditRetenu": null,
+      "DecisionJuryId": 0,
+      "CreditMax": null
+    }
+  },
+  "LangueEnseignement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "NomLg": ""
+    }
+  },
+  "LigneContrat": {
+    "erreur": {
+      "statut": 400,
+      "type": "text/plain; charset=utf-8",
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Error mapping types.\\r\\n\\r\\nMapping types:\\r\\nEnt_LigneContrat -> LigneContrat\\r\\nMyApplication.Entities.RH.Ent_LigneContrat -> GraphV1.Models.RH.LigneContrat\\r\\n\\r\\nType Map configuration:\\r\\nEnt_LigneContrat -> LigneContrat\\r\\nMyApplication.Entities.RH.Ent_LigneContrat -> GraphV1.Models.RH.LigneContrat\\r\\n\\r\\nDestination Member:\\r\\nContrat\\r\\n\",\"Target\":null,\"Details\":null}"
+    }
+  },
+  "LignePrelevement": {
+    "entite": {
+      "Id": -1,
+      "Nom": "",
+      "Code": "",
+      "IBAN": "",
+      "ICS": "",
+      "BIC": "",
+      "Reference": "",
+      "RUM": "",
+      "DateRUM": null,
+      "First": false,
+      "Montant": 0,
+      "NomDebiteur": "",
+      "BalanceClientId": 0,
+      "SessionExportPrelevementId": 0
+    }
+  },
+  "Localisation": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "TerminalId": 0,
+      "EntiteJuridiqueId": 0,
+      "CodeSalle": null,
+      "DateDebut": "0001-01-01T00:00:00Z",
+      "DateFin": null
+    }
+  },
+  "Mail": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Adresse": "",
+      "IsDuplicate": false
+    }
+  },
+  "MandatSEPA": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ClientId": 0,
+      "Compte": "",
+      "BIC": "",
+      "RUM": "",
+      "Titulaire": "",
+      "Banque": "",
+      "Date": null,
+      "DateFirstDowload": null,
+      "DateUpload": null,
+      "DateValidation": null,
+      "GuidFichier": "00000000-0000-0000-0000-000000000000",
+      "FirstON": true,
+      "Remboursement": false
+    }
+  },
+  "Mention": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "Message": {
+    "erreur": {
+      "statut": 400,
+      "type": "text/plain; charset=utf-8",
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"T_Mail: Could not find row with id of 999999999\",\"Target\":null,\"Details\":null}"
+    }
+  },
+  "MinimumSocial": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "Modalite": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": null,
+      "Presentiel": false,
+      "Distanciel": false
+    }
+  },
+  "ModalitePaiement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "NomLong": "",
+      "ParDefaut": false
+    }
+  },
+  "ModalitePourPrestation": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "PrestationId": 0,
+      "ModalitePaiementId": 0,
+      "TypePaiementId": 0,
+      "Total": 0,
+      "TotalRemisesFrais": 0,
+      "Acompte": null
+    }
+  },
+  "ModeContractuel": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": "",
+      "EstValeurParDefaut": false
+    }
+  },
+  "Module": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ProgrammeId": 0
+    }
+  },
+  "Motif": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "LibelleExterne": "",
+      "Excuse": false,
+      "Exclusion": false,
+      "Depart": false,
+      "Retard": false
+    }
+  },
+  "Mutuelle": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "EtablissementId": 0
+    }
+  },
+  "NatureClient": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "NbJourDelaiPaiement": 0,
+      "NatureId": 0
+    }
+  },
+  "NatureContrat": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "NatureTuteur": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "Niveau": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0
+    }
+  },
+  "NiveauEnseignement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "NiveauEtude": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "NiveauLangue": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "DossierId": 0,
+      "LangueEnseignementId": 0,
+      "NiveauEcrit": "",
+      "NiveauOral": "",
+      "Langue": ""
+    }
+  },
+  "NiveauLangueInitial": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "InscriptionId": 0,
+      "LangueEnseignementId": 0,
+      "NiveauEcrit": "",
+      "NiveauOral": ""
+    }
+  },
+  "NiveauPublic": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "NiveauTest": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "DossierId": 0,
+      "TestId": 0,
+      "Resultat": "",
+      "DatePassage": null,
+      "GrilleEvaluation": null
+    }
+  },
+  "Note": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "NoteText": ""
+    }
+  },
+  "OPCA": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "RefClient": 0,
+      "AdresseId": 0,
+      "EntrepriseId": null,
+      "CommentaireId": 0,
+      "ContactId": null,
+      "NouvelleReference": 0,
+      "LibelleExterne": "",
+      "ClefCFADock": "",
+      "CleAuthentification_DateFinValidite": null,
+      "CFADockdossier": false,
+      "CFADockfacture": false,
+      "FA13v10": false,
+      "CodeAdressage": null
+    }
+  },
+  "Object": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "DateCreation": "0001-01-01T00:00:00Z",
+      "DateModification": null,
+      "DateSuppression": null,
+      "Actif": false,
+      "Type": null
+    }
+  },
+  "Origine": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ConcoursON": false,
+      "PartenaireON": false,
+      "EntiteJuridiqueId": 0
+    }
+  },
+  "OrigineContrat": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "Ouverture": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "DossierId": 0,
+      "Debut": null,
+      "Fin": null,
+      "Objet": "",
+      "MissionsId": 0
+    }
+  },
+  "Parcours": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ProgrammeId": 0
+    }
+  },
+  "ParcoursPeriode": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ParcoursId": 0,
+      "PeriodeId": 0,
+      "AnneeScolaire": 0,
+      "LibellePeriode": "",
+      "Debut": null,
+      "Fin": null,
+      "LibellePeriodeSpecifique": "",
+      "SpecialiteId": 0
+    }
+  },
+  "ParcoursSequence": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ParcoursId": 0,
+      "SequenceId": 0,
+      "CodesGroupes": ""
+    }
+  },
+  "Partenaire": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "PaysId": 0,
+      "IndividuId": null,
+      "Display": " ()"
+    }
+  },
+  "ParticipationEvenement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EvenementCRMId": 0,
+      "CompteId": 0,
+      "Confirme": false
+    }
+  },
+  "Pays": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ContinentId": 0,
+      "Nationalite": "",
+      "Prioritaire": false,
+      "Europeen": false,
+      "CodeSISE": "",
+      "CodeAlpha3": ""
+    }
+  },
+  "Periode": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Debut": null,
+      "Fin": null,
+      "LibelleExterne": "",
+      "EnCours": false
+    }
+  },
+  "PeriodeConvention": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ConventionId": 0,
+      "AdresseId": 0,
+      "TempsTravailHebdomadaire": 0,
+      "DateDebut": null,
+      "DateFin": null,
+      "NoteId": 0,
+      "NomEtablissement": null,
+      "SiretEtablissement": null
+    }
+  },
+  "PeriodeFacturation": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ConventionId": 0,
+      "LibellePeriode": "",
+      "NbHeureFormation": 0,
+      "NbHeureEnseignement": 0,
+      "CoutFormation": 0
+    }
+  },
+  "Planification": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "Debut": null,
+      "Fin": null,
+      "TypePlanificationId": 0,
+      "Enseignants": "",
+      "ReferenceExterne": "",
+      "DateSynchronisation": null,
+      "ReferenceMultiple": null,
+      "Annule": false,
+      "Realise": false,
+      "CommentaireInterneId": 0,
+      "CommentaireExterneId": 0,
+      "ProgrammeId": 0,
+      "SequenceId": 0
+    }
+  },
+  "PlanificationRessource": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "Prestation": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "PhraseExplicative": "",
+      "PrestationDescription": null,
+      "CategoriePrestationId": 0,
+      "Automatique": false,
+      "Total": 0
+    }
+  },
+  "PrestationReference": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ReferenceId": 0,
+      "PrestationId": 0,
+      "Automatique": false,
+      "Optionnelle": false,
+      "OptionnelleCochee": false,
+      "DateDeReference": null,
+      "LibelleReference": "",
+      "DisplayLibelleReference": "",
+      "DisplayLibelleReferenceSpecifique": "",
+      "Compatible": true
+    }
+  },
+  "Professionnel": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Login": "",
+      "Prenoms": "",
+      "NomUsage": "",
+      "PrenomUsage": "",
+      "Prenom2": "",
+      "Prenom3": "",
+      "NomJeuneFille": "",
+      "Fonction": "",
+      "VilleNaissance": "",
+      "DepartementNaissance": "",
+      "CodeCommuneNaissance": "",
+      "CiviliteId": 0,
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "MobileId": 0,
+      "Nationalite1Id": 0,
+      "Nationalite2Id": 0,
+      "PaysNaissanceId": 0,
+      "DateNaissance": null,
+      "GenreMale": false,
+      "Handicap": false,
+      "RefSysteme": "",
+      "AutoriseCRM": false,
+      "HasChosenRGPD": false,
+      "HasChosenMarketing": false,
+      "TiersTemps": false,
+      "TiersTempsPrecision": null,
+      "IndividuId": 0,
+      "EntrepriseId": 0,
+      "DiplomeApprentissageId": 0,
+      "InseeNumber": null,
+      "Promotion": "",
+      "CodeActiviteEntrepriseUtilisatriceNAF": null,
+      "EligibleTuteur": false
+    }
+  },
+  "Programme": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "EtablissementId": 0,
+      "EcoleId": 0,
+      "diplomeViseEJ20Id": 0,
+      "diplomeViseFA13Id": 0,
+      "IntitulePrecisDiplomeCERFA": "",
+      "CodeDroit": "",
+      "CodeAnalytique": "",
+      "Extension": "",
+      "Marque": "",
+      "Campus": null,
+      "SC": "",
+      "AgeMin": 0,
+      "AgeMax": 100,
+      "NbAnnee": 1,
+      "LibelleExterne": "",
+      "TemplateUserId": 0,
+      "NiveauViseLibelleExterne": "",
+      "LibelleRNCP": "",
+      "EnqueteSISE": false,
+      "EnqueteCTI": false,
+      "EnqueteSISEDiplom": "",
+      "EnqueteSISECompos": "",
+      "CodeRNCP": null,
+      "CodeDiplome": null,
+      "DureeFormation": null,
+      "NbHeureFormationDistancielle": null,
+      "QualificationViseeProfessionnalisationId": null,
+      "SpecialiteProfessionnalisationId": null,
+      "Parametres": [
+        {
+          "Id": 0,
+          "Code": "DIPLOM",
+          "Valeur": ""
+        },
+        {
+          "Id": 0,
+          "Code": "COMPOS",
+          "Valeur": ""
+        }
+      ]
+    }
+  },
+  "ProgrammeRegime": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "ProgrammeId": 0,
+      "RegimeInscriptionId": 0,
+      "TauxTVA": null
+    }
+  },
+  "ProgrammeRncp": {
+    "erreur": {
+      "statut": 404,
+      "type": "text/plain",
+      "corps": ""
+    }
+  },
+  "ProgrammeTypeConvention": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ProgrammeId": 0,
+      "TypeConventionId": 0,
+      "EntiteJuridiqueId": 0,
+      "TauxTva": null
+    }
+  },
+  "ProvenanceOffre": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": ""
+    }
+  },
+  "Province": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "PaysId": 0,
+      "CodeISO": ""
+    }
+  },
+  "Qualification": {
+    "entite": {
+      "value": []
+    }
+  },
+  "QualificationViseeProfessionnalisation": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "QuestionOuverte": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "SessionRecrutementId": 0,
+      "Obligatoire": false
+    }
+  },
+  "Rattrapage": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "InscriptionCoursId": 0,
+      "SessionRattrapageId": 0,
+      "Note": 0,
+      "Date": null
+    }
+  },
+  "Recipient": {
+    "entite": {
+      "value": []
+    }
+  },
+  "Recrutement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ProgrammeId": 0,
+      "ParcoursId": 0,
+      "TypeRecrutementId": 0,
+      "EtablissementId": 0,
+      "TemplateIsic": null,
+      "Racine": "",
+      "LibelleExterne": "",
+      "LibelleExterneEn": "",
+      "PayePar": "",
+      "CodesPieces": "",
+      "CodesPiecesOptionnelles": "",
+      "Debut": null,
+      "Fin": null,
+      "Rentree": null,
+      "Accompte": 0,
+      "Payant": true,
+      "Reinscription": false,
+      "Passage": false,
+      "Diplomant": false,
+      "EntiteJuridiqueId": null,
+      "DebutFormation": null,
+      "FinFormation": null,
+      "EnqueteSISE": false,
+      "EnqueteCTI": false,
+      "EnqueteSISEDiplom": "",
+      "EnqueteSISECompos": "",
+      "CodeAnalytique": null,
+      "ReferenceExterneId": 0,
+      "AutreInformation": "",
+      "Parametres": []
+    }
+  },
+  "ReferenceECTS": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "DepartementId": 0,
+      "AACSBDisciplineId": 0,
+      "AACSBType1Id": 0,
+      "AACSBType2Id": 0,
+      "NiveauEnseignementId": 0,
+      "NiveauPublicId": 0,
+      "LangueEnseignementId": 0,
+      "NbCredits": 0,
+      "ProgrammeId": 0,
+      "HorsAbsence": false,
+      "LibelleExterne": null,
+      "ReferenceExterne": null
+    }
+  },
+  "ReferenceExterne": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "DateMAJ": null,
+      "Reference": "",
+      "Type": "",
+      "IdObjet": 0,
+      "CRC": ""
+    }
+  },
+  "Referent": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Login": "",
+      "Prenoms": "",
+      "NomUsage": "",
+      "PrenomUsage": "",
+      "Prenom2": "",
+      "Prenom3": "",
+      "NomJeuneFille": "",
+      "Fonction": "",
+      "VilleNaissance": "",
+      "DepartementNaissance": "",
+      "CodeCommuneNaissance": "",
+      "CiviliteId": 0,
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "MobileId": 0,
+      "Nationalite1Id": 0,
+      "Nationalite2Id": 0,
+      "PaysNaissanceId": 0,
+      "DateNaissance": null,
+      "GenreMale": false,
+      "Handicap": false,
+      "RefSysteme": "",
+      "AutoriseCRM": false,
+      "HasChosenRGPD": false,
+      "HasChosenMarketing": false,
+      "TiersTemps": false,
+      "TiersTempsPrecision": null,
+      "IndividuId": 0,
+      "EntrepriseId": 0,
+      "AutoriseON": false,
+      "DiplomeON": false,
+      "CSPId": 0,
+      "Profession": "",
+      "Promotion": "",
+      "Raison": ""
+    }
+  },
+  "ReferentEcole": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Login": "",
+      "Prenoms": "",
+      "NomUsage": "",
+      "PrenomUsage": "",
+      "Prenom2": "",
+      "Prenom3": "",
+      "NomJeuneFille": "",
+      "Fonction": "",
+      "VilleNaissance": "",
+      "DepartementNaissance": "",
+      "CodeCommuneNaissance": "",
+      "CiviliteId": 0,
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "MobileId": 0,
+      "Nationalite1Id": 0,
+      "Nationalite2Id": 0,
+      "PaysNaissanceId": 0,
+      "DateNaissance": null,
+      "GenreMale": false,
+      "Handicap": false,
+      "RefSysteme": "",
+      "AutoriseCRM": false,
+      "HasChosenRGPD": false,
+      "HasChosenMarketing": false,
+      "TiersTemps": false,
+      "TiersTempsPrecision": null,
+      "EntiteJuridiqueId": 0,
+      "IndividuId": 0
+    }
+  },
+  "ReferentielCompetenceRncp": {
+    "erreur": {
+      "statut": 404,
+      "type": "text/plain",
+      "corps": ""
+    }
+  },
+  "RegimeInscription": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": "",
+      "CodeSISE": "",
+      "CodeAnalytique": null
+    }
+  },
+  "Remuneration": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Debut1": null,
+      "Fin1": null,
+      "Pourcentage1": null,
+      "SalaireMin1": null,
+      "Debut2": null,
+      "Fin2": null,
+      "Pourcentage2": null,
+      "SalaireMin2": null,
+      "Annee": 0,
+      "ConventionId": null
+    }
+  },
+  "Repetition": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "NumerosSemaines": ""
+    }
+  },
+  "Reponse": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "DossierId": 0,
+      "QuestionOuverteId": 0,
+      "NoteId": 0
+    }
+  },
+  "Reservation": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "Debut": null,
+      "Fin": null,
+      "TypePlanificationId": 0,
+      "Enseignants": "",
+      "ReferenceExterne": "",
+      "DateSynchronisation": null,
+      "ReferenceMultiple": null,
+      "Annule": false,
+      "Realise": false,
+      "CommentaireInterneId": 0,
+      "CommentaireExterneId": 0,
+      "ProgrammeId": null,
+      "SequenceId": null,
+      "Referent": null,
+      "PlanificationId": 0,
+      "AdresseReferentId": null,
+      "Confirme": false
+    }
+  },
+  "ResponseSurvey": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "JsonResponse": "",
+      "RefId": 0,
+      "UserID": 0,
+      "JsonSurvey": "",
+      "DateComplete": null,
+      "LastUpdate": null,
+      "SurveyId": 0
+    }
+  },
+  "Ressource": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "TypeRessourceId": 0,
+      "Reference": "",
+      "Capacite": 0,
+      "Etage": 0,
+      "LibelleExterne": null,
+      "InformationComplementaireId": 0,
+      "TypeSalleId": null,
+      "BatimentId": null
+    }
+  },
+  "RythmeApprentissage": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": ""
+    }
+  },
+  "RythmeProfessionnalisation": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "Scolarite": {
+    "entite": {
+      "value": []
+    }
+  },
+  "Seance": {
+    "erreur": {
+      "statut": 400,
+      "type": "text/plain; charset=utf-8",
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Object reference not set to an instance of an object.\",\"Target\":null,\"Details\":null}"
+    }
+  },
+  "SeanceGroupe": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "SeanceId": 0,
+      "GroupeId": 0
+    }
+  },
+  "Sequence": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ProgrammeId": 0,
+      "TypeSequenceId": 0,
+      "EtablissementId": 0,
+      "CycleId": 0,
+      "Debut": null,
+      "Fin": null,
+      "Concomitant": false,
+      "CreditsAuGlobal": false,
+      "BulletinSurIntranet": false,
+      "ReleveSurIntranet": false,
+      "LibelleExterne": "",
+      "ReferentEcoleId": 0,
+      "CodesPieces": "",
+      "CodesPiecesOptionnelles": "",
+      "OuvertCandidature": false,
+      "DisplayPlanning": false,
+      "SurveyId": 0,
+      "SurveyCalendrierId": 0,
+      "SurveyEntrepriseId": 0,
+      "ScenarioLANId": 0,
+      "ReferentLANEcoleIds": [],
+      "LibelleDemarche": "",
+      "TitreDemarche": "",
+      "DescriptifDemarche": "",
+      "DebutPeriodeCandidature": null,
+      "FinPeriodeCandidature": null,
+      "MobiliteDebut": null,
+      "MobiliteFin": null,
+      "ConclusionDemarche": "",
+      "EcheancierFacturationApprentissageId": 0,
+      "EcheancierFacturationProId": 0,
+      "CompetencesAcquerirId": 0,
+      "NbSequenceFille": 0,
+      "NbSequencePere": 0,
+      "Campus": null,
+      "Marque": null,
+      "LibellePeriode": "",
+      "Credits": null,
+      "Coefficient": 0,
+      "RegleId": 0,
+      "MoyenneNotes": 0,
+      "NoteMin": 0,
+      "NoteMax": 0,
+      "DateJurySession1": null,
+      "DateJurySession2": null,
+      "DureeFormation": null,
+      "NbHeureFormationDistancielle": null
+    }
+  },
+  "SequenceCours": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "SequenceId": 0,
+      "CoursId": 0,
+      "Obligatoire": false,
+      "Ponderation": null,
+      "Nbcredits": null,
+      "ModuleId": 0,
+      "RegleCalculId": 0
+    }
+  },
+  "SequenceOutgoing": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "InscriptionSequenceId": 0,
+      "PartenaireId": 0,
+      "LearningAgreement": false,
+      "Valide": false,
+      "ResultatObtenu": false
+    }
+  },
+  "SequenceSequence": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "SequenceId": 0,
+      "SequenceFilsId": 0,
+      "Obligatoire": false,
+      "Globalisee": false,
+      "Credits": null
+    }
+  },
+  "Session": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "SessionExportCompta": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Piece": "",
+      "Date": null,
+      "ForceDate": false,
+      "RegroupementContrePartie": false,
+      "JAVente": "",
+      "StatusId": null,
+      "TypeExportComptaId": null,
+      "DateGeneration": "0001-01-01T00:00:00Z",
+      "EmailDemandeur": "",
+      "Workflow": "",
+      "UneFactureParLigne": true
+    }
+  },
+  "SessionExportPrelevement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "IBAN": "",
+      "ICS": "",
+      "EntNom": "",
+      "EntAdresse": "",
+      "EntCP": "",
+      "EntVille": "",
+      "BIC": "",
+      "EntPays": "",
+      "Reference": "",
+      "DateOperation": null,
+      "DateGeneration": null,
+      "OperationSEPAId": null
+    }
+  },
+  "SessionExportVirement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "IBAN": "",
+      "ICS": "",
+      "Adresse": "",
+      "CP": "",
+      "Ville": "",
+      "BIC": "",
+      "Pays": "",
+      "Reference": "",
+      "DateOperation": null,
+      "DateGeneration": null
+    }
+  },
+  "SessionRattrapage": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "CoursId": 0,
+      "Date": null,
+      "RattrapagePublie": false
+    }
+  },
+  "SessionRecrutement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ProgrammeId": 0,
+      "EtablissementId": 0,
+      "Debut": null,
+      "Fin": null,
+      "Payant": false,
+      "Frais": 0,
+      "CodesPieces": "",
+      "CodesPiecesOptionnelles": "",
+      "LibelleExterne": "",
+      "LibelleExterneEn": "",
+      "ReferenceCRM": "",
+      "ReferenceConcours": null,
+      "CodesTests": "",
+      "LibellePeriodeRentree": null,
+      "DebutPeriodeRentree": null,
+      "FinPeriodeRentree": null,
+      "CibleId": 0,
+      "PeriodeRentreeId": 0,
+      "SurveyCandidatId": 0,
+      "SurveyReferentId": 0,
+      "SurveyEvaluateurId": 0,
+      "SessionId": 0,
+      "AutreInformation": "",
+      "Parametres": []
+    }
+  },
+  "Site": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "SituationAvantContratApprentissage": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": ""
+    }
+  },
+  "SituationAvantContratProfessionnalisation": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "SituationPrecedente": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "SocieteFacturation": {
+    "erreur": {
+      "statut": 400,
+      "type": "text/plain; charset=utf-8",
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Sequence contains no elements\",\"Target\":null,\"Details\":null}"
+    }
+  },
+  "Specialite": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "ProgrammeId": 0,
+      "LibelleExterne": "",
+      "CodeAnalytique": "",
+      "ReferenceExterne": ""
+    }
+  },
+  "SpecialiteBaccalaureat": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "NomLong": null
+    }
+  },
+  "SpecialiteProfessionnalisation": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "StructureCours": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "CoursId": 0,
+      "Numero": "",
+      "Duree": 0,
+      "Commentaire": "",
+      "TypeSeanceId": 0,
+      "ModaliteSeanceId": 0
+    }
+  },
+  "Survey": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Json": "",
+      "Libelle": null,
+      "DebutOuverture": null,
+      "FinOuverture": null,
+      "CategorieSurveyId": 0,
+      "RefId": null,
+      "NombreReponse": 0
+    }
+  },
+  "Telephone": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Numero": "",
+      "IsMobile": false
+    }
+  },
+  "TemplateISIC": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "Field": "",
+      "TypeCarte": 0,
+      "IsiPortalId": null
+    }
+  },
+  "TemplateMessage": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "Text": "",
+      "Univers": "",
+      "TypeParametre": 0,
+      "Type": 0,
+      "Object": "",
+      "Sender": "",
+      "Field": "",
+      "IsHtml": false
+    }
+  },
+  "Terminal": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "CodeTerminal": "",
+      "Desactive": false,
+      "DateStartup": null,
+      "DateLastseen": null
+    }
+  },
+  "Test": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Minimum": 0,
+      "Maximum": 0,
+      "TypeTestId": 0,
+      "RegroupementTestId": 0
+    }
+  },
+  "Tuteur": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Login": "",
+      "Prenoms": "",
+      "NomUsage": "",
+      "PrenomUsage": "",
+      "Prenom2": "",
+      "Prenom3": "",
+      "NomJeuneFille": "",
+      "Fonction": "",
+      "VilleNaissance": "",
+      "DepartementNaissance": "",
+      "CodeCommuneNaissance": "",
+      "CiviliteId": 0,
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "MobileId": 0,
+      "Nationalite1Id": 0,
+      "Nationalite2Id": 0,
+      "PaysNaissanceId": 0,
+      "DateNaissance": null,
+      "GenreMale": false,
+      "Handicap": false,
+      "RefSysteme": "",
+      "AutoriseCRM": false,
+      "HasChosenRGPD": false,
+      "HasChosenMarketing": false,
+      "TiersTemps": false,
+      "TiersTempsPrecision": null,
+      "EntrepriseId": 0,
+      "AutoriseON": false,
+      "DiplomeON": false,
+      "CSPId": 0,
+      "Profession": "",
+      "Promotion": "",
+      "Type": null,
+      "NatureTuteurId": 0
+    }
+  },
+  "TypeAvertissement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0
+    }
+  },
+  "TypeCalcul": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "TypeCertification": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0
+    }
+  },
+  "TypeContrat": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "CodesPieces": "",
+      "IntegrerInterventionSurContratAEnveloppeSignature": false
+    }
+  },
+  "TypeContratApprentissage": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": ""
+    }
+  },
+  "TypeContratProfessionnalisation": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+    }
+  },
+  "TypeConvention": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "AvecSignatureEnLigne": false,
+      "RegimeId": 0
+    }
+  },
+  "TypeDemarche": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "OuvertIntranetON": false,
+      "NonEuropeenON": false,
+      "Description": ""
+    }
+  },
+  "TypeDerogation": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": ""
+    }
+  },
+  "TypeEmploi": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "TypeEnseignant": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Pieces": null
+    }
+  },
+  "TypeEvenementCRM": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "TypePaiement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "Compte": "",
+      "Credit": false,
+      "ParDefaut": false,
+      "Prelevement": false,
+      "JA": "",
+      "RegroupementContrePartie": false,
+      "LibelleExterne": ""
+    }
+  },
+  "TypePlanification": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "TypePrepa": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "Famille": ""
+    }
+  },
+  "TypePrestationRH": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0
+    }
+  },
+  "TypeProjet": {
+    "erreur": {
+      "statut": 500,
+      "type": "application/json; charset=utf-8",
+      "corps": "{\"Message\":\"An error has occurred.\"}"
+    }
+  },
+  "TypeQualification": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0
+    }
+  },
+  "TypeRecrutement": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0
+    }
+  },
+  "TypeReferenceBibliographique": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "TypeRelationContractuelle": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "EntiteJuridiqueId": 0,
+      "CodesPiecesAutorisees": ""
+    }
+  },
+  "TypeRessource": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "TypeSalle": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "NomExterne": null,
+      "RefExterne": null
+    }
+  },
+  "TypeSeance": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": null
+    }
+  },
+  "TypeSequence": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "TypeTest": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "NomExterne": ""
+    }
+  },
+  "TypeTitreSejour": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "TypeTravaux": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "Universite": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "AdresseId": 0,
+      "NomUniversite": null,
+      "Rank": 0,
+      "Partenaire": false,
+      "CibleMarche": false
+    }
+  },
+  "User": {
+    "entite": {
+      "Id": 0,
+      "Nom": null,
+      "Code": null,
+      "Login": null,
+      "Password": null,
+      "Prenom": null,
+      "Mail": null,
+      "DateCreation": null,
+      "DateModification": null,
+      "DateSuppression": null,
+      "ProfilUser": -1,
+      "Actif": false,
+      "TypeAuthentification": "Standalone",
+      "Authorizations": []
+    }
+  },
+  "ValiditeCarte": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "CarteId": 0,
+      "CommandeId": 0,
+      "Validite": null
+    }
+  },
+  "Webhook": {
+    "erreur": {
+      "statut": 400,
+      "type": "text/plain; charset=utf-8",
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Sequence contains no elements\",\"Target\":null,\"Details\":null}"
+    }
+  },
+  "selection/Adresse": {
+    "entite": {
+      "Adresse1": "",
+      "Adresse2": "",
+      "Adresse3": "",
+      "Adresse4": "",
+      "CodePostal": "",
+      "Ville": "",
+      "Cedex": "",
+      "PaysId": 0,
+      "DatePeremption": null,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Baccalaureat": {
+    "erreur": {
+      "statut": 400,
+      "type": "text/plain; charset=utf-8",
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Cannot create an instance of abstract type GraphV1.Models.Selection.Base.\\r\\nParameter name: type\",\"Target\":null,\"Details\":null}"
+    }
+  },
+  "selection/Barres": {
+    "entite": {
+      "SessionId": 0,
+      "EcoleId": 0,
+      "Admission": 0,
+      "Attente": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/CSP": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Candidat": {
+    "entite": {
+      "Numero": "",
+      "DernierEtablissementId": 0,
+      "StatutId": 0,
+      "AdresseParentId": 0,
+      "TelephonePereId": 0,
+      "TelephoneMereId": 0,
+      "ProfessionPere": "",
+      "ProfessionMere": "",
+      "BaccalaureatId": 0,
+      "MentionId": 0,
+      "EstBoursier": false,
+      "AnneeObtention": "",
+      "EnCoursObtention": false,
+      "LangueMaternelle": "",
+      "Echelon": "",
+      "TelephoneInternationalId": 0,
+      "NiveauLv1Id": 0,
+      "NiveauLv2Id": 0,
+      "NiveauLv3Id": 0,
+      "Lv1": "",
+      "Lv2": "",
+      "Lv3": "",
+      "Orientation1ComplementId": 0,
+      "Orientation2ComplementId": 0,
+      "Orientation3ComplementId": 0,
+      "Orientation4ComplementId": 0,
+      "Orientation5ComplementId": 0,
+      "BaccalaureatAutreId": 0,
+      "IdLink": 0,
+      "NumeroDossier": "",
+      "Annee": "",
+      "RangAdmissibilite": 0,
+      "RangAdmission": 0,
+      "RangFinal": 0,
+      "StatutAdmissibiliteId": 0,
+      "CentreExamenId": 0,
+      "CohorteId": 0,
+      "EpreuveOptionId": 0,
+      "NationaliteId": 0,
+      "DateImport": null,
+      "DateReceptionDossier": null,
+      "TiersTemps": false,
+      "DernierDiplome": "",
+      "ContactVisioId": 0,
+      "MoyenneAdmissibilite": null,
+      "MoyenneAdmission": null,
+      "MoyenneFinale": null,
+      "Login": "",
+      "Prenoms": "",
+      "NomUsage": "",
+      "PrenomUsage": "",
+      "NomJeuneFille": "",
+      "Fonction": "",
+      "VilleNaissance": "",
+      "DepartementNaissance": "",
+      "CodeCommuneNaissance": null,
+      "CiviliteId": 0,
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "MobileId": 0,
+      "Nationalite1Id": 0,
+      "Nationalite2Id": 0,
+      "PaysNaissanceId": 0,
+      "DateNaissance": null,
+      "GenreMale": false,
+      "Handicap": false,
+      "RefSysteme": "",
+      "AutoriseCRM": null,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/CentreExamen": {
+    "entite": {
+      "EcoleId": 0,
+      "IdLink": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Civilite": {
+    "entite": {
+      "NomLong": "",
+      "GenreMale": false,
+      "IdLink": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Cohorte": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Concours": {
+    "entite": {
+      "LibelleExterne": "",
+      "Annee": "",
+      "TypeConcoursId": 0,
+      "Archive": false,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Continent": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Convocation": {
+    "entite": {
+      "CandidatId": 0,
+      "SessionId": 0,
+      "ConcoursId": 0,
+      "Date": null,
+      "DateOral": null,
+      "DateEnvoi": null,
+      "Creneau": null,
+      "CreneauOral": null,
+      "Moyenne": 0,
+      "ComplementOrganisation": null,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Domaine": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Ecole": {
+    "entite": {
+      "Acronyme": "",
+      "Siret": "",
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "FaxId": 0,
+      "IdLink": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Entreprise": {
+    "entite": {
+      "MailId": 0,
+      "AdresseId": 0,
+      "TelephoneId": 0,
+      "SIRET": "",
+      "NAF": "",
+      "TVAintracommunautaire": "",
+      "ConventionCollective": "",
+      "IDCC": "",
+      "Effectif": 0,
+      "RefCompte": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Epreuve": {
+    "entite": {
+      "LibelleExterne": "",
+      "TypeId": 0,
+      "LangueId": 0,
+      "Duree": 0,
+      "IdLink": 0,
+      "IdInscritLink": 0,
+      "DureePreparation": 0,
+      "DureeDeliberation": 0,
+      "NbCandidat": 1,
+      "DebutMatin": null,
+      "FinMatin": null,
+      "DebutAmidi": null,
+      "FinAmidi": null,
+      "SurveyId": 0,
+      "CodeCentreBudgetaire": "",
+      "CodeNaturePrestation": "",
+      "InformationComplementaire": "",
+      "Affectation": 0,
+      "EcoleId": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/EpreuveEcole": {
+    "entite": {
+      "EpreuveId": 0,
+      "EcoleId": 0,
+      "TypeConcoursId": null,
+      "Coefficient": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/EpreuveJure": {
+    "entite": {
+      "EpreuveId": 0,
+      "JureId": 0,
+      "NbrMinimumVoeux": 0,
+      "NbrMaximumVoeux": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/EpreuveOrganisation": {
+    "entite": {
+      "EpreuveId": 0,
+      "OrganisationId": 0,
+      "Debut": null,
+      "Fin": null,
+      "NbJuryTypeUn": 0,
+      "NbJuryTypeDeux": 0,
+      "NbJuryTypeTrois": 0,
+      "NbJuryEnregistreTypeUn": 0,
+      "NbJuryEnregistreTypeDeux": 0,
+      "NbJuryEnregistreTypeTrois": 0,
+      "NbrMaximumCandidats": 0,
+      "NbrCandidatsEnregistres": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Harmonisation": {
+    "entite": {
+      "EpreuveId": 0,
+      "OrganisationEpreuveId": 0,
+      "PointHarmonisation": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Jure": {
+    "entite": {
+      "DateValidationDocument": null,
+      "EntrepriseId": 0,
+      "Promotion": "",
+      "CommentaireId": 0,
+      "CodeCRM": "",
+      "DomaineId": 0,
+      "NiveauAnglais": "Link.Entities.Concours.Ent_NiveauLangue",
+      "TypeJureId": 0,
+      "DiplomeON": false,
+      "DemandeIntranet": false,
+      "EcoleId": 0,
+      "CommentaireInterneId": 0,
+      "CommentaireSystemeId": 0,
+      "DiplomeDetail": "",
+      "ExperienceEntretien": "",
+      "NbrMinimumVoeux": 0,
+      "NbrMaximumVoeux": 0,
+      "StatutJureId": 0,
+      "SituationProfessionnelleId": 0,
+      "SituationAdminstrativeId": 0,
+      "RemunerationId": 0,
+      "InformationId": 0,
+      "Login": "",
+      "Prenoms": "",
+      "NomUsage": "",
+      "PrenomUsage": "",
+      "NomJeuneFille": "",
+      "Fonction": "",
+      "VilleNaissance": "",
+      "DepartementNaissance": "",
+      "CodeCommuneNaissance": null,
+      "CiviliteId": 0,
+      "AdresseId": 0,
+      "MailId": 0,
+      "TelephoneId": 0,
+      "MobileId": 0,
+      "Nationalite1Id": 0,
+      "Nationalite2Id": 0,
+      "PaysNaissanceId": 0,
+      "DateNaissance": null,
+      "GenreMale": false,
+      "Handicap": false,
+      "RefSysteme": "",
+      "AutoriseCRM": null,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Jury": {
+    "entite": {
+      "EpreuveOrganisationId": 0,
+      "JureEcoleId": 0,
+      "JureEntrepriseId": 0,
+      "JureInviteId": 0,
+      "SalleId": 0,
+      "ContactVisioId": 0,
+      "Matin": false,
+      "Description": null,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Langue": {
+    "entite": {
+      "IdLink": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Lycee": {
+    "entite": {
+      "AdresseId": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Mail": {
+    "entite": {
+      "Adresse": "",
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Mention": {
+    "entite": {
+      "IdLink": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Nationalite": {
+    "entite": {
+      "IdLink": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Niveau": {
+    "entite": {
+      "IdLink": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Note": {
+    "entite": {
+      "Notes": "",
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Objet": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/OrganisationEpreuve": {
+    "entite": {
+      "TypeId": 0,
+      "Creneau": null,
+      "SessionId": 0,
+      "EcoleId": 0,
+      "Date": null,
+      "DebutChoix": null,
+      "FinChoix": null,
+      "DelaiChangementChoix": 0,
+      "CollecteVoeuxOuverteJureTypeUn": true,
+      "CollecteVoeuxOuverteJureTypeDeux": true,
+      "CollecteVoeuxOuverteJureTypeTrois": true,
+      "Journee": false,
+      "NbCandidats": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Passage": {
+    "entite": {
+      "CandidatId": 0,
+      "OrganisationEpreuveId": 0,
+      "OrganisationEpreuveOralId": 0,
+      "SalleId": 0,
+      "SalleMJId": 0,
+      "SalleEntretienId": 0,
+      "Place": 0,
+      "HoraireMJ": null,
+      "HoraireEntretien": null,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Pause": {
+    "entite": {
+      "Debut": "PT0S",
+      "Fin": "PT0S",
+      "EpreuveId": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Pays": {
+    "entite": {
+      "ContinentId": 0,
+      "Prioritaire": false,
+      "Europeen": false,
+      "CodeSISE": "",
+      "IdLink": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/ReferenceExterne": {
+    "entite": {
+      "DateMAJ": null,
+      "RefExterne": "",
+      "Type": "",
+      "CRC": "",
+      "IdObjet": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/ResponseSurvey": {
+    "entite": {
+      "JsonResponse": "",
+      "RefId": 0,
+      "UserID": 0,
+      "JsonSurvey": "",
+      "DateComplete": null,
+      "SurveyId": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/ResultatEpreuve": {
+    "entite": {
+      "EpreuveId": 0,
+      "CandidatId": 0,
+      "EcoleId": 0,
+      "SalleId": 0,
+      "Place": 0,
+      "Horaire": null,
+      "OrganisationEpreuveId": 0,
+      "Note": null,
+      "Absent": false,
+      "NoteHarmonise": null,
+      "DoubleSaisie": null,
+      "DoubleSaisieJury": null,
+      "SourceSaisie": null,
+      "NoteLettre": null,
+      "Detail": "",
+      "ComplementOrganisation": null,
+      "EstADistance": false,
+      "InfoVisioId": 0,
+      "IdJury": 0,
+      "EmargementPreparation": null,
+      "EmargementJury": null,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Salle": {
+    "entite": {
+      "Etage": "",
+      "NbPLace": 0,
+      "IdSysteme": 0,
+      "EcoleId": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Session": {
+    "entite": {
+      "LibelleExterne": "",
+      "ConcoursId": 0,
+      "DateDebut": null,
+      "DateFin": null,
+      "IdLink": 0,
+      "DateJury": null,
+      "DateLimDosLP": null,
+      "DateLimDosLA": null,
+      "DateAdmLA": null,
+      "DateLimNotesBac": null,
+      "DebutChoix": null,
+      "FinChoix": null,
+      "DelaiChangementChoix": 0,
+      "CollecteVoeuxOuverteJureTypeUn": true,
+      "CollecteVoeuxOuverteJureTypeDeux": true,
+      "CollecteVoeuxOuverteJureTypeTrois": true,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Statut": {
+    "entite": {
+      "IdLink": 0,
+      "Type": "Admission",
+      "Ref": "",
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Survey": {
+    "entite": {
+      "Json": "",
+      "Libelle": null,
+      "DebutOuverture": null,
+      "FinOuverture": null,
+      "CategorieSurveyId": 0,
+      "RefId": null,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Telephone": {
+    "entite": {
+      "Numero": "",
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Type": {
+    "entite": {
+      "IdLink": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/TypeConcours": {
+    "entite": {
+      "IdLink": 0,
+      "CodeDroit": "",
+      "EcoleId": 0,
+      "ChoixSession": false,
+      "ChoixCreneau": false,
+      "ChoixHoraire": false,
+      "MasquerCreneau": false,
+      "MasquerOrganisation": false,
+      "UrlAPI": "",
+      "Delai": null,
+      "NbHeuresDelaisNotation": 0,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/TypeJure": {
+    "entite": {
+      "EcoleId": 0,
+      "Un": false,
+      "Deux": false,
+      "Trois": false,
+      "Apprenant": false,
+      "Enseignant": false,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/Validation": {
+    "entite": {
+      "TypeValidation": "",
+      "IdReference": 0,
+      "Date": "2026-12-01T14:03:47.111953+01:00",
+      "Rejete": false,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "selection/VoeuxJure": {
+    "entite": {
+      "JureId": 0,
+      "OrganisationId": 0,
+      "DateEnregistrement": null,
+      "Verrouille": false,
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "messages/Attachment": {
+    "erreur": {
+      "statut": 400,
+      "type": "text/plain; charset=utf-8",
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Could not load file or assembly 'System.Diagnostics.DiagnosticSource, Version=6.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' or one of its dependencies. The located assembly's manifest definition does not match the assembly reference. (Exception from HRESULT: 0x80131040)\",\"Target\":null,\"Details\":null}"
+    }
+  },
+  "messages/Message": {
+    "entite": {
+      "Statut": "EnCoursCreation",
+      "MessageTypeId": 0,
+      "Retry": 0,
+      "Provenance": "",
+      "Destination": "",
+      "FromAddress": "",
+      "FromName": "",
+      "ReplyToAddress": "",
+      "Titre": "",
+      "IsHtml": false,
+      "Contenu": "",
+      "DateCreation": null,
+      "DateEnvoi": null,
+      "ParentId": 0,
+      "ExternalMessageId": "",
+      "Source": "",
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "messages/MessageType": {
+    "entite": {
+      "Type": "None",
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  },
+  "messages/Recipient": {
+    "entite": {
+      "MessageId": 0,
+      "Type": "None",
+      "IndividuId": 0,
+      "Adresse": "",
+      "Numero": "",
+      "DateDelivrance": null,
+      "DateOuverture": null,
+      "ExternalMessageId": "",
+      "Id": 0,
+      "Nom": "",
+      "Code": ""
+    }
+  }
+}

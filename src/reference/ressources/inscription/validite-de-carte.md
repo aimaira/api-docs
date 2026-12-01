@@ -2,12 +2,18 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Ressource en lecture seule : les validités s'ajoutent par la carte (`Carte.Validite`).
+
+:::
+
 ## Récupérer une validité de carte avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ValiditeCarte/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ValiditeCarte/2040320 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,12 +26,12 @@ curl https://myapi.aimaira.net/GraphV1/ValiditeCarte/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ValiditeCarte/$entity",
-  "Id": 1234567,
+  "Id": 2040320,
   "Nom": "",
   "Code": "",
   "CarteId": 0,
   "CommandeId": 0,
-  "Validite": ""
+  "Validite": null
 }
 ```
 

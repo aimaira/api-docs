@@ -2,6 +2,12 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste `GET Module` attend le programme dans le corps de la requête GET : `{"Id": 1234567}`, où `Id` est l'identifiant du programme. Sans ce corps, le serveur répond 400 ; `$filter` ne remplace pas le corps.
+
+:::
+
 ## Lister les modules
 
 ::: code-group
@@ -22,7 +28,7 @@ curl https://myapi.aimaira.net/GraphV1/Module \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Module",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2074173,
       "Nom": "",
       "Code": "",
       "ProgrammeId": 0
@@ -38,7 +44,7 @@ curl https://myapi.aimaira.net/GraphV1/Module \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Module/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Module/2074173 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -51,7 +57,7 @@ curl https://myapi.aimaira.net/GraphV1/Module/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Module/$entity",
-  "Id": 1234567,
+  "Id": 2074173,
   "Nom": "",
   "Code": "",
   "ProgrammeId": 0
@@ -75,7 +81,7 @@ curl https://myapi.aimaira.net/GraphV1/Module \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "ProgrammeId": 1234567
+  "ProgrammeId": 2619888
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -89,10 +95,10 @@ curl https://myapi.aimaira.net/GraphV1/Module \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Module/$entity",
-  "Id": 1234567,
+  "Id": 2074173,
   "Nom": "Nom",
   "Code": "",
-  "ProgrammeId": 1234567
+  "ProgrammeId": 2619888
 }
 ```
 
@@ -100,17 +106,18 @@ curl https://myapi.aimaira.net/GraphV1/Module \
 
 ## Modifier un module
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Module/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Module/2074173 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "ProgrammeId": 1234567
+  "Code": "",
+  "ProgrammeId": 2619888
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -124,10 +131,10 @@ curl https://myapi.aimaira.net/GraphV1/Module/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Module/$entity",
-  "Id": 1234567,
+  "Id": 2074173,
   "Nom": "Nom",
   "Code": "",
-  "ProgrammeId": 1234567
+  "ProgrammeId": 2619888
 }
 ```
 
@@ -138,7 +145,7 @@ curl https://myapi.aimaira.net/GraphV1/Module/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Module/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Module/2074173 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

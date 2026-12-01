@@ -2,6 +2,12 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Aucune liste n'est proposée : un type de signature se lit, se modifie et se supprime uniquement par son identifiant.
+
+:::
+
 ## Lister les types de signature
 
 ::: code-group
@@ -22,7 +28,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeSignature \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeSignature",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2207173,
       "Nom": "",
       "Code": "",
       "LibelleExterne": ""
@@ -62,7 +68,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeSignature \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeSignature/$entity",
-  "Id": 1234567,
+  "Id": 2207173,
   "Nom": "Nom",
   "Code": "CODE",
   "LibelleExterne": ""

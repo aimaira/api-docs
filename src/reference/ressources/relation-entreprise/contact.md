@@ -2,12 +2,18 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Une création refusée (`Nom` ou `CompteId` manquant) renvoie le contact avec un `Id` à 0. Une modification refusée renvoie le contact avec son identifiant, sans rien enregistrer.
+
+:::
+
 ## Récupérer un contact avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Contact/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Contact/2290115 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +26,7 @@ curl https://myapi.aimaira.net/GraphV1/Contact/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Contact/$entity",
-  "Id": 1234567,
+  "Id": 2290115,
   "Nom": "",
   "Code": "",
   "Login": "",
@@ -50,7 +56,7 @@ curl https://myapi.aimaira.net/GraphV1/Contact/1234567 \
   "HasChosenRGPD": false,
   "HasChosenMarketing": false,
   "TiersTemps": false,
-  "TiersTempsPrecision": "",
+  "TiersTempsPrecision": null,
   "CompteId": 0,
   "IndividuId": 0
 }
@@ -95,7 +101,7 @@ curl https://myapi.aimaira.net/GraphV1/Contact \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "CompteId": 1234567
+  "CompteId": 2854840
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -109,7 +115,7 @@ curl https://myapi.aimaira.net/GraphV1/Contact \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Contact/$entity",
-  "Id": 1234567,
+  "Id": 2290115,
   "Nom": "Nom",
   "Code": "",
   "Login": "",
@@ -139,9 +145,9 @@ curl https://myapi.aimaira.net/GraphV1/Contact \
   "HasChosenRGPD": false,
   "HasChosenMarketing": false,
   "TiersTemps": false,
-  "TiersTempsPrecision": "",
-  "CompteId": 1234567,
-  "IndividuId": 0
+  "TiersTempsPrecision": null,
+  "CompteId": 2854840,
+  "IndividuId": 2209238
 }
 ```
 
@@ -149,31 +155,15 @@ curl https://myapi.aimaira.net/GraphV1/Contact \
 
 ## Modifier un contact
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Contact/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Contact/2290115 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Nom": "Nom",
-  "CompteId": 1234567
-}' \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Contact/$entity",
-  "Id": 1234567,
   "Nom": "Nom",
   "Code": "",
   "Login": "",
@@ -203,9 +193,55 @@ curl https://myapi.aimaira.net/GraphV1/Contact/1234567 \
   "HasChosenRGPD": false,
   "HasChosenMarketing": false,
   "TiersTemps": false,
-  "TiersTempsPrecision": "",
-  "CompteId": 1234567,
-  "IndividuId": 0
+  "TiersTempsPrecision": null,
+  "CompteId": 2854840,
+  "IndividuId": 2209238
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Contact/$entity",
+  "Id": 2290115,
+  "Nom": "Nom",
+  "Code": "",
+  "Login": "",
+  "Prenoms": "",
+  "NomUsage": "",
+  "PrenomUsage": "",
+  "Prenom2": "",
+  "Prenom3": "",
+  "NomJeuneFille": "",
+  "Fonction": "",
+  "VilleNaissance": "",
+  "DepartementNaissance": "",
+  "CodeCommuneNaissance": "",
+  "CiviliteId": 0,
+  "AdresseId": 0,
+  "MailId": 0,
+  "TelephoneId": 0,
+  "MobileId": 0,
+  "Nationalite1Id": 0,
+  "Nationalite2Id": 0,
+  "PaysNaissanceId": 0,
+  "DateNaissance": null,
+  "GenreMale": false,
+  "Handicap": false,
+  "RefSysteme": "",
+  "AutoriseCRM": false,
+  "HasChosenRGPD": false,
+  "HasChosenMarketing": false,
+  "TiersTemps": false,
+  "TiersTempsPrecision": null,
+  "CompteId": 2854840,
+  "IndividuId": 2209238
 }
 ```
 
@@ -216,7 +252,7 @@ curl https://myapi.aimaira.net/GraphV1/Contact/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Contact/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Contact/2290115 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

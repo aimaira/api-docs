@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/messages/Attachment/1234567 \
+curl https://myapi.aimaira.net/GraphV1/messages/Attachment/2792059 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,15 +20,15 @@ curl https://myapi.aimaira.net/GraphV1/messages/Attachment/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/messages/$metadata#Attachment/$entity",
+  "Id": 2792059,
+  "Nom": "",
+  "Code": "",
   "MessageId": 0,
   "Fichier": "00000000-0000-0000-0000-000000000000",
   "Path": "",
   "Libelle": "",
   "Contenu": null,
-  "LegacyNumMail": 0,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "LegacyNumMail": 0
 }
 ```
 
@@ -61,7 +61,7 @@ curl https://myapi.aimaira.net/GraphV1/messages/Attachment \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "MessageId": 1234567
+  "MessageId": 2181193
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -75,15 +75,15 @@ curl https://myapi.aimaira.net/GraphV1/messages/Attachment \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/messages/$metadata#Attachment/$entity",
-  "MessageId": 1234567,
+  "Id": 2792059,
+  "Nom": "",
+  "Code": "",
+  "MessageId": 2181193,
   "Fichier": "00000000-0000-0000-0000-000000000000",
   "Path": "",
   "Libelle": "",
   "Contenu": null,
-  "LegacyNumMail": 0,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "LegacyNumMail": 0
 }
 ```
 
@@ -91,16 +91,22 @@ curl https://myapi.aimaira.net/GraphV1/messages/Attachment \
 
 ## Modifier une pièce jointe
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/messages/Attachment/1234567 \
+curl https://myapi.aimaira.net/GraphV1/messages/Attachment/2792059 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "MessageId": 1234567
+  "Nom": "",
+  "Code": "",
+  "MessageId": 2181193,
+  "Fichier": "00000000-0000-0000-0000-000000000000",
+  "Path": "",
+  "Libelle": "",
+  "Contenu": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -114,15 +120,15 @@ curl https://myapi.aimaira.net/GraphV1/messages/Attachment/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/messages/$metadata#Attachment/$entity",
-  "MessageId": 1234567,
+  "Id": 2792059,
+  "Nom": "",
+  "Code": "",
+  "MessageId": 2181193,
   "Fichier": "00000000-0000-0000-0000-000000000000",
   "Path": "",
   "Libelle": "",
   "Contenu": null,
-  "LegacyNumMail": 0,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "LegacyNumMail": 0
 }
 ```
 
@@ -133,7 +139,7 @@ curl https://myapi.aimaira.net/GraphV1/messages/Attachment/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/messages/Attachment/1234567 \
+curl https://myapi.aimaira.net/GraphV1/messages/Attachment/2792059 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

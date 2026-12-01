@@ -2,12 +2,18 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste ne renvoie qu'une école, recherchée par son code (`$filter=Code eq 'ECOLE'`) ; sans ce filtre, elle est vide.
+
+:::
+
 ## Lister les écoles
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Ecole \
+curl 'https://myapi.aimaira.net/GraphV1/selection/Ecole?$filter=Code%20eq%20'ECOLE'' \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -22,16 +28,16 @@ curl https://myapi.aimaira.net/GraphV1/selection/Ecole \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Ecole",
   "value": [
     {
-      "Code": "",
+      "Id": 2061168,
       "Nom": "",
+      "Code": "",
       "Acronyme": "",
       "Siret": "",
       "AdresseId": 0,
       "MailId": 0,
       "TelephoneId": 0,
       "FaxId": 0,
-      "IdLink": 0,
-      "Id": 1234567
+      "IdLink": 0
     }
   ]
 }
@@ -44,7 +50,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Ecole \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Ecole/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Ecole/2061168 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -57,16 +63,16 @@ curl https://myapi.aimaira.net/GraphV1/selection/Ecole/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Ecole/$entity",
-  "Code": "",
+  "Id": 2061168,
   "Nom": "",
+  "Code": "",
   "Acronyme": "",
   "Siret": "",
   "AdresseId": 0,
   "MailId": 0,
   "TelephoneId": 0,
   "FaxId": 0,
-  "IdLink": 0,
-  "Id": 1234567
+  "IdLink": 0
 }
 ```
 
@@ -101,16 +107,16 @@ curl https://myapi.aimaira.net/GraphV1/selection/Ecole \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Ecole/$entity",
-  "Code": "CODE",
+  "Id": 2061168,
   "Nom": "Nom",
+  "Code": "CODE",
   "Acronyme": "",
   "Siret": "",
   "AdresseId": 0,
   "MailId": 0,
   "TelephoneId": 0,
   "FaxId": 0,
-  "IdLink": 0,
-  "Id": 1234567
+  "IdLink": 0
 }
 ```
 
@@ -118,17 +124,24 @@ curl https://myapi.aimaira.net/GraphV1/selection/Ecole \
 
 ## Modifier une école
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Ecole/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Ecole/2061168 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "Nom",
   "Code": "CODE",
-  "Nom": "Nom"
+  "Acronyme": "",
+  "Siret": "",
+  "AdresseId": 0,
+  "MailId": 0,
+  "TelephoneId": 0,
+  "FaxId": 0,
+  "IdLink": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -142,16 +155,16 @@ curl https://myapi.aimaira.net/GraphV1/selection/Ecole/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Ecole/$entity",
-  "Code": "CODE",
+  "Id": 2061168,
   "Nom": "Nom",
+  "Code": "CODE",
   "Acronyme": "",
   "Siret": "",
   "AdresseId": 0,
   "MailId": 0,
   "TelephoneId": 0,
   "FaxId": 0,
-  "IdLink": 0,
-  "Id": 1234567
+  "IdLink": 0
 }
 ```
 
@@ -162,7 +175,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Ecole/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Ecole/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Ecole/2061168 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

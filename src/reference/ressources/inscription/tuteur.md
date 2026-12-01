@@ -68,6 +68,12 @@ curl https://myapi.aimaira.net/GraphV1/Tuteur/1234567 \
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Un enregistrement refusé faute de `Nom` n'est pas signalé par `Id` à -1 : une création refusée renvoie `Id` à 0, une modification refusée renvoie le tuteur sans l'avoir enregistré.
+
+:::
+
 ## Lister les tuteurs
 
 ::: code-group
@@ -88,7 +94,7 @@ curl https://myapi.aimaira.net/GraphV1/Tuteur \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Tuteur",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2344870,
       "Nom": "",
       "Code": "",
       "Login": "",
@@ -118,14 +124,14 @@ curl https://myapi.aimaira.net/GraphV1/Tuteur \
       "HasChosenRGPD": false,
       "HasChosenMarketing": false,
       "TiersTemps": false,
-      "TiersTempsPrecision": "",
+      "TiersTempsPrecision": null,
       "EntrepriseId": 0,
       "AutoriseON": false,
       "DiplomeON": false,
       "CSPId": 0,
       "Profession": "",
       "Promotion": "",
-      "Type": "",
+      "Type": null,
       "NatureTuteurId": 0
     }
   ]
@@ -183,7 +189,7 @@ curl https://myapi.aimaira.net/GraphV1/Tuteur \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Tuteur/$entity",
-  "Id": 1234567,
+  "Id": 2344870,
   "Nom": "Nom",
   "Code": "",
   "Login": "",
@@ -213,14 +219,14 @@ curl https://myapi.aimaira.net/GraphV1/Tuteur \
   "HasChosenRGPD": false,
   "HasChosenMarketing": false,
   "TiersTemps": false,
-  "TiersTempsPrecision": "",
+  "TiersTempsPrecision": null,
   "EntrepriseId": 0,
   "AutoriseON": false,
   "DiplomeON": false,
   "CSPId": 0,
   "Profession": "",
   "Promotion": "",
-  "Type": "",
+  "Type": null,
   "NatureTuteurId": 0
 }
 ```
@@ -229,16 +235,53 @@ curl https://myapi.aimaira.net/GraphV1/Tuteur \
 
 ## Modifier un tuteur
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Tuteur/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Tuteur/2344870 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Nom": "Nom"
+  "Nom": "Nom",
+  "Code": "",
+  "Login": "",
+  "Prenoms": "",
+  "NomUsage": "",
+  "PrenomUsage": "",
+  "Prenom2": "",
+  "Prenom3": "",
+  "NomJeuneFille": "",
+  "Fonction": "",
+  "VilleNaissance": "",
+  "DepartementNaissance": "",
+  "CodeCommuneNaissance": "",
+  "CiviliteId": 0,
+  "AdresseId": 0,
+  "MailId": 0,
+  "TelephoneId": 0,
+  "MobileId": 0,
+  "Nationalite1Id": 0,
+  "Nationalite2Id": 0,
+  "PaysNaissanceId": 0,
+  "DateNaissance": null,
+  "GenreMale": false,
+  "Handicap": false,
+  "RefSysteme": "",
+  "AutoriseCRM": false,
+  "HasChosenRGPD": false,
+  "HasChosenMarketing": false,
+  "TiersTemps": false,
+  "TiersTempsPrecision": null,
+  "EntrepriseId": 0,
+  "AutoriseON": false,
+  "DiplomeON": false,
+  "CSPId": 0,
+  "Profession": "",
+  "Promotion": "",
+  "Type": null,
+  "NatureTuteurId": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -252,7 +295,7 @@ curl https://myapi.aimaira.net/GraphV1/Tuteur/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Tuteur/$entity",
-  "Id": 1234567,
+  "Id": 2344870,
   "Nom": "Nom",
   "Code": "",
   "Login": "",
@@ -282,14 +325,14 @@ curl https://myapi.aimaira.net/GraphV1/Tuteur/1234567 \
   "HasChosenRGPD": false,
   "HasChosenMarketing": false,
   "TiersTemps": false,
-  "TiersTempsPrecision": "",
+  "TiersTempsPrecision": null,
   "EntrepriseId": 0,
   "AutoriseON": false,
   "DiplomeON": false,
   "CSPId": 0,
   "Profession": "",
   "Promotion": "",
-  "Type": "",
+  "Type": null,
   "NatureTuteurId": 0
 }
 ```
@@ -301,7 +344,7 @@ curl https://myapi.aimaira.net/GraphV1/Tuteur/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Tuteur/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Tuteur/2344870 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

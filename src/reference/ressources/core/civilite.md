@@ -53,7 +53,7 @@ curl https://myapi.aimaira.net/GraphV1/Civilite
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Civilite/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Civilite/2464960 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -66,7 +66,7 @@ curl https://myapi.aimaira.net/GraphV1/Civilite/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Civilite/$entity",
-  "Id": 1234567,
+  "Id": 2464960,
   "Nom": "",
   "Code": "",
   "NomLong": "",
@@ -103,7 +103,7 @@ curl https://myapi.aimaira.net/GraphV1/Civilite \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Civilite/$entity",
-  "Id": 1234567,
+  "Id": 2464960,
   "Nom": "Nom",
   "Code": "",
   "NomLong": "",
@@ -115,16 +115,19 @@ curl https://myapi.aimaira.net/GraphV1/Civilite \
 
 ## Modifier une civilité
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Civilite/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Civilite/2464960 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Nom": "Nom"
+  "Nom": "Nom",
+  "Code": "",
+  "NomLong": "",
+  "GenreMale": false
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -138,7 +141,7 @@ curl https://myapi.aimaira.net/GraphV1/Civilite/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Civilite/$entity",
-  "Id": 1234567,
+  "Id": 2464960,
   "Nom": "Nom",
   "Code": "",
   "NomLong": "",
@@ -153,7 +156,7 @@ curl https://myapi.aimaira.net/GraphV1/Civilite/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Civilite/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Civilite/2464960 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

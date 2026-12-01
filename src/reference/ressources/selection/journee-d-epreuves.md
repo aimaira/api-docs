@@ -22,22 +22,22 @@ curl https://myapi.aimaira.net/GraphV1/selection/OrganisationEpreuve \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#OrganisationEpreuve",
   "value": [
     {
+      "Id": 2868406,
+      "Nom": "",
+      "Code": "",
       "TypeId": 0,
-      "Creneau": "",
+      "Creneau": null,
       "SessionId": 0,
       "EcoleId": 0,
       "Date": null,
       "DebutChoix": null,
       "FinChoix": null,
       "DelaiChangementChoix": 0,
-      "CollecteVoeuxOuverteJureTypeUn": false,
-      "CollecteVoeuxOuverteJureTypeDeux": false,
-      "CollecteVoeuxOuverteJureTypeTrois": false,
+      "CollecteVoeuxOuverteJureTypeUn": true,
+      "CollecteVoeuxOuverteJureTypeDeux": true,
+      "CollecteVoeuxOuverteJureTypeTrois": true,
       "Journee": false,
-      "NbCandidats": 0,
-      "Id": 1234567,
-      "Nom": "",
-      "Code": ""
+      "NbCandidats": 0
     }
   ]
 }
@@ -50,7 +50,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/OrganisationEpreuve \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/OrganisationEpreuve/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/OrganisationEpreuve/2868406 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -63,22 +63,22 @@ curl https://myapi.aimaira.net/GraphV1/selection/OrganisationEpreuve/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#OrganisationEpreuve/$entity",
+  "Id": 2868406,
+  "Nom": "",
+  "Code": "",
   "TypeId": 0,
-  "Creneau": "",
+  "Creneau": null,
   "SessionId": 0,
   "EcoleId": 0,
   "Date": null,
   "DebutChoix": null,
   "FinChoix": null,
   "DelaiChangementChoix": 0,
-  "CollecteVoeuxOuverteJureTypeUn": false,
-  "CollecteVoeuxOuverteJureTypeDeux": false,
-  "CollecteVoeuxOuverteJureTypeTrois": false,
+  "CollecteVoeuxOuverteJureTypeUn": true,
+  "CollecteVoeuxOuverteJureTypeDeux": true,
+  "CollecteVoeuxOuverteJureTypeTrois": true,
   "Journee": false,
-  "NbCandidats": 0,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "NbCandidats": 0
 }
 ```
 
@@ -103,7 +103,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/OrganisationEpreuve \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "Date": "2026-09-01T00:00:00+02:00"
+  "Date": "2026-09-01T08:00:00+02:00"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -117,22 +117,22 @@ curl https://myapi.aimaira.net/GraphV1/selection/OrganisationEpreuve \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#OrganisationEpreuve/$entity",
+  "Id": 2868406,
+  "Nom": "",
+  "Code": "",
   "TypeId": 0,
-  "Creneau": "",
+  "Creneau": null,
   "SessionId": 0,
   "EcoleId": 0,
-  "Date": "2026-09-01T00:00:00+02:00",
+  "Date": "2026-09-01T08:00:00+02:00",
   "DebutChoix": null,
   "FinChoix": null,
   "DelaiChangementChoix": 0,
-  "CollecteVoeuxOuverteJureTypeUn": false,
-  "CollecteVoeuxOuverteJureTypeDeux": false,
-  "CollecteVoeuxOuverteJureTypeTrois": false,
+  "CollecteVoeuxOuverteJureTypeUn": true,
+  "CollecteVoeuxOuverteJureTypeDeux": true,
+  "CollecteVoeuxOuverteJureTypeTrois": true,
   "Journee": false,
-  "NbCandidats": 0,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "NbCandidats": 0
 }
 ```
 
@@ -140,16 +140,29 @@ curl https://myapi.aimaira.net/GraphV1/selection/OrganisationEpreuve \
 
 ## Modifier une journée d’épreuves
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/OrganisationEpreuve/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/OrganisationEpreuve/2868406 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Date": "2026-09-01T00:00:00+02:00"
+  "Nom": "",
+  "Code": "",
+  "TypeId": 0,
+  "Creneau": null,
+  "SessionId": 0,
+  "EcoleId": 0,
+  "Date": "2026-09-01T08:00:00+02:00",
+  "DebutChoix": null,
+  "FinChoix": null,
+  "DelaiChangementChoix": 0,
+  "CollecteVoeuxOuverteJureTypeUn": true,
+  "CollecteVoeuxOuverteJureTypeDeux": true,
+  "CollecteVoeuxOuverteJureTypeTrois": true,
+  "Journee": false
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -163,22 +176,22 @@ curl https://myapi.aimaira.net/GraphV1/selection/OrganisationEpreuve/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#OrganisationEpreuve/$entity",
+  "Id": 2868406,
+  "Nom": "",
+  "Code": "",
   "TypeId": 0,
-  "Creneau": "",
+  "Creneau": null,
   "SessionId": 0,
   "EcoleId": 0,
-  "Date": "2026-09-01T00:00:00+02:00",
+  "Date": "2026-09-01T08:00:00+02:00",
   "DebutChoix": null,
   "FinChoix": null,
   "DelaiChangementChoix": 0,
-  "CollecteVoeuxOuverteJureTypeUn": false,
-  "CollecteVoeuxOuverteJureTypeDeux": false,
-  "CollecteVoeuxOuverteJureTypeTrois": false,
+  "CollecteVoeuxOuverteJureTypeUn": true,
+  "CollecteVoeuxOuverteJureTypeDeux": true,
+  "CollecteVoeuxOuverteJureTypeTrois": true,
   "Journee": false,
-  "NbCandidats": 0,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "NbCandidats": 0
 }
 ```
 
@@ -189,7 +202,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/OrganisationEpreuve/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/OrganisationEpreuve/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/OrganisationEpreuve/2868406 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

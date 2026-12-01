@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/AlgoCodeApprenant/1234567 \
+curl https://myapi.aimaira.net/GraphV1/AlgoCodeApprenant/2015992 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/AlgoCodeApprenant/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#AlgoCodeApprenant/$entity",
-  "Id": 1234567,
+  "Id": 2015992,
   "Nom": "",
   "Code": ""
 }
@@ -32,6 +32,7 @@ curl https://myapi.aimaira.net/GraphV1/AlgoCodeApprenant/1234567 \
 
 ### Données obligatoires
 
+- `Nom`, nom ou libellé de la ressource
 - `Code`, code de la ressource
 
 ::: code-group
@@ -41,6 +42,7 @@ curl https://myapi.aimaira.net/GraphV1/AlgoCodeApprenant \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "Nom",
   "Code": "CODE"
 }' \
   -u 'nomdutilisateur:motdepasse'
@@ -55,8 +57,8 @@ curl https://myapi.aimaira.net/GraphV1/AlgoCodeApprenant \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#AlgoCodeApprenant/$entity",
-  "Id": 1234567,
-  "Nom": "",
+  "Id": 2015992,
+  "Nom": "Nom",
   "Code": "CODE"
 }
 ```
@@ -65,15 +67,16 @@ curl https://myapi.aimaira.net/GraphV1/AlgoCodeApprenant \
 
 ## Modifier un algorithme de code des apprenants
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/AlgoCodeApprenant/1234567 \
+curl https://myapi.aimaira.net/GraphV1/AlgoCodeApprenant/2015992 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "Nom",
   "Code": "CODE"
 }' \
   -u 'nomdutilisateur:motdepasse'
@@ -88,8 +91,8 @@ curl https://myapi.aimaira.net/GraphV1/AlgoCodeApprenant/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#AlgoCodeApprenant/$entity",
-  "Id": 1234567,
-  "Nom": "",
+  "Id": 2015992,
+  "Nom": "Nom",
   "Code": "CODE"
 }
 ```
@@ -101,7 +104,7 @@ curl https://myapi.aimaira.net/GraphV1/AlgoCodeApprenant/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/AlgoCodeApprenant/1234567 \
+curl https://myapi.aimaira.net/GraphV1/AlgoCodeApprenant/2015992 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

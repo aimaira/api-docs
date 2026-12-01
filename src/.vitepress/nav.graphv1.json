@@ -121,7 +121,7 @@
     },
     {
       "section": "admission",
-      "text": "Etat de candidature",
+      "text": "État de candidature",
       "link": "/reference/ressources/admission/etat-de-candidature"
     },
     {
@@ -415,6 +415,11 @@
       "link": "/reference/ressources/finance/type-de-paiement"
     },
     {
+      "section": "herite",
+      "text": "Entité juridique",
+      "link": "/reference/ressources/herite/entite-juridique"
+    },
+    {
       "section": "inscription",
       "text": "Apprenant",
       "link": "/reference/ressources/inscription/apprenant"
@@ -471,7 +476,7 @@
     },
     {
       "section": "inscription",
-      "text": "Issue - État d’inscription",
+      "text": "Issue / État d’inscription",
       "link": "/reference/ressources/inscription/issue-etat-d-inscription"
     },
     {

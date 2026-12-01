@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/AgentPays/1234567 \
+curl https://myapi.aimaira.net/GraphV1/AgentPays/2734377 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/AgentPays/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#AgentPays/$entity",
-  "Id": 1234567,
+  "Id": 2734377,
   "Nom": "",
   "Code": "",
   "AgentId": 0,
@@ -44,8 +44,8 @@ curl https://myapi.aimaira.net/GraphV1/AgentPays \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "AgentId": 1234567,
-  "PaysId": 1234567
+  "AgentId": 2393467,
+  "PaysId": 2513811
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -59,11 +59,11 @@ curl https://myapi.aimaira.net/GraphV1/AgentPays \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#AgentPays/$entity",
-  "Id": 1234567,
+  "Id": 2734377,
   "Nom": "",
   "Code": "",
-  "AgentId": 1234567,
-  "PaysId": 1234567
+  "AgentId": 2393467,
+  "PaysId": 2513811
 }
 ```
 
@@ -71,17 +71,19 @@ curl https://myapi.aimaira.net/GraphV1/AgentPays \
 
 ## Modifier un pays d’un agent
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/AgentPays/1234567 \
+curl https://myapi.aimaira.net/GraphV1/AgentPays/2734377 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "AgentId": 1234567,
-  "PaysId": 1234567
+  "Nom": "",
+  "Code": "",
+  "AgentId": 2393467,
+  "PaysId": 2513811
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -95,11 +97,11 @@ curl https://myapi.aimaira.net/GraphV1/AgentPays/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#AgentPays/$entity",
-  "Id": 1234567,
+  "Id": 2734377,
   "Nom": "",
   "Code": "",
-  "AgentId": 1234567,
-  "PaysId": 1234567
+  "AgentId": 2393467,
+  "PaysId": 2513811
 }
 ```
 
@@ -110,7 +112,7 @@ curl https://myapi.aimaira.net/GraphV1/AgentPays/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/AgentPays/1234567 \
+curl https://myapi.aimaira.net/GraphV1/AgentPays/2734377 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

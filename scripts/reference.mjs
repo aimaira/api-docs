@@ -29,6 +29,8 @@ const BLOCK = /\n*<!-- reference:start[^>]*-->[\s\S]*?<!-- reference:end -->\n*/
 const readJson = file => JSON.parse(fs.readFileSync(path.join(repo, file), 'utf8').replace(/^﻿/, ''));
 const model = readJson('reference/reference-api.json');
 const config = readJson('reference/pages.json');
+// Réponses de GraphV1 pour un identifiant inconnu, capturées par scripts/entites-vides.mjs.
+const vides = fs.existsSync(path.join(repo, 'reference/entites-vides.json')) ? readJson('reference/entites-vides.json') : {};
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Index du modèle
@@ -55,9 +57,18 @@ function typeChain(route, typeName) {
   return chain;
 }
 
+// Champ hérité redocumenté par un sous-type (inheritedDocs) : une description propre redéfinit le champ, remarques
+// comprises ; des remarques seules complètent la description de la base.
+const withInheritedDoc = (p, d) => d.description
+  ? { ...p, description: d.description, remarks: d.remarks ?? null }
+  : { ...p, remarks: d.remarks ?? p.remarks };
+
 function members(route, typeName) {
   const result = new Map();
-  for (const type of typeChain(route, typeName)) for (const p of type.properties) result.set(p.name, p);
+  for (const type of typeChain(route, typeName)) {
+    for (const p of type.properties) result.set(p.name, p);
+    for (const d of type.inheritedDocs ?? []) if (result.has(d.name)) result.set(d.name, withInheritedDoc(result.get(d.name), d));
+  }
   return result;
 }
 
@@ -88,6 +99,10 @@ function names(key, page) {
 
 function linkForType(route, typeName) {
   const target = setForType(route, typeName);
+  // lienVers (pages.json) : les champs qui désignent cette ressource renvoient vers une autre page (EntiteJuridique,
+  // notion historique, renvoie vers Campus, ce que désigne en pratique un EntiteJuridiqueId).
+  const redirect = target && pages.get(target.key)?.lienVers;
+  if (redirect && pages.has(redirect)) return `[${capitalize(names(redirect, pages.get(redirect)).nom)}](/reference/ressources/${pages.get(redirect).page})`;
   const page = target && pages.get(target.key);
   return page ? `[${capitalize(names(target.key, page).nom)}](/reference/ressources/${page.page})` : `\`${shortName(typeName)}\``;
 }
@@ -99,7 +114,18 @@ function linkForType(route, typeName) {
 
 const baseUrl = config.baseUrl;
 const auth = config.auth;
-const UPDATE_WARNING = 'Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.';
+const UPDATE_WARNING = 'Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).';
+
+// Identifiant d'exemple stable et propre à chaque nom (ressource ou champ) : 7 chiffres, comme les identifiants réels,
+// pour que les exemples ne montrent pas partout la même valeur.
+function sampleId(seed) {
+  let h = 2166136261;
+  for (const c of seed) h = Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0;
+  return 2000000 + (h % 900000);
+}
+
+// Dates d'exemple : un créneau de deux heures (Debut, puis Fin ou DateFin).
+const sampleDate = name => (/^(Date)?Fin/.test(name) ? '2026-09-01T10:00:00+02:00' : '2026-09-01T08:00:00+02:00');
 
 // Valeur d'exemple envoyée dans une requête.
 function requestSample(route, property) {
@@ -107,14 +133,18 @@ function requestSample(route, property) {
   if (property.type.startsWith('Collection(')) return [];
   switch (type) {
     case 'Edm.String': return property.name === 'Code' ? 'CODE' : property.name === 'Nom' ? 'Nom' : 'texte';
+    // Un entier qui désigne une autre donnée (XId, IdX, Ref…, Reference…) reçoit un identifiant : 0 la détacherait.
+    // Les autres nombres sont positifs : un montant ou une quantité à 0 est souvent refusé.
     case 'Edm.Int64': case 'Edm.Int32': case 'Edm.Int16': case 'Edm.Byte':
-      return /Id$/.test(property.name) ? 1234567 : 0;
-    case 'Edm.Double': case 'Edm.Decimal': case 'Edm.Single': return 0;
+      return /Id$|^Id[A-Z]|^Ref|Reference/.test(property.name) ? sampleId(property.name) : 1;
+    case 'Edm.Double': case 'Edm.Decimal': case 'Edm.Single': return 10;
     case 'Edm.Boolean': return false;
-    case 'Edm.DateTimeOffset': return '2026-09-01T00:00:00+02:00';
+    case 'Edm.DateTimeOffset': return sampleDate(property.name);
     case 'Edm.Date': return '2026-09-01';
     case 'Edm.TimeOfDay': return '08:00:00';
+    case 'Edm.Duration': return 'PT1H30M';
     case 'Edm.Guid': return '00000000-0000-0000-0000-000000000000';
+    case 'Edm.Binary': return 'SGVsbG8='; // contenu en base64
   }
   const target = route.types[type];
   return target?.kind === 'enum' ? target.members[0]?.name ?? null : {};
@@ -142,7 +172,8 @@ function codeGroup(lang, label, code) {
 }
 
 function curl(verb, url, body) {
-  const lines = [`curl ${url} \\`];
+  // Une URL avec des options OData ($filter…) se met entre apostrophes : le shell n'interprète pas le $.
+  const lines = [`curl ${url.includes('?') ? `'${url}'` : url} \\`];
   if (verb !== 'GET') lines.push(`  --request ${verb} \\`);
   if (body !== undefined) {
     lines.push(`  --header 'Content-Type: application/json' \\`);
@@ -216,13 +247,37 @@ function renderSections(entry, frontMatter, manual) {
   const required = requiredOnCreate(route, typeName);
   const documented = documentedRequests(manual);
   const name = names(key, pages.get(key));
+  const id = sampleId(key);
   const collectionUrl = `${baseUrl}/${key}`;
-  const entityUrl = `${collectionUrl}/1234567`;
+  const entityUrl = `${collectionUrl}/${id}`;
   const metadata = `${baseUrl}/${route.prefix ? `${route.prefix}/` : ''}$metadata#${set.name}`;
-  const entity = Object.fromEntries(properties.map(p => [p.name, responseSample(route, p)]));
-  const createBody = Object.fromEntries((required.length ? writable.filter(p => required.includes(p.name)) : writable).map(p => [p.name, requestSample(route, p)]));
+  // Réponse : l'entité vide que renvoie réellement GraphV1 (reference/entites-vides.json : ordre des champs et valeurs
+  // par défaut des constructeurs C#) ; à défaut, une entité construite depuis le modèle, Id, Nom et Code en tête.
+  const vide = vides[key]?.entite;
+  const rank = p => { const i = ['Id', 'Nom', 'Code'].indexOf(p.name); return i < 0 ? 3 : i; };
+  const ordered = [...properties].sort((a, b) => rank(a) - rank(b));
+  const base = vide ?? Object.fromEntries(ordered.map(p => [p.name, responseSample(route, p)]));
+  const entity = Object.fromEntries(Object.entries({ ...base, Id: id }).sort(([a], [b]) => rank({ name: a }) - rank({ name: b })));
+  // Création : les données obligatoires, et Debut / Fin quand la ressource en a (un créneau sans dates n'a pas de sens).
+  const inCreate = p => required.length ? required.includes(p.name) || /^(Debut|Fin)$/.test(p.name) : true;
+  // exemple (pages.json) : valeurs imposées par la ressource (Code d'un caractère…), qui priment sur les valeurs types.
+  const createBody = { ...Object.fromEntries(writable.filter(inCreate).map(p => [p.name, requestSample(route, p)])), ...(pages.get(key)?.exemple ?? {}) };
+  // Identifiants posés par le serveur à la création (remarques du modèle) : une valeur, pas le 0 de l'entité vide.
+  const serverSet = Object.fromEntries(writable
+    .filter(p => /Id$/.test(p.name) && !(p.name in createBody) && /serveur/i.test(p.remarks ?? '') && !/lecture seule/i.test(p.remarks ?? ''))
+    .map(p => [p.name, sampleId(p.name)]));
+  // Une entité qui vient d'être créée est active.
+  const active = 'Actif' in entity ? { Actif: true } : {};
+  const created = { ...entity, ...createBody, ...serverSet, ...active, Id: id };
+  // Modification : l'entité complète, comme le demande la mise en garde (récupérer, modifier, renvoyer).
+  const readOnly = p => /lecture seule/i.test(p.remarks ?? '');
+  const updateBody = Object.fromEntries(Object.entries(created).filter(([n]) => n !== 'Id' && allMembers.get(n)?.kind === 'property' && !readOnly(allMembers.get(n))));
 
   const out = [];
+  // Remarques du type (<remarks> de la classe) : contraintes de liste, forme d'un refus, réponse particulière… En tête
+  // de la partie générée, dans un encart. Celles du type le plus dérivé qui en a.
+  const typeRemarks = typeChain(route, typeName).reverse().find(t => t.remarks)?.remarks;
+  if (typeRemarks) out.push('::: info À savoir', '', typeRemarks, '', ':::', '');
   for (const section of SECTIONS) {
     const available = set.operations.some(o => o.kind === section.kind && o.verbs.includes(section.verb));
     const path = section.kind === 'entity' ? `/${key}/{id}` : `/${key}`;
@@ -230,7 +285,11 @@ function renderSections(entry, frontMatter, manual) {
 
     out.push(`## ${pages.get(key)?.titres?.[section.id] ?? section.title(name)}`, '');
     if (section.verb === 'GET' && section.kind === 'collection') {
-      out.push(curl('GET', collectionUrl), '', response(metadata, { value: [entity] }));
+      // Liste qui exige un filtre (pages.json, liste) : la note l'explique, l'exemple le porte.
+      const liste = pages.get(key)?.liste;
+      if (liste?.note) out.push(liste.note, '');
+      const url = liste?.requete ? `${collectionUrl}?${liste.requete.replace(/ /g, '%20')}` : collectionUrl;
+      out.push(curl('GET', url), '', response(metadata, { value: [entity] }));
     } else if (section.verb === 'GET') {
       out.push(curl('GET', entityUrl), '', response(`${metadata}/$entity`, entity));
     } else if (section.verb === 'POST') {
@@ -246,11 +305,11 @@ function renderSections(entry, frontMatter, manual) {
       }
       // Sans [RequiredOnCreate], pas de liste : le rapport signale ce qui manque.
       if (required.length) out.push('### Données obligatoires', '', ...writable.filter(p => required.includes(p.name)).map(p => requiredItem(route, p.name, allMembers)), '');
-      out.push(curl('POST', collectionUrl, createBody), '', response(`${metadata}/$entity`, { ...entity, ...createBody }));
+      out.push(curl('POST', collectionUrl, createBody), '', response(`${metadata}/$entity`, created));
     } else if (section.verb === 'DELETE') {
       out.push(curl('DELETE', entityUrl), '', '### Réponse', '', 'La réponse est vide (code HTTP 204).');
     } else {
-      out.push(UPDATE_WARNING, '', curl(section.verb, entityUrl, createBody), '', response(`${metadata}/$entity`, { ...entity, ...createBody }));
+      out.push(UPDATE_WARNING, '', curl(section.verb, entityUrl, updateBody), '', response(`${metadata}/$entity`, created));
     }
     out.push('');
   }
@@ -374,7 +433,7 @@ if (fs.existsSync(indexFile)) {
 }
 
 // Description OpenAPI 3, publiée avec le site (/api-docs/openapi.json).
-const openApi = buildOpenApi(model, config, isIgnored);
+const openApi = buildOpenApi(model, config, isIgnored, vides);
 const openApiText = JSON.stringify(openApi.document, null, 2) + '\n';
 if (!fs.existsSync(openApiFile) || fs.readFileSync(openApiFile, 'utf8').replace(/\r\n/g, '\n') !== openApiText) {
   outdated.push(path.relative(repo, openApiFile));

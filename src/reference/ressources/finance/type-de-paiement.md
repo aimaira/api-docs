@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypePaiement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypePaiement/2090448 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/TypePaiement/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypePaiement/$entity",
-  "Id": 1234567,
+  "Id": 2090448,
   "Nom": "",
   "Code": "",
   "EntiteJuridiqueId": 0,
@@ -42,7 +42,7 @@ curl https://myapi.aimaira.net/GraphV1/TypePaiement/1234567 \
 
 - `Nom`, nom ou libellé de la ressource
 - `Code`, code de la ressource
-- `EntiteJuridiqueId`, identifiant de l'entité juridique (société de facturation) du type de paiement *(voir [Entité juridique](/reference/ressources/herite/entite-juridique))*
+- `EntiteJuridiqueId`, identifiant de l'entité juridique (société de facturation) du type de paiement *(voir [Campus](/reference/ressources/core/campus))*
 
 ::: code-group
 
@@ -53,7 +53,7 @@ curl https://myapi.aimaira.net/GraphV1/TypePaiement \
   --data '{
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567
+  "EntiteJuridiqueId": 2064583
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -67,10 +67,10 @@ curl https://myapi.aimaira.net/GraphV1/TypePaiement \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypePaiement/$entity",
-  "Id": 1234567,
+  "Id": 2090448,
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567,
+  "EntiteJuridiqueId": 2064583,
   "Compte": "",
   "Credit": false,
   "ParDefaut": false,
@@ -85,18 +85,25 @@ curl https://myapi.aimaira.net/GraphV1/TypePaiement \
 
 ## Modifier un type de paiement
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypePaiement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypePaiement/2090448 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567
+  "EntiteJuridiqueId": 2064583,
+  "Compte": "",
+  "Credit": false,
+  "ParDefaut": false,
+  "Prelevement": false,
+  "JA": "",
+  "RegroupementContrePartie": false,
+  "LibelleExterne": ""
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -110,10 +117,10 @@ curl https://myapi.aimaira.net/GraphV1/TypePaiement/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypePaiement/$entity",
-  "Id": 1234567,
+  "Id": 2090448,
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567,
+  "EntiteJuridiqueId": 2064583,
   "Compte": "",
   "Credit": false,
   "ParDefaut": false,
@@ -131,7 +138,7 @@ curl https://myapi.aimaira.net/GraphV1/TypePaiement/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypePaiement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypePaiement/2090448 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

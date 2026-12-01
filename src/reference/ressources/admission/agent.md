@@ -168,12 +168,18 @@ curl https://myapi.aimaira.net/GraphV1/Agent?$filter=EntiteJuridiqueId eq 123456
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Une création refusée (par exemple sans `Code`) renvoie l'agent avec l'identifiant 0 ; une modification refusée le renvoie sans l'avoir enregistré. L'identifiant -1 signale un manque de droits.
+
+:::
+
 ## Récupérer un agent avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Agent/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Agent/2128870 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -186,7 +192,7 @@ curl https://myapi.aimaira.net/GraphV1/Agent/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Agent/$entity",
-  "Id": 1234567,
+  "Id": 2128870,
   "Nom": "",
   "Code": "",
   "Login": "",
@@ -216,7 +222,7 @@ curl https://myapi.aimaira.net/GraphV1/Agent/1234567 \
   "HasChosenRGPD": false,
   "HasChosenMarketing": false,
   "TiersTemps": false,
-  "TiersTempsPrecision": "",
+  "TiersTempsPrecision": null,
   "Actif": false,
   "IndividuId": 0,
   "EntrepriseId": 0,
@@ -246,11 +252,19 @@ Prénom d'usage de l'individu. Enregistré avec une majuscule au début de chaqu
 
 Indique si l'individu bénéficie d'un tiers-temps. Toujours écrit : s'il est omis, il vaut `false` et remplace la valeur existante.
 
+#### `Actif`
+
+Indique si l'agent est actif. Omis dans une modification, remis à `false` : l'agent est désactivé.
+
+#### `IndividuId`
+
+Identifiant de l'individu (identité et coordonnées) de l'agent. À renvoyer tel que lu dans une modification : omis, un nouvel individu est créé et rattaché à l'agent.
+
 ### Données obligatoires
 
 - `Nom`, nom ou libellé de la ressource
 - `Code`, code de la ressource
-- `EntiteJuridiqueId`, identifiant du campus de l'agent *(voir [Entité juridique](/reference/ressources/herite/entite-juridique))*
+- `EntiteJuridiqueId`, identifiant du campus de l'agent *(voir [Campus](/reference/ressources/core/campus))*
 
 ::: code-group
 
@@ -261,7 +275,7 @@ curl https://myapi.aimaira.net/GraphV1/Agent \
   --data '{
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567
+  "EntiteJuridiqueId": 2064583
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -275,7 +289,7 @@ curl https://myapi.aimaira.net/GraphV1/Agent \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Agent/$entity",
-  "Id": 1234567,
+  "Id": 2128870,
   "Nom": "Nom",
   "Code": "CODE",
   "Login": "",
@@ -305,11 +319,11 @@ curl https://myapi.aimaira.net/GraphV1/Agent \
   "HasChosenRGPD": false,
   "HasChosenMarketing": false,
   "TiersTemps": false,
-  "TiersTempsPrecision": "",
-  "Actif": false,
+  "TiersTempsPrecision": null,
+  "Actif": true,
   "IndividuId": 0,
   "EntrepriseId": 0,
-  "EntiteJuridiqueId": 1234567
+  "EntiteJuridiqueId": 2064583
 }
 ```
 
@@ -317,32 +331,15 @@ curl https://myapi.aimaira.net/GraphV1/Agent \
 
 ## Modifier un agent
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Agent/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Agent/2128870 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Nom": "Nom",
-  "Code": "CODE",
-  "EntiteJuridiqueId": 1234567
-}' \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Agent/$entity",
-  "Id": 1234567,
   "Nom": "Nom",
   "Code": "CODE",
   "Login": "",
@@ -372,11 +369,59 @@ curl https://myapi.aimaira.net/GraphV1/Agent/1234567 \
   "HasChosenRGPD": false,
   "HasChosenMarketing": false,
   "TiersTemps": false,
-  "TiersTempsPrecision": "",
-  "Actif": false,
+  "TiersTempsPrecision": null,
+  "Actif": true,
   "IndividuId": 0,
   "EntrepriseId": 0,
-  "EntiteJuridiqueId": 1234567
+  "EntiteJuridiqueId": 2064583
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Agent/$entity",
+  "Id": 2128870,
+  "Nom": "Nom",
+  "Code": "CODE",
+  "Login": "",
+  "Prenoms": "",
+  "NomUsage": "",
+  "PrenomUsage": "",
+  "Prenom2": "",
+  "Prenom3": "",
+  "NomJeuneFille": "",
+  "Fonction": "",
+  "VilleNaissance": "",
+  "DepartementNaissance": "",
+  "CodeCommuneNaissance": "",
+  "CiviliteId": 0,
+  "AdresseId": 0,
+  "MailId": 0,
+  "TelephoneId": 0,
+  "MobileId": 0,
+  "Nationalite1Id": 0,
+  "Nationalite2Id": 0,
+  "PaysNaissanceId": 0,
+  "DateNaissance": null,
+  "GenreMale": false,
+  "Handicap": false,
+  "RefSysteme": "",
+  "AutoriseCRM": false,
+  "HasChosenRGPD": false,
+  "HasChosenMarketing": false,
+  "TiersTemps": false,
+  "TiersTempsPrecision": null,
+  "Actif": true,
+  "IndividuId": 0,
+  "EntrepriseId": 0,
+  "EntiteJuridiqueId": 2064583
 }
 ```
 
@@ -387,7 +432,7 @@ curl https://myapi.aimaira.net/GraphV1/Agent/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Agent/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Agent/2128870 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

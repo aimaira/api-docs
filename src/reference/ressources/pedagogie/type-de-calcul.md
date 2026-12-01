@@ -2,6 +2,12 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Le libellé est porté par `Libelle`. La liste `GET TypeCalcul` ne renvoie que les types de calcul de l'entité juridique configurée pour le compte API ; elle est vide si aucune entité juridique n'est configurée.
+
+:::
+
 ## Lister les types de calcul
 
 ::: code-group
@@ -22,7 +28,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeCalcul \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeCalcul",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2645397,
       "Nom": "",
       "Code": "",
       "EntiteJuridiqueId": 0,
@@ -61,7 +67,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeCalcul \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypeCalcul/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypeCalcul/2645397 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -74,7 +80,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeCalcul/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeCalcul/$entity",
-  "Id": 1234567,
+  "Id": 2645397,
   "Nom": "",
   "Code": "",
   "EntiteJuridiqueId": 0,
@@ -140,7 +146,7 @@ Note retenue quand une évaluation est rattrapée. Valeurs : 0 (aucune règle), 
 
 ### Données obligatoires
 
-- `EntiteJuridiqueId`, identifiant de l'entité juridique du type de calcul *(voir [Entité juridique](/reference/ressources/herite/entite-juridique))*
+- `EntiteJuridiqueId`, identifiant de l'entité juridique du type de calcul *(voir [Campus](/reference/ressources/core/campus))*
 - `Libelle`, libellé du type de calcul
 
 ::: code-group
@@ -150,7 +156,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeCalcul \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "EntiteJuridiqueId": 1234567,
+  "EntiteJuridiqueId": 2064583,
   "Libelle": "texte"
 }' \
   -u 'nomdutilisateur:motdepasse'
@@ -165,10 +171,10 @@ curl https://myapi.aimaira.net/GraphV1/TypeCalcul \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeCalcul/$entity",
-  "Id": 1234567,
+  "Id": 2645397,
   "Nom": "",
   "Code": "",
-  "EntiteJuridiqueId": 1234567,
+  "EntiteJuridiqueId": 2064583,
   "Libelle": "texte",
   "LibelleExterne": "",
   "DebutExclusion": 0,
@@ -199,17 +205,41 @@ curl https://myapi.aimaira.net/GraphV1/TypeCalcul \
 
 ## Modifier un type de calcul
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypeCalcul/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypeCalcul/2645397 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "EntiteJuridiqueId": 1234567,
-  "Libelle": "texte"
+  "Nom": "",
+  "Code": "",
+  "EntiteJuridiqueId": 2064583,
+  "Libelle": "texte",
+  "LibelleExterne": "",
+  "DebutExclusion": 0,
+  "FinExclusion": 0,
+  "PasArrondi": 0,
+  "SeuilValidation": 0,
+  "ExcuseParExamen": false,
+  "ValidationManuelle": false,
+  "SurRattrapage": false,
+  "NoteMaxRattrapage": false,
+  "EFExcusableSansPlafondRattrapage": false,
+  "ValidationSurDispense": false,
+  "RattrapageSurExamenFinal": false,
+  "NoteRattrapageRetenu": 0,
+  "PeutEtreDispenseSurEvaluation": false,
+  "PeutEtreExcuseSurEvaluation": false,
+  "PeutEtreExcuseSurExamenFinal": false,
+  "PlafonnementMoyenneCours": false,
+  "NePasPlafonnerSiAbsExc": false,
+  "PlafonnementNoteEvaluation": false,
+  "NotePlafondNoteEvaluation": 0,
+  "NoteAPrendreEnCompteSiRattrapageEvaluation": 0,
+  "NeutraliserCoursAbsenceExcuseeSurEF": false
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -223,10 +253,10 @@ curl https://myapi.aimaira.net/GraphV1/TypeCalcul/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeCalcul/$entity",
-  "Id": 1234567,
+  "Id": 2645397,
   "Nom": "",
   "Code": "",
-  "EntiteJuridiqueId": 1234567,
+  "EntiteJuridiqueId": 2064583,
   "Libelle": "texte",
   "LibelleExterne": "",
   "DebutExclusion": 0,
@@ -260,7 +290,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeCalcul/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypeCalcul/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypeCalcul/2645397 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

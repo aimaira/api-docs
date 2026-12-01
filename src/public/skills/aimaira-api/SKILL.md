@@ -6,7 +6,7 @@ description: Lire et écrire les données d'une instance AIMAIRA (ERP de l'ensei
 # API AIMAIRA (GraphV1)
 
 API REST qui suit OData v4 : une URL par ressource, JSON en entrée et en sortie, verbes `GET`, `POST`, `PUT`,
-`PATCH`, `DELETE`. Documentation : https://aimaira.github.io/api-docs/
+`DELETE`. Documentation : https://aimaira.github.io/api-docs/
 
 ## Connexion
 
@@ -60,12 +60,13 @@ Invoke-RestMethod "$env:AIMAIRA_API_URL/Programme?`$top=5" -Headers $auth
 
 Les écritures modifient des données réelles de l'établissement.
 
-1. Avant tout `POST`, `PUT`, `PATCH` ou `DELETE`, montre à l'utilisateur la requête exacte (méthode, URL, corps) et
+1. Avant tout `POST`, `PUT` ou `DELETE`, montre à l'utilisateur la requête exacte (méthode, URL, corps) et
    l'environnement visé, et attends son accord explicite. Préfère la pré-production ; en production, rappelle-le.
 2. **Une mise à jour remplace l'entité entière** : un champ absent du corps est remis à zéro. Fais d'abord un `GET` de
    l'entité, modifie les champs voulus, puis renvoie l'entité complète.
 3. **Contrôle `Id` dans la réponse, pas seulement le code HTTP.** Une écriture refusée (donnée obligatoire manquante,
-   identifiant inconnu) répond souvent `200` avec `"Id": -1`. Seul un `Id` positif prouve la réussite.
+   identifiant inconnu) répond souvent `200`, avec `"Id"` à -1, à 0 ou négatif, parfois un `400` ou `false`. Seul un `Id`
+   positif prouve la réussite.
 4. Les données obligatoires d'une création sont dans la page de la ressource (« Données obligatoires ») et dans
    `openapi.json` (`required`). Les champs décrits « Lecture seule » sont ignorés en écriture.
 5. Ne supprime jamais en masse ; une suppression à la fois, chacune confirmée.

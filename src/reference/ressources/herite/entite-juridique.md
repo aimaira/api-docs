@@ -230,7 +230,7 @@ curl https://myapi.aimaira.net/GraphV1/EntiteJuridique \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EntiteJuridique/$entity",
-  "Id": 1234567,
+  "Id": 2627370,
   "Nom": "Nom",
   "Code": "CODE",
   "Acronyme": "",
@@ -263,23 +263,24 @@ curl https://myapi.aimaira.net/GraphV1/EntiteJuridique \
   "FileSystemRoot": "",
   "FileSystemSharename": "",
   "NomSysteme": "",
-  "Comptable": false,
-  "Pedagogique": false,
-  "MailDefaut": "",
-  "SIREN": "",
+  "Comptable": true,
+  "Pedagogique": true,
+  "MailDefaut": null,
+  "SIREN": null,
   "Capital": 0,
-  "FormeJuridique": "",
+  "FormeJuridique": null,
   "IdSocieteFacturationParDefaut": 0,
-  "CodeAnalytique": "",
-  "CleTableauBordApprentissage": "",
-  "NumeroRCS": "",
+  "CodeAnalytique": null,
+  "CleTableauBordApprentissage": null,
+  "NumeroRCS": null,
   "TypeCfaId": 0,
-  "IsiPortalGroupId": 0,
-  "Color": "",
-  "PrefetRegion": "",
-  "MentionRecouvrement": "",
-  "MentionPenalitesRetard": "",
-  "MentionEscompte": ""
+  "IsiPortalGroupId": null,
+  "Color": null,
+  "PrefetRegion": null,
+  "MentionRecouvrement": null,
+  "MentionPenalitesRetard": null,
+  "MentionEscompte": null,
+  "Parametres": []
 }
 ```
 
@@ -287,17 +288,34 @@ curl https://myapi.aimaira.net/GraphV1/EntiteJuridique \
 
 ## Modifier une entité juridique
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EntiteJuridique/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EntiteJuridique/2627370 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "NomSysteme": "",
+  "Comptable": true,
+  "Pedagogique": true,
+  "SIREN": null,
+  "Capital": 0,
+  "FormeJuridique": null,
+  "IdSocieteFacturationParDefaut": 0,
+  "CodeAnalytique": null,
+  "CleTableauBordApprentissage": null,
+  "NumeroRCS": null,
+  "TypeCfaId": 0,
+  "IsiPortalGroupId": null,
+  "Color": null,
+  "PrefetRegion": null,
+  "MentionRecouvrement": null,
+  "MentionPenalitesRetard": null,
+  "MentionEscompte": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -311,7 +329,7 @@ curl https://myapi.aimaira.net/GraphV1/EntiteJuridique/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EntiteJuridique/$entity",
-  "Id": 1234567,
+  "Id": 2627370,
   "Nom": "Nom",
   "Code": "CODE",
   "Acronyme": "",
@@ -344,23 +362,24 @@ curl https://myapi.aimaira.net/GraphV1/EntiteJuridique/1234567 \
   "FileSystemRoot": "",
   "FileSystemSharename": "",
   "NomSysteme": "",
-  "Comptable": false,
-  "Pedagogique": false,
-  "MailDefaut": "",
-  "SIREN": "",
+  "Comptable": true,
+  "Pedagogique": true,
+  "MailDefaut": null,
+  "SIREN": null,
   "Capital": 0,
-  "FormeJuridique": "",
+  "FormeJuridique": null,
   "IdSocieteFacturationParDefaut": 0,
-  "CodeAnalytique": "",
-  "CleTableauBordApprentissage": "",
-  "NumeroRCS": "",
+  "CodeAnalytique": null,
+  "CleTableauBordApprentissage": null,
+  "NumeroRCS": null,
   "TypeCfaId": 0,
-  "IsiPortalGroupId": 0,
-  "Color": "",
-  "PrefetRegion": "",
-  "MentionRecouvrement": "",
-  "MentionPenalitesRetard": "",
-  "MentionEscompte": ""
+  "IsiPortalGroupId": null,
+  "Color": null,
+  "PrefetRegion": null,
+  "MentionRecouvrement": null,
+  "MentionPenalitesRetard": null,
+  "MentionEscompte": null,
+  "Parametres": []
 }
 ```
 
@@ -371,7 +390,7 @@ curl https://myapi.aimaira.net/GraphV1/EntiteJuridique/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EntiteJuridique/1234567 \
+curl https://myapi.aimaira.net/GraphV1/EntiteJuridique/2627370 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

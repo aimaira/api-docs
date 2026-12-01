@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Pays/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Pays/2168129 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,14 +20,14 @@ curl https://myapi.aimaira.net/GraphV1/selection/Pays/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Pays/$entity",
-  "Code": "",
+  "Id": 2168129,
   "Nom": "",
+  "Code": "",
   "ContinentId": 0,
   "Prioritaire": false,
   "Europeen": false,
   "CodeSISE": "",
-  "IdLink": 0,
-  "Id": 1234567
+  "IdLink": 0
 }
 ```
 
@@ -62,14 +62,14 @@ curl https://myapi.aimaira.net/GraphV1/selection/Pays \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Pays/$entity",
-  "Code": "CODE",
+  "Id": 2168129,
   "Nom": "Nom",
+  "Code": "CODE",
   "ContinentId": 0,
   "Prioritaire": false,
   "Europeen": false,
   "CodeSISE": "",
-  "IdLink": 0,
-  "Id": 1234567
+  "IdLink": 0
 }
 ```
 
@@ -77,17 +77,22 @@ curl https://myapi.aimaira.net/GraphV1/selection/Pays \
 
 ## Modifier un pays
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Pays/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Pays/2168129 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "Nom",
   "Code": "CODE",
-  "Nom": "Nom"
+  "ContinentId": 0,
+  "Prioritaire": false,
+  "Europeen": false,
+  "CodeSISE": "",
+  "IdLink": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -101,14 +106,14 @@ curl https://myapi.aimaira.net/GraphV1/selection/Pays/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Pays/$entity",
-  "Code": "CODE",
+  "Id": 2168129,
   "Nom": "Nom",
+  "Code": "CODE",
   "ContinentId": 0,
   "Prioritaire": false,
   "Europeen": false,
   "CodeSISE": "",
-  "IdLink": 0,
-  "Id": 1234567
+  "IdLink": 0
 }
 ```
 
@@ -119,7 +124,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Pays/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Pays/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Pays/2168129 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

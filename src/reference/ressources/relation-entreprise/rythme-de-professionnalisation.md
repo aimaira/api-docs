@@ -22,7 +22,7 @@ curl https://myapi.aimaira.net/GraphV1/RythmeProfessionnalisation \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#RythmeProfessionnalisation",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2824020,
       "Nom": "",
       "Code": "",
       "NomExterne": ""
@@ -38,7 +38,7 @@ curl https://myapi.aimaira.net/GraphV1/RythmeProfessionnalisation \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/RythmeProfessionnalisation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/RythmeProfessionnalisation/2824020 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -51,7 +51,7 @@ curl https://myapi.aimaira.net/GraphV1/RythmeProfessionnalisation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#RythmeProfessionnalisation/$entity",
-  "Id": 1234567,
+  "Id": 2824020,
   "Nom": "",
   "Code": "",
   "NomExterne": ""
@@ -87,7 +87,7 @@ curl https://myapi.aimaira.net/GraphV1/RythmeProfessionnalisation \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#RythmeProfessionnalisation/$entity",
-  "Id": 1234567,
+  "Id": 2824020,
   "Nom": "",
   "Code": "CODE",
   "NomExterne": ""
@@ -98,16 +98,18 @@ curl https://myapi.aimaira.net/GraphV1/RythmeProfessionnalisation \
 
 ## Modifier un rythme de professionnalisation
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/RythmeProfessionnalisation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/RythmeProfessionnalisation/2824020 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Code": "CODE"
+  "Nom": "",
+  "Code": "CODE",
+  "NomExterne": ""
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -121,7 +123,7 @@ curl https://myapi.aimaira.net/GraphV1/RythmeProfessionnalisation/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#RythmeProfessionnalisation/$entity",
-  "Id": 1234567,
+  "Id": 2824020,
   "Nom": "",
   "Code": "CODE",
   "NomExterne": ""
@@ -135,7 +137,7 @@ curl https://myapi.aimaira.net/GraphV1/RythmeProfessionnalisation/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/RythmeProfessionnalisation/1234567 \
+curl https://myapi.aimaira.net/GraphV1/RythmeProfessionnalisation/2824020 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

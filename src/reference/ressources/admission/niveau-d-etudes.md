@@ -2,6 +2,12 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+L'API permet de lire et de supprimer les niveaux d'études, pas d'en créer ni d'en modifier.
+
+:::
+
 ## Lister les niveaux d’études
 
 ::: code-group
@@ -22,7 +28,7 @@ curl https://myapi.aimaira.net/GraphV1/NiveauEtude \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NiveauEtude",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2390690,
       "Code": "",
       "Libelle": "",
       "LibelleExterne": "",
@@ -39,7 +45,7 @@ curl https://myapi.aimaira.net/GraphV1/NiveauEtude \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/NiveauEtude/1234567 \
+curl https://myapi.aimaira.net/GraphV1/NiveauEtude/2390690 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -52,7 +58,7 @@ curl https://myapi.aimaira.net/GraphV1/NiveauEtude/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NiveauEtude/$entity",
-  "Id": 1234567,
+  "Id": 2390690,
   "Code": "",
   "Libelle": "",
   "LibelleExterne": "",

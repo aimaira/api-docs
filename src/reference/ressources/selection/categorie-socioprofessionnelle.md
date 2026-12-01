@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/CSP/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/CSP/2223796 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,9 +20,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/CSP/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#CSP/$entity",
-  "Code": "",
+  "Id": 2223796,
   "Nom": "",
-  "Id": 1234567
+  "Code": ""
 }
 ```
 
@@ -57,9 +57,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/CSP \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#CSP/$entity",
-  "Code": "CODE",
+  "Id": 2223796,
   "Nom": "Nom",
-  "Id": 1234567
+  "Code": "CODE"
 }
 ```
 
@@ -67,17 +67,17 @@ curl https://myapi.aimaira.net/GraphV1/selection/CSP \
 
 ## Modifier une catégorie socioprofessionnelle
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/CSP/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/CSP/2223796 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Code": "CODE",
-  "Nom": "Nom"
+  "Nom": "Nom",
+  "Code": "CODE"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -91,9 +91,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/CSP/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#CSP/$entity",
-  "Code": "CODE",
+  "Id": 2223796,
   "Nom": "Nom",
-  "Id": 1234567
+  "Code": "CODE"
 }
 ```
 
@@ -104,7 +104,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/CSP/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/CSP/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/CSP/2223796 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

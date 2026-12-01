@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Langue/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Langue/2566960 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,10 +20,10 @@ curl https://myapi.aimaira.net/GraphV1/selection/Langue/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Langue/$entity",
-  "Code": "",
+  "Id": 2566960,
   "Nom": "",
-  "IdLink": 0,
-  "Id": 1234567
+  "Code": "",
+  "IdLink": 0
 }
 ```
 
@@ -58,10 +58,10 @@ curl https://myapi.aimaira.net/GraphV1/selection/Langue \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Langue/$entity",
-  "Code": "CODE",
+  "Id": 2566960,
   "Nom": "Nom",
-  "IdLink": 0,
-  "Id": 1234567
+  "Code": "CODE",
+  "IdLink": 0
 }
 ```
 
@@ -69,17 +69,18 @@ curl https://myapi.aimaira.net/GraphV1/selection/Langue \
 
 ## Modifier une langue
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Langue/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Langue/2566960 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "Nom",
   "Code": "CODE",
-  "Nom": "Nom"
+  "IdLink": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -93,10 +94,10 @@ curl https://myapi.aimaira.net/GraphV1/selection/Langue/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Langue/$entity",
-  "Code": "CODE",
+  "Id": 2566960,
   "Nom": "Nom",
-  "IdLink": 0,
-  "Id": 1234567
+  "Code": "CODE",
+  "IdLink": 0
 }
 ```
 
@@ -107,7 +108,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Langue/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Langue/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Langue/2566960 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

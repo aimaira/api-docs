@@ -1,5 +1,6 @@
 {
   "baseUrl": "https://myapi.aimaira.net/GraphV1",
+  "siteUrl": "https://aimaira.github.io/api-docs",
   "auth": "-u 'nomdutilisateur:motdepasse'",
   "sections": {
     "core": "Core",
@@ -393,13 +394,19 @@
       "page": "finance/client",
       "nom": "client",
       "un": "un client",
-      "les": "les clients"
+      "les": "les clients",
+      "liste": {
+        "requete": "$filter=ReferenceId eq 2735415"
+      }
     },
     "ClientPourAffaire": {
       "page": "finance/client-pour-affaire",
       "nom": "lien entre un client et une affaire",
       "un": "un lien entre un client et une affaire",
-      "les": "les liens entre un client et une affaire"
+      "les": "les liens entre un client et une affaire",
+      "liste": {
+        "requete": "$filter=AffaireId eq 2238518"
+      }
     },
     "CompteAnalytique": {
       "page": "finance/compte-analytique",
@@ -465,7 +472,10 @@
       "page": "finance/mandat-sepa",
       "nom": "mandat SEPA",
       "un": "un mandat SEPA",
-      "les": "les mandats SEPA"
+      "les": "les mandats SEPA",
+      "liste": {
+        "requete": "$filter=ClientId eq 2314915"
+      }
     },
     "ModalitePaiement": {
       "page": "finance/modalite-de-paiement",
@@ -495,7 +505,10 @@
       "page": "finance/prestation-rattachee-a-une-entite",
       "nom": "prestation rattachée à une entité",
       "un": "une prestation rattachée à une entité",
-      "les": "les prestations rattachées aux entités"
+      "les": "les prestations rattachées aux entités",
+      "liste": {
+        "requete": "$filter=ReferenceId eq 2735415"
+      }
     },
     "SocieteFacturation": {
       "page": "finance/societe-de-facturation",
@@ -511,10 +524,10 @@
     },
     "EntiteJuridique": {
       "page": "herite/entite-juridique",
-      "nav": false,
       "nom": "entité juridique",
       "un": "une entité juridique",
-      "les": "les entités juridiques"
+      "les": "les entités juridiques",
+      "lienVers": "Campus"
     },
     "Apprenant": {
       "page": "inscription/apprenant",
@@ -653,7 +666,10 @@
       "page": "inscription/specialite",
       "nom": "spécialité",
       "un": "une spécialité",
-      "les": "les spécialités"
+      "les": "les spécialités",
+      "liste": {
+        "requete": "programmeId=2619888"
+      }
     },
     "Tuteur": {
       "page": "inscription/tuteur",
@@ -767,7 +783,10 @@
       "page": "pedagogie/inscription-a-un-cours",
       "nom": "inscription à un cours",
       "un": "une inscription à un cours",
-      "les": "les inscriptions aux cours"
+      "les": "les inscriptions aux cours",
+      "liste": {
+        "requete": "$filter=ApprenantId eq 2434719"
+      }
     },
     "InscriptionGroupe": {
       "page": "pedagogie/inscription-a-un-groupe",
@@ -779,7 +798,10 @@
       "page": "pedagogie/inscription-a-une-sequence",
       "nom": "inscription à une séquence",
       "un": "une inscription à une séquence",
-      "les": "les inscriptions aux séquences"
+      "les": "les inscriptions aux séquences",
+      "liste": {
+        "requete": "$filter=ApprenantId eq 2434719"
+      }
     },
     "Module": {
       "page": "pedagogie/module",
@@ -876,7 +898,10 @@
       "page": "planification/evenement-commun",
       "nom": "événement commun",
       "un": "un événement commun",
-      "les": "les événements communs"
+      "les": "les événements communs",
+      "liste": {
+        "requete": "$filter=Debut ge 2026-09-01T00:00:00Z and Debut le 2026-09-30T23:59:59Z"
+      }
     },
     "Planification": {
       "page": "planification/evenement-du-calendrier",
@@ -889,7 +914,10 @@
       "page": "planification/examen",
       "nom": "examen",
       "un": "un examen",
-      "les": "les examens"
+      "les": "les examens",
+      "liste": {
+        "requete": "$filter=Debut ge 2026-09-01T00:00:00Z and Debut le 2026-09-30T23:59:59Z"
+      }
     },
     "SeanceGroupe": {
       "page": "planification/groupe-d-une-seance",
@@ -907,7 +935,10 @@
       "page": "planification/reservation",
       "nom": "réservation",
       "un": "une réservation",
-      "les": "les réservations"
+      "les": "les réservations",
+      "liste": {
+        "requete": "$filter=Debut ge 2026-09-01T00:00:00Z and Debut le 2026-09-30T23:59:59Z"
+      }
     },
     "Ressource": {
       "page": "planification/ressource",
@@ -925,7 +956,11 @@
       "page": "planification/seance",
       "nom": "séance",
       "un": "une séance",
-      "les": "les séances"
+      "les": "les séances",
+      "liste": {
+        "requete": "$filter=Debut ge 2026-09-01T00:00:00Z and Debut le 2026-09-30T23:59:59Z",
+        "note": "Avec le filtre sur `Debut`, `$select` renvoie une erreur 400 : demandez les champs complets."
+      }
     },
     "Travaux": {
       "page": "planification/travail-a-rendre",
@@ -1149,13 +1184,19 @@
       "page": "referentiel/niveau-d-enseignement",
       "nom": "niveau d’enseignement",
       "un": "un niveau d’enseignement",
-      "les": "les niveaux d’enseignement"
+      "les": "les niveaux d’enseignement",
+      "exemple": {
+        "Code": "A"
+      }
     },
     "NiveauPublic": {
       "page": "referentiel/niveau-du-public",
       "nom": "niveau du public",
       "un": "un niveau du public",
-      "les": "les niveaux du public"
+      "les": "les niveaux du public",
+      "exemple": {
+        "Code": "A"
+      }
     },
     "Evenement": {
       "page": "referentiel/passage-de-badge",
@@ -1222,7 +1263,10 @@
       "page": "referentiel/situation-precedente",
       "nom": "situation précédente",
       "un": "une situation précédente",
-      "les": "les situations précédentes"
+      "les": "les situations précédentes",
+      "exemple": {
+        "Code": "A"
+      }
     },
     "Sms": {
       "page": "referentiel/sms",
@@ -1330,7 +1374,10 @@
       "page": "relation-entreprise/convention",
       "nom": "convention",
       "un": "une convention",
-      "les": "les conventions"
+      "les": "les conventions",
+      "liste": {
+        "requete": "$filter=Code eq 'CS00000079'"
+      }
     },
     "DerniereClasse": {
       "page": "relation-entreprise/derniere-classe-frequentee",
@@ -1354,25 +1401,37 @@
       "page": "relation-entreprise/echeance-d-apprentissage-d-une-convention",
       "nom": "échéance d’apprentissage d’une convention",
       "un": "une échéance d’apprentissage d’une convention",
-      "les": "les échéances d’apprentissage des conventions"
+      "les": "les échéances d’apprentissage des conventions",
+      "liste": {
+        "requete": "$filter=ConventionId eq 2143455"
+      }
     },
     "EcheanceConvention": {
       "page": "relation-entreprise/echeance-de-convention",
       "nom": "échéance de convention",
       "un": "une échéance de convention",
-      "les": "les échéances de convention"
+      "les": "les échéances de convention",
+      "liste": {
+        "requete": "$filter=ConventionId eq 2143455"
+      }
     },
     "EcheanceFacturation": {
       "page": "relation-entreprise/echeance-de-facturation",
       "nom": "échéance de facturation",
       "un": "une échéance de facturation",
-      "les": "les échéances de facturation"
+      "les": "les échéances de facturation",
+      "liste": {
+        "requete": "$filter=EcheancierId eq 2755287"
+      }
     },
     "EcheanceFacturationApprentissage": {
       "page": "relation-entreprise/echeance-de-facturation-d-apprentissage",
       "nom": "échéance de facturation d’apprentissage",
       "un": "une échéance de facturation d’apprentissage",
-      "les": "les échéances de facturation d’apprentissage"
+      "les": "les échéances de facturation d’apprentissage",
+      "liste": {
+        "requete": "$filter=EcheancierId eq 2755287"
+      }
     },
     "EcheancierFacturation": {
       "page": "relation-entreprise/echeancier-de-facturation",
@@ -1384,7 +1443,10 @@
       "page": "relation-entreprise/echeancier-de-facturation-d-apprentissage",
       "nom": "échéancier de facturation d’apprentissage",
       "un": "un échéancier de facturation d’apprentissage",
-      "les": "les échéanciers de facturation d’apprentissage"
+      "les": "les échéanciers de facturation d’apprentissage",
+      "liste": {
+        "requete": "$filter=ProgrammeId eq 2619888"
+      }
     },
     "Entreprise": {
       "page": "relation-entreprise/entreprise",
@@ -1452,7 +1514,10 @@
       "page": "relation-entreprise/organisme-financeur-d-une-convention",
       "nom": "organisme financeur d’une convention",
       "un": "un organisme financeur d’une convention",
-      "les": "les organismes financeurs des conventions"
+      "les": "les organismes financeurs des conventions",
+      "liste": {
+        "requete": "$filter=ConventionId eq 2143455"
+      }
     },
     "OrigineContrat": {
       "page": "relation-entreprise/origine-de-contrat",
@@ -1470,7 +1535,10 @@
       "page": "relation-entreprise/periode-de-convention",
       "nom": "période de convention",
       "un": "une période de convention",
-      "les": "les périodes de convention"
+      "les": "les périodes de convention",
+      "liste": {
+        "requete": "$filter=ConventionId eq 2143455"
+      }
     },
     "PeriodeFacturation": {
       "page": "relation-entreprise/periode-de-facturation",
@@ -1500,7 +1568,10 @@
       "page": "relation-entreprise/remuneration",
       "nom": "rémunération de l’apprenant",
       "un": "une rémunération de l’apprenant",
-      "les": "les rémunérations de l’apprenant"
+      "les": "les rémunérations de l’apprenant",
+      "liste": {
+        "requete": "$filter=ConventionId eq 2143455"
+      }
     },
     "RythmeApprentissage": {
       "page": "relation-entreprise/rythme-d-apprentissage",
@@ -1668,7 +1739,10 @@
       "page": "selection/ecole",
       "nom": "école",
       "un": "une école",
-      "les": "les écoles"
+      "les": "les écoles",
+      "liste": {
+        "requete": "$filter=Code eq 'ECOLE'"
+      }
     },
     "selection/Entreprise": {
       "page": "selection/entreprise",
@@ -1680,7 +1754,10 @@
       "page": "selection/epreuve",
       "nom": "épreuve",
       "un": "une épreuve",
-      "les": "les épreuves"
+      "les": "les épreuves",
+      "liste": {
+        "requete": "$filter=EcoleId eq 2481160"
+      }
     },
     "selection/EpreuveJure": {
       "page": "selection/epreuve-d-un-jure",

@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SeanceGroupe/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SeanceGroupe/2502764 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/SeanceGroupe/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SeanceGroupe/$entity",
-  "Id": 1234567,
+  "Id": 2502764,
   "Nom": "",
   "Code": "",
   "SeanceId": 0,
@@ -44,8 +44,8 @@ curl https://myapi.aimaira.net/GraphV1/SeanceGroupe \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "SeanceId": 1234567,
-  "GroupeId": 1234567
+  "SeanceId": 2363827,
+  "GroupeId": 2676646
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -59,11 +59,11 @@ curl https://myapi.aimaira.net/GraphV1/SeanceGroupe \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SeanceGroupe/$entity",
-  "Id": 1234567,
+  "Id": 2502764,
   "Nom": "",
   "Code": "",
-  "SeanceId": 1234567,
-  "GroupeId": 1234567
+  "SeanceId": 2363827,
+  "GroupeId": 2676646
 }
 ```
 
@@ -71,17 +71,19 @@ curl https://myapi.aimaira.net/GraphV1/SeanceGroupe \
 
 ## Modifier un groupe d’une séance
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SeanceGroupe/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SeanceGroupe/2502764 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "SeanceId": 1234567,
-  "GroupeId": 1234567
+  "Nom": "",
+  "Code": "",
+  "SeanceId": 2363827,
+  "GroupeId": 2676646
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -95,11 +97,11 @@ curl https://myapi.aimaira.net/GraphV1/SeanceGroupe/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SeanceGroupe/$entity",
-  "Id": 1234567,
+  "Id": 2502764,
   "Nom": "",
   "Code": "",
-  "SeanceId": 1234567,
-  "GroupeId": 1234567
+  "SeanceId": 2363827,
+  "GroupeId": 2676646
 }
 ```
 
@@ -110,7 +112,7 @@ curl https://myapi.aimaira.net/GraphV1/SeanceGroupe/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SeanceGroupe/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SeanceGroupe/2502764 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

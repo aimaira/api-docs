@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/AlgoCodeFacture/1234567 \
+curl https://myapi.aimaira.net/GraphV1/AlgoCodeFacture/2803105 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/AlgoCodeFacture/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#AlgoCodeFacture/$entity",
-  "Id": 1234567,
+  "Id": 2803105,
   "Nom": "",
   "Code": ""
 }
@@ -57,7 +57,7 @@ curl https://myapi.aimaira.net/GraphV1/AlgoCodeFacture \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#AlgoCodeFacture/$entity",
-  "Id": 1234567,
+  "Id": 2803105,
   "Nom": "Nom",
   "Code": "CODE"
 }
@@ -67,12 +67,12 @@ curl https://myapi.aimaira.net/GraphV1/AlgoCodeFacture \
 
 ## Modifier un algorithme de code des factures
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/AlgoCodeFacture/1234567 \
+curl https://myapi.aimaira.net/GraphV1/AlgoCodeFacture/2803105 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
@@ -91,7 +91,7 @@ curl https://myapi.aimaira.net/GraphV1/AlgoCodeFacture/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#AlgoCodeFacture/$entity",
-  "Id": 1234567,
+  "Id": 2803105,
   "Nom": "Nom",
   "Code": "CODE"
 }
@@ -104,7 +104,7 @@ curl https://myapi.aimaira.net/GraphV1/AlgoCodeFacture/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/AlgoCodeFacture/1234567 \
+curl https://myapi.aimaira.net/GraphV1/AlgoCodeFacture/2803105 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

@@ -347,12 +347,18 @@ curl https://myapi.aimaira.net/GraphV1/Inscription/2253468/InscriptionPeriodes \
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+En création, `Code` est obligatoire, sauf si l'entité juridique numérote les affaires automatiquement (algorithme de code d'affaire `INCREMENT`) : le code envoyé est alors remplacé par le code généré. Une création refusée (`Nom` ou `Code` manquant) renvoie l'affaire avec un `Id` à 0.
+
+:::
+
 ## Récupérer une inscription avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Inscription/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Inscription/2503989 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -365,7 +371,7 @@ curl https://myapi.aimaira.net/GraphV1/Inscription/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Inscription/$entity",
-  "Id": 1234567,
+  "Id": 2503989,
   "Nom": "",
   "Code": "",
   "EntiteJuridiqueId": 0,
@@ -413,7 +419,7 @@ curl https://myapi.aimaira.net/GraphV1/Inscription/1234567 \
   "VilleBac": "",
   "EtablissementBac": "",
   "SpecialiteBac": "",
-  "NoteBac": 0,
+  "NoteBac": null,
   "PaysBacId": 0,
   "PaysDernierEtablissementId": 0,
   "NumeroDiplome": "",
@@ -435,48 +441,28 @@ curl https://myapi.aimaira.net/GraphV1/Inscription/1234567 \
 
 ## Modifier une inscription
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Inscription/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Inscription/2503989 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "ApprenantId": 1234567,
-  "ProgrammeId": 1234567,
-  "RecrutementId": 1234567,
-  "EtatInscriptionId": 1234567,
-  "RegimeInscriptionId": 1234567,
-  "DateInscription": "2026-09-01T00:00:00+02:00"
-}' \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Inscription/$entity",
-  "Id": 1234567,
   "Nom": "",
   "Code": "",
-  "EntiteJuridiqueId": 0,
+  "EntiteJuridiqueId": 2064583,
   "Date": null,
   "CommentaireId": 0,
   "Contentieux": false,
-  "AffaireId": 0,
-  "ApprenantId": 1234567,
-  "ProgrammeId": 1234567,
-  "RecrutementId": 1234567,
-  "EtatInscriptionId": 1234567,
-  "RegimeInscriptionId": 1234567,
-  "DateInscription": "2026-09-01T00:00:00+02:00",
+  "AffaireId": 2238518,
+  "ApprenantId": 2434719,
+  "ProgrammeId": 2619888,
+  "RecrutementId": 2265350,
+  "EtatInscriptionId": 2472020,
+  "RegimeInscriptionId": 2573417,
+  "DateInscription": "2026-09-01T08:00:00+02:00",
   "DateSortie": null,
   "OrigineId": 0,
   "SituationPrecedenteId": 0,
@@ -511,7 +497,83 @@ curl https://myapi.aimaira.net/GraphV1/Inscription/1234567 \
   "VilleBac": "",
   "EtablissementBac": "",
   "SpecialiteBac": "",
-  "NoteBac": 0,
+  "NoteBac": null,
+  "PaysBacId": 0,
+  "PaysDernierEtablissementId": 0,
+  "NumeroDiplome": "",
+  "MentionDiplome": "",
+  "DetailOrigine": "",
+  "DatePremiereConnexion": null,
+  "EtablissementDernierDiplomeId": 0,
+  "ResponseSurveyId": 0,
+  "EtablissementBaccalaureatId": 0,
+  "DateJuryAdmission": null,
+  "DerniereMiseAJourCRM": null,
+  "OffreCrm": "",
+  "EnCoursBac": false,
+  "Numero": ""
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Inscription/$entity",
+  "Id": 2503989,
+  "Nom": "",
+  "Code": "",
+  "EntiteJuridiqueId": 2064583,
+  "Date": null,
+  "CommentaireId": 0,
+  "Contentieux": false,
+  "AffaireId": 2238518,
+  "ApprenantId": 2434719,
+  "ProgrammeId": 2619888,
+  "RecrutementId": 2265350,
+  "EtatInscriptionId": 2472020,
+  "RegimeInscriptionId": 2573417,
+  "DateInscription": "2026-09-01T08:00:00+02:00",
+  "DateSortie": null,
+  "OrigineId": 0,
+  "SituationPrecedenteId": 0,
+  "BaccalaureatId": 0,
+  "MentionId": 0,
+  "SpecialiteBaccalaureat1Id": 0,
+  "SpecialiteBaccalaureat2Id": 0,
+  "TypePrepaId": 0,
+  "DernierDiplomeId": 0,
+  "DomaineDiplomeId": 0,
+  "DernierDiplomeLibelle": "",
+  "CPDernierEtablissement": "",
+  "VilleDernierEtablissement": "",
+  "DernierEtablissement": "",
+  "MotifDesinscription": "",
+  "DiplomeRequis": false,
+  "Convention": false,
+  "PieceIdentite": false,
+  "AttestationBourse": false,
+  "ConditionsGenerales": false,
+  "DernierReleveNote": false,
+  "AttestationResponsabiliteCivile": false,
+  "AccompteVerse": false,
+  "ReferenceRecrutement": "",
+  "DateArrivee": null,
+  "LogistiqueArrivee": "",
+  "NoteUrgenceId": 0,
+  "NoteDiversAdministratifId": 0,
+  "MailEcoleId": 0,
+  "AnneeBac": "",
+  "DepartementBac": "",
+  "VilleBac": "",
+  "EtablissementBac": "",
+  "SpecialiteBac": "",
+  "NoteBac": null,
   "PaysBacId": 0,
   "PaysDernierEtablissementId": 0,
   "NumeroDiplome": "",
@@ -536,7 +598,7 @@ curl https://myapi.aimaira.net/GraphV1/Inscription/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Inscription/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Inscription/2503989 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

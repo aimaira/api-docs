@@ -22,6 +22,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#ResultatEpreuve",
   "value": [
     {
+      "Id": 2781480,
+      "Nom": "",
+      "Code": "",
       "EpreuveId": 0,
       "CandidatId": 0,
       "EcoleId": 0,
@@ -29,23 +32,20 @@ curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve \
       "Place": 0,
       "Horaire": null,
       "OrganisationEpreuveId": 0,
-      "Note": 0,
+      "Note": null,
       "Absent": false,
-      "NoteHarmonise": 0,
+      "NoteHarmonise": null,
       "DoubleSaisie": null,
       "DoubleSaisieJury": null,
-      "SourceSaisie": "",
-      "NoteLettre": "",
+      "SourceSaisie": null,
+      "NoteLettre": null,
       "Detail": "",
-      "ComplementOrganisation": "",
+      "ComplementOrganisation": null,
       "EstADistance": false,
       "InfoVisioId": 0,
       "IdJury": 0,
       "EmargementPreparation": null,
-      "EmargementJury": null,
-      "Id": 1234567,
-      "Nom": "",
-      "Code": ""
+      "EmargementJury": null
     }
   ]
 }
@@ -58,7 +58,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve/2781480 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -71,6 +71,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#ResultatEpreuve/$entity",
+  "Id": 2781480,
+  "Nom": "",
+  "Code": "",
   "EpreuveId": 0,
   "CandidatId": 0,
   "EcoleId": 0,
@@ -78,23 +81,20 @@ curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve/1234567 \
   "Place": 0,
   "Horaire": null,
   "OrganisationEpreuveId": 0,
-  "Note": 0,
+  "Note": null,
   "Absent": false,
-  "NoteHarmonise": 0,
+  "NoteHarmonise": null,
   "DoubleSaisie": null,
   "DoubleSaisieJury": null,
-  "SourceSaisie": "",
-  "NoteLettre": "",
+  "SourceSaisie": null,
+  "NoteLettre": null,
   "Detail": "",
-  "ComplementOrganisation": "",
+  "ComplementOrganisation": null,
   "EstADistance": false,
   "InfoVisioId": 0,
   "IdJury": 0,
   "EmargementPreparation": null,
-  "EmargementJury": null,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "EmargementJury": null
 }
 ```
 
@@ -116,6 +116,10 @@ Note après harmonisation. Calculée par le serveur. Lecture seule.
 
 Complément d'organisation du passage. Lecture seule.
 
+#### `IdJury`
+
+Identifiant du jury. La valeur 0 est enregistrée comme une absence de jury : elle détache le résultat de son jury.
+
 ::: code-group
 
 ```bash [cURL]
@@ -123,27 +127,27 @@ curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "EpreuveId": 1234567,
-  "CandidatId": 1234567,
-  "EcoleId": 1234567,
-  "SalleId": 1234567,
-  "Place": 0,
-  "Horaire": {},
-  "OrganisationEpreuveId": 1234567,
-  "Note": 0,
+  "EpreuveId": 2338732,
+  "CandidatId": 2159126,
+  "EcoleId": 2481160,
+  "SalleId": 2591193,
+  "Place": 1,
+  "Horaire": "PT1H30M",
+  "OrganisationEpreuveId": 2490522,
+  "Note": 10,
   "Absent": false,
-  "NoteHarmonise": 0,
-  "DoubleSaisie": "2026-09-01T00:00:00+02:00",
-  "DoubleSaisieJury": "2026-09-01T00:00:00+02:00",
+  "NoteHarmonise": 10,
+  "DoubleSaisie": "2026-09-01T08:00:00+02:00",
+  "DoubleSaisieJury": "2026-09-01T08:00:00+02:00",
   "SourceSaisie": "texte",
   "NoteLettre": "texte",
   "Detail": "texte",
   "ComplementOrganisation": "texte",
   "EstADistance": false,
-  "InfoVisioId": 1234567,
-  "IdJury": 0,
-  "EmargementPreparation": "2026-09-01T00:00:00+02:00",
-  "EmargementJury": "2026-09-01T00:00:00+02:00",
+  "InfoVisioId": 2792488,
+  "IdJury": 2671360,
+  "EmargementPreparation": "2026-09-01T08:00:00+02:00",
+  "EmargementJury": "2026-09-01T08:00:00+02:00",
   "Nom": "Nom",
   "Code": "CODE"
 }' \
@@ -159,30 +163,30 @@ curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#ResultatEpreuve/$entity",
-  "EpreuveId": 1234567,
-  "CandidatId": 1234567,
-  "EcoleId": 1234567,
-  "SalleId": 1234567,
-  "Place": 0,
-  "Horaire": {},
-  "OrganisationEpreuveId": 1234567,
-  "Note": 0,
+  "Id": 2781480,
+  "Nom": "Nom",
+  "Code": "CODE",
+  "EpreuveId": 2338732,
+  "CandidatId": 2159126,
+  "EcoleId": 2481160,
+  "SalleId": 2591193,
+  "Place": 1,
+  "Horaire": "PT1H30M",
+  "OrganisationEpreuveId": 2490522,
+  "Note": 10,
   "Absent": false,
-  "NoteHarmonise": 0,
-  "DoubleSaisie": "2026-09-01T00:00:00+02:00",
-  "DoubleSaisieJury": "2026-09-01T00:00:00+02:00",
+  "NoteHarmonise": 10,
+  "DoubleSaisie": "2026-09-01T08:00:00+02:00",
+  "DoubleSaisieJury": "2026-09-01T08:00:00+02:00",
   "SourceSaisie": "texte",
   "NoteLettre": "texte",
   "Detail": "texte",
   "ComplementOrganisation": "texte",
   "EstADistance": false,
-  "InfoVisioId": 1234567,
-  "IdJury": 0,
-  "EmargementPreparation": "2026-09-01T00:00:00+02:00",
-  "EmargementJury": "2026-09-01T00:00:00+02:00",
-  "Id": 1234567,
-  "Nom": "Nom",
-  "Code": "CODE"
+  "InfoVisioId": 2792488,
+  "IdJury": 2671360,
+  "EmargementPreparation": "2026-09-01T08:00:00+02:00",
+  "EmargementJury": "2026-09-01T08:00:00+02:00"
 }
 ```
 
@@ -190,38 +194,36 @@ curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve \
 
 ## Modifier un résultat d’épreuve
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve/2781480 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "EpreuveId": 1234567,
-  "CandidatId": 1234567,
-  "EcoleId": 1234567,
-  "SalleId": 1234567,
-  "Place": 0,
-  "Horaire": {},
-  "OrganisationEpreuveId": 1234567,
-  "Note": 0,
+  "Nom": "Nom",
+  "Code": "CODE",
+  "EpreuveId": 2338732,
+  "CandidatId": 2159126,
+  "EcoleId": 2481160,
+  "SalleId": 2591193,
+  "Place": 1,
+  "Horaire": "PT1H30M",
+  "OrganisationEpreuveId": 2490522,
+  "Note": 10,
   "Absent": false,
-  "NoteHarmonise": 0,
-  "DoubleSaisie": "2026-09-01T00:00:00+02:00",
-  "DoubleSaisieJury": "2026-09-01T00:00:00+02:00",
+  "DoubleSaisie": "2026-09-01T08:00:00+02:00",
+  "DoubleSaisieJury": "2026-09-01T08:00:00+02:00",
   "SourceSaisie": "texte",
   "NoteLettre": "texte",
   "Detail": "texte",
-  "ComplementOrganisation": "texte",
   "EstADistance": false,
-  "InfoVisioId": 1234567,
-  "IdJury": 0,
-  "EmargementPreparation": "2026-09-01T00:00:00+02:00",
-  "EmargementJury": "2026-09-01T00:00:00+02:00",
-  "Nom": "Nom",
-  "Code": "CODE"
+  "InfoVisioId": 2792488,
+  "IdJury": 2671360,
+  "EmargementPreparation": "2026-09-01T08:00:00+02:00",
+  "EmargementJury": "2026-09-01T08:00:00+02:00"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -235,30 +237,30 @@ curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#ResultatEpreuve/$entity",
-  "EpreuveId": 1234567,
-  "CandidatId": 1234567,
-  "EcoleId": 1234567,
-  "SalleId": 1234567,
-  "Place": 0,
-  "Horaire": {},
-  "OrganisationEpreuveId": 1234567,
-  "Note": 0,
+  "Id": 2781480,
+  "Nom": "Nom",
+  "Code": "CODE",
+  "EpreuveId": 2338732,
+  "CandidatId": 2159126,
+  "EcoleId": 2481160,
+  "SalleId": 2591193,
+  "Place": 1,
+  "Horaire": "PT1H30M",
+  "OrganisationEpreuveId": 2490522,
+  "Note": 10,
   "Absent": false,
-  "NoteHarmonise": 0,
-  "DoubleSaisie": "2026-09-01T00:00:00+02:00",
-  "DoubleSaisieJury": "2026-09-01T00:00:00+02:00",
+  "NoteHarmonise": 10,
+  "DoubleSaisie": "2026-09-01T08:00:00+02:00",
+  "DoubleSaisieJury": "2026-09-01T08:00:00+02:00",
   "SourceSaisie": "texte",
   "NoteLettre": "texte",
   "Detail": "texte",
   "ComplementOrganisation": "texte",
   "EstADistance": false,
-  "InfoVisioId": 1234567,
-  "IdJury": 0,
-  "EmargementPreparation": "2026-09-01T00:00:00+02:00",
-  "EmargementJury": "2026-09-01T00:00:00+02:00",
-  "Id": 1234567,
-  "Nom": "Nom",
-  "Code": "CODE"
+  "InfoVisioId": 2792488,
+  "IdJury": 2671360,
+  "EmargementPreparation": "2026-09-01T08:00:00+02:00",
+  "EmargementJury": "2026-09-01T08:00:00+02:00"
 }
 ```
 
@@ -269,7 +271,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/ResultatEpreuve/2781480 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

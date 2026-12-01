@@ -273,10 +273,7 @@ identifiant d’utilisateur [créé au préalable][utilisateur].
 
 ### Données obligatoires
 
-- `CiviliteId` *(voir [Civilite][civilite])*
-- `MailId` *(voir [E-mail][e-mail])*
 - `Nom`
-- `Prenoms`
 
 ::: code-group
 
@@ -594,12 +591,18 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionCours?$filter=ApprenantId eq 2
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Un enregistrement refusé faute de `Nom` n'est pas signalé par `Id` à -1 : une création refusée renvoie `Id` à 0, une modification refusée renvoie l'apprenant sans l'avoir enregistré.
+
+:::
+
 ## Supprimer un apprenant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Apprenant/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Apprenant/2367666 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

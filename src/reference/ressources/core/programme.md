@@ -174,7 +174,7 @@ curl https://myapi.aimaira.net/GraphV1/Programme \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Programme/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Programme/2045269 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -187,7 +187,7 @@ curl https://myapi.aimaira.net/GraphV1/Programme/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Programme/$entity",
-  "Id": 1234567,
+  "Id": 2045269,
   "Nom": "",
   "Code": "",
   "EntiteJuridiqueId": 0,
@@ -200,11 +200,11 @@ curl https://myapi.aimaira.net/GraphV1/Programme/1234567 \
   "CodeAnalytique": "",
   "Extension": "",
   "Marque": "",
-  "Campus": "",
+  "Campus": null,
   "SC": "",
   "AgeMin": 0,
-  "AgeMax": 0,
-  "NbAnnee": 0,
+  "AgeMax": 100,
+  "NbAnnee": 1,
   "LibelleExterne": "",
   "TemplateUserId": 0,
   "NiveauViseLibelleExterne": "",
@@ -213,12 +213,24 @@ curl https://myapi.aimaira.net/GraphV1/Programme/1234567 \
   "EnqueteCTI": false,
   "EnqueteSISEDiplom": "",
   "EnqueteSISECompos": "",
-  "CodeRNCP": "",
-  "CodeDiplome": "",
-  "DureeFormation": 0,
-  "NbHeureFormationDistancielle": 0,
-  "QualificationViseeProfessionnalisationId": 0,
-  "SpecialiteProfessionnalisationId": 0
+  "CodeRNCP": null,
+  "CodeDiplome": null,
+  "DureeFormation": null,
+  "NbHeureFormationDistancielle": null,
+  "QualificationViseeProfessionnalisationId": null,
+  "SpecialiteProfessionnalisationId": null,
+  "Parametres": [
+    {
+      "Id": 0,
+      "Code": "DIPLOM",
+      "Valeur": ""
+    },
+    {
+      "Id": 0,
+      "Code": "COMPOS",
+      "Valeur": ""
+    }
+  ]
 }
 ```
 
@@ -226,19 +238,45 @@ curl https://myapi.aimaira.net/GraphV1/Programme/1234567 \
 
 ## Modifier un programme
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Programme/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Programme/2045269 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567,
-  "CodeDroit": "texte"
+  "EntiteJuridiqueId": 2064583,
+  "EtablissementId": 0,
+  "EcoleId": 0,
+  "diplomeViseEJ20Id": 0,
+  "diplomeViseFA13Id": 0,
+  "IntitulePrecisDiplomeCERFA": "",
+  "CodeDroit": "texte",
+  "CodeAnalytique": "",
+  "Extension": "",
+  "Marque": "",
+  "SC": "",
+  "AgeMin": 0,
+  "AgeMax": 100,
+  "NbAnnee": 1,
+  "LibelleExterne": "",
+  "TemplateUserId": 0,
+  "NiveauViseLibelleExterne": "",
+  "LibelleRNCP": "",
+  "EnqueteSISE": false,
+  "EnqueteCTI": false,
+  "EnqueteSISEDiplom": "",
+  "EnqueteSISECompos": "",
+  "CodeRNCP": null,
+  "CodeDiplome": null,
+  "DureeFormation": null,
+  "NbHeureFormationDistancielle": null,
+  "QualificationViseeProfessionnalisationId": null,
+  "SpecialiteProfessionnalisationId": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -252,10 +290,10 @@ curl https://myapi.aimaira.net/GraphV1/Programme/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Programme/$entity",
-  "Id": 1234567,
+  "Id": 2045269,
   "Nom": "Nom",
   "Code": "CODE",
-  "EntiteJuridiqueId": 1234567,
+  "EntiteJuridiqueId": 2064583,
   "EtablissementId": 0,
   "EcoleId": 0,
   "diplomeViseEJ20Id": 0,
@@ -265,11 +303,11 @@ curl https://myapi.aimaira.net/GraphV1/Programme/1234567 \
   "CodeAnalytique": "",
   "Extension": "",
   "Marque": "",
-  "Campus": "",
+  "Campus": null,
   "SC": "",
   "AgeMin": 0,
-  "AgeMax": 0,
-  "NbAnnee": 0,
+  "AgeMax": 100,
+  "NbAnnee": 1,
   "LibelleExterne": "",
   "TemplateUserId": 0,
   "NiveauViseLibelleExterne": "",
@@ -278,12 +316,24 @@ curl https://myapi.aimaira.net/GraphV1/Programme/1234567 \
   "EnqueteCTI": false,
   "EnqueteSISEDiplom": "",
   "EnqueteSISECompos": "",
-  "CodeRNCP": "",
-  "CodeDiplome": "",
-  "DureeFormation": 0,
-  "NbHeureFormationDistancielle": 0,
-  "QualificationViseeProfessionnalisationId": 0,
-  "SpecialiteProfessionnalisationId": 0
+  "CodeRNCP": null,
+  "CodeDiplome": null,
+  "DureeFormation": null,
+  "NbHeureFormationDistancielle": null,
+  "QualificationViseeProfessionnalisationId": null,
+  "SpecialiteProfessionnalisationId": null,
+  "Parametres": [
+    {
+      "Id": 0,
+      "Code": "DIPLOM",
+      "Valeur": ""
+    },
+    {
+      "Id": 0,
+      "Code": "COMPOS",
+      "Valeur": ""
+    }
+  ]
 }
 ```
 
@@ -294,7 +344,7 @@ curl https://myapi.aimaira.net/GraphV1/Programme/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Programme/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Programme/2045269 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

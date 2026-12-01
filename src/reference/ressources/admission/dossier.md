@@ -402,18 +402,52 @@ curl https://myapi.aimaira.net/GraphV1/Dossier/2253447
 
 ## Modifier un dossier de candidature
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Dossier/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Dossier/2753130 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "CandidatId": 1234567,
-  "SessionRecrutementId": 1234567,
-  "EtatCandidatureId": 1234567
+  "Nom": "",
+  "Code": "",
+  "AffaireId": 2238518,
+  "CandidatId": 2159126,
+  "SessionRecrutementId": 2013068,
+  "EtatCandidatureId": 2318462,
+  "DateDebut": null,
+  "DateFin": null,
+  "DateEvaluation": null,
+  "DecisionId": null,
+  "DateDecision": null,
+  "AnneeBac": "",
+  "NoteBac": null,
+  "SpecialiteBac": "",
+  "SpecialiteBaccalaureatGeneral1Id": null,
+  "SpecialiteBaccalaureatGeneral2Id": null,
+  "EtablissementBac": "",
+  "EtablissementVilleBac": "",
+  "EtablissementNumeroUAIBac": "",
+  "NumeroINEBac": "",
+  "EnCoursBac": false,
+  "PaysIdBac": null,
+  "BaccalaureatId": null,
+  "MentionId": null,
+  "CreneauId": null,
+  "SituationActuelleId": null,
+  "DernierDiplomeId": null,
+  "Numero": null,
+  "ReferenceCRM": "",
+  "Referent1Id": null,
+  "Referent2Id": null,
+  "SessionId": null,
+  "ReponseQuestionnaireEvaluateurId": null,
+  "CreneauLibre": null,
+  "AgentId": null,
+  "EvaluateurId": null,
+  "PourcentageAvancement": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -427,49 +461,50 @@ curl https://myapi.aimaira.net/GraphV1/Dossier/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Dossier/$entity",
-  "Id": 1234567,
+  "Id": 2753130,
   "Nom": "",
   "Code": "",
-  "AffaireId": 0,
-  "CandidatId": 1234567,
-  "SessionRecrutementId": 1234567,
-  "EtatCandidatureId": 1234567,
+  "AffaireId": 2238518,
+  "CandidatId": 2159126,
+  "SessionRecrutementId": 2013068,
+  "EtatCandidatureId": 2318462,
   "DateDebut": null,
   "DateFin": null,
   "DateEvaluation": null,
-  "DecisionId": 0,
+  "DecisionId": null,
   "DateDecision": null,
   "AnneeBac": "",
-  "NoteBac": "",
+  "NoteBac": null,
   "SpecialiteBac": "",
-  "SpecialiteBaccalaureatGeneral1Id": 0,
-  "SpecialiteBaccalaureatGeneral2Id": 0,
+  "SpecialiteBaccalaureatGeneral1Id": null,
+  "SpecialiteBaccalaureatGeneral2Id": null,
   "EtablissementBac": "",
   "EtablissementVilleBac": "",
   "EtablissementNumeroUAIBac": "",
   "NumeroINEBac": "",
   "EnCoursBac": false,
-  "PaysIdBac": 0,
-  "BaccalaureatId": 0,
-  "MentionId": 0,
-  "InscriptionId": 0,
-  "CreneauId": 0,
-  "SituationActuelleId": 0,
-  "DernierDiplomeId": 0,
-  "Numero": "",
+  "PaysIdBac": null,
+  "BaccalaureatId": null,
+  "MentionId": null,
+  "InscriptionId": null,
+  "CreneauId": null,
+  "SituationActuelleId": null,
+  "DernierDiplomeId": null,
+  "Numero": null,
   "ReferenceCRM": "",
-  "Referent1Id": 0,
-  "Referent2Id": 0,
-  "SessionId": 0,
-  "ReponseQuestionnaireCandidatId": 0,
-  "ReponseQuestionnaireReferent1Id": 0,
-  "ReponseQuestionnaireReferent2Id": 0,
-  "ReponseQuestionnaireEvaluateurId": 0,
+  "Referent1Id": null,
+  "Referent2Id": null,
+  "SessionId": null,
+  "ReponseQuestionnaireCandidatId": null,
+  "ReponseQuestionnaireReferent1Id": null,
+  "ReponseQuestionnaireReferent2Id": null,
+  "ReponseQuestionnaireEvaluateurId": null,
   "CreneauLibre": null,
-  "AgentId": 0,
-  "NiveauEtudeId": 0,
-  "EvaluateurId": 0,
-  "PourcentageAvancement": 0
+  "AgentId": null,
+  "NiveauEtudeId": null,
+  "EvaluateurId": null,
+  "PourcentageAvancement": 0,
+  "Parametres": []
 }
 ```
 
@@ -480,7 +515,7 @@ curl https://myapi.aimaira.net/GraphV1/Dossier/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Dossier/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Dossier/2753130 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

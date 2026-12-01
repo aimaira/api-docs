@@ -220,6 +220,12 @@ curl https://myapi.aimaira.net/GraphV1/User/1234567/ApplyTemplate \
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La création et la modification ne renvoient pas l'utilisateur mais seulement son identifiant (nombre entier), ou -1 si le mot de passe manque ou ne peut pas être déchiffré avec l'authentification `Standalone`.
+
+:::
+
 ## Lister les utilisateurs
 
 ::: code-group
@@ -240,19 +246,19 @@ curl https://myapi.aimaira.net/GraphV1/User \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#User",
   "value": [
     {
-      "Id": 1234567,
-      "Nom": "",
-      "Code": "",
-      "Login": "",
-      "Password": "",
-      "Prenom": "",
-      "Mail": "",
+      "Id": 2691250,
+      "Nom": null,
+      "Code": null,
+      "Login": null,
+      "Password": null,
+      "Prenom": null,
+      "Mail": null,
       "DateCreation": null,
       "DateModification": null,
       "DateSuppression": null,
-      "ProfilUser": 0,
+      "ProfilUser": -1,
       "Actif": false,
-      "TypeAuthentification": "None",
+      "TypeAuthentification": "Standalone",
       "Authorizations": []
     }
   ]
@@ -266,7 +272,7 @@ curl https://myapi.aimaira.net/GraphV1/User \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/User/1234567 \
+curl https://myapi.aimaira.net/GraphV1/User/2691250 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -279,19 +285,19 @@ curl https://myapi.aimaira.net/GraphV1/User/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#User/$entity",
-  "Id": 1234567,
-  "Nom": "",
-  "Code": "",
-  "Login": "",
-  "Password": "",
-  "Prenom": "",
-  "Mail": "",
+  "Id": 2691250,
+  "Nom": null,
+  "Code": null,
+  "Login": null,
+  "Password": null,
+  "Prenom": null,
+  "Mail": null,
   "DateCreation": null,
   "DateModification": null,
   "DateSuppression": null,
-  "ProfilUser": 0,
+  "ProfilUser": -1,
   "Actif": false,
-  "TypeAuthentification": "None",
+  "TypeAuthentification": "Standalone",
   "Authorizations": []
 }
 ```
@@ -300,12 +306,12 @@ curl https://myapi.aimaira.net/GraphV1/User/1234567 \
 
 ## Modifier un utilisateur
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/User/1234567 \
+curl https://myapi.aimaira.net/GraphV1/User/2691250 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
@@ -315,11 +321,10 @@ curl https://myapi.aimaira.net/GraphV1/User/1234567 \
   "Password": "texte",
   "Prenom": "texte",
   "Mail": "texte",
-  "DateCreation": "2026-09-01T00:00:00+02:00",
-  "DateModification": "2026-09-01T00:00:00+02:00",
-  "DateSuppression": "2026-09-01T00:00:00+02:00",
-  "ProfilUser": 0,
-  "Actif": false,
+  "DateCreation": "2026-09-01T08:00:00+02:00",
+  "DateModification": "2026-09-01T08:00:00+02:00",
+  "DateSuppression": "2026-09-01T08:00:00+02:00",
+  "ProfilUser": 1,
   "TypeAuthentification": "None",
   "Authorizations": []
 }' \
@@ -335,18 +340,18 @@ curl https://myapi.aimaira.net/GraphV1/User/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#User/$entity",
-  "Id": 1234567,
+  "Id": 2691250,
   "Nom": "Nom",
   "Code": "CODE",
   "Login": "texte",
   "Password": "texte",
   "Prenom": "texte",
   "Mail": "texte",
-  "DateCreation": "2026-09-01T00:00:00+02:00",
-  "DateModification": "2026-09-01T00:00:00+02:00",
-  "DateSuppression": "2026-09-01T00:00:00+02:00",
-  "ProfilUser": 0,
-  "Actif": false,
+  "DateCreation": "2026-09-01T08:00:00+02:00",
+  "DateModification": "2026-09-01T08:00:00+02:00",
+  "DateSuppression": "2026-09-01T08:00:00+02:00",
+  "ProfilUser": 1,
+  "Actif": true,
   "TypeAuthentification": "None",
   "Authorizations": []
 }

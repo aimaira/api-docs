@@ -2,6 +2,12 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La création (POST) ne renvoie pas l'entité mais seulement le texte obtenu, sous forme de chaîne ; rien n'est enregistré.
+
+:::
+
 ## Créer une mise en forme d’un message
 
 ### Champs particuliers
@@ -37,7 +43,7 @@ curl https://myapi.aimaira.net/GraphV1/MessageTransform \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#MessageTransform/$entity",
-  "Id": 1234567,
+  "Id": 2813936,
   "Body": "texte",
   "Parameters": []
 }

@@ -22,13 +22,13 @@ curl https://myapi.aimaira.net/GraphV1/Evenement \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Evenement",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2334816,
       "Nom": "",
       "Code": "",
       "CodeTerminal": "",
-      "CodeCarte": "",
-      "Date": null,
-      "DateReception": null,
+      "CodeCarte": null,
+      "Date": "0001-01-01T00:00:00Z",
+      "DateReception": "0001-01-01T00:00:00Z",
       "Traite": false,
       "Ignore": false,
       "DateTraitement": null,
@@ -45,7 +45,7 @@ curl https://myapi.aimaira.net/GraphV1/Evenement \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Evenement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Evenement/2334816 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -58,13 +58,13 @@ curl https://myapi.aimaira.net/GraphV1/Evenement/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Evenement/$entity",
-  "Id": 1234567,
+  "Id": 2334816,
   "Nom": "",
   "Code": "",
   "CodeTerminal": "",
-  "CodeCarte": "",
-  "Date": null,
-  "DateReception": null,
+  "CodeCarte": null,
+  "Date": "0001-01-01T00:00:00Z",
+  "DateReception": "0001-01-01T00:00:00Z",
   "Traite": false,
   "Ignore": false,
   "DateTraitement": null,
@@ -84,11 +84,7 @@ Date et heure de réception du passage. Lecture seule.
 
 #### `DateTraitement`
 
-Date et heure du traitement du passage. Obligatoire aussi en modification : sans valeur, la requête échoue.
-
-### Données obligatoires
-
-- `DateTraitement`, date et heure du traitement du passage
+Date et heure du traitement du passage. Facultatif : absente à la création, la date reste vide ; absente en modification, la valeur enregistrée est conservée.
 
 ::: code-group
 
@@ -97,7 +93,16 @@ curl https://myapi.aimaira.net/GraphV1/Evenement \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "DateTraitement": "2026-09-01T00:00:00+02:00"
+  "Nom": "Nom",
+  "Code": "CODE",
+  "CodeTerminal": "texte",
+  "CodeCarte": "texte",
+  "Date": "2026-09-01T08:00:00+02:00",
+  "DateReception": "2026-09-01T08:00:00+02:00",
+  "Traite": false,
+  "Ignore": false,
+  "DateTraitement": "2026-09-01T08:00:00+02:00",
+  "Resultat": 1
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -111,17 +116,17 @@ curl https://myapi.aimaira.net/GraphV1/Evenement \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Evenement/$entity",
-  "Id": 1234567,
-  "Nom": "",
-  "Code": "",
-  "CodeTerminal": "",
-  "CodeCarte": "",
-  "Date": null,
-  "DateReception": null,
+  "Id": 2334816,
+  "Nom": "Nom",
+  "Code": "CODE",
+  "CodeTerminal": "texte",
+  "CodeCarte": "texte",
+  "Date": "2026-09-01T08:00:00+02:00",
+  "DateReception": "2026-09-01T08:00:00+02:00",
   "Traite": false,
   "Ignore": false,
-  "DateTraitement": "2026-09-01T00:00:00+02:00",
-  "Resultat": 0
+  "DateTraitement": "2026-09-01T08:00:00+02:00",
+  "Resultat": 1
 }
 ```
 
@@ -129,16 +134,24 @@ curl https://myapi.aimaira.net/GraphV1/Evenement \
 
 ## Modifier un passage de badge
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Evenement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Evenement/2334816 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "DateTraitement": "2026-09-01T00:00:00+02:00"
+  "Nom": "Nom",
+  "Code": "CODE",
+  "CodeTerminal": "texte",
+  "CodeCarte": "texte",
+  "Date": "2026-09-01T08:00:00+02:00",
+  "Traite": false,
+  "Ignore": false,
+  "DateTraitement": "2026-09-01T08:00:00+02:00",
+  "Resultat": 1
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -152,17 +165,17 @@ curl https://myapi.aimaira.net/GraphV1/Evenement/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Evenement/$entity",
-  "Id": 1234567,
-  "Nom": "",
-  "Code": "",
-  "CodeTerminal": "",
-  "CodeCarte": "",
-  "Date": null,
-  "DateReception": null,
+  "Id": 2334816,
+  "Nom": "Nom",
+  "Code": "CODE",
+  "CodeTerminal": "texte",
+  "CodeCarte": "texte",
+  "Date": "2026-09-01T08:00:00+02:00",
+  "DateReception": "2026-09-01T08:00:00+02:00",
   "Traite": false,
   "Ignore": false,
-  "DateTraitement": "2026-09-01T00:00:00+02:00",
-  "Resultat": 0
+  "DateTraitement": "2026-09-01T08:00:00+02:00",
+  "Resultat": 1
 }
 ```
 
@@ -173,7 +186,7 @@ curl https://myapi.aimaira.net/GraphV1/Evenement/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Evenement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Evenement/2334816 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

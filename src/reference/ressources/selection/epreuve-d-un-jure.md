@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/EpreuveJure/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/EpreuveJure/2618696 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,13 +20,13 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveJure/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#EpreuveJure/$entity",
+  "Id": 2618696,
+  "Nom": "",
+  "Code": "",
   "EpreuveId": 0,
   "JureId": 0,
   "NbrMinimumVoeux": 0,
-  "NbrMaximumVoeux": 0,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "NbrMaximumVoeux": 0
 }
 ```
 
@@ -51,10 +51,10 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveJure \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "EpreuveId": 1234567,
-  "JureId": 1234567,
-  "NbrMinimumVoeux": 0,
-  "NbrMaximumVoeux": 0,
+  "EpreuveId": 2338732,
+  "JureId": 2827860,
+  "NbrMinimumVoeux": 1,
+  "NbrMaximumVoeux": 1,
   "Nom": "Nom",
   "Code": "CODE"
 }' \
@@ -70,13 +70,13 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveJure \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#EpreuveJure/$entity",
-  "EpreuveId": 1234567,
-  "JureId": 1234567,
-  "NbrMinimumVoeux": 0,
-  "NbrMaximumVoeux": 0,
-  "Id": 1234567,
+  "Id": 2618696,
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "EpreuveId": 2338732,
+  "JureId": 2827860,
+  "NbrMinimumVoeux": 1,
+  "NbrMaximumVoeux": 1
 }
 ```
 
@@ -84,21 +84,21 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveJure \
 
 ## Modifier une épreuve d’un juré
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/EpreuveJure/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/EpreuveJure/2618696 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "EpreuveId": 1234567,
-  "JureId": 1234567,
-  "NbrMinimumVoeux": 0,
-  "NbrMaximumVoeux": 0,
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "EpreuveId": 2338732,
+  "JureId": 2827860,
+  "NbrMinimumVoeux": 1,
+  "NbrMaximumVoeux": 1
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -112,13 +112,13 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveJure/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#EpreuveJure/$entity",
-  "EpreuveId": 1234567,
-  "JureId": 1234567,
-  "NbrMinimumVoeux": 0,
-  "NbrMaximumVoeux": 0,
-  "Id": 1234567,
+  "Id": 2618696,
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "EpreuveId": 2338732,
+  "JureId": 2827860,
+  "NbrMinimumVoeux": 1,
+  "NbrMaximumVoeux": 1
 }
 ```
 
@@ -129,7 +129,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveJure/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/EpreuveJure/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/EpreuveJure/2618696 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

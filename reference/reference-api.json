@@ -1286,7 +1286,7 @@
                 "autreLieuFormation"
               ],
               "roles": "W",
-              "summary": "Ajout Client",
+              "summary": "Ajout d'un autre lieu de formation",
               "verbs": [
                 "POST"
               ]
@@ -3603,7 +3603,7 @@
         },
         {
           "controller": "GraphV1.Controllers.Pedagogie.CycleController",
-          "entityType": "GraphV1.Departement",
+          "entityType": "GraphV1.Cycle",
           "name": "Cycle",
           "operations": [
             {
@@ -4284,11 +4284,11 @@
           "name": "DiplomeApprentissage",
           "operations": [
             {
-              "kind": "collection",
+              "kind": "entity",
               "method": "Delete",
               "navigation": null,
               "parameters": [
-                "diplomeApprentissage"
+                "key"
               ],
               "roles": "W",
               "summary": "Suppression d'un diplôme d'apprentissage",
@@ -16826,6 +16826,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Adresse",
           "description": "Adresse postale.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -16911,7 +16912,7 @@
               "type": "GraphV1.Pays"
             }
           ],
-          "remarks": "Une adresse n'est enregistrée que si au moins `Adresse1`, `Ville` ou `PaysId` est renseigné.",
+          "remarks": "Une adresse n'est enregistrée que si au moins `Adresse1`, `Ville` ou `PaysId` est renseigné. Un refus (données incomplètes ou droits insuffisants) renvoie un `Id` négatif, code d'erreur différent de -1 ; un échec de l'enregistrement renvoie l'`Id` d'origine : 0 en création, l'identifiant inchangé en modification.",
           "requiredOnCreate": []
         },
         "GraphV1.Affaire": {
@@ -16919,6 +16920,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.Affaire",
           "description": "Dossier financier d'une inscription ou d'un dossier de candidature, auquel sont rattachés ses clients et ses lignes de balance.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -16973,8 +16975,9 @@
               "type": "GraphV1.Note"
             }
           ],
-          "remarks": null,
+          "remarks": "En création, `Code` est obligatoire, sauf si l'entité juridique numérote les affaires automatiquement (algorithme de code d'affaire `INCREMENT`) : le code envoyé est alors remplacé par le code généré. Une création refusée (`Nom` ou `Code` manquant) renvoie l'affaire avec un `Id` à 0.",
           "requiredOnCreate": [
+            "EntiteJuridiqueId",
             "Nom"
           ]
         },
@@ -16983,6 +16986,7 @@
           "baseType": "GraphV1.Individu",
           "clrType": "GraphV1.Models.Recrutement.Agent",
           "description": "Agent, personne mandatée par l'établissement pour recruter des candidats.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -16991,7 +16995,7 @@
               "kind": "property",
               "name": "Actif",
               "nullable": false,
-              "remarks": null,
+              "remarks": "Omis dans une modification, remis à `false` : l'agent est désactivé.",
               "type": "Edm.Boolean"
             },
             {
@@ -16999,7 +17003,7 @@
               "kind": "property",
               "name": "IndividuId",
               "nullable": true,
-              "remarks": null,
+              "remarks": "À renvoyer tel que lu dans une modification : omis, un nouvel individu est créé et rattaché à l'agent.",
               "type": "Edm.Int64"
             },
             {
@@ -17037,7 +17041,7 @@
               "type": "GraphV1.EntiteJuridique"
             }
           ],
-          "remarks": null,
+          "remarks": "Une création refusée (par exemple sans `Code`) renvoie l'agent avec l'identifiant 0 ; une modification refusée le renvoie sans l'avoir enregistré. L'identifiant -1 signale un manque de droits.",
           "requiredOnCreate": [
             "Code",
             "EntiteJuridiqueId",
@@ -17049,6 +17053,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.AgentPays",
           "description": "Pays d'un agent : rattachement d'un agent à un pays.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -17098,6 +17103,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.AlgoCodeAffaire",
           "description": "Algorithme de génération du code des affaires.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -17112,12 +17118,14 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.AlgoCodeApprenant",
           "description": "Algorithme de calcul du code des apprenants.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
           "remarks": null,
           "requiredOnCreate": [
-            "Code"
+            "Code",
+            "Nom"
           ]
         },
         "GraphV1.AlgoCodeClient": {
@@ -17125,6 +17133,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.AlgoCodeClient",
           "description": "Algorithme de génération du code des clients.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -17139,6 +17148,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.CRM.AlgoCodeCompte",
           "description": "Algorithme de génération du code des comptes CRM.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -17153,6 +17163,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.AlgoCodeConvention",
           "description": "Algorithme de génération des codes de convention, choisi par entité juridique.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -17167,6 +17178,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.AlgoCodeCours",
           "description": "Algorithme de génération du code des références ECTS, choisi par entité juridique.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -17181,6 +17193,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.RH.AlgoCodeDossier",
           "description": "Algorithme de génération des codes des dossiers RH et des contrats d'enseignant.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -17195,6 +17208,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Academie.AlgoCodeEnseignant",
           "description": "Algorithme de codification utilisé pour générer le code des enseignants.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -17206,6 +17220,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.AlgoCodeFacture",
           "description": "Algorithme de génération du numéro des factures.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -17220,6 +17235,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.AlgoCodeRecrutement",
           "description": "Algorithme de codification utilisé pour générer le numéro des candidats.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -17234,6 +17250,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.AlgoRUM",
           "description": "Algorithme de génération de la référence unique de mandat (RUM) des mandats SEPA.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -17248,6 +17265,7 @@
           "baseType": "GraphV1.Individu",
           "clrType": "GraphV1.Models.Scolarite.Apprenant",
           "description": "Individu inscrit à un programme.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -17256,7 +17274,7 @@
               "kind": "property",
               "name": "Tuteur1Id",
               "nullable": true,
-              "remarks": null,
+              "remarks": "Absent ou null, le tuteur enregistré est gardé ; à 0, il est retiré.",
               "type": "Edm.Int64"
             },
             {
@@ -17264,7 +17282,7 @@
               "kind": "property",
               "name": "Tuteur2Id",
               "nullable": true,
-              "remarks": null,
+              "remarks": "Absent ou null, le tuteur enregistré est gardé ; à 0, il est retiré.",
               "type": "Edm.Int64"
             },
             {
@@ -17272,7 +17290,7 @@
               "kind": "property",
               "name": "EntrepriseId",
               "nullable": true,
-              "remarks": null,
+              "remarks": "Absent ou null, l'entreprise enregistrée est gardée ; à 0, elle est retirée.",
               "type": "Edm.Int64"
             },
             {
@@ -17288,7 +17306,7 @@
               "kind": "property",
               "name": "IndividuId",
               "nullable": false,
-              "remarks": "Posé par le serveur à la création de l'apprenant.",
+              "remarks": "Posé par le serveur à la création de l'apprenant. En modification, absent ou à 0, l'individu enregistré est gardé.",
               "type": "Edm.Int64"
             },
             {
@@ -17296,7 +17314,7 @@
               "kind": "property",
               "name": "NumeroIne",
               "nullable": true,
-              "remarks": "Enregistré en majuscules.",
+              "remarks": "Enregistré en majuscules. Absent ou null, l'INE enregistré est gardé ; une chaîne vide l'efface.",
               "type": "Edm.String"
             },
             {
@@ -17448,12 +17466,9 @@
               "type": "Collection(GraphV1.Convention)"
             }
           ],
-          "remarks": null,
+          "remarks": "Un enregistrement refusé faute de `Nom` n'est pas signalé par `Id` à -1 : une création refusée renvoie `Id` à 0, une modification refusée renvoie l'apprenant sans l'avoir enregistré.",
           "requiredOnCreate": [
-            "CiviliteId",
-            "MailId",
-            "Nom",
-            "Prenoms"
+            "Nom"
           ]
         },
         "GraphV1.ApprenantEvaluation": {
@@ -17461,6 +17476,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.ApprenantEvaluation",
           "description": "Note d'un apprenant à une évaluation d'un cours.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -17586,6 +17602,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.StructureLocale.Attachement",
           "description": "Pièce jointe d'un e-mail sortant.",
+          "inheritedDocs": [],
           "key": [
             "NumAttachement"
           ],
@@ -17612,7 +17629,7 @@
               "kind": "property",
               "name": "Contenu",
               "nullable": true,
-              "remarks": "Peut être vide en lecture quand le fichier est conservé dans le stockage en ligne.",
+              "remarks": "En lecture, quand le fichier est conservé dans le stockage en ligne, le serveur le télécharge pour le renvoyer.",
               "type": "Edm.Binary"
             },
             {
@@ -17624,7 +17641,7 @@
               "type": "Edm.String"
             }
           ],
-          "remarks": null,
+          "remarks": "Se lit seulement par e-mail : `Message/1234567/Attachements` (ou `Attachement/1234567`, où l'identifiant est le `NumMail` de l'e-mail) renvoie la liste des pièces jointes de cet e-mail, pas une pièce jointe. Les pièces jointes se créent avec l'e-mail, dans `MessageAttachements`.",
           "requiredOnCreate": []
         },
         "GraphV1.Attachment": {
@@ -17632,6 +17649,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Messages.Attachment",
           "description": "Pièce jointe d'un message.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -17703,6 +17721,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Authentification",
           "description": "Vérification des identifiants de connexion d'un utilisateur.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -17742,6 +17761,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.AutreCandidature",
           "description": "Autre candidature déclarée par le candidat dans son dossier de candidature.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -17806,6 +17826,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.AutreLieuFormation",
           "description": "Autre lieu de formation.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -17814,7 +17835,7 @@
               "kind": "property",
               "name": "AdresseId",
               "nullable": false,
-              "remarks": null,
+              "remarks": "Ignoré à la création : le serveur crée une nouvelle adresse vide. En modification, absent, l'adresse actuelle est conservée ; ses lignes 1 et 3, son code postal et sa ville sont gardés, mais les lignes 2 et 4 sont effacées.",
               "type": "Edm.Int64"
             },
             {
@@ -17822,7 +17843,7 @@
               "kind": "property",
               "name": "PaysId",
               "nullable": false,
-              "remarks": null,
+              "remarks": "Absent en modification, le pays actuel est conservé.",
               "type": "Edm.Int64"
             },
             {
@@ -17838,7 +17859,7 @@
               "kind": "property",
               "name": "LibelleExterne",
               "nullable": true,
-              "remarks": null,
+              "remarks": "Ignoré en écriture.",
               "type": "Edm.String"
             },
             {
@@ -17874,14 +17895,11 @@
               "type": "Edm.String"
             }
           ],
-          "remarks": null,
+          "remarks": "Le `Code` doit être unique. Une création ou une modification refusée (code manquant ou déjà utilisé, pays ou libellé manquant) renvoie un `Id` à -1.",
           "requiredOnCreate": [
-            "AdresseId",
             "Code",
             "Libelle",
-            "PaysId",
-            "Siret",
-            "Uai"
+            "PaysId"
           ]
         },
         "GraphV1.Avertissement": {
@@ -17889,6 +17907,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.Avertissement",
           "description": "Avertissement adressé à un apprenant.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -17962,6 +17981,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.Baccalaureat",
           "description": "Série de baccalauréat.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -18002,6 +18022,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.BalanceClient",
           "description": "Ligne de balance client : facture, avoir, paiement, remboursement ou rejet enregistré pour un client sur une affaire.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -18402,7 +18423,7 @@
               "type": "GraphV1.Note"
             }
           ],
-          "remarks": null,
+          "remarks": "En création, `TypePaiementId` ou `CategoriePrestationId` est obligatoire (l'un ou l'autre).",
           "requiredOnCreate": [
             "AffaireId",
             "ClientId",
@@ -18414,6 +18435,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.RH.BalanceEnseignant",
           "description": "Écriture de la balance d'un enseignant : prestation à payer, paiement, avoir ou remboursement.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -18749,6 +18771,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Banque",
           "description": "Compte bancaire d'une entité juridique.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -18834,6 +18857,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Base",
           "description": "Socle commun des ressources : identifiant, nom et code.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -18864,7 +18888,7 @@
               "type": "Edm.String"
             }
           ],
-          "remarks": "En écriture, un champ absent ou null n'est pas modifié.",
+          "remarks": null,
           "requiredOnCreate": []
         },
         "GraphV1.Batiment": {
@@ -18872,6 +18896,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Batiment",
           "description": "Bâtiment d'un site.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -18969,6 +18994,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.Bibliographie",
           "description": "Référence bibliographique d'un cours, dont le texte est porté par `Nom`.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -19019,6 +19045,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.CSP",
           "description": "Catégorie socioprofessionnelle.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -19033,6 +19060,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Campus",
           "description": "Campus de l'établissement.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -19079,6 +19107,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.CampusAdresse",
           "description": "Adresse d'un campus.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "complex",
           "properties": [
@@ -19123,6 +19152,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.CampusPays",
           "description": "Pays de l'adresse d'un campus.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "complex",
           "properties": [
@@ -19143,6 +19173,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.CanalAcquisition",
           "description": "Canal d'acquisition : provenance d'un candidat.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -19173,6 +19204,7 @@
           "baseType": "GraphV1.Individu",
           "clrType": "GraphV1.Models.Recrutement.Candidat",
           "description": "Candidat, individu qui souhaite s'inscrire à un ou plusieurs programmes.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -19181,7 +19213,7 @@
               "kind": "property",
               "name": "Numero",
               "nullable": true,
-              "remarks": "Généré par le serveur à la création selon l'algorithme de codification du campus : la valeur envoyée est alors ignorée.",
+              "remarks": "Généré par le serveur à la création selon l'algorithme de codification du campus : la valeur envoyée est alors ignorée, sauf avec l'algorithme `NONE` qui garde la valeur envoyée.",
               "type": "Edm.String"
             },
             {
@@ -19205,7 +19237,7 @@
               "kind": "property",
               "name": "IndividuId",
               "nullable": false,
-              "remarks": "Un individu est créé automatiquement s'il n'est pas fourni à la création.",
+              "remarks": "Un individu est créé automatiquement s'il n'est pas fourni à la création. À renvoyer tel que lu dans une modification : omis, un nouvel individu est créé et rattaché au candidat.",
               "type": "Edm.Int64"
             },
             {
@@ -19304,7 +19336,7 @@
               "type": "GraphV1.File"
             }
           ],
-          "remarks": null,
+          "remarks": "Une création refusée (par exemple sans `Nom`, ou sans `Numero` avec l'algorithme `NONE`) renvoie le candidat avec l'identifiant 0 ; une modification refusée le renvoie sans l'avoir enregistré. L'identifiant -1 signale un manque de droits.",
           "requiredOnCreate": [
             "Nom"
           ]
@@ -19314,6 +19346,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Carte",
           "description": "Carte étudiante (ISIC) d'un individu.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -19443,6 +19476,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.CategoriePrestation",
           "description": "Catégorie regroupant des prestations facturables.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -19484,6 +19518,18 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.CategorieSoftSkill",
           "description": "Catégorie de savoir-être (soft skill).",
+          "inheritedDocs": [
+            {
+              "description": null,
+              "name": "Code",
+              "remarks": "Majuscules, chiffres, `_` et `-` uniquement, 50 caractères au plus."
+            },
+            {
+              "description": null,
+              "name": "Nom",
+              "remarks": "À la création, c'est ce champ qui fournit le libellé de la catégorie (400 caractères au plus)."
+            }
+          ],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -19515,6 +19561,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.ChampsLibre",
           "description": "Champ libre : valeur complémentaire identifiée par un code.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -19553,6 +19600,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.Cible",
           "description": "Cible de recrutement d'un campus, à laquelle se rattachent des voies d'admission.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -19585,6 +19633,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.CibleSessionRecrutement",
           "description": "Cible d'une voie d'admission : rattachement d'une cible à une voie d'admission.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -19634,6 +19683,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Civilite",
           "description": "Civilité d'un individu (Monsieur, Madame…).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -19664,6 +19714,7 @@
           "baseType": "GraphV1.Individu",
           "clrType": "GraphV1.Models.Gestion.Client",
           "description": "Client facturé.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -19750,12 +19801,10 @@
               "type": "GraphV1.EntiteJuridique"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste ne renvoie des clients que si la requête filtre sur l'entité liée : `$filter=ReferenceId eq 1234567`. Sans ce filtre, la liste est vide. Une création refusée (`Nom` ou `EntiteJuridiqueId` manquant) renvoie le client avec un `Id` à 0. Une modification refusée (par exemple sans `EntiteJuridiqueId`, alors remis à 0) renvoie le client avec son identifiant et les valeurs envoyées, sans rien enregistrer.",
           "requiredOnCreate": [
             "EntiteJuridiqueId",
-            "NatureClientId",
-            "Nom",
-            "Prenoms"
+            "Nom"
           ]
         },
         "GraphV1.ClientPourAffaire": {
@@ -19763,6 +19812,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.ClientPourAffaire",
           "description": "Liaison entre un client et une affaire.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -19908,7 +19958,7 @@
               "type": "Collection(GraphV1.BalanceClient)"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste ne renvoie des liaisons que si la requête filtre sur l'affaire : `$filter=AffaireId eq 1234567`. Sans ce filtre, la liste est vide.",
           "requiredOnCreate": [
             "AffaireId",
             "ClientId"
@@ -19919,6 +19969,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.CommandeCarte",
           "description": "Commande de cartes étudiantes auprès d'ISIC.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -20045,6 +20096,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.CommandeCarteLigne",
           "description": "Ligne d'une commande de cartes : la carte commandée pour un individu.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -20136,6 +20188,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Commentaire",
           "description": "Commentaire rattaché à un objet (individu, entreprise, facture, convention…).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -20183,6 +20236,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.CRM.Compte",
           "description": "Compte CRM : entreprise suivie dans la relation entreprise.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -20221,7 +20275,7 @@
               "type": "GraphV1.EntiteJuridique"
             }
           ],
-          "remarks": null,
+          "remarks": "Une création refusée (entreprise sans nom ou `EntiteJuridiqueId` manquant) renvoie le compte avec un `Id` à 0. Une modification refusée renvoie le compte avec son identifiant, sans rien enregistrer.",
           "requiredOnCreate": [
             "EntiteJuridiqueId",
             "EntrepriseId"
@@ -20232,6 +20286,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.CompteAnalytique",
           "description": "Compte analytique utilisé pour ventiler les écritures comptables.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -20264,6 +20319,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.CompteComptable",
           "description": "Compte du plan comptable.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -20296,6 +20352,7 @@
           "baseType": "GraphV1.Individu",
           "clrType": "GraphV1.Models.CRM.Contact",
           "description": "Contact d'un compte CRM.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -20325,7 +20382,7 @@
               "type": "GraphV1.Compte"
             }
           ],
-          "remarks": null,
+          "remarks": "Une création refusée (`Nom` ou `CompteId` manquant) renvoie le contact avec un `Id` à 0. Une modification refusée renvoie le contact avec son identifiant, sans rien enregistrer.",
           "requiredOnCreate": [
             "CompteId",
             "Nom"
@@ -20336,6 +20393,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Continent",
           "description": "Continent.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -20350,6 +20408,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.RH.Contrat",
           "description": "Contrat d'un enseignant (CDD, vacation, prestation…).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -20374,7 +20433,7 @@
               "kind": "property",
               "name": "EtatContratId",
               "nullable": true,
-              "remarks": "Si absent à la création, le serveur pose l'état « Créé » (code `CREE`).",
+              "remarks": "Si absent, le serveur pose l'état « Créé » (code `CREE`), à la création comme en modification : un PUT qui ne le renvoie pas remet le contrat à l'état « Créé ».",
               "type": "Edm.Int64"
             },
             {
@@ -20578,6 +20637,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.Convention",
           "description": "Convention de stage, contrat d'apprentissage ou de professionnalisation.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -21314,7 +21374,7 @@
               "kind": "property",
               "name": "QuotiteTempsTravail",
               "nullable": true,
-              "remarks": "Ni lu ni enregistré par le serveur.",
+              "remarks": null,
               "type": "Edm.Decimal"
             },
             {
@@ -21927,7 +21987,7 @@
               "type": "GraphV1.Mail"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste ne renvoie qu'une convention, recherchée par son code (`$filter=Code eq 'CS00000079'`) ; sans ce filtre, elle est vide.",
           "requiredOnCreate": [
             "ApprenantId",
             "SequenceId",
@@ -21939,6 +21999,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.ConventionOrganismeFinanceur",
           "description": "Prise en charge d'une convention par un organisme financeur (OPCO) : dossier, numéros et suivi de transmission.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -22121,7 +22182,7 @@
               "type": "GraphV1.OPCA"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste n'est renvoyée que filtrée sur une convention (`$filter=ConventionId eq 1234567`) ; sans ce filtre, elle est vide.",
           "requiredOnCreate": [
             "ConventionId",
             "OrganismeFinanceurId"
@@ -22132,6 +22193,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.Cours",
           "description": "Cours : unité pédagogique à laquelle un apprenant peut s'inscrire et pour laquelle il peut être évalué.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -22512,7 +22574,7 @@
               "type": "Collection(GraphV1.Groupe)"
             }
           ],
-          "remarks": "Sans `Code` à la création, le serveur le génère : code de la référence ECTS suivi d'un tiret et d'un numéro d'ordre (ex. `C00001234-1`).",
+          "remarks": "Sans `Code` à la création, le serveur le génère : code de la référence ECTS suivi d'un tiret et d'un numéro d'ordre (ex. `C00001234-1`). Un enregistrement refusé (sans `Nom` ou sans `ReferenceECTSId`) n'est pas signalé par `Id` à -1 : une création refusée renvoie `Id` à 0, une modification refusée renvoie le cours sans l'avoir enregistré.",
           "requiredOnCreate": [
             "Debut",
             "Fin",
@@ -22525,6 +22587,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.International.CoursOutgoing",
           "description": "Cours suivi par un apprenant pendant une mobilité sortante.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -22605,6 +22668,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.Creneau",
           "description": "Créneau horaire proposé aux candidats d'un campus.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -22621,7 +22685,7 @@
               "kind": "property",
               "name": "Ouvert",
               "nullable": false,
-              "remarks": "Vaut `true` par défaut.",
+              "remarks": "Vaut `true` par défaut : omis dans une modification, le créneau est rouvert.",
               "type": "Edm.Boolean"
             },
             {
@@ -22653,6 +22717,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.CreneauSessionRecrutement",
           "description": "Créneau d'une voie d'admission : rattachement d'un créneau à une voie d'admission.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -22702,6 +22767,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.Cycle",
           "description": "Cycle d'études d'une entité juridique, auquel une séquence peut être rattachée.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -22735,6 +22801,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.DecisionJury",
           "description": "Décision du jury prononcée pour un apprenant sur une période.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -22757,7 +22824,8 @@
           ],
           "remarks": null,
           "requiredOnCreate": [
-            "Code"
+            "Code",
+            "Nom"
           ]
         },
         "GraphV1.Demarche": {
@@ -22765,6 +22833,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.Demarche",
           "description": "Démarche administrative d'un apprenant, accompagnée le cas échéant d'une pièce justificative.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -22887,6 +22956,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.DemarcheTitreSejour",
           "description": "Suivi du titre de séjour d'un apprenant étranger : document initial, attestations, dossier en préfecture, récépissé, décision et carte de séjour.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -23397,6 +23467,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.Departement",
           "description": "Département pédagogique d'une entité juridique, qui regroupe des références ECTS.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -23455,17 +23526,21 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.DernierDiplome",
           "description": "Niveau du dernier diplôme obtenu par un apprenant avant son inscription.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
           "remarks": null,
-          "requiredOnCreate": []
+          "requiredOnCreate": [
+            "Nom"
+          ]
         },
         "GraphV1.DerniereClasse": {
           "abstract": false,
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.DerniereClasse",
           "description": "Dernière classe fréquentée par l'apprenti avant le contrat d'apprentissage (liste de référence).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -23489,6 +23564,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.StructureLocale.Description",
           "description": "Description d'un fichier : entité liée, type de pièce, dossier de classement et validation.",
+          "inheritedDocs": [],
           "key": [
             "Streamid"
           ],
@@ -23577,6 +23653,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.DetailBalance",
           "description": "Libellé de détail proposé pour les lignes de balance client.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -23617,6 +23694,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.DetailPrestation",
           "description": "Ligne chiffrée d'une prestation (montant, date, imputation comptable).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -23705,6 +23783,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.DetailTitreSejour",
           "description": "Détail possible d'une pièce de titre de séjour, propre à un type de titre de séjour.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -23744,6 +23823,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.StructureLocale.Dictionary",
           "description": "Couple clé-valeur d'un paramètre de mise en forme.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "complex",
           "properties": [
@@ -23772,6 +23852,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.DiplomeApprentissage",
           "description": "Diplôme ou titre de la liste utilisée dans le contrat d'apprentissage (diplôme préparé, le plus élevé obtenu…).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -23794,7 +23875,6 @@
           ],
           "remarks": null,
           "requiredOnCreate": [
-            "Code",
             "Nom"
           ]
         },
@@ -23803,6 +23883,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.DiplomePrepare",
           "description": "Diplôme préparé, déclaré dans la scolarité antérieure d'un candidat.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -23860,6 +23941,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.DiplomeProfessionnalisation",
           "description": "Diplôme de la liste utilisée dans le contrat de professionnalisation (diplôme le plus élevé obtenu, dernier diplôme préparé).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -23882,6 +23964,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.StructureLocale.Directory",
           "description": "Dossier de l'arborescence de fichiers, ou élément (dossier ou fichier) listé dans un dossier.",
+          "inheritedDocs": [],
           "key": [
             "Streamid"
           ],
@@ -23892,7 +23975,7 @@
               "kind": "property",
               "name": "Streamid",
               "nullable": false,
-              "remarks": "À la création, contient l'identifiant du dossier parent ; l'identifiant du dossier créé est renvoyé en réponse.",
+              "remarks": "À la création, contient l'identifiant du dossier parent ; l'identifiant du dossier créé est renvoyé en réponse. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
               "type": "Edm.Guid"
             },
             {
@@ -23984,7 +24067,7 @@
               "type": "Edm.Int64"
             }
           ],
-          "remarks": "La liste ne renvoie un dossier que si la requête filtre sur `Path` (`$filter=path eq ...`) ; sans ce filtre elle est vide.",
+          "remarks": "La liste ne renvoie un dossier que si la requête filtre sur `Path` avec une égalité (`$filter=Path eq 'Partage\\Dossier'`) ; sans ce filtre elle est vide. La lecture par identifiant renvoie la liste des dossiers et fichiers contenus dans le dossier. La création (POST) ne renvoie pas le dossier mais son identifiant (`Streamid`) seul ; la modification (PUT) renvoie un booléen : `true` si le dossier a été modifié, `false` sinon.",
           "requiredOnCreate": [
             "Name",
             "Streamid"
@@ -23995,6 +24078,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.DispositionFinanciere",
           "description": "Frais de formation d'une convention pour un type de frais (année de formation, mobilité internationale, premier équipement).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -24098,6 +24182,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.Domaine",
           "description": "Domaine d'études, déclaré dans la scolarité antérieure d'un candidat.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -24139,17 +24224,21 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.DomaineDiplome",
           "description": "Domaine du dernier diplôme obtenu par un apprenant.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
           "remarks": null,
-          "requiredOnCreate": []
+          "requiredOnCreate": [
+            "Nom"
+          ]
         },
         "GraphV1.Dossier": {
           "abstract": false,
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.Dossier",
           "description": "Dossier de candidature d'un candidat sur une voie d'admission.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -24158,7 +24247,7 @@
               "kind": "property",
               "name": "AffaireId",
               "nullable": true,
-              "remarks": "Créée par le serveur avec le dossier si elle n'est pas fournie.",
+              "remarks": "Créée par le serveur avec le dossier si elle n'est pas fournie. À renvoyer tel que lu dans une modification : omis, une nouvelle affaire est créée et le dossier perd ses balances et ses clients.",
               "type": "Edm.Int64"
             },
             {
@@ -24765,6 +24854,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.Echeance",
           "description": "Échéance d'une modalité de paiement de prestation.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -24853,6 +24943,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.EcheanceApprentissageConvention",
           "description": "Échéance de facturation d'une convention d'apprentissage, due par l'organisme financeur ou par l'entreprise.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -25069,7 +25160,7 @@
               "type": "GraphV1.Note"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste exige un filtre sur la convention (`$filter=ConventionId eq 1234567`) ; sans ce filtre, la requête est refusée (HTTP 400).",
           "requiredOnCreate": [
             "Compte",
             "ConventionId",
@@ -25081,6 +25172,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.EcheanceConvention",
           "description": "Échéance de facturation d'une convention de professionnalisation, calculée sur les heures de formation.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -25330,7 +25422,7 @@
               "type": "GraphV1.Note"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste exige un filtre sur la convention (`$filter=ConventionId eq 1234567`) ; sans ce filtre, la requête est refusée (HTTP 400).",
           "requiredOnCreate": [
             "Compte",
             "ConventionId",
@@ -25342,6 +25434,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.EcheanceFacturation",
           "description": "Échéance d'un échéancier de facturation modèle d'un programme (contrat de professionnalisation).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -25452,7 +25545,7 @@
               "type": "GraphV1.Note"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste exige un filtre sur l'échéancier (`$filter=EcheancierId eq 1234567`) ; sans ce filtre, la requête est refusée (HTTP 400).",
           "requiredOnCreate": [
             "Compte",
             "Date",
@@ -25464,6 +25557,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.EcheanceFacturationApprentissage",
           "description": "Échéance d'un échéancier de facturation modèle d'apprentissage d'un programme.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -25565,7 +25659,7 @@
               "type": "GraphV1.EcheancierFacturationApprentissage"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste exige un filtre sur l'échéancier (`$filter=EcheancierId eq 1234567`) ; sans ce filtre, la requête est refusée (HTTP 400).",
           "requiredOnCreate": [
             "Compte",
             "EcheancierId"
@@ -25597,6 +25691,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.EcheancierFacturation",
           "description": "Échéancier de facturation modèle d'un programme, pour les contrats de professionnalisation.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -25646,6 +25741,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.EcheancierFacturationApprentissage",
           "description": "Échéancier de facturation modèle d'un programme, pour les contrats d'apprentissage.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -25716,7 +25812,7 @@
               "type": "GraphV1.EntiteJuridique"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste n'est renvoyée que filtrée sur un programme (`$filter=ProgrammeId eq 1234567`) ; sans ce filtre, elle est vide.",
           "requiredOnCreate": [
             "Nom",
             "ProgrammeId"
@@ -25727,6 +25823,18 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.EchelleEvaluation",
           "description": "Échelle d'évaluation des compétences (ensemble de niveaux ordonnés).",
+          "inheritedDocs": [
+            {
+              "description": null,
+              "name": "Code",
+              "remarks": "Majuscules, chiffres, `_` et `-` uniquement, 50 caractères au plus."
+            },
+            {
+              "description": null,
+              "name": "Nom",
+              "remarks": "À la création, c'est ce champ qui fournit le libellé de l'échelle (400 caractères au plus)."
+            }
+          ],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -25758,12 +25866,14 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.EchelonBourse",
           "description": "Échelon de bourse d'un apprenant boursier.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
           "remarks": null,
           "requiredOnCreate": [
-            "Code"
+            "Code",
+            "Nom"
           ]
         },
         "GraphV1.Ecole": {
@@ -25771,6 +25881,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.Ecole",
           "description": "Marque sous laquelle des programmes sont proposés. Les points d'entrée sont nommés `Ecole` pour des raisons historiques.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -25816,13 +25927,16 @@
             }
           ],
           "remarks": null,
-          "requiredOnCreate": []
+          "requiredOnCreate": [
+            "Nom"
+          ]
         },
         "GraphV1.Employeur": {
           "abstract": false,
           "baseType": "GraphV1.Individu",
           "clrType": "GraphV1.Models.RH.Employeur",
           "description": "Employeur d'un enseignant (personne et, le cas échéant, entreprise qui l'emploie).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -25868,6 +25982,7 @@
           "baseType": "GraphV1.Individu",
           "clrType": "GraphV1.Models.Academie.Enseignant",
           "description": "Enseignant.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -25884,7 +25999,7 @@
               "kind": "property",
               "name": "EntiteJuridiqueId",
               "nullable": true,
-              "remarks": null,
+              "remarks": "Ignoré en écriture : c'est le premier campus de la liste `Campus` qui est retenu.",
               "type": "Edm.Int64"
             },
             {
@@ -25892,7 +26007,7 @@
               "kind": "property",
               "name": "IndividuId",
               "nullable": false,
-              "remarks": null,
+              "remarks": "À renvoyer tel que lu dans une modification : omis, un nouvel individu est créé et rattaché à l'enseignant.",
               "type": "Edm.Int64"
             },
             {
@@ -26135,15 +26250,15 @@
               "kind": "navigation",
               "name": "Campus",
               "nullable": true,
-              "remarks": null,
+              "remarks": "En écriture, liste des campus sous la forme `[{ \"Id\": 74 }]`. En modification, elle remplace les campus de l'enseignant ; absente, ils ne changent pas.",
               "type": "Collection(GraphV1.Campus)"
             }
           ],
-          "remarks": "À la création, un compte utilisateur est créé s'il n'est pas fourni ; un compte existant avec le même `Login` est réutilisé. Sans `Login`, l'adresse e-mail liée à `MailId` est utilisée, et sans `Code`, il est généré selon l'algorithme de codification du campus.",
+          "remarks": "À la création, un compte utilisateur est créé s'il n'est pas fourni ; un compte existant avec le même `Login` est réutilisé. Sans `Login`, l'adresse e-mail liée à `MailId` est utilisée, et sans `Code`, il est généré selon l'algorithme de codification du campus. `Code` est obligatoire quand le premier campus de `Campus` n'a pas d'algorithme de codification (ou l'algorithme `NONE`). Un refus se manifeste par une réponse HTTP 400 portant le motif, pas par un identifiant -1.",
           "requiredOnCreate": [
+            "Campus",
             "CiviliteId",
             "DateNaissance",
-            "EntiteJuridiqueId",
             "MailId",
             "Nom",
             "NomUsage",
@@ -26156,6 +26271,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.EnseignantCours",
           "description": "Affectation d'un enseignant à un cours.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -26226,7 +26342,7 @@
               "type": "GraphV1.Cours"
             }
           ],
-          "remarks": "À l'enregistrement, l'enseignant est aussi ajouté aux carnets de bord du cours.",
+          "remarks": "À l'enregistrement, l'enseignant est aussi ajouté aux carnets de bord du cours. La liste `GET EnseignantCours` attend le cours dans le corps de la requête GET : `{\"Id\": 1234567}`, où `Id` est l'identifiant du cours. Sans ce corps, le serveur répond 400 ; `$filter` ne remplace pas le corps. Sans corps, utiliser `GET Cours/1234567/EnseignantsCours` (enseignants d'un cours) ou `GET Enseignant/1234567/EnseignantsCours` (cours d'un enseignant).",
           "requiredOnCreate": [
             "CoursId",
             "EnseignantId"
@@ -26237,6 +26353,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Academie.EnseignantType",
           "description": "Catégorie d'un enseignant : rattachement d'un enseignant à une catégorie d'enseignant.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -26286,6 +26403,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.EntiteJuridique",
           "description": "Entité juridique, notion historique qui représente tantôt un campus, tantôt une société de facturation.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -26794,6 +26912,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Entreprise",
           "description": "Entreprise en relation avec l'établissement (employeur, partenaire…).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -26906,7 +27025,7 @@
               "kind": "property",
               "name": "RefCompte",
               "nullable": true,
-              "remarks": null,
+              "remarks": "La valeur 0 retire le compte associé ; omettre le champ pour le conserver.",
               "type": "Edm.Int64"
             },
             {
@@ -27010,6 +27129,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Etablissement",
           "description": "Établissement rattaché à une entité juridique, avec ses coordonnées.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -27092,6 +27212,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.EtatCandidature",
           "description": "État de candidature : étape du traitement d'un dossier de candidature.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -27123,6 +27244,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.RH.EtatContrat",
           "description": "État d'un contrat d'enseignant (créé, en cours de saisie, prêt à signer, en signature, signé, complet).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -27134,6 +27256,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.EtatConvention",
           "description": "État du circuit de saisie et de validation d'une convention.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -27214,17 +27337,21 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.EtatDemarche",
           "description": "État d'avancement d'une démarche.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
           "remarks": null,
-          "requiredOnCreate": []
+          "requiredOnCreate": [
+            "Nom"
+          ]
         },
         "GraphV1.EtatInscription": {
           "abstract": false,
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.EtatInscription",
           "description": "Issue ou état d'une inscription.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -27304,7 +27431,8 @@
           ],
           "remarks": null,
           "requiredOnCreate": [
-            "Code"
+            "Code",
+            "Nom"
           ]
         },
         "GraphV1.EtatTitreSejour": {
@@ -27312,6 +27440,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.EtatTitreSejour",
           "description": "État d'avancement d'une démarche de titre de séjour.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -27325,6 +27454,7 @@
           "baseType": "GraphV1.Individu",
           "clrType": "GraphV1.Models.Recrutement.Evaluateur",
           "description": "Évaluateur, personne chargée d'évaluer des dossiers de candidature.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -27333,7 +27463,7 @@
               "kind": "property",
               "name": "IndividuId",
               "nullable": false,
-              "remarks": null,
+              "remarks": "À renvoyer tel que lu dans une modification : omis, un nouvel individu est créé et rattaché à l'évaluateur.",
               "type": "Edm.Int64"
             },
             {
@@ -27382,6 +27512,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.Evaluation",
           "description": "Évaluation d'un cours, notée pour chaque apprenant inscrit.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -27470,6 +27601,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Tempo.Evenement",
           "description": "Passage de badge enregistré par une badgeuse.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -27526,7 +27658,7 @@
               "kind": "property",
               "name": "DateTraitement",
               "nullable": true,
-              "remarks": "Obligatoire aussi en modification : sans valeur, la requête échoue.",
+              "remarks": "Facultatif : absente à la création, la date reste vide ; absente en modification, la valeur enregistrée est conservée.",
               "type": "Edm.DateTimeOffset"
             },
             {
@@ -27539,15 +27671,14 @@
             }
           ],
           "remarks": null,
-          "requiredOnCreate": [
-            "DateTraitement"
-          ]
+          "requiredOnCreate": []
         },
         "GraphV1.EvenementCRM": {
           "abstract": false,
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.CRM.EvenementCRM",
           "description": "Événement CRM (salon, forum, rencontre…) auquel des comptes peuvent participer.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -27612,6 +27743,43 @@
           "baseType": "GraphV1.Planification",
           "clrType": "GraphV1.Models.Planification.EvenementCommun",
           "description": "Événement commun du calendrier (réunion, conférence…) rattaché à un programme.",
+          "inheritedDocs": [
+            {
+              "description": null,
+              "name": "Debut",
+              "remarks": "Facultatif pour un événement commun : aucun contrôle ne l'exige à la création."
+            },
+            {
+              "description": null,
+              "name": "Fin",
+              "remarks": "Facultatif pour un événement commun : aucun contrôle ne l'exige à la création."
+            },
+            {
+              "description": "Programme de l'événement commun.",
+              "name": "Programme",
+              "remarks": null
+            },
+            {
+              "description": "Identifiant du programme de l'événement commun.",
+              "name": "ProgrammeId",
+              "remarks": null
+            },
+            {
+              "description": "Séquence de l'événement commun.",
+              "name": "Sequence",
+              "remarks": null
+            },
+            {
+              "description": "Identifiant de la séquence de l'événement commun.",
+              "name": "SequenceId",
+              "remarks": "Non enregistré à l'écriture. Lecture seule."
+            },
+            {
+              "description": null,
+              "name": "TypePlanificationId",
+              "remarks": "Facultatif pour un événement commun : si absent à la création, le serveur pose le type « Événement commun »."
+            }
+          ],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -27633,7 +27801,7 @@
               "type": "GraphV1.Groupe"
             }
           ],
-          "remarks": "La liste ne renvoie des événements que si la requête filtre sur un intervalle de `Debut`.",
+          "remarks": "La liste ne renvoie des événements que si la requête filtre sur un intervalle de `Debut`, sous la forme exacte de deux conditions jointes par `and`, la borne de début en premier : `$filter=Debut ge 2025-09-01T00:00:00Z and Debut le 2025-09-30T23:59:59Z`. Sans ce filtre, la liste est vide.",
           "requiredOnCreate": [
             "EntiteJuridiqueId",
             "ProgrammeId"
@@ -27644,6 +27812,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Planification.EvenementCommunGroupe",
           "description": "Rattachement d'un groupe à un événement commun.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -27693,6 +27862,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Planification.EvenementCommunSequence",
           "description": "Rattachement d'une séquence à un événement commun.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -27742,6 +27912,23 @@
           "baseType": "GraphV1.Planification",
           "clrType": "GraphV1.Models.Planification.Examen",
           "description": "Examen positionné sur un créneau du calendrier, rattaché à un cours.",
+          "inheritedDocs": [
+            {
+              "description": null,
+              "name": "Debut",
+              "remarks": "Facultatif pour un examen : aucun contrôle ne l'exige à la création."
+            },
+            {
+              "description": null,
+              "name": "Fin",
+              "remarks": "Facultatif pour un examen : aucun contrôle ne l'exige à la création."
+            },
+            {
+              "description": null,
+              "name": "TypePlanificationId",
+              "remarks": "Facultatif pour un examen : si absent à la création, le serveur pose le type « Examen »."
+            }
+          ],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -27779,7 +27966,7 @@
               "type": "GraphV1.Cours"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste ne renvoie des examens que si la requête filtre sur un intervalle de `Debut`, sous la forme exacte de deux conditions jointes par `and`, la borne de début en premier : `$filter=Debut ge 2025-09-01T00:00:00Z and Debut le 2025-09-30T23:59:59Z`. Sans ce filtre, la liste est vide.",
           "requiredOnCreate": [
             "CoursId",
             "EntiteJuridiqueId"
@@ -27790,6 +27977,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.ExperienceProfessionnelle",
           "description": "Expérience professionnelle déclarée dans un dossier de candidature.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -27921,6 +28109,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.Facture",
           "description": "Facture émise pour un client.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -28073,6 +28262,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.StructureLocale.File",
           "description": "Fichier lié à une autre entité, disponible dans l'onglet Fichier de l'interface d'administration.",
+          "inheritedDocs": [],
           "key": [
             "Streamid"
           ],
@@ -28083,7 +28273,7 @@
               "kind": "property",
               "name": "Streamid",
               "nullable": false,
-              "remarks": "À la création, contient l'identifiant du dossier parent ; la réponse renvoie le fichier créé avec son propre identifiant.",
+              "remarks": "À la création, contient l'identifiant du dossier parent ; la réponse renvoie le fichier créé avec son propre identifiant. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
               "type": "Edm.Guid"
             },
             {
@@ -28176,7 +28366,7 @@
               "type": "GraphV1.Description"
             }
           ],
-          "remarks": "La lecture ne renvoie rien pour un dossier ni pour un fichier supprimé de la corbeille.",
+          "remarks": "La lecture ne renvoie rien pour un dossier ni pour un fichier supprimé de la corbeille. La modification (PUT) ne renvoie pas le fichier mais un booléen : `true` si le fichier a été modifié, `false` sinon. La suppression (DELETE) met le fichier à la corbeille ; l'action `File({identifiant})/DeleteFileHard` le supprime définitivement.",
           "requiredOnCreate": [
             "Name",
             "Streamid",
@@ -28188,6 +28378,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.FonctionExerce",
           "description": "Fonction exercée par l'apprenti dans l'entreprise (liste de référence).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -28211,6 +28402,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.FormeJuridique",
           "description": "Forme juridique d'une entreprise (SARL, SAS…).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -28234,6 +28426,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.Groupe",
           "description": "Groupe d'apprenants d'une période, d'une séquence ou d'un cours.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -28350,6 +28543,7 @@
           "baseType": null,
           "clrType": "System.Linq.IQueryable`1[[GraphV1.Models.Pedagogie.Cours, GraphV1, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
           "description": null,
+          "inheritedDocs": [],
           "key": null,
           "kind": "complex",
           "properties": [],
@@ -28361,6 +28555,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Individu",
           "description": "Socle commun des personnes (apprenants, enseignants, professionnels…) : état civil et coordonnées.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -28669,6 +28864,13 @@
           "baseType": "GraphV1.Affaire",
           "clrType": "GraphV1.Models.Scolarite.Inscription",
           "description": "Dossier d'inscription : lie un apprenant à un programme.",
+          "inheritedDocs": [
+            {
+              "description": null,
+              "name": "EntiteJuridiqueId",
+              "remarks": "Facultatif pour une inscription : s'il est absent, le serveur prend la société de facturation du couple programme / régime, à défaut l'entité juridique du programme."
+            }
+          ],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -29343,6 +29545,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.InscriptionCours",
           "description": "Inscription d'un apprenant à un cours, avec ses notes, crédits et résultats.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -29604,7 +29807,7 @@
               "type": "Collection(GraphV1.ApprenantEvaluation)"
             }
           ],
-          "remarks": "À la création, le serveur crée les notes de l'apprenant pour les évaluations du cours et l'ajoute aux séances planifiées des groupes du cours.",
+          "remarks": "À la création, le serveur crée les notes de l'apprenant pour les évaluations du cours et l'ajoute aux séances planifiées des groupes du cours. La liste `GET InscriptionCours` exige un filtre sur l'apprenant ou sur le cours : `$filter=ApprenantId eq 1234567` ou `$filter=CoursId eq 1234567`. Sans l'un de ces filtres, la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API.",
           "requiredOnCreate": [
             "ApprenantId",
             "CoursId"
@@ -29615,6 +29818,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.InscriptionGroupe",
           "description": "Inscription d'un apprenant, ou d'un sous-groupe, dans un groupe.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -29688,6 +29892,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.InscriptionPeriode",
           "description": "Inscription d'un apprenant à une période de son programme.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -30116,6 +30321,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.InscriptionSequence",
           "description": "Inscription d'un apprenant à une séquence, avec ses moyennes, crédits et résultats.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -30267,7 +30473,7 @@
               "description": "Indique si la séquence est validée.",
               "kind": "property",
               "name": "Valide",
-              "nullable": false,
+              "nullable": true,
               "remarks": null,
               "type": "Edm.Boolean"
             },
@@ -30275,7 +30481,7 @@
               "description": "Indique si la séquence a été rattrapée.",
               "kind": "property",
               "name": "Rattrape",
-              "nullable": false,
+              "nullable": true,
               "remarks": null,
               "type": "Edm.Boolean"
             },
@@ -30466,7 +30672,7 @@
               "type": "Collection(GraphV1.InscriptionCours)"
             }
           ],
-          "remarks": "À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence.",
+          "remarks": "À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres, la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API.",
           "requiredOnCreate": [
             "ApprenantId",
             "SequenceId"
@@ -30477,6 +30683,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Instance",
           "description": "Informations de configuration de l'instance d'AIMAIRA.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -30515,6 +30722,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.LangueEnseignement",
           "description": "Langue dans laquelle une référence ECTS est enseignée.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -30538,6 +30746,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.RH.LigneContrat",
           "description": "Ligne de prestation d'un contrat d'enseignant.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -30610,6 +30819,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.LignePrelevement",
           "description": "Ligne d'un export de prélèvements SEPA : prélèvement à effectuer sur le compte d'un débiteur.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -30731,6 +30941,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Tempo.Localisation",
           "description": "Localisation d'une badgeuse : salle où elle est installée sur une période.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -30805,6 +31016,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Mail",
           "description": "Adresse e-mail.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -30825,7 +31037,7 @@
               "type": "Edm.Boolean"
             }
           ],
-          "remarks": null,
+          "remarks": "Un refus (adresse invalide ou droits insuffisants) renvoie un `Id` négatif, code d'erreur différent de -1 ; un échec de l'enregistrement renvoie l'`Id` d'origine : 0 en création, l'identifiant inchangé en modification.",
           "requiredOnCreate": [
             "Adresse"
           ]
@@ -30835,6 +31047,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.MandatSEPA",
           "description": "Mandat de prélèvement SEPA d'un client.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -30952,7 +31165,7 @@
               "type": "GraphV1.Client"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste ne renvoie des mandats que si la requête filtre sur le client : `$filter=ClientId eq 1234567`. Sans ce filtre, la liste est vide.",
           "requiredOnCreate": [
             "BIC",
             "ClientId",
@@ -30965,17 +31178,21 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.Mention",
           "description": "Mention obtenue au baccalauréat.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
           "remarks": null,
-          "requiredOnCreate": []
+          "requiredOnCreate": [
+            "Nom"
+          ]
         },
         "GraphV1.Message": {
           "abstract": false,
           "baseType": null,
           "clrType": "GraphV1.Models.StructureLocale.Message",
           "description": "E-mail sortant placé dans la file d'envoi.",
+          "inheritedDocs": [],
           "key": [
             "NumMail"
           ],
@@ -30986,7 +31203,7 @@
               "kind": "property",
               "name": "NumMail",
               "nullable": false,
-              "remarks": "Posé par le serveur à la création. Lecture seule.",
+              "remarks": "Posé par le serveur à la création : ne pas le renseigner. Une valeur positive désigne un e-mail existant, qui est alors écrasé par le contenu envoyé et remis en file d'envoi.",
               "type": "Edm.Int64"
             },
             {
@@ -31178,7 +31395,7 @@
               "type": "Collection(GraphV1.Recipient)"
             }
           ],
-          "remarks": "La création renvoie l'identifiant (`NumMail`) de l'e-mail mis en file d'envoi.",
+          "remarks": "La création ne renvoie pas l'e-mail mais seulement son identifiant (`NumMail`, nombre entier), ou 0 en cas d'échec. Il n'y a ni liste, ni modification, ni suppression : un e-mail se lit par son identifiant, et ses pièces jointes et destinataires par `Message/1234567/Attachements` et `Message/1234567/Recipients`, qui renvoient chacun une liste.",
           "requiredOnCreate": []
         },
         "GraphV1.Message2": {
@@ -31186,6 +31403,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Messages.Message2",
           "description": "Message envoyé par l'application (e-mail, SMS ou message interne).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -31364,6 +31582,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.StructureLocale.MessageTransform",
           "description": "Mise en forme d'un message : remplacement des paramètres d'un modèle de texte.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -31394,7 +31613,7 @@
               "type": "Collection(GraphV1.Dictionary)"
             }
           ],
-          "remarks": "La création renvoie le texte obtenu ; rien n'est enregistré.",
+          "remarks": "La création (POST) ne renvoie pas l'entité mais seulement le texte obtenu, sous forme de chaîne ; rien n'est enregistré.",
           "requiredOnCreate": [
             "Body",
             "Parameters"
@@ -31405,6 +31624,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Messages.MessageType",
           "description": "Type de message.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -31425,6 +31645,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.MinimumSocial",
           "description": "Minimum social perçu par le salarié avant le contrat de professionnalisation (liste de référence).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -31437,7 +31658,7 @@
               "type": "Edm.String"
             }
           ],
-          "remarks": null,
+          "remarks": "La création (POST) et la modification (PUT) ne renvoient pas l'entité mais un booléen : `true` si l'enregistrement a réussi, `false` s'il est refusé (par exemple `Code` ou `Nom` manquant). Il n'y a pas de liste : la lecture se fait par identifiant (`MinimumSocial(1234567)`).",
           "requiredOnCreate": [
             "Code",
             "Nom"
@@ -31448,6 +31669,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.ModalitePaiement",
           "description": "Modalité de paiement proposée pour les prestations (comptant, en plusieurs fois…).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -31496,6 +31718,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.ModalitePourPrestation",
           "description": "Modalité de paiement proposée pour une prestation, avec son type de paiement.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -31587,6 +31810,13 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Planification.ModaliteSeance",
           "description": "Modalité de séance (présentiel, distanciel, hybride…).",
+          "inheritedDocs": [
+            {
+              "description": null,
+              "name": "Code",
+              "remarks": "Doit être unique parmi les modalités de séance."
+            }
+          ],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -31626,6 +31856,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.ModeContractuel",
           "description": "Mode contractuel de l'apprentissage, déclaré dans le contrat d'apprentissage (liste de référence).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -31657,6 +31888,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.Module",
           "description": "Module d'un programme, qui regroupe des cours au sein des séquences.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -31678,7 +31910,7 @@
               "type": "GraphV1.Programme"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste `GET Module` attend le programme dans le corps de la requête GET : `{\"Id\": 1234567}`, où `Id` est l'identifiant du programme. Sans ce corps, le serveur répond 400 ; `$filter` ne remplace pas le corps.",
           "requiredOnCreate": [
             "Nom",
             "ProgrammeId"
@@ -31689,6 +31921,13 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Planification.Motif",
           "description": "Motif d'absence, de retard ou de départ anticipé, utilisé au contrôle de présence.",
+          "inheritedDocs": [
+            {
+              "description": null,
+              "name": "Code",
+              "remarks": "Doit être unique parmi les motifs du campus."
+            }
+          ],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -31753,6 +31992,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.Mutuelle",
           "description": "Mutuelle étudiante à laquelle un apprenant peut être inscrit. Ressource en lecture seule.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -31799,6 +32039,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.NatureClient",
           "description": "Nature d'un client (père, mère, tuteur, entreprise, organisme financeur…).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -31830,6 +32071,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.NatureContrat",
           "description": "Nature du contrat de professionnalisation (liste de référence).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -31842,7 +32084,7 @@
               "type": "Edm.String"
             }
           ],
-          "remarks": null,
+          "remarks": "La création (POST) et la modification (PUT) ne renvoient pas l'entité mais un booléen : `true` si l'enregistrement a réussi, `false` s'il est refusé (par exemple `Code` manquant).",
           "requiredOnCreate": [
             "Code"
           ]
@@ -31852,6 +32094,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.NatureTuteur",
           "description": "Nature du lien entre un tuteur et l'apprenant.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -31863,6 +32106,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.Niveau",
           "description": "Niveau de formation propre à une entité juridique.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -31895,6 +32139,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.NiveauEnseignement",
           "description": "Niveau d'enseignement d'une référence ECTS.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -31909,6 +32154,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Recrutement.NiveauEtude",
           "description": "Niveau d'études associé aux dossiers de candidature.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -31963,6 +32209,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.NiveauLangue",
           "description": "Niveau de langue déclaré dans un dossier de candidature.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -32036,6 +32283,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.NiveauLangueInitial",
           "description": "Niveau initial d'un apprenant dans une langue, déclaré pour une inscription.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -32092,7 +32340,8 @@
           ],
           "remarks": null,
           "requiredOnCreate": [
-            "InscriptionId"
+            "InscriptionId",
+            "LangueEnseignementId"
           ]
         },
         "GraphV1.NiveauPublic": {
@@ -32100,6 +32349,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.NiveauPublic",
           "description": "Niveau du public visé par une référence ECTS.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -32114,6 +32364,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.NiveauTest",
           "description": "Résultat de test : résultat d'un test passé par le candidat, rattaché à son dossier de candidature.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -32187,6 +32438,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Note",
           "description": "Texte libre qui peut être lié à une autre entité.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -32199,7 +32451,7 @@
               "type": "Edm.String"
             }
           ],
-          "remarks": null,
+          "remarks": "Un refus (données incomplètes ou droits insuffisants) renvoie un `Id` négatif, code d'erreur différent de -1 ; un échec de l'enregistrement renvoie l'`Id` d'origine : 0 en création, l'identifiant inchangé en modification.",
           "requiredOnCreate": [
             "NoteText"
           ]
@@ -32209,6 +32461,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.OPCA",
           "description": "Organisme financeur d'une formation (OPCO, anciennement OPCA).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -32381,6 +32634,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Object",
           "description": "Métadonnées techniques d'un objet d'AIMAIRA, quel que soit son type : dates de création, de modification, de suppression et type.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -32433,6 +32687,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.Origine",
           "description": "Origine du recrutement d'un apprenant.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -32481,6 +32736,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.OrigineContrat",
           "description": "Origine du contrat d'une convention (liste de référence).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -32495,6 +32751,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.Ouverture",
           "description": "Ouverture (activité ou expérience complémentaire) déclarée dans un dossier de candidature.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -32567,6 +32824,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.Parcours",
           "description": "Parcours d'un programme : déroulé des périodes et des séquences suivies par les apprenants.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -32606,7 +32864,7 @@
               "type": "Collection(GraphV1.ParcoursSequence)"
             }
           ],
-          "remarks": null,
+          "remarks": "Un enregistrement refusé renvoie un `Id` négatif (code d'erreur), pas -1.",
           "requiredOnCreate": [
             "Nom",
             "ProgrammeId"
@@ -32617,6 +32875,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.ParcoursPeriode",
           "description": "Période d'un parcours, avec ses dates propres et son année d'études.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -32724,6 +32983,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.ParcoursSequence",
           "description": "Séquence pédagogique rattachée à un parcours.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -32781,6 +33041,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.International.Partenaire",
           "description": "Établissement partenaire accueillant des apprenants en mobilité.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -32847,6 +33108,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.CRM.ParticipationEvenement",
           "description": "Participation d'un compte CRM à un événement CRM.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -32904,6 +33166,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pays",
           "description": "Pays.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -32976,6 +33239,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Periode",
           "description": "Période bornée par une date de début et une date de fin.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -33024,6 +33288,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.PeriodeConvention",
           "description": "Période d'une convention, avec son lieu et son temps de travail.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -33110,7 +33375,7 @@
               "type": "GraphV1.Note"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste n'est renvoyée que filtrée sur une convention (`$filter=ConventionId eq 1234567`) ; sans ce filtre, elle est vide.",
           "requiredOnCreate": [
             "ConventionId",
             "DateDebut",
@@ -33122,6 +33387,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.PeriodeFacturation",
           "description": "Volume d'heures et coût de formation d'une convention pour une période de facturation.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -33176,6 +33442,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Intranet.Personnalisation",
           "description": "Personnalisation de l'intranet : libellés et autorisations configurés pour un type de personnalisation et un public.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -33228,6 +33495,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Planification.Planification",
           "description": "Événement du calendrier : séance de cours, événement commun ou réservation positionné sur un créneau horaire.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -33429,6 +33697,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Planification.PlanificationRessource",
           "description": "Ressource (apprenant, enseignant, salle, matériel, groupe) affectée à un événement du calendrier.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -33485,7 +33754,7 @@
               "kind": "property",
               "name": "Presence",
               "nullable": true,
-              "remarks": "Vaut `true` si absent à la création.",
+              "remarks": "Vaut `true` si absent à la création ; absent en modification, la valeur enregistrée est conservée.",
               "type": "Edm.Boolean"
             },
             {
@@ -33684,6 +33953,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.Prefecture",
           "description": "Préfecture où est déposé un dossier de titre de séjour.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -33697,6 +33967,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.Prestation",
           "description": "Prestation facturable (frais de scolarité, frais d'inscription…), rattachée à une catégorie de prestation.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -33761,6 +34032,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.PrestationReference",
           "description": "Rattachement d'une prestation à une entité (voie d'admission, période, session ou réinscription).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -33854,7 +34126,7 @@
               "type": "GraphV1.Prestation"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste ne renvoie des rattachements que si la requête filtre sur l'entité rattachée : `$filter=ReferenceId eq 1234567`. Sans ce filtre, la liste est vide.",
           "requiredOnCreate": [
             "PrestationId"
           ]
@@ -33864,6 +34136,7 @@
           "baseType": "GraphV1.Individu",
           "clrType": "GraphV1.Models.Internship.Professionnel",
           "description": "Professionnel d'une entreprise (tuteur, maître d'apprentissage, signataire…).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -33872,7 +34145,7 @@
               "kind": "property",
               "name": "IndividuId",
               "nullable": true,
-              "remarks": null,
+              "remarks": "À renvoyer tel que lu dans une modification : omis, un nouvel individu est créé et rattaché au professionnel.",
               "type": "Edm.Int64"
             },
             {
@@ -33944,11 +34217,7 @@
           ],
           "remarks": null,
           "requiredOnCreate": [
-            "CiviliteId",
-            "Nom",
-            "NomUsage",
-            "PrenomUsage",
-            "Prenoms"
+            "Nom"
           ]
         },
         "GraphV1.Profil": {
@@ -33956,6 +34225,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Profil",
           "description": "Profil d'un utilisateur.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -33976,6 +34246,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.Programme",
           "description": "Programme de formation.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -34315,6 +34586,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.ProgrammeRegime",
           "description": "Liaison entre un programme et un régime d'inscription ; porte la société de facturation et le taux de TVA.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -34392,6 +34664,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.ProgrammeRncp",
           "description": "RNCP d'un programme (onglet « RNCP et diplôme » de la fiche Programme).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -34492,7 +34765,7 @@
               "type": "Edm.Boolean"
             }
           ],
-          "remarks": "La liste se filtre par programme : `$filter=ProgrammeId eq {identifiant}`. Sans filtre, elle est vide. `CodeRncp`, `PublicationJobo`, `EcheanceEnregistrement` et `Etat` viennent du référentiel RNCP : ils sont en lecture seule. `Nom` et `Code` ne sont pas utilisés.",
+          "remarks": "La liste se filtre par programme : `$filter=ProgrammeId eq {identifiant}`. Sans filtre, elle est vide. `CodeRncp`, `PublicationJobo`, `EcheanceEnregistrement` et `Etat` viennent du référentiel RNCP : ils sont en lecture seule. `Nom` et `Code` ne sont pas utilisés. Un enregistrement refusé répond 400 avec le motif, ou 404 si le RNCP n'existe pas ; il ne renvoie pas d'`Id` à -1.",
           "requiredOnCreate": [
             "Libelle",
             "ProgrammeId",
@@ -34504,6 +34777,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.ProgrammeTypeConvention",
           "description": "Type de convention ouvert sur un programme, avec son entité juridique et son taux de TVA.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -34578,6 +34852,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.ProvenanceOffre",
           "description": "Provenance de l'offre de contrat (liste de référence).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -34626,6 +34901,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Province",
           "description": "Province : subdivision administrative d'un pays.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -34666,6 +34942,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.Qualification",
           "description": "Qualification d'un candidat, avec son type, son résultat et sa date.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -34739,6 +35016,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.QualificationViseeProfessionnalisation",
           "description": "Qualification visée par le contrat de professionnalisation (liste de référence, en lecture).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -34759,6 +35037,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.QuestionOuverte",
           "description": "Question ouverte posée aux candidats d'une voie d'admission.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -34798,6 +35077,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.Rattrapage",
           "description": "Note de rattrapage d'un apprenant à un cours.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -34863,6 +35143,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.StructureLocale.Recipient",
           "description": "Destinataire d'un e-mail sortant.",
+          "inheritedDocs": [],
           "key": [
             "NumRecipient"
           ],
@@ -34917,7 +35198,7 @@
               "type": "Edm.Int64"
             }
           ],
-          "remarks": null,
+          "remarks": "Se lit seulement par e-mail : `Message/1234567/Recipients` (ou `Recipient/1234567`, où l'identifiant est le `NumMail` de l'e-mail) renvoie la liste des destinataires de cet e-mail, pas un destinataire. Les destinataires se créent avec l'e-mail, dans `MessageRecipients`.",
           "requiredOnCreate": []
         },
         "GraphV1.Recipient2": {
@@ -34925,6 +35206,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Messages.Recipient2",
           "description": "Destinataire d'un message.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -35012,6 +35294,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.Recrutement",
           "description": "Voie d'entrée. Elle n'est exposée par l'API que si elle a une référence externe.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -35311,7 +35594,7 @@
               "type": "Collection(GraphV1.Survey)"
             }
           ],
-          "remarks": null,
+          "remarks": "Un enregistrement refusé renvoie un `Id` négatif (code d'erreur), pas -1.",
           "requiredOnCreate": [
             "Debut",
             "Fin",
@@ -35324,6 +35607,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.ReferenceECTS",
           "description": "Référence ECTS : fiche pédagogique d'un enseignement (crédits, niveau, langue), déclinée en cours.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -35469,7 +35753,7 @@
               "type": "GraphV1.Programme"
             }
           ],
-          "remarks": "Sans `Code` à la création, le serveur le génère selon l'algorithme de code des cours de l'entité juridique.",
+          "remarks": "Sans `Code` à la création, le serveur le génère selon l'algorithme de code des cours de l'entité juridique. La liste `GET ReferenceECTS` ne renvoie que les références des départements de l'entité juridique configurée pour le compte API ; elle est vide si aucune entité juridique n'est configurée. Un enregistrement refusé (sans `Nom` ou sans `DepartementId`) n'est pas signalé par `Id` à -1 : une création refusée renvoie `Id` à 0, une modification refusée renvoie la référence sans l'avoir enregistrée.",
           "requiredOnCreate": [
             "DepartementId",
             "Nom"
@@ -35480,6 +35764,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.ReferenceExterne",
           "description": "Référence externe : identifiant d'un objet d'AIMAIRA dans un système tiers.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -35536,6 +35821,7 @@
           "baseType": "GraphV1.Individu",
           "clrType": "GraphV1.Models.Recrutement.Referent",
           "description": "Référent d'un candidat, personne qui recommande sa candidature.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -35544,7 +35830,7 @@
               "kind": "property",
               "name": "IndividuId",
               "nullable": true,
-              "remarks": null,
+              "remarks": "À renvoyer tel que lu dans une modification : omis, un nouvel individu est créé et rattaché au référent.",
               "type": "Edm.Int64"
             },
             {
@@ -35622,7 +35908,7 @@
               "type": "GraphV1.CSP"
             }
           ],
-          "remarks": null,
+          "remarks": "Une création refusée (sans `Nom`) renvoie le référent avec l'identifiant 0 ; une modification refusée le renvoie sans l'avoir enregistré. L'identifiant -1 signale un manque de droits.",
           "requiredOnCreate": [
             "Nom"
           ]
@@ -35632,6 +35918,7 @@
           "baseType": "GraphV1.Individu",
           "clrType": "GraphV1.Models.Internship.ReferentEcole",
           "description": "Référent école qui suit les conventions des apprenants pour une entité juridique.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -35672,6 +35959,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.ReferentielCompetenceRncp",
           "description": "Fiche du référentiel RNCP.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -35724,6 +36012,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.RegimeInscription",
           "description": "Régime d'inscription de l'apprenant.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -35754,7 +36043,8 @@
           ],
           "remarks": null,
           "requiredOnCreate": [
-            "Code"
+            "Code",
+            "Nom"
           ]
         },
         "GraphV1.Remuneration": {
@@ -35762,6 +36052,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.Remuneration",
           "description": "Rémunération de l'apprenant pour une année de contrat, découpée en deux périodes au plus.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -35846,7 +36137,7 @@
               "type": "Edm.Int64"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste n'est renvoyée que filtrée sur une convention (`$filter=ConventionId eq 1234567`) ; sans ce filtre, elle est vide. En modification, l'enregistrement est remplacé par le corps de la requête : un champ non transmis est vidé.",
           "requiredOnCreate": [
             "ConventionId"
           ]
@@ -35856,6 +36147,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Planification.Repetition",
           "description": "Modèle de répétition : liste de semaines sur lesquelles un événement est reproduit.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -35896,6 +36188,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.Reponse",
           "description": "Réponse d'un candidat à une question ouverte de sa voie d'admission.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -35962,6 +36255,23 @@
           "baseType": "GraphV1.Planification",
           "clrType": "GraphV1.Models.Planification.Reservation",
           "description": "Réservation d'un créneau du calendrier (salle, matériel…) au nom d'un référent.",
+          "inheritedDocs": [
+            {
+              "description": null,
+              "name": "Debut",
+              "remarks": "Facultatif pour une réservation : aucun contrôle ne l'exige à la création."
+            },
+            {
+              "description": null,
+              "name": "Fin",
+              "remarks": "Facultatif pour une réservation : aucun contrôle ne l'exige à la création."
+            },
+            {
+              "description": null,
+              "name": "TypePlanificationId",
+              "remarks": "Facultatif pour une réservation : si absent à la création, le serveur pose le type « Réservation »."
+            }
+          ],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -36007,7 +36317,7 @@
               "type": "GraphV1.Mail"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste ne renvoie des réservations que si la requête filtre sur un intervalle de `Debut`, sous la forme exacte de deux conditions jointes par `and`, la borne de début en premier : `$filter=Debut ge 2025-09-01T00:00:00Z and Debut le 2025-09-30T23:59:59Z`. Sans ce filtre, la liste est vide.",
           "requiredOnCreate": [
             "EntiteJuridiqueId",
             "Referent"
@@ -36018,6 +36328,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.ResponseSurvey",
           "description": "Réponse d'un utilisateur à un questionnaire.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -36087,7 +36398,7 @@
               "type": "GraphV1.Survey"
             }
           ],
-          "remarks": "Une réponse finalisée n'est plus modifiable, sauf si son questionnaire l'autorise : les modifications envoyées sont alors ignorées.",
+          "remarks": "Une réponse finalisée n'est plus modifiable, sauf si son questionnaire l'autorise : les modifications envoyées sont alors ignorées. Aucune liste n'est proposée, même filtrée : une réponse se lit uniquement par son identifiant (`ResponseSurvey/1234567`), et une lecture sans identifiant renvoie une erreur.",
           "requiredOnCreate": []
         },
         "GraphV1.Ressource": {
@@ -36095,6 +36406,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Planification.Ressource",
           "description": "Ressource planifiable du campus (salle, matériel…).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -36237,6 +36549,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.RythmeApprentissage",
           "description": "Rythme d'alternance du contrat d'apprentissage (liste de référence).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -36260,6 +36573,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.RythmeProfessionnalisation",
           "description": "Rythme d'alternance du contrat de professionnalisation (liste de référence).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -36282,6 +36596,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.StructureLocale.SMS",
           "description": "SMS sortant placé dans la file d'envoi.",
+          "inheritedDocs": [],
           "key": [
             "NumSMS"
           ],
@@ -36424,7 +36739,7 @@
               "type": "Edm.String"
             }
           ],
-          "remarks": "Seuls `From`, `To`, `Message`, `Provenance` et `NumProvider` sont pris en compte à la création, qui renvoie l'identifiant du SMS.",
+          "remarks": "Seuls `From`, `To`, `Message`, `Provenance` et `NumProvider` sont pris en compte à la création, qui ne renvoie pas le SMS mais seulement son identifiant (`NumSMS`, nombre entier). Il n'y a ni lecture, ni liste, ni modification, ni suppression.",
           "requiredOnCreate": [
             "NumProvider"
           ]
@@ -36434,6 +36749,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.Scolarite",
           "description": "Scolarité antérieure déclarée dans un dossier de candidature.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -36653,6 +36969,18 @@
           "baseType": "GraphV1.Planification",
           "clrType": "GraphV1.Models.Planification.Seance",
           "description": "Séance de cours positionnée sur un créneau du calendrier.",
+          "inheritedDocs": [
+            {
+              "description": "Noms des enseignants affectés à la séance.",
+              "name": "Enseignants",
+              "remarks": "Renseigné seulement à la lecture d'une séance par son identifiant. Lecture seule."
+            },
+            {
+              "description": null,
+              "name": "TypePlanificationId",
+              "remarks": "Facultatif pour une séance : si absent à la création, le serveur pose le type « Séance de cours » (code `SEANCE`)."
+            }
+          ],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -36823,7 +37151,7 @@
               "type": "GraphV1.ModaliteSeance"
             }
           ],
-          "remarks": "La liste ne renvoie des séances que si la requête filtre sur un intervalle de `Debut`.",
+          "remarks": "La liste ne renvoie des séances que si la requête filtre sur un intervalle de `Debut`, sous la forme exacte de deux conditions jointes par `and`, la borne de début en premier : `$filter=Debut ge 2025-09-01T00:00:00Z and Debut le 2025-09-30T23:59:59Z`. Sans ce filtre, la liste est vide.",
           "requiredOnCreate": [
             "CoursId",
             "Debut",
@@ -36836,6 +37164,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Planification.SeanceGroupe",
           "description": "Rattachement d'un groupe à une séance.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -36885,6 +37214,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.Sequence",
           "description": "Séquence : période de formation d'un programme, à laquelle les apprenants s'inscrivent et qui regroupe des cours.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -37346,7 +37676,7 @@
               "type": "Collection(GraphV1.SequenceCours)"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste `GET Sequence` attend le programme dans le corps de la requête GET : `{\"Id\": 1234567}`, où `Id` est l'identifiant du programme. Sans ce corps, le serveur répond 400 ; `$filter` ne remplace pas le corps. Pour lister les séquences d'un programme sans corps, utiliser `GET Programme/1234567/Sequences`.",
           "requiredOnCreate": [
             "Debut",
             "Fin",
@@ -37360,6 +37690,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.SequenceCours",
           "description": "Rattachement d'un cours à une séquence.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -37447,7 +37778,7 @@
               "type": "GraphV1.TypeCalcul"
             }
           ],
-          "remarks": "Un cours ne peut être rattaché qu'une fois à la même séquence. Si le cours est obligatoire, le serveur y inscrit tous les apprenants de la séquence.",
+          "remarks": "Un cours ne peut être rattaché qu'une fois à la même séquence. Si le cours est obligatoire, le serveur y inscrit tous les apprenants de la séquence. La liste `GET SequenceCours` attend le cours dans le corps de la requête GET : `{\"Id\": 1234567}`, où `Id` est l'identifiant du cours. Sans ce corps, le serveur répond 400 ; `$filter` ne remplace pas le corps. Sans corps, utiliser `GET Cours/1234567/SequencesCours` (séquences d'un cours) ou `GET Sequence/1234567/SequencesCours` (cours d'une séquence).",
           "requiredOnCreate": [
             "CoursId",
             "SequenceId"
@@ -37458,6 +37789,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.International.SequenceOutgoing",
           "description": "Séquence d'enseignement suivie par un apprenant en mobilité sortante chez un partenaire.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -37531,6 +37863,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.SequenceSequence",
           "description": "Rattachement d'une sous-séquence à une séquence parente.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -37584,7 +37917,7 @@
               "type": "GraphV1.Sequence"
             }
           ],
-          "remarks": "Une séquence ne peut être la sous-séquence que d'une seule séquence. Si la sous-séquence est obligatoire, le serveur y inscrit tous les apprenants de la séquence parente.",
+          "remarks": "Une séquence ne peut être la sous-séquence que d'une seule séquence. Si la sous-séquence est obligatoire, le serveur y inscrit tous les apprenants de la séquence parente. La liste `GET SequenceSequence` attend la séquence parente dans le corps de la requête GET : `{\"Id\": 1234567}`, où `Id` est l'identifiant de la séquence parente. Sans ce corps, le serveur répond 400 ; `$filter` ne remplace pas le corps.",
           "requiredOnCreate": [
             "SequenceFilsId",
             "SequenceId"
@@ -37595,6 +37928,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.Session",
           "description": "Session de recrutement, à laquelle se rattachent voies d'admission et dossiers de candidature.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -37608,9 +37942,18 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.SessionExportCompta",
           "description": "Export comptable : lot de lignes de balance transmises à la comptabilité.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
+            {
+              "description": "Identifiant de l'entité juridique (société de facturation) de l'export.",
+              "kind": "property",
+              "name": "EntiteJuridiqueId",
+              "nullable": true,
+              "remarks": "Absent en modification : l'entité juridique n'est pas modifiée.",
+              "type": "Edm.Int64"
+            },
             {
               "description": "Numéro de pièce comptable de l'export.",
               "kind": "property",
@@ -37702,7 +38045,8 @@
           ],
           "remarks": null,
           "requiredOnCreate": [
-            "Date"
+            "Date",
+            "EntiteJuridiqueId"
           ]
         },
         "GraphV1.SessionExportPrelevement": {
@@ -37710,9 +38054,18 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.SessionExportPrelevement",
           "description": "Export de prélèvements SEPA : lot de prélèvements transmis à la banque.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
+            {
+              "description": "Identifiant de l'entité juridique (société de facturation) de l'export.",
+              "kind": "property",
+              "name": "EntiteJuridiqueId",
+              "nullable": true,
+              "remarks": "Absent en modification : l'entité juridique n'est pas modifiée.",
+              "type": "Edm.Int64"
+            },
             {
               "description": "IBAN du compte créancier.",
               "kind": "property",
@@ -37812,7 +38165,8 @@
           ],
           "remarks": null,
           "requiredOnCreate": [
-            "DateOperation"
+            "DateOperation",
+            "EntiteJuridiqueId"
           ]
         },
         "GraphV1.SessionExportVirement": {
@@ -37820,6 +38174,13 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.RH.SessionExportVirement",
           "description": "Export de virements : lot de paiements aux enseignants transmis à la banque.",
+          "inheritedDocs": [
+            {
+              "description": "Raison sociale de l'émetteur des virements (50 caractères au plus).",
+              "name": "Nom",
+              "remarks": null
+            }
+          ],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -37932,6 +38293,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.SessionRattrapage",
           "description": "Session de rattrapage d'un cours, dont le libellé est porté par `Nom`.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -37980,6 +38342,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.SessionRecrutement",
           "description": "Voie d'admission.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -38244,6 +38607,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Site",
           "description": "Site géographique d'une entité juridique, qui regroupe des bâtiments.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -38324,6 +38688,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.SituationAvantContratApprentissage",
           "description": "Situation de l'apprenti avant le contrat d'apprentissage (liste de référence).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -38347,6 +38712,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.SituationAvantContratProfessionnalisation",
           "description": "Situation du salarié avant le contrat de professionnalisation (liste de référence).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -38369,12 +38735,20 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.SituationPrecedente",
           "description": "Situation de l'apprenant l'année précédant son inscription.",
+          "inheritedDocs": [
+            {
+              "description": "Code de la situation.",
+              "name": "Code",
+              "remarks": "Un seul caractère : un code plus long est tronqué à son premier caractère."
+            }
+          ],
           "key": null,
           "kind": "entity",
           "properties": [],
           "remarks": null,
           "requiredOnCreate": [
-            "Code"
+            "Code",
+            "Nom"
           ]
         },
         "GraphV1.SocieteFacturation": {
@@ -38382,6 +38756,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Gestion.SocieteFacturation",
           "description": "Société de facturation.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -38420,6 +38795,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.Specialite",
           "description": "Spécialité proposée au sein d'un programme.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -38465,7 +38841,7 @@
               "type": "GraphV1.Programme"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste `GET Specialite` se filtre par le paramètre d'URL `programmeId`, pas par `$filter` : `GET Specialite?programmeId=1234567`. Sans ce paramètre, la liste est vide. Autre accès : `GET Programme/1234567/Specialites`.",
           "requiredOnCreate": [
             "Nom",
             "ProgrammeId"
@@ -38476,6 +38852,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.SpecialiteBaccalaureat",
           "description": "Spécialité du baccalauréat général.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -38488,9 +38865,11 @@
               "type": "Edm.String"
             }
           ],
-          "remarks": null,
+          "remarks": "La création et la modification ne renvoient rien (réponse 204 sans corps), même quand l'enregistrement est refusé : relire la liste pour connaître l'identifiant attribué ou vérifier la modification.",
           "requiredOnCreate": [
-            "Code"
+            "Code",
+            "Nom",
+            "NomLong"
           ]
         },
         "GraphV1.SpecialiteProfessionnalisation": {
@@ -38498,6 +38877,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.SpecialiteProfessionnalisation",
           "description": "Spécialité de formation du contrat de professionnalisation (liste de référence, en lecture).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -38518,6 +38898,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Internship.SpecifiqueEmployeur",
           "description": "Spécificité de l'employeur déclarée dans le contrat d'apprentissage (liste de référence, en lecture).",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -38593,6 +38974,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.StructureCours",
           "description": "Élément du découpage d'un cours en séances (numéro, durée, type et modalité de séance).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -38674,6 +39056,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Survey",
           "description": "Questionnaire. Un même questionnaire peut être proposé sur plusieurs voies d'entrée : il n'est pas copié.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -38744,6 +39127,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Telephone",
           "description": "Numéro de téléphone.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -38764,7 +39148,7 @@
               "type": "Edm.Boolean"
             }
           ],
-          "remarks": null,
+          "remarks": "Un refus (données incomplètes ou droits insuffisants) renvoie un `Id` négatif, code d'erreur différent de -1 ; un échec de l'enregistrement renvoie l'`Id` d'origine : 0 en création, l'identifiant inchangé en modification.",
           "requiredOnCreate": [
             "Numero"
           ]
@@ -38774,6 +39158,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.TemplateISIC",
           "description": "Modèle de carte ISIC.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -38820,6 +39205,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.TemplateMessage",
           "description": "Modèle de message (e-mail ou SMS).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -38906,6 +39292,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Tempo.Terminal",
           "description": "Badgeuse.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -38953,6 +39340,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.Test",
           "description": "Test d'admission que peuvent passer les candidats.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -39008,6 +39396,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Planification.Travaux",
           "description": "Travail à rendre par les apprenants d'un cours.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -39115,6 +39504,7 @@
           "baseType": "GraphV1.Individu",
           "clrType": "GraphV1.Models.Scolarite.Tuteur",
           "description": "Individu lié à un apprenant, par exemple son représentant légal.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -39210,7 +39600,7 @@
               "type": "GraphV1.NatureTuteur"
             }
           ],
-          "remarks": null,
+          "remarks": "Un enregistrement refusé faute de `Nom` n'est pas signalé par `Id` à -1 : une création refusée renvoie `Id` à 0, une modification refusée renvoie le tuteur sans l'avoir enregistré.",
           "requiredOnCreate": [
             "Nom"
           ]
@@ -39265,6 +39655,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.TypeAvertissement",
           "description": "Type d'avertissement pouvant être adressé à un apprenant.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -39288,7 +39679,8 @@
           ],
           "remarks": null,
           "requiredOnCreate": [
-            "EntiteJuridiqueId"
+            "EntiteJuridiqueId",
+            "Nom"
           ]
         },
         "GraphV1.TypeCalcul": {
@@ -39296,6 +39688,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.TypeCalcul",
           "description": "Type de calcul : règle de calcul de la moyenne, des rattrapages et de la validation d'un cours.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -39501,7 +39894,7 @@
               "type": "GraphV1.EntiteJuridique"
             }
           ],
-          "remarks": "Le libellé est porté par `Libelle`.",
+          "remarks": "Le libellé est porté par `Libelle`. La liste `GET TypeCalcul` ne renvoie que les types de calcul de l'entité juridique configurée pour le compte API ; elle est vide si aucune entité juridique n'est configurée.",
           "requiredOnCreate": [
             "EntiteJuridiqueId",
             "Libelle"
@@ -39512,6 +39905,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.TypeCertification",
           "description": "Type de certification pouvant être attribuée à un apprenant.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -39535,7 +39929,8 @@
           ],
           "remarks": null,
           "requiredOnCreate": [
-            "EntiteJuridiqueId"
+            "EntiteJuridiqueId",
+            "Nom"
           ]
         },
         "GraphV1.TypeContrat": {
@@ -39543,6 +39938,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.RH.TypeContrat",
           "description": "Type de contrat d'enseignant (CDD, CDI, vacation, prestation de service…).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -39592,6 +39988,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.TypeContratApprentissage",
           "description": "Type de contrat d'apprentissage (liste de référence).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -39615,6 +40012,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.TypeContratProfessionnalisation",
           "description": "Type de contrat de professionnalisation (liste de référence).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -39637,6 +40035,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.TypeConvention",
           "description": "Type de convention : stage, contrat d'apprentissage, contrat de professionnalisation…",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -39677,6 +40076,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.TypeDemarche",
           "description": "Type de démarche administrative d'un apprenant.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -39707,7 +40107,8 @@
           ],
           "remarks": null,
           "requiredOnCreate": [
-            "Code"
+            "Code",
+            "Nom"
           ]
         },
         "GraphV1.TypeDerogation": {
@@ -39715,6 +40116,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Internship.TypeDerogation",
           "description": "Type de dérogation du contrat d'apprentissage (liste de référence).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -39738,6 +40140,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.TypeEmploi",
           "description": "Type d'emploi d'une expérience professionnelle.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -39749,6 +40152,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Internship.TypeEmployeur",
           "description": "Type d'employeur déclaré dans le contrat d'apprentissage (liste de référence, en lecture).",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -39795,6 +40199,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Academie.TypeEnseignant",
           "description": "Catégorie d'enseignant.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -39818,6 +40223,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Pedagogie.TypeEvaluation",
           "description": "Type d'évaluation (examen final, examen partiel…).",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -39872,6 +40278,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.CRM.TypeEvenementCRM",
           "description": "Type d'événement CRM.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -39919,6 +40326,7 @@
           "baseType": null,
           "clrType": "GraphV1.Controllers.Internship.TypeFraisFormation",
           "description": "Type de frais de formation, valeur possible du champ `TypeFrais` d'une disposition financière. Lecture seule.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -39970,6 +40378,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Gestion.TypePaiement",
           "description": "Type de paiement (chèque, virement, prélèvement, carte…).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -40059,17 +40468,22 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Planification.TypePlanification",
           "description": "Type d'événement du calendrier (séance de cours, examen, événement commun, réservation…).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
           "remarks": null,
-          "requiredOnCreate": []
+          "requiredOnCreate": [
+            "Code",
+            "Nom"
+          ]
         },
         "GraphV1.TypePrepa": {
           "abstract": false,
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.TypePrepa",
           "description": "Type de classe préparatoire suivie par un apprenant avant son inscription.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -40093,6 +40507,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.RH.TypePrestationRH",
           "description": "Type de prestation RH facturée par un enseignant.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -40139,6 +40554,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Pedagogie.TypeProjet",
           "description": "Type de projet d'un cours (paramètre).",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -40193,7 +40609,7 @@
               "type": "Edm.String"
             }
           ],
-          "remarks": null,
+          "remarks": "Un enregistrement refusé répond 400 avec le motif, ou 404 si le type de projet n'existe pas ; il ne renvoie pas d'`Id` à -1.",
           "requiredOnCreate": [
             "Code",
             "Libelle"
@@ -40204,6 +40620,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.TypeQualification",
           "description": "Type de qualification d'un campus.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -40257,6 +40674,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.TypeRecrutement",
           "description": "Type de recrutement d'une voie d'entrée.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -40280,7 +40698,8 @@
           ],
           "remarks": null,
           "requiredOnCreate": [
-            "EntiteJuridiqueId"
+            "EntiteJuridiqueId",
+            "Nom"
           ]
         },
         "GraphV1.TypeReferenceBibliographique": {
@@ -40288,6 +40707,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.TypeReferenceBibliographique",
           "description": "Type de référence bibliographique.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -40302,6 +40722,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.RH.TypeRelationContractuelle",
           "description": "Type de relation contractuelle entre l'établissement et un enseignant.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -40343,17 +40764,22 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Planification.TypeRessource",
           "description": "Type de ressource affectable à un événement (salle, matériel, apprenant, enseignant, groupe).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
           "remarks": null,
-          "requiredOnCreate": []
+          "requiredOnCreate": [
+            "Code",
+            "Nom"
+          ]
         },
         "GraphV1.TypeResultat": {
           "abstract": false,
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.TypeResultat",
           "description": "Résultat d'un cours ou d'une séquence.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -40365,6 +40791,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Planification.TypeSalle",
           "description": "Type de salle (amphithéâtre, salle informatique…).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -40396,6 +40823,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Planification.TypeSeance",
           "description": "Type de séance (cours magistral, travaux dirigés…).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -40419,6 +40847,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Pedagogie.TypeSequence",
           "description": "Type de séquence.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -40433,6 +40862,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Signature.TypeSignature",
           "description": "Type de signature électronique.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -40445,7 +40875,7 @@
               "type": "Edm.String"
             }
           ],
-          "remarks": null,
+          "remarks": "Aucune liste n'est proposée : un type de signature se lit, se modifie et se supprime uniquement par son identifiant.",
           "requiredOnCreate": [
             "Code",
             "Nom"
@@ -40456,6 +40886,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Recrutement.TypeTest",
           "description": "Type de test d'admission.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -40476,6 +40907,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Scolarite.TypeTitreSejour",
           "description": "Type de titre de séjour ou d'étape d'une démarche de titre de séjour.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
@@ -40489,17 +40921,22 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Planification.TypeTravaux",
           "description": "Type de travaux à rendre.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [],
           "remarks": null,
-          "requiredOnCreate": []
+          "requiredOnCreate": [
+            "Code",
+            "Nom"
+          ]
         },
         "GraphV1.Universite": {
           "abstract": false,
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.Universite",
           "description": "Université (établissement d'enseignement supérieur).",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -40563,6 +41000,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.User",
           "description": "Compte utilisateur d'AIMAIRA.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -40579,7 +41017,7 @@
               "kind": "property",
               "name": "Password",
               "nullable": true,
-              "remarks": "Chiffré avec la clé publique de l'API, puis encodé en base 64. Obligatoire avec l'authentification `Standalone`, ignoré avec les autres. Jamais renvoyé en lecture.",
+              "remarks": "Chiffré avec la clé publique de l'API, puis encodé en base 64. Obligatoire avec l'authentification `Standalone` : un mot de passe absent ou qui ne peut pas être déchiffré est refusé (réponse -1). Ignoré avec les autres authentifications. Jamais renvoyé en lecture.",
               "type": "Edm.String"
             },
             {
@@ -40664,7 +41102,7 @@
               "type": "Collection(GraphV1.Profil)"
             }
           ],
-          "remarks": "La création et la modification renvoient seulement l'identifiant de l'utilisateur, ou -1 si le mot de passe manque avec l'authentification `Standalone`.",
+          "remarks": "La création et la modification ne renvoient pas l'utilisateur mais seulement son identifiant (nombre entier), ou -1 si le mot de passe manque ou ne peut pas être déchiffré avec l'authentification `Standalone`.",
           "requiredOnCreate": []
         },
         "GraphV1.UserProfil": {
@@ -40672,6 +41110,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.UserProfil",
           "description": "Profil qui peut être attribué à un utilisateur.",
+          "inheritedDocs": [],
           "key": [
             "Code"
           ],
@@ -40702,6 +41141,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.UserTemplate",
           "description": "Modèle d'utilisateur : configuration de permissions et d'autorisations à appliquer à un utilisateur.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -40804,6 +41244,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Intranet.ValeurPersonnalisationAutorisation",
           "description": "Autorisation personnalisée de l'intranet.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "complex",
           "properties": [
@@ -40832,6 +41273,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Intranet.ValeurPersonnalisationLibelle",
           "description": "Libellé personnalisé de l'intranet.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "complex",
           "properties": [
@@ -40868,6 +41310,7 @@
           "baseType": "GraphV1.Base",
           "clrType": "GraphV1.Models.ValiditeCarte",
           "description": "Validité d'une carte étudiante.",
+          "inheritedDocs": [],
           "key": null,
           "kind": "entity",
           "properties": [
@@ -40913,6 +41356,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Webhook",
           "description": "Webhook : appel HTTP envoyé à un système tiers.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -44021,6 +44465,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Adresse",
           "description": "Adresse postale d'un candidat, d'un juré, d'une école, d'un lycée ou d'une entreprise.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -44103,7 +44548,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -44131,6 +44576,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Baccalaureat",
           "description": "Série de baccalauréat.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -44165,7 +44611,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             }
           ],
@@ -44180,6 +44626,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Barres",
           "description": "Barre d'admission : notes minimales d'admission et de liste d'attente d'une école pour une session.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -44190,7 +44637,7 @@
               "kind": "property",
               "name": "SessionId",
               "nullable": true,
-              "remarks": "Lecture seule : ignoré à la création et à la modification.",
+              "remarks": "Omis dans une modification, la session enregistrée est conservée.",
               "type": "Edm.Int64"
             },
             {
@@ -44198,7 +44645,7 @@
               "kind": "property",
               "name": "EcoleId",
               "nullable": true,
-              "remarks": "Lecture seule : ignoré à la création et à la modification.",
+              "remarks": "Omis dans une modification, l'école enregistrée est conservée.",
               "type": "Edm.Int64"
             },
             {
@@ -44222,7 +44669,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -44260,7 +44707,7 @@
               "type": "GraphV1.Ecole"
             }
           ],
-          "remarks": null,
+          "remarks": "Renseigner `SessionId` et `EcoleId` à la création : sans eux, la barre n'est rattachée à rien. Un refus renvoie un identifiant négatif.",
           "requiredOnCreate": [
             "Admission",
             "Attente"
@@ -44271,6 +44718,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.CSP",
           "description": "Catégorie socioprofessionnelle.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -44297,7 +44745,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             }
           ],
@@ -44312,6 +44760,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Candidat",
           "description": "Candidat à un concours.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -44874,7 +45323,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -45156,6 +45605,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.CentreExamen",
           "description": "Centre d'examen d'une école.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -45198,7 +45648,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -45222,6 +45672,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Civilite",
           "description": "Civilité (Monsieur, Madame…).",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -45264,7 +45715,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -45286,6 +45737,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Cohorte",
           "description": "Cohorte de candidats.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -45296,7 +45748,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -45324,6 +45776,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Concours",
           "description": "Concours d'admission.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -45382,7 +45835,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -45406,6 +45859,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.ContactVisio",
           "description": "Coordonnées de visioconférence d'un candidat, d'un jury ou d'un résultat d'épreuve.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -45432,7 +45886,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -45469,6 +45923,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Continent",
           "description": "Continent.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -45495,7 +45950,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             }
           ],
@@ -45510,6 +45965,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Convocation",
           "description": "Convocation d'un candidat aux épreuves d'une session.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -45600,7 +46056,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -45658,6 +46114,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Domaine",
           "description": "Domaine d'expertise d'un juré.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -45684,7 +46141,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             }
           ],
@@ -45699,6 +46156,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Ecole",
           "description": "École organisatrice des concours.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -45781,7 +46239,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -45821,7 +46279,7 @@
               "type": "GraphV1.Telephone"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste ne renvoie qu'une école, recherchée par son code (`$filter=Code eq 'ECOLE'`) ; sans ce filtre, elle est vide.",
           "requiredOnCreate": [
             "Code",
             "Nom"
@@ -45832,6 +46290,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Entreprise",
           "description": "Entreprise, notamment l'employeur d'un juré.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -45922,7 +46381,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -45977,6 +46436,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Epreuve",
           "description": "Épreuve d'un concours.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -46155,7 +46615,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -46195,7 +46655,7 @@
               "type": "GraphV1.Ecole"
             }
           ],
-          "remarks": null,
+          "remarks": "La liste n'est renvoyée que filtrée sur une école (`$filter=EcoleId eq 1234567`) ; sans ce filtre, elle est vide.",
           "requiredOnCreate": [
             "Code",
             "Nom"
@@ -46206,6 +46666,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.EpreuveEcole",
           "description": "Épreuve d'une école : rattachement d'une épreuve à une école et à un type de concours, avec son coefficient.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -46248,7 +46709,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -46305,6 +46766,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.EpreuveJure",
           "description": "Épreuve d'un juré : nombre de vœux qu'un juré peut formuler pour une épreuve.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -46347,7 +46809,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -46393,6 +46855,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.EpreuveOrganisation",
           "description": "Épreuve d'une journée d'épreuves : horaires, nombre de jurés et capacité d'accueil.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -46499,7 +46962,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -46545,6 +47008,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Harmonisation",
           "description": "Harmonisation des notes d'une épreuve pour une journée d'épreuves.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -46579,7 +47043,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -46628,6 +47092,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Jure",
           "description": "Juré, membre des jurys des épreuves orales.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -46990,7 +47455,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -47108,6 +47573,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Jury",
           "description": "Jury d'une épreuve dans une journée d'épreuves : jurés, salle et demi-journée.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -47182,7 +47648,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -47264,6 +47730,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Langue",
           "description": "Langue d'épreuve.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -47298,7 +47765,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             }
           ],
@@ -47313,6 +47780,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Lycee",
           "description": "Lycée, dernier établissement fréquenté par un candidat.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -47347,7 +47815,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -47371,6 +47839,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Mail",
           "description": "E-mail d'une personne, d'une école ou d'une entreprise.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -47389,7 +47858,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -47417,6 +47886,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Mention",
           "description": "Mention au baccalauréat.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -47451,7 +47921,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             }
           ],
@@ -47466,6 +47936,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Nationalite",
           "description": "Nationalité d'un candidat au sens du concours.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -47500,7 +47971,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             }
           ],
@@ -47515,6 +47986,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Niveau",
           "description": "Niveau en langue vivante.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -47549,7 +48021,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             }
           ],
@@ -47564,6 +48036,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Note",
           "description": "Texte libre (commentaire, complément d'information) rattaché à une autre ressource.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -47582,7 +48055,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -47612,6 +48085,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Objet",
           "description": "Objet technique de l'application, désigné par son identifiant, son code et son nom.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -47622,7 +48096,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -47650,6 +48124,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.OrganisationEpreuve",
           "description": "Journée d'épreuves : date et créneau d'une session où se déroulent des épreuves d'un même type.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -47764,7 +48239,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -47821,6 +48296,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Passage",
           "description": "Passage d'un candidat : salles, place et horaires attribués.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -47903,7 +48379,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -47985,6 +48461,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Pause",
           "description": "Pause dans le déroulement d'une épreuve.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -48019,7 +48496,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -48049,6 +48526,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Pays",
           "description": "Pays.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -48115,7 +48593,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -48139,6 +48617,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.ReferenceExterne",
           "description": "Correspondance entre l'identifiant d'un système externe et un objet de l'application.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -48181,7 +48660,7 @@
               "kind": "property",
               "name": "IdObjet",
               "nullable": true,
-              "remarks": null,
+              "remarks": "Une valeur 0 est enregistrée telle quelle et détache la correspondance de son objet.",
               "type": "Edm.Int64"
             },
             {
@@ -48189,7 +48668,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -48209,7 +48688,7 @@
               "type": "Edm.String"
             }
           ],
-          "remarks": null,
+          "remarks": "L'enregistrement est retrouvé par le couple `RefExterne` et `Type`, pas par son identifiant : en modification, changer `RefExterne` ou `Type` crée une autre correspondance (ou met à jour celle qui porte déjà ce couple) au lieu de modifier celle de l'URL. `RefExterne` est limité à 20 caractères et `Type` à 15. Un refus renvoie un identifiant négatif.",
           "requiredOnCreate": [
             "RefExterne",
             "Type"
@@ -48220,6 +48699,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.ResponseSurvey",
           "description": "Réponse d'un utilisateur à un questionnaire.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -48278,7 +48758,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -48317,6 +48797,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.ResultatEpreuve",
           "description": "Résultat d'un candidat à une épreuve : salle, place, horaire et note.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -48471,7 +48952,7 @@
               "kind": "property",
               "name": "IdJury",
               "nullable": true,
-              "remarks": null,
+              "remarks": "La valeur 0 est enregistrée comme une absence de jury : elle détache le résultat de son jury.",
               "type": "Edm.Int64"
             },
             {
@@ -48495,7 +48976,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -48577,6 +49058,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Salle",
           "description": "Salle d'examen d'une école.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -48635,7 +49117,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -48659,6 +49141,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Session",
           "description": "Session d'un concours.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -48813,7 +49296,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -48838,6 +49321,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Statut",
           "description": "Statut d'admission ou d'admissibilité d'un candidat.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -48888,7 +49372,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             }
           ],
@@ -48903,6 +49387,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Survey",
           "description": "Questionnaire en ligne.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -48961,7 +49446,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -48991,6 +49476,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Telephone",
           "description": "Numéro de téléphone.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -49009,7 +49495,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -49039,6 +49525,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.Type",
           "description": "Type d'épreuve (écrit, oral…).",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -49073,7 +49560,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             }
           ],
@@ -49088,6 +49575,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.TypeConcours",
           "description": "Type de concours.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -49202,7 +49690,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -49226,6 +49714,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.TypeJure",
           "description": "Type de juré : rôles qu'il peut tenir dans un jury.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -49300,7 +49789,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -49337,6 +49826,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.TypeVisio",
           "description": "Type de visioconférence (outil de réunion en ligne utilisé).",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -49363,7 +49853,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             }
           ],
@@ -49378,6 +49868,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Validation",
           "description": "Validation ou rejet daté d'un objet de l'application.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -49396,7 +49887,7 @@
               "kind": "property",
               "name": "IdReference",
               "nullable": true,
-              "remarks": "Non modifiable après la création.",
+              "remarks": "Doit être strictement positif : la valeur 0 est refusée. Non modifiable après la création.",
               "type": "Edm.Int64"
             },
             {
@@ -49420,7 +49911,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -49440,7 +49931,7 @@
               "type": "Edm.String"
             }
           ],
-          "remarks": null,
+          "remarks": "Un refus renvoie un identifiant négatif.",
           "requiredOnCreate": [
             "IdReference",
             "TypeValidation"
@@ -49451,6 +49942,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Selection.Concours.VoeuxJure",
           "description": "Vœu d'un juré pour une journée d'épreuves.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -49493,7 +49985,7 @@
               "kind": "property",
               "name": "Id",
               "nullable": false,
-              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte.",
+              "remarks": "Attribué par le serveur à la création. En modification, c'est l'identifiant de l'URL qui est pris en compte. Une écriture refusée renvoie en général un identifiant négatif (code d'erreur) : seul un identifiant positif signale un enregistrement réussi.",
               "type": "Edm.Int64"
             },
             {
@@ -49637,7 +50129,7 @@
                 "key"
               ],
               "roles": "R,W",
-              "summary": null,
+              "summary": "Récupération de la liste des pièces jointes d'un message",
               "verbs": [
                 "GET"
               ]
@@ -49650,7 +50142,7 @@
                 "key"
               ],
               "roles": "R,W",
-              "summary": null,
+              "summary": "Récupération du type d'un message",
               "verbs": [
                 "GET"
               ]
@@ -49663,7 +50155,7 @@
                 "key"
               ],
               "roles": "R,W",
-              "summary": null,
+              "summary": "Récupération de la liste des destinataires d'un message",
               "verbs": [
                 "GET"
               ]
@@ -49837,6 +50329,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Messages.Attachment",
           "description": "Pièce jointe d'un message.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -49934,6 +50427,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Messages.Message2",
           "description": "Message envoyé par l'application (e-mail, SMS ou message interne).",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -50138,6 +50632,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Messages.MessageType",
           "description": "Type de message.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],
@@ -50184,6 +50679,7 @@
           "baseType": null,
           "clrType": "GraphV1.Models.Messages.Recipient2",
           "description": "Destinataire d'un message.",
+          "inheritedDocs": [],
           "key": [
             "Id"
           ],

@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/2752225 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionExportCompta/$entity",
-  "Id": 1234567,
+  "Id": 2752225,
   "Nom": "",
   "Code": "",
   "Piece": "",
@@ -28,12 +28,12 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/1234567 \
   "ForceDate": false,
   "RegroupementContrePartie": false,
   "JAVente": "",
-  "StatusId": 0,
-  "TypeExportComptaId": 0,
-  "DateGeneration": null,
+  "StatusId": null,
+  "TypeExportComptaId": null,
+  "DateGeneration": "0001-01-01T00:00:00Z",
   "EmailDemandeur": "",
   "Workflow": "",
-  "UneFactureParLigne": false
+  "UneFactureParLigne": true
 }
 ```
 
@@ -42,6 +42,10 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/1234567 \
 ## Créer un export comptable
 
 ### Champs particuliers
+
+#### `EntiteJuridiqueId`
+
+Identifiant de l'entité juridique (société de facturation) de l'export. Absent en modification : l'entité juridique n'est pas modifiée.
 
 #### `StatusId`
 
@@ -53,6 +57,7 @@ Type d'export comptable. Toujours vide. Ignoré en écriture.
 
 ### Données obligatoires
 
+- `EntiteJuridiqueId`, identifiant de l'entité juridique (société de facturation) de l'export
 - `Date`, date de l'export
 
 ::: code-group
@@ -62,7 +67,8 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportCompta \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "Date": "2026-09-01T00:00:00+02:00"
+  "EntiteJuridiqueId": 2064583,
+  "Date": "2026-09-01T08:00:00+02:00"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -76,20 +82,21 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportCompta \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionExportCompta/$entity",
-  "Id": 1234567,
+  "Id": 2752225,
   "Nom": "",
   "Code": "",
   "Piece": "",
-  "Date": "2026-09-01T00:00:00+02:00",
+  "Date": "2026-09-01T08:00:00+02:00",
   "ForceDate": false,
   "RegroupementContrePartie": false,
   "JAVente": "",
-  "StatusId": 0,
-  "TypeExportComptaId": 0,
-  "DateGeneration": null,
+  "StatusId": null,
+  "TypeExportComptaId": null,
+  "DateGeneration": "0001-01-01T00:00:00Z",
   "EmailDemandeur": "",
   "Workflow": "",
-  "UneFactureParLigne": false
+  "UneFactureParLigne": true,
+  "EntiteJuridiqueId": 2064583
 }
 ```
 
@@ -97,16 +104,29 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportCompta \
 
 ## Modifier un export comptable
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/2752225 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Date": "2026-09-01T00:00:00+02:00"
+  "Nom": "",
+  "Code": "",
+  "Piece": "",
+  "Date": "2026-09-01T08:00:00+02:00",
+  "ForceDate": false,
+  "RegroupementContrePartie": false,
+  "JAVente": "",
+  "StatusId": null,
+  "TypeExportComptaId": null,
+  "DateGeneration": "0001-01-01T00:00:00Z",
+  "EmailDemandeur": "",
+  "Workflow": "",
+  "UneFactureParLigne": true,
+  "EntiteJuridiqueId": 2064583
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -120,20 +140,21 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionExportCompta/$entity",
-  "Id": 1234567,
+  "Id": 2752225,
   "Nom": "",
   "Code": "",
   "Piece": "",
-  "Date": "2026-09-01T00:00:00+02:00",
+  "Date": "2026-09-01T08:00:00+02:00",
   "ForceDate": false,
   "RegroupementContrePartie": false,
   "JAVente": "",
-  "StatusId": 0,
-  "TypeExportComptaId": 0,
-  "DateGeneration": null,
+  "StatusId": null,
+  "TypeExportComptaId": null,
+  "DateGeneration": "0001-01-01T00:00:00Z",
   "EmailDemandeur": "",
   "Workflow": "",
-  "UneFactureParLigne": false
+  "UneFactureParLigne": true,
+  "EntiteJuridiqueId": 2064583
 }
 ```
 
@@ -144,7 +165,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/2752225 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

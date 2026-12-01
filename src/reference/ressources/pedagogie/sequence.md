@@ -79,6 +79,7 @@ curl https://myapi.aimaira.net/GraphV1/Sequence/1234567 \
 
 ```bash [cURL]
 curl https://myapi.aimaira.net/GraphV1/InscriptionSequence \
+  --request GET \
   --header 'Content-Type: application/json' \
   --data '{
   "Id": 2220515
@@ -175,6 +176,12 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionSequence \
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste `GET Sequence` attend le programme dans le corps de la requête GET : `{"Id": 1234567}`, où `Id` est l'identifiant du programme. Sans ce corps, le serveur répond 400 ; `$filter` ne remplace pas le corps. Pour lister les séquences d'un programme sans corps, utiliser `GET Programme/1234567/Sequences`.
+
+:::
+
 ## Lister les séquences
 
 ::: code-group
@@ -195,7 +202,7 @@ curl https://myapi.aimaira.net/GraphV1/Sequence \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Sequence",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2171560,
       "Nom": "",
       "Code": "",
       "ProgrammeId": 0,
@@ -232,10 +239,10 @@ curl https://myapi.aimaira.net/GraphV1/Sequence \
       "CompetencesAcquerirId": 0,
       "NbSequenceFille": 0,
       "NbSequencePere": 0,
-      "Campus": "",
-      "Marque": "",
+      "Campus": null,
+      "Marque": null,
       "LibellePeriode": "",
-      "Credits": 0,
+      "Credits": null,
       "Coefficient": 0,
       "RegleId": 0,
       "MoyenneNotes": 0,
@@ -243,8 +250,8 @@ curl https://myapi.aimaira.net/GraphV1/Sequence \
       "NoteMax": 0,
       "DateJurySession1": null,
       "DateJurySession2": null,
-      "DureeFormation": 0,
-      "NbHeureFormationDistancielle": 0
+      "DureeFormation": null,
+      "NbHeureFormationDistancielle": null
     }
   ]
 }
@@ -308,10 +315,10 @@ curl https://myapi.aimaira.net/GraphV1/Sequence \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "ProgrammeId": 1234567,
-  "TypeSequenceId": 1234567,
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00"
+  "ProgrammeId": 2619888,
+  "TypeSequenceId": 2363581,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -325,15 +332,15 @@ curl https://myapi.aimaira.net/GraphV1/Sequence \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Sequence/$entity",
-  "Id": 1234567,
+  "Id": 2171560,
   "Nom": "Nom",
   "Code": "",
-  "ProgrammeId": 1234567,
-  "TypeSequenceId": 1234567,
+  "ProgrammeId": 2619888,
+  "TypeSequenceId": 2363581,
   "EtablissementId": 0,
   "CycleId": 0,
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00",
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "Concomitant": false,
   "CreditsAuGlobal": false,
   "BulletinSurIntranet": false,
@@ -362,10 +369,10 @@ curl https://myapi.aimaira.net/GraphV1/Sequence \
   "CompetencesAcquerirId": 0,
   "NbSequenceFille": 0,
   "NbSequencePere": 0,
-  "Campus": "",
-  "Marque": "",
+  "Campus": null,
+  "Marque": null,
   "LibellePeriode": "",
-  "Credits": 0,
+  "Credits": null,
   "Coefficient": 0,
   "RegleId": 0,
   "MoyenneNotes": 0,
@@ -373,8 +380,8 @@ curl https://myapi.aimaira.net/GraphV1/Sequence \
   "NoteMax": 0,
   "DateJurySession1": null,
   "DateJurySession2": null,
-  "DureeFormation": 0,
-  "NbHeureFormationDistancielle": 0
+  "DureeFormation": null,
+  "NbHeureFormationDistancielle": null
 }
 ```
 
@@ -382,20 +389,57 @@ curl https://myapi.aimaira.net/GraphV1/Sequence \
 
 ## Modifier une séquence
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Sequence/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Sequence/2171560 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "ProgrammeId": 1234567,
-  "TypeSequenceId": 1234567,
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00"
+  "Code": "",
+  "ProgrammeId": 2619888,
+  "TypeSequenceId": 2363581,
+  "EtablissementId": 0,
+  "CycleId": 0,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "Concomitant": false,
+  "CreditsAuGlobal": false,
+  "BulletinSurIntranet": false,
+  "ReleveSurIntranet": false,
+  "LibelleExterne": "",
+  "ReferentEcoleId": 0,
+  "CodesPieces": "",
+  "CodesPiecesOptionnelles": "",
+  "OuvertCandidature": false,
+  "DisplayPlanning": false,
+  "SurveyId": 0,
+  "SurveyCalendrierId": 0,
+  "SurveyEntrepriseId": 0,
+  "ScenarioLANId": 0,
+  "ReferentLANEcoleIds": [],
+  "LibelleDemarche": "",
+  "TitreDemarche": "",
+  "DescriptifDemarche": "",
+  "DebutPeriodeCandidature": null,
+  "FinPeriodeCandidature": null,
+  "MobiliteDebut": null,
+  "MobiliteFin": null,
+  "ConclusionDemarche": "",
+  "EcheancierFacturationApprentissageId": 0,
+  "EcheancierFacturationProId": 0,
+  "CompetencesAcquerirId": 0,
+  "LibellePeriode": "",
+  "Credits": null,
+  "Coefficient": 0,
+  "RegleId": 0,
+  "DateJurySession1": null,
+  "DateJurySession2": null,
+  "DureeFormation": null,
+  "NbHeureFormationDistancielle": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -409,15 +453,15 @@ curl https://myapi.aimaira.net/GraphV1/Sequence/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Sequence/$entity",
-  "Id": 1234567,
+  "Id": 2171560,
   "Nom": "Nom",
   "Code": "",
-  "ProgrammeId": 1234567,
-  "TypeSequenceId": 1234567,
+  "ProgrammeId": 2619888,
+  "TypeSequenceId": 2363581,
   "EtablissementId": 0,
   "CycleId": 0,
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00",
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "Concomitant": false,
   "CreditsAuGlobal": false,
   "BulletinSurIntranet": false,
@@ -446,10 +490,10 @@ curl https://myapi.aimaira.net/GraphV1/Sequence/1234567 \
   "CompetencesAcquerirId": 0,
   "NbSequenceFille": 0,
   "NbSequencePere": 0,
-  "Campus": "",
-  "Marque": "",
+  "Campus": null,
+  "Marque": null,
   "LibellePeriode": "",
-  "Credits": 0,
+  "Credits": null,
   "Coefficient": 0,
   "RegleId": 0,
   "MoyenneNotes": 0,
@@ -457,8 +501,8 @@ curl https://myapi.aimaira.net/GraphV1/Sequence/1234567 \
   "NoteMax": 0,
   "DateJurySession1": null,
   "DateJurySession2": null,
-  "DureeFormation": 0,
-  "NbHeureFormationDistancielle": 0
+  "DureeFormation": null,
+  "NbHeureFormationDistancielle": null
 }
 ```
 
@@ -469,7 +513,7 @@ curl https://myapi.aimaira.net/GraphV1/Sequence/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Sequence/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Sequence/2171560 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

@@ -11,7 +11,7 @@ fourni. Si un compte avec le même `Login` existe déjà, il est réutilisé pou
 
 ### Données obligatoires
 
-- `EntiteJuridiqueId`, l’identifiant du [campus][campus] souhaité
+- `Campus`, la liste des identifiants de [campus][campus] de l’enseignant
 - `Nom`
 - `NomUsage`
 - `Prenoms`
@@ -232,12 +232,18 @@ curl https://myapi.aimaira.net/GraphV1/Enseignant/2291254/EnseignantsTypes \
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+À la création, un compte utilisateur est créé s'il n'est pas fourni ; un compte existant avec le même `Login` est réutilisé. Sans `Login`, l'adresse e-mail liée à `MailId` est utilisée, et sans `Code`, il est généré selon l'algorithme de codification du campus. `Code` est obligatoire quand le premier campus de `Campus` n'a pas d'algorithme de codification (ou l'algorithme `NONE`). Un refus se manifeste par une réponse HTTP 400 portant le motif, pas par un identifiant -1.
+
+:::
+
 ## Récupérer un enseignant avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Enseignant/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Enseignant/2592093 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -250,7 +256,7 @@ curl https://myapi.aimaira.net/GraphV1/Enseignant/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Enseignant/$entity",
-  "Id": 1234567,
+  "Id": 2592093,
   "Nom": "",
   "Code": "",
   "Login": "",
@@ -280,7 +286,7 @@ curl https://myapi.aimaira.net/GraphV1/Enseignant/1234567 \
   "HasChosenRGPD": false,
   "HasChosenMarketing": false,
   "TiersTemps": false,
-  "TiersTempsPrecision": "",
+  "TiersTempsPrecision": null,
   "EntrepriseId": 0,
   "EntiteJuridiqueId": 0,
   "IndividuId": 0,
@@ -300,8 +306,8 @@ curl https://myapi.aimaira.net/GraphV1/Enseignant/1234567 \
   "RepresentantNom": "",
   "RepresentantPrenom": "",
   "MailEcoleId": 0,
-  "BatimentId": 0,
-  "Photo": ""
+  "BatimentId": null,
+  "Photo": null
 }
 ```
 
@@ -309,37 +315,15 @@ curl https://myapi.aimaira.net/GraphV1/Enseignant/1234567 \
 
 ## Modifier un enseignant
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Enseignant/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Enseignant/2592093 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Nom": "Nom",
-  "Prenoms": "texte",
-  "NomUsage": "texte",
-  "PrenomUsage": "texte",
-  "CiviliteId": 1234567,
-  "MailId": 1234567,
-  "DateNaissance": "2026-09-01T00:00:00+02:00",
-  "EntiteJuridiqueId": 1234567
-}' \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Enseignant/$entity",
-  "Id": 1234567,
   "Nom": "Nom",
   "Code": "",
   "Login": "",
@@ -353,15 +337,15 @@ curl https://myapi.aimaira.net/GraphV1/Enseignant/1234567 \
   "VilleNaissance": "",
   "DepartementNaissance": "",
   "CodeCommuneNaissance": "",
-  "CiviliteId": 1234567,
+  "CiviliteId": 2178269,
   "AdresseId": 0,
-  "MailId": 1234567,
+  "MailId": 2592147,
   "TelephoneId": 0,
   "MobileId": 0,
   "Nationalite1Id": 0,
   "Nationalite2Id": 0,
   "PaysNaissanceId": 0,
-  "DateNaissance": "2026-09-01T00:00:00+02:00",
+  "DateNaissance": "2026-09-01T08:00:00+02:00",
   "GenreMale": false,
   "Handicap": false,
   "RefSysteme": "",
@@ -369,9 +353,8 @@ curl https://myapi.aimaira.net/GraphV1/Enseignant/1234567 \
   "HasChosenRGPD": false,
   "HasChosenMarketing": false,
   "TiersTemps": false,
-  "TiersTempsPrecision": "",
-  "EntrepriseId": 0,
-  "EntiteJuridiqueId": 1234567,
+  "TiersTempsPrecision": null,
+  "EntiteJuridiqueId": 0,
   "IndividuId": 0,
   "DiplomeON": false,
   "DoctoratON": false,
@@ -389,8 +372,73 @@ curl https://myapi.aimaira.net/GraphV1/Enseignant/1234567 \
   "RepresentantNom": "",
   "RepresentantPrenom": "",
   "MailEcoleId": 0,
-  "BatimentId": 0,
-  "Photo": ""
+  "BatimentId": null,
+  "Photo": null
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Enseignant/$entity",
+  "Id": 2592093,
+  "Nom": "Nom",
+  "Code": "",
+  "Login": "",
+  "Prenoms": "texte",
+  "NomUsage": "texte",
+  "PrenomUsage": "texte",
+  "Prenom2": "",
+  "Prenom3": "",
+  "NomJeuneFille": "",
+  "Fonction": "",
+  "VilleNaissance": "",
+  "DepartementNaissance": "",
+  "CodeCommuneNaissance": "",
+  "CiviliteId": 2178269,
+  "AdresseId": 0,
+  "MailId": 2592147,
+  "TelephoneId": 0,
+  "MobileId": 0,
+  "Nationalite1Id": 0,
+  "Nationalite2Id": 0,
+  "PaysNaissanceId": 0,
+  "DateNaissance": "2026-09-01T08:00:00+02:00",
+  "GenreMale": false,
+  "Handicap": false,
+  "RefSysteme": "",
+  "AutoriseCRM": false,
+  "HasChosenRGPD": false,
+  "HasChosenMarketing": false,
+  "TiersTemps": false,
+  "TiersTempsPrecision": null,
+  "EntrepriseId": 0,
+  "EntiteJuridiqueId": 0,
+  "IndividuId": 0,
+  "DiplomeON": false,
+  "DoctoratON": false,
+  "Profession": "",
+  "Promotion": "",
+  "Discipline": "",
+  "NumeroINSEE": "",
+  "NumeroURSSAF": "",
+  "NumeroSIREN": "",
+  "NumeroTVAintraCommunautaire": "",
+  "DernierDiplome": "",
+  "MatriculeRH": "",
+  "NumeroRCS": "",
+  "RepresentantCiviliteId": 0,
+  "RepresentantNom": "",
+  "RepresentantPrenom": "",
+  "MailEcoleId": 0,
+  "BatimentId": null,
+  "Photo": null
 }
 ```
 
@@ -401,7 +449,7 @@ curl https://myapi.aimaira.net/GraphV1/Enseignant/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Enseignant/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Enseignant/2592093 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

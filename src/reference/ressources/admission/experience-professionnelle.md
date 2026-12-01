@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ExperienceProfessionnelle/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ExperienceProfessionnelle/2545937 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/ExperienceProfessionnelle/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ExperienceProfessionnelle/$entity",
-  "Id": 1234567,
+  "Id": 2545937,
   "Nom": "",
   "Code": "",
   "DossierId": 0,
@@ -31,7 +31,7 @@ curl https://myapi.aimaira.net/GraphV1/ExperienceProfessionnelle/1234567 \
   "MissionsId": 0,
   "TypeEmploiId": 0,
   "PaysId": 0,
-  "Mois": 0,
+  "Mois": null,
   "Internationale": false
 }
 ```
@@ -62,7 +62,9 @@ curl https://myapi.aimaira.net/GraphV1/ExperienceProfessionnelle \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "DossierId": 1234567,
+  "DossierId": 2460967,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "Entreprise": "texte"
 }' \
   -u 'nomdutilisateur:motdepasse'
@@ -77,18 +79,18 @@ curl https://myapi.aimaira.net/GraphV1/ExperienceProfessionnelle \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ExperienceProfessionnelle/$entity",
-  "Id": 1234567,
+  "Id": 2545937,
   "Nom": "",
   "Code": "",
-  "DossierId": 1234567,
-  "Debut": null,
-  "Fin": null,
+  "DossierId": 2460967,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "Position": "",
   "Entreprise": "texte",
   "MissionsId": 0,
   "TypeEmploiId": 0,
   "PaysId": 0,
-  "Mois": 0,
+  "Mois": null,
   "Internationale": false
 }
 ```
@@ -97,17 +99,25 @@ curl https://myapi.aimaira.net/GraphV1/ExperienceProfessionnelle \
 
 ## Modifier une expérience professionnelle
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ExperienceProfessionnelle/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ExperienceProfessionnelle/2545937 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "DossierId": 1234567,
-  "Entreprise": "texte"
+  "Nom": "",
+  "Code": "",
+  "DossierId": 2460967,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "Position": "",
+  "Entreprise": "texte",
+  "MissionsId": 0,
+  "TypeEmploiId": 0,
+  "PaysId": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -121,18 +131,18 @@ curl https://myapi.aimaira.net/GraphV1/ExperienceProfessionnelle/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ExperienceProfessionnelle/$entity",
-  "Id": 1234567,
+  "Id": 2545937,
   "Nom": "",
   "Code": "",
-  "DossierId": 1234567,
-  "Debut": null,
-  "Fin": null,
+  "DossierId": 2460967,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "Position": "",
   "Entreprise": "texte",
   "MissionsId": 0,
   "TypeEmploiId": 0,
   "PaysId": 0,
-  "Mois": 0,
+  "Mois": null,
   "Internationale": false
 }
 ```
@@ -144,7 +154,7 @@ curl https://myapi.aimaira.net/GraphV1/ExperienceProfessionnelle/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ExperienceProfessionnelle/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ExperienceProfessionnelle/2545937 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

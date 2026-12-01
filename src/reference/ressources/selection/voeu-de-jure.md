@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/VoeuxJure/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/VoeuxJure/2856369 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,13 +20,13 @@ curl https://myapi.aimaira.net/GraphV1/selection/VoeuxJure/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#VoeuxJure/$entity",
+  "Id": 2856369,
+  "Nom": "",
+  "Code": "",
   "JureId": 0,
   "OrganisationId": 0,
   "DateEnregistrement": null,
-  "Verrouille": false,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "Verrouille": false
 }
 ```
 
@@ -41,9 +41,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/VoeuxJure \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "JureId": 1234567,
-  "OrganisationId": 1234567,
-  "DateEnregistrement": "2026-09-01T00:00:00+02:00",
+  "JureId": 2827860,
+  "OrganisationId": 2581098,
+  "DateEnregistrement": "2026-09-01T08:00:00+02:00",
   "Verrouille": false,
   "Nom": "Nom",
   "Code": "CODE"
@@ -60,13 +60,13 @@ curl https://myapi.aimaira.net/GraphV1/selection/VoeuxJure \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#VoeuxJure/$entity",
-  "JureId": 1234567,
-  "OrganisationId": 1234567,
-  "DateEnregistrement": "2026-09-01T00:00:00+02:00",
-  "Verrouille": false,
-  "Id": 1234567,
+  "Id": 2856369,
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "JureId": 2827860,
+  "OrganisationId": 2581098,
+  "DateEnregistrement": "2026-09-01T08:00:00+02:00",
+  "Verrouille": false
 }
 ```
 
@@ -74,21 +74,21 @@ curl https://myapi.aimaira.net/GraphV1/selection/VoeuxJure \
 
 ## Modifier un vœu de juré
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/VoeuxJure/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/VoeuxJure/2856369 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "JureId": 1234567,
-  "OrganisationId": 1234567,
-  "DateEnregistrement": "2026-09-01T00:00:00+02:00",
-  "Verrouille": false,
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "JureId": 2827860,
+  "OrganisationId": 2581098,
+  "DateEnregistrement": "2026-09-01T08:00:00+02:00",
+  "Verrouille": false
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -102,13 +102,13 @@ curl https://myapi.aimaira.net/GraphV1/selection/VoeuxJure/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#VoeuxJure/$entity",
-  "JureId": 1234567,
-  "OrganisationId": 1234567,
-  "DateEnregistrement": "2026-09-01T00:00:00+02:00",
-  "Verrouille": false,
-  "Id": 1234567,
+  "Id": 2856369,
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "JureId": 2827860,
+  "OrganisationId": 2581098,
+  "DateEnregistrement": "2026-09-01T08:00:00+02:00",
+  "Verrouille": false
 }
 ```
 
@@ -119,7 +119,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/VoeuxJure/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/VoeuxJure/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/VoeuxJure/2856369 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

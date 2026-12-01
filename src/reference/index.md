@@ -1,7 +1,7 @@
 # Référence
 
 L’API d’AIMAIRA est une API REST qui suit le protocole OData v4. Chaque ressource a sa propre URL, les requêtes
-utilisent les verbes HTTP standard (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`), les corps de requête et les réponses sont
+utilisent les verbes HTTP standard (`GET`, `POST`, `PUT`, `DELETE`), les corps de requête et les réponses sont
 en JSON, et le résultat est indiqué par le code de réponse HTTP. L’authentification se fait en HTTP Basic ou par clé
 d’API (voir [Authentification](/creer-votre-integration/prise-en-main-de-l-api#authentification)).
 
@@ -67,7 +67,7 @@ L’univers `Core` est un univers virtuel qui contient toutes les ressources tra
 - [Créneau](/reference/ressources/admission/creneau)
 - [Créneau d’une voie d’admission](/reference/ressources/admission/creneau-d-une-voie-d-admission)
 - [Dossier de candidature](/reference/ressources/admission/dossier)
-- [Etat de candidature](/reference/ressources/admission/etat-de-candidature)
+- [État de candidature](/reference/ressources/admission/etat-de-candidature)
 - [Évaluateur](/reference/ressources/admission/evaluateur)
 - [Expérience professionnelle](/reference/ressources/admission/experience-professionnelle)
 - [Niveau d’études](/reference/ressources/admission/niveau-d-etudes)
@@ -100,7 +100,7 @@ L’univers `Core` est un univers virtuel qui contient toutes les ressources tra
 - [État de titre de séjour](/reference/ressources/inscription/etat-de-titre-de-sejour)
 - [Inscription](/reference/ressources/inscription/inscription)
 - [Inscription à une période](/reference/ressources/inscription/inscription-a-une-periode)
-- [Issue - État d’inscription](/reference/ressources/inscription/issue-etat-d-inscription)
+- [Issue / État d’inscription](/reference/ressources/inscription/issue-etat-d-inscription)
 - [Liaison entre un programme et le régime de l’apprenant](/reference/ressources/inscription/programme-regime)
 - [Ligne de commande de cartes](/reference/ressources/inscription/ligne-de-commande-de-cartes)
 - [Modèle de carte ISIC](/reference/ressources/inscription/modele-de-carte-isic)
@@ -242,6 +242,10 @@ L’univers `Core` est un univers virtuel qui contient toutes les ressources tra
 - [Type de convention d’un programme](/reference/ressources/relation-entreprise/type-de-convention-d-un-programme)
 - [Type de dérogation](/reference/ressources/relation-entreprise/type-de-derogation)
 - [Type de frais de formation](/reference/ressources/relation-entreprise/type-de-frais-de-formation)
+
+#### Hérité {.univers style="--univers-couleur: var(--vp-c-text-3)"}
+
+- [Entité juridique](/reference/ressources/herite/entite-juridique)
 
 #### Référentiel {.univers style="--univers-couleur: #82C92E"}
 

@@ -22,13 +22,13 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveEcole \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#EpreuveEcole",
   "value": [
     {
+      "Id": 2177650,
+      "Nom": "",
+      "Code": "",
       "EpreuveId": 0,
       "EcoleId": 0,
-      "TypeConcoursId": 0,
-      "Coefficient": 0,
-      "Id": 1234567,
-      "Nom": "",
-      "Code": ""
+      "TypeConcoursId": null,
+      "Coefficient": 0
     }
   ]
 }
@@ -41,7 +41,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveEcole \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/EpreuveEcole/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/EpreuveEcole/2177650 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -54,13 +54,13 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveEcole/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#EpreuveEcole/$entity",
+  "Id": 2177650,
+  "Nom": "",
+  "Code": "",
   "EpreuveId": 0,
   "EcoleId": 0,
-  "TypeConcoursId": 0,
-  "Coefficient": 0,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "TypeConcoursId": null,
+  "Coefficient": 0
 }
 ```
 
@@ -79,7 +79,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveEcole \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "EpreuveId": 1234567
+  "EpreuveId": 2338732
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -93,13 +93,13 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveEcole \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#EpreuveEcole/$entity",
-  "EpreuveId": 1234567,
-  "EcoleId": 0,
-  "TypeConcoursId": 0,
-  "Coefficient": 0,
-  "Id": 1234567,
+  "Id": 2177650,
   "Nom": "",
-  "Code": ""
+  "Code": "",
+  "EpreuveId": 2338732,
+  "EcoleId": 0,
+  "TypeConcoursId": null,
+  "Coefficient": 0
 }
 ```
 
@@ -107,16 +107,21 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveEcole \
 
 ## Modifier une épreuve d’une école
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/EpreuveEcole/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/EpreuveEcole/2177650 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "EpreuveId": 1234567
+  "Nom": "",
+  "Code": "",
+  "EpreuveId": 2338732,
+  "EcoleId": 0,
+  "TypeConcoursId": null,
+  "Coefficient": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -130,13 +135,13 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveEcole/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#EpreuveEcole/$entity",
-  "EpreuveId": 1234567,
-  "EcoleId": 0,
-  "TypeConcoursId": 0,
-  "Coefficient": 0,
-  "Id": 1234567,
+  "Id": 2177650,
   "Nom": "",
-  "Code": ""
+  "Code": "",
+  "EpreuveId": 2338732,
+  "EcoleId": 0,
+  "TypeConcoursId": null,
+  "Coefficient": 0
 }
 ```
 
@@ -147,7 +152,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveEcole/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/EpreuveEcole/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/EpreuveEcole/2177650 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

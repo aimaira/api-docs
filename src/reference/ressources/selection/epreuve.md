@@ -2,12 +2,18 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste n'est renvoyée que filtrée sur une école (`$filter=EcoleId eq 1234567`) ; sans ce filtre, elle est vide.
+
+:::
+
 ## Lister les épreuves
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Epreuve \
+curl 'https://myapi.aimaira.net/GraphV1/selection/Epreuve?$filter=EcoleId%20eq%202481160' \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -22,8 +28,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Epreuve \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Epreuve",
   "value": [
     {
-      "Code": "",
+      "Id": 2666068,
       "Nom": "",
+      "Code": "",
       "LibelleExterne": "",
       "TypeId": 0,
       "LangueId": 0,
@@ -32,7 +39,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Epreuve \
       "IdInscritLink": 0,
       "DureePreparation": 0,
       "DureeDeliberation": 0,
-      "NbCandidat": 0,
+      "NbCandidat": 1,
       "DebutMatin": null,
       "FinMatin": null,
       "DebutAmidi": null,
@@ -42,8 +49,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Epreuve \
       "CodeNaturePrestation": "",
       "InformationComplementaire": "",
       "Affectation": 0,
-      "EcoleId": 0,
-      "Id": 1234567
+      "EcoleId": 0
     }
   ]
 }
@@ -56,7 +62,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Epreuve \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Epreuve/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Epreuve/2666068 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -69,8 +75,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Epreuve/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Epreuve/$entity",
-  "Code": "",
+  "Id": 2666068,
   "Nom": "",
+  "Code": "",
   "LibelleExterne": "",
   "TypeId": 0,
   "LangueId": 0,
@@ -79,7 +86,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Epreuve/1234567 \
   "IdInscritLink": 0,
   "DureePreparation": 0,
   "DureeDeliberation": 0,
-  "NbCandidat": 0,
+  "NbCandidat": 1,
   "DebutMatin": null,
   "FinMatin": null,
   "DebutAmidi": null,
@@ -89,8 +96,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Epreuve/1234567 \
   "CodeNaturePrestation": "",
   "InformationComplementaire": "",
   "Affectation": 0,
-  "EcoleId": 0,
-  "Id": 1234567
+  "EcoleId": 0
 }
 ```
 
@@ -151,8 +157,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Epreuve \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Epreuve/$entity",
-  "Code": "CODE",
+  "Id": 2666068,
   "Nom": "Nom",
+  "Code": "CODE",
   "LibelleExterne": "",
   "TypeId": 0,
   "LangueId": 0,
@@ -161,7 +168,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Epreuve \
   "IdInscritLink": 0,
   "DureePreparation": 0,
   "DureeDeliberation": 0,
-  "NbCandidat": 0,
+  "NbCandidat": 1,
   "DebutMatin": null,
   "FinMatin": null,
   "DebutAmidi": null,
@@ -171,8 +178,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Epreuve \
   "CodeNaturePrestation": "",
   "InformationComplementaire": "",
   "Affectation": 0,
-  "EcoleId": 0,
-  "Id": 1234567
+  "EcoleId": 0
 }
 ```
 
@@ -180,17 +186,35 @@ curl https://myapi.aimaira.net/GraphV1/selection/Epreuve \
 
 ## Modifier une épreuve
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Epreuve/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Epreuve/2666068 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "Nom",
   "Code": "CODE",
-  "Nom": "Nom"
+  "LibelleExterne": "",
+  "TypeId": 0,
+  "LangueId": 0,
+  "Duree": 0,
+  "IdLink": 0,
+  "IdInscritLink": 0,
+  "DureePreparation": 0,
+  "DureeDeliberation": 0,
+  "NbCandidat": 1,
+  "DebutMatin": null,
+  "FinMatin": null,
+  "DebutAmidi": null,
+  "FinAmidi": null,
+  "SurveyId": 0,
+  "CodeCentreBudgetaire": "",
+  "CodeNaturePrestation": "",
+  "InformationComplementaire": "",
+  "Affectation": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -204,8 +228,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Epreuve/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Epreuve/$entity",
-  "Code": "CODE",
+  "Id": 2666068,
   "Nom": "Nom",
+  "Code": "CODE",
   "LibelleExterne": "",
   "TypeId": 0,
   "LangueId": 0,
@@ -214,7 +239,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Epreuve/1234567 \
   "IdInscritLink": 0,
   "DureePreparation": 0,
   "DureeDeliberation": 0,
-  "NbCandidat": 0,
+  "NbCandidat": 1,
   "DebutMatin": null,
   "FinMatin": null,
   "DebutAmidi": null,
@@ -224,8 +249,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Epreuve/1234567 \
   "CodeNaturePrestation": "",
   "InformationComplementaire": "",
   "Affectation": 0,
-  "EcoleId": 0,
-  "Id": 1234567
+  "EcoleId": 0
 }
 ```
 
@@ -236,7 +260,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Epreuve/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Epreuve/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Epreuve/2666068 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

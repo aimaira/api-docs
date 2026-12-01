@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/2741604 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,7 +20,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionExportPrelevement/$entity",
-  "Id": 1234567,
+  "Id": 2741604,
   "Nom": "",
   "Code": "",
   "IBAN": "",
@@ -34,7 +34,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/1234567 \
   "Reference": "",
   "DateOperation": null,
   "DateGeneration": null,
-  "OperationSEPAId": 0
+  "OperationSEPAId": null
 }
 ```
 
@@ -44,12 +44,17 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/1234567 \
 
 ### Champs particuliers
 
+#### `EntiteJuridiqueId`
+
+Identifiant de l'entité juridique (société de facturation) de l'export. Absent en modification : l'entité juridique n'est pas modifiée.
+
 #### `OperationSEPAId`
 
 Type d'opération SEPA (prélèvement ou virement). Toujours vide. Ignoré en écriture.
 
 ### Données obligatoires
 
+- `EntiteJuridiqueId`, identifiant de l'entité juridique (société de facturation) de l'export
 - `DateOperation`, date d'exécution des prélèvements
 
 ::: code-group
@@ -59,7 +64,8 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "DateOperation": "2026-09-01T00:00:00+02:00"
+  "EntiteJuridiqueId": 2064583,
+  "DateOperation": "2026-09-01T08:00:00+02:00"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -73,7 +79,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionExportPrelevement/$entity",
-  "Id": 1234567,
+  "Id": 2741604,
   "Nom": "",
   "Code": "",
   "IBAN": "",
@@ -85,9 +91,10 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement \
   "BIC": "",
   "EntPays": "",
   "Reference": "",
-  "DateOperation": "2026-09-01T00:00:00+02:00",
+  "DateOperation": "2026-09-01T08:00:00+02:00",
   "DateGeneration": null,
-  "OperationSEPAId": 0
+  "OperationSEPAId": null,
+  "EntiteJuridiqueId": 2064583
 }
 ```
 
@@ -95,16 +102,30 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement \
 
 ## Modifier un export de prélèvements
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/2741604 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "DateOperation": "2026-09-01T00:00:00+02:00"
+  "Nom": "",
+  "Code": "",
+  "IBAN": "",
+  "ICS": "",
+  "EntNom": "",
+  "EntAdresse": "",
+  "EntCP": "",
+  "EntVille": "",
+  "BIC": "",
+  "EntPays": "",
+  "Reference": "",
+  "DateOperation": "2026-09-01T08:00:00+02:00",
+  "DateGeneration": null,
+  "OperationSEPAId": null,
+  "EntiteJuridiqueId": 2064583
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -118,7 +139,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionExportPrelevement/$entity",
-  "Id": 1234567,
+  "Id": 2741604,
   "Nom": "",
   "Code": "",
   "IBAN": "",
@@ -130,9 +151,10 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/1234567 \
   "BIC": "",
   "EntPays": "",
   "Reference": "",
-  "DateOperation": "2026-09-01T00:00:00+02:00",
+  "DateOperation": "2026-09-01T08:00:00+02:00",
   "DateGeneration": null,
-  "OperationSEPAId": 0
+  "OperationSEPAId": null,
+  "EntiteJuridiqueId": 2064583
 }
 ```
 
@@ -143,7 +165,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/2741604 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

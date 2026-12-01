@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/CoursOutgoing/1234567 \
+curl https://myapi.aimaira.net/GraphV1/CoursOutgoing/2489539 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,13 +20,13 @@ curl https://myapi.aimaira.net/GraphV1/CoursOutgoing/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#CoursOutgoing/$entity",
-  "Id": 1234567,
+  "Id": 2489539,
   "Nom": "",
   "Code": "",
   "SequenceOutgoingId": 0,
   "Valide": false,
-  "CreditObtenu": 0,
-  "Credit": 0,
+  "CreditObtenu": null,
+  "Credit": null,
   "Note": ""
 }
 ```
@@ -46,7 +46,7 @@ curl https://myapi.aimaira.net/GraphV1/CoursOutgoing \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "SequenceOutgoingId": 1234567
+  "SequenceOutgoingId": 2452251
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -60,13 +60,13 @@ curl https://myapi.aimaira.net/GraphV1/CoursOutgoing \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#CoursOutgoing/$entity",
-  "Id": 1234567,
+  "Id": 2489539,
   "Nom": "",
   "Code": "",
-  "SequenceOutgoingId": 1234567,
+  "SequenceOutgoingId": 2452251,
   "Valide": false,
-  "CreditObtenu": 0,
-  "Credit": 0,
+  "CreditObtenu": null,
+  "Credit": null,
   "Note": ""
 }
 ```
@@ -75,16 +75,22 @@ curl https://myapi.aimaira.net/GraphV1/CoursOutgoing \
 
 ## Modifier un cours suivi en mobilité
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/CoursOutgoing/1234567 \
+curl https://myapi.aimaira.net/GraphV1/CoursOutgoing/2489539 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "SequenceOutgoingId": 1234567
+  "Nom": "",
+  "Code": "",
+  "SequenceOutgoingId": 2452251,
+  "Valide": false,
+  "CreditObtenu": null,
+  "Credit": null,
+  "Note": ""
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -98,13 +104,13 @@ curl https://myapi.aimaira.net/GraphV1/CoursOutgoing/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#CoursOutgoing/$entity",
-  "Id": 1234567,
+  "Id": 2489539,
   "Nom": "",
   "Code": "",
-  "SequenceOutgoingId": 1234567,
+  "SequenceOutgoingId": 2452251,
   "Valide": false,
-  "CreditObtenu": 0,
-  "Credit": 0,
+  "CreditObtenu": null,
+  "Credit": null,
   "Note": ""
 }
 ```
@@ -116,7 +122,7 @@ curl https://myapi.aimaira.net/GraphV1/CoursOutgoing/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/CoursOutgoing/1234567 \
+curl https://myapi.aimaira.net/GraphV1/CoursOutgoing/2489539 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

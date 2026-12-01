@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Entreprise/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Entreprise/2317627 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,6 +20,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/Entreprise/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Entreprise/$entity",
+  "Id": 2317627,
+  "Nom": "",
+  "Code": "",
   "MailId": 0,
   "AdresseId": 0,
   "TelephoneId": 0,
@@ -29,10 +32,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Entreprise/1234567 \
   "ConventionCollective": "",
   "IDCC": "",
   "Effectif": 0,
-  "RefCompte": 0,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "RefCompte": 0
 }
 ```
 
@@ -61,16 +61,16 @@ curl https://myapi.aimaira.net/GraphV1/selection/Entreprise \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "MailId": 1234567,
-  "AdresseId": 1234567,
-  "TelephoneId": 1234567,
+  "MailId": 2592147,
+  "AdresseId": 2084627,
+  "TelephoneId": 2118074,
   "SIRET": "texte",
   "NAF": "texte",
   "TVAintracommunautaire": "texte",
   "ConventionCollective": "texte",
   "IDCC": "texte",
-  "Effectif": 0,
-  "RefCompte": 0,
+  "Effectif": 1,
+  "RefCompte": 2872366,
   "Nom": "Nom",
   "Code": "CODE"
 }' \
@@ -86,19 +86,19 @@ curl https://myapi.aimaira.net/GraphV1/selection/Entreprise \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Entreprise/$entity",
-  "MailId": 1234567,
-  "AdresseId": 1234567,
-  "TelephoneId": 1234567,
+  "Id": 2317627,
+  "Nom": "Nom",
+  "Code": "CODE",
+  "MailId": 2592147,
+  "AdresseId": 2084627,
+  "TelephoneId": 2118074,
   "SIRET": "texte",
   "NAF": "texte",
   "TVAintracommunautaire": "texte",
   "ConventionCollective": "texte",
   "IDCC": "texte",
-  "Effectif": 0,
-  "RefCompte": 0,
-  "Id": 1234567,
-  "Nom": "Nom",
-  "Code": "CODE"
+  "Effectif": 1,
+  "RefCompte": 2872366
 }
 ```
 
@@ -106,27 +106,27 @@ curl https://myapi.aimaira.net/GraphV1/selection/Entreprise \
 
 ## Modifier une entreprise
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Entreprise/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Entreprise/2317627 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "MailId": 1234567,
-  "AdresseId": 1234567,
-  "TelephoneId": 1234567,
+  "Nom": "Nom",
+  "Code": "CODE",
+  "MailId": 2592147,
+  "AdresseId": 2084627,
+  "TelephoneId": 2118074,
   "SIRET": "texte",
   "NAF": "texte",
   "TVAintracommunautaire": "texte",
   "ConventionCollective": "texte",
   "IDCC": "texte",
-  "Effectif": 0,
-  "RefCompte": 0,
-  "Nom": "Nom",
-  "Code": "CODE"
+  "Effectif": 1,
+  "RefCompte": 2872366
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -140,19 +140,19 @@ curl https://myapi.aimaira.net/GraphV1/selection/Entreprise/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Entreprise/$entity",
-  "MailId": 1234567,
-  "AdresseId": 1234567,
-  "TelephoneId": 1234567,
+  "Id": 2317627,
+  "Nom": "Nom",
+  "Code": "CODE",
+  "MailId": 2592147,
+  "AdresseId": 2084627,
+  "TelephoneId": 2118074,
   "SIRET": "texte",
   "NAF": "texte",
   "TVAintracommunautaire": "texte",
   "ConventionCollective": "texte",
   "IDCC": "texte",
-  "Effectif": 0,
-  "RefCompte": 0,
-  "Id": 1234567,
-  "Nom": "Nom",
-  "Code": "CODE"
+  "Effectif": 1,
+  "RefCompte": 2872366
 }
 ```
 
@@ -163,7 +163,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Entreprise/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Entreprise/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Entreprise/2317627 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

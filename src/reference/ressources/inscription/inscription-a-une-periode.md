@@ -22,7 +22,7 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionPeriode",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2540867,
       "Nom": "",
       "Code": "",
       "InscriptionId": 0,
@@ -54,13 +54,13 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode \
       "LibellePeriodeSpecifique": "",
       "CVEC": "",
       "CVECnomrenseigne": "",
-      "CVECNumeroINE": "",
+      "CVECNumeroINE": null,
       "ModalitePaiementId": 0,
-      "TypePaiementAcompteId": 0,
+      "TypePaiementAcompteId": null,
       "TypePaiementId": 0,
       "AlternanceSouhaitee": false,
       "FraisValider": false,
-      "Acompte": 0,
+      "Acompte": null,
       "DatePremiereConnexionReinscriptionIntranet": null,
       "LastRecrutementId": 0
     }
@@ -75,7 +75,7 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode/1234567 \
+curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode/2540867 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -88,7 +88,7 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionPeriode/$entity",
-  "Id": 1234567,
+  "Id": 2540867,
   "Nom": "",
   "Code": "",
   "InscriptionId": 0,
@@ -120,13 +120,13 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode/1234567 \
   "LibellePeriodeSpecifique": "",
   "CVEC": "",
   "CVECnomrenseigne": "",
-  "CVECNumeroINE": "",
+  "CVECNumeroINE": null,
   "ModalitePaiementId": 0,
-  "TypePaiementAcompteId": 0,
+  "TypePaiementAcompteId": null,
   "TypePaiementId": 0,
   "AlternanceSouhaitee": false,
   "FraisValider": false,
-  "Acompte": 0,
+  "Acompte": null,
   "DatePremiereConnexionReinscriptionIntranet": null,
   "LastRecrutementId": 0
 }
@@ -187,9 +187,9 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "InscriptionId": 1234567,
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00"
+  "InscriptionId": 2783568,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -203,10 +203,10 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionPeriode/$entity",
-  "Id": 1234567,
+  "Id": 2540867,
   "Nom": "",
   "Code": "",
-  "InscriptionId": 1234567,
+  "InscriptionId": 2783568,
   "DecisionJuryId": 0,
   "PeriodeId": 0,
   "RegimeInscriptionId": 0,
@@ -229,19 +229,19 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode \
   "SpecialiteId": 0,
   "DateReinscription": null,
   "LibellePeriode": "",
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00",
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "DisplayLibellePeriode": "",
   "LibellePeriodeSpecifique": "",
   "CVEC": "",
   "CVECnomrenseigne": "",
-  "CVECNumeroINE": "",
+  "CVECNumeroINE": null,
   "ModalitePaiementId": 0,
-  "TypePaiementAcompteId": 0,
+  "TypePaiementAcompteId": null,
   "TypePaiementId": 0,
   "AlternanceSouhaitee": false,
   "FraisValider": false,
-  "Acompte": 0,
+  "Acompte": null,
   "DatePremiereConnexionReinscriptionIntranet": null,
   "LastRecrutementId": 0
 }
@@ -251,18 +251,51 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode \
 
 ## Modifier une inscription à une période
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode/1234567 \
+curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode/2540867 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "InscriptionId": 1234567,
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00"
+  "Nom": "",
+  "Code": "",
+  "InscriptionId": 2783568,
+  "DecisionJuryId": 0,
+  "PeriodeId": 0,
+  "RegimeInscriptionId": 0,
+  "DateInscriptionMutuelle": null,
+  "EchelonBourseId": 0,
+  "MutuelleId": 0,
+  "Issue": "",
+  "MotifExonerationMutuelle": "",
+  "Boursier": false,
+  "AttestationBourse": false,
+  "Cesure": false,
+  "Redoublant": false,
+  "AnneeScolaire": 0,
+  "DateEnvoiCertificat": null,
+  "DateEnvoiBulletin": null,
+  "DateFinResponsabiliteCivile": null,
+  "EtatInscriptionId": 0,
+  "RecrutementId": 0,
+  "SpecialiteId": 0,
+  "DateReinscription": null,
+  "LibellePeriode": "",
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "CVEC": "",
+  "CVECnomrenseigne": "",
+  "CVECNumeroINE": null,
+  "ModalitePaiementId": 0,
+  "TypePaiementAcompteId": null,
+  "TypePaiementId": 0,
+  "AlternanceSouhaitee": false,
+  "FraisValider": false,
+  "Acompte": null,
+  "DatePremiereConnexionReinscriptionIntranet": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -276,10 +309,10 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#InscriptionPeriode/$entity",
-  "Id": 1234567,
+  "Id": 2540867,
   "Nom": "",
   "Code": "",
-  "InscriptionId": 1234567,
+  "InscriptionId": 2783568,
   "DecisionJuryId": 0,
   "PeriodeId": 0,
   "RegimeInscriptionId": 0,
@@ -302,19 +335,19 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode/1234567 \
   "SpecialiteId": 0,
   "DateReinscription": null,
   "LibellePeriode": "",
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00",
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "DisplayLibellePeriode": "",
   "LibellePeriodeSpecifique": "",
   "CVEC": "",
   "CVECnomrenseigne": "",
-  "CVECNumeroINE": "",
+  "CVECNumeroINE": null,
   "ModalitePaiementId": 0,
-  "TypePaiementAcompteId": 0,
+  "TypePaiementAcompteId": null,
   "TypePaiementId": 0,
   "AlternanceSouhaitee": false,
   "FraisValider": false,
-  "Acompte": 0,
+  "Acompte": null,
   "DatePremiereConnexionReinscriptionIntranet": null,
   "LastRecrutementId": 0
 }
@@ -327,7 +360,7 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode/1234567 \
+curl https://myapi.aimaira.net/GraphV1/InscriptionPeriode/2540867 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

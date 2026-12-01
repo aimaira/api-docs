@@ -81,12 +81,18 @@ curl 'https://myapi.aimaira.net/GraphV1/OPCA' \
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Le code doit être unique au sein de l'entité juridique, sinon rien n'est enregistré.
+
+:::
+
 ## Récupérer un organisme financeur avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/OPCA/1234567 \
+curl https://myapi.aimaira.net/GraphV1/OPCA/2397726 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -99,15 +105,15 @@ curl https://myapi.aimaira.net/GraphV1/OPCA/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#OPCA/$entity",
-  "Id": 1234567,
+  "Id": 2397726,
   "Nom": "",
   "Code": "",
   "EntiteJuridiqueId": 0,
   "RefClient": 0,
   "AdresseId": 0,
-  "EntrepriseId": 0,
+  "EntrepriseId": null,
   "CommentaireId": 0,
-  "ContactId": 0,
+  "ContactId": null,
   "NouvelleReference": 0,
   "LibelleExterne": "",
   "ClefCFADock": "",
@@ -115,7 +121,7 @@ curl https://myapi.aimaira.net/GraphV1/OPCA/1234567 \
   "CFADockdossier": false,
   "CFADockfacture": false,
   "FA13v10": false,
-  "CodeAdressage": ""
+  "CodeAdressage": null
 }
 ```
 
@@ -168,15 +174,15 @@ curl https://myapi.aimaira.net/GraphV1/OPCA \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#OPCA/$entity",
-  "Id": 1234567,
+  "Id": 2397726,
   "Nom": "Nom",
   "Code": "CODE",
   "EntiteJuridiqueId": 0,
   "RefClient": 0,
   "AdresseId": 0,
-  "EntrepriseId": 0,
+  "EntrepriseId": null,
   "CommentaireId": 0,
-  "ContactId": 0,
+  "ContactId": null,
   "NouvelleReference": 0,
   "LibelleExterne": "",
   "ClefCFADock": "",
@@ -184,7 +190,7 @@ curl https://myapi.aimaira.net/GraphV1/OPCA \
   "CFADockdossier": false,
   "CFADockfacture": false,
   "FA13v10": false,
-  "CodeAdressage": ""
+  "CodeAdressage": null
 }
 ```
 
@@ -192,17 +198,31 @@ curl https://myapi.aimaira.net/GraphV1/OPCA \
 
 ## Modifier un organisme financeur
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/OPCA/1234567 \
+curl https://myapi.aimaira.net/GraphV1/OPCA/2397726 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "EntiteJuridiqueId": 0,
+  "RefClient": 0,
+  "AdresseId": 0,
+  "EntrepriseId": null,
+  "CommentaireId": 0,
+  "ContactId": null,
+  "NouvelleReference": 0,
+  "LibelleExterne": "",
+  "ClefCFADock": "",
+  "CleAuthentification_DateFinValidite": null,
+  "CFADockdossier": false,
+  "CFADockfacture": false,
+  "FA13v10": false,
+  "CodeAdressage": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -216,15 +236,15 @@ curl https://myapi.aimaira.net/GraphV1/OPCA/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#OPCA/$entity",
-  "Id": 1234567,
+  "Id": 2397726,
   "Nom": "Nom",
   "Code": "CODE",
   "EntiteJuridiqueId": 0,
   "RefClient": 0,
   "AdresseId": 0,
-  "EntrepriseId": 0,
+  "EntrepriseId": null,
   "CommentaireId": 0,
-  "ContactId": 0,
+  "ContactId": null,
   "NouvelleReference": 0,
   "LibelleExterne": "",
   "ClefCFADock": "",
@@ -232,7 +252,7 @@ curl https://myapi.aimaira.net/GraphV1/OPCA/1234567 \
   "CFADockdossier": false,
   "CFADockfacture": false,
   "FA13v10": false,
-  "CodeAdressage": ""
+  "CodeAdressage": null
 }
 ```
 
@@ -243,7 +263,7 @@ curl https://myapi.aimaira.net/GraphV1/OPCA/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/OPCA/1234567 \
+curl https://myapi.aimaira.net/GraphV1/OPCA/2397726 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

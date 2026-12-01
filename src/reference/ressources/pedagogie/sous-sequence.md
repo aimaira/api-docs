@@ -2,6 +2,12 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Une séquence ne peut être la sous-séquence que d'une seule séquence. Si la sous-séquence est obligatoire, le serveur y inscrit tous les apprenants de la séquence parente. La liste `GET SequenceSequence` attend la séquence parente dans le corps de la requête GET : `{"Id": 1234567}`, où `Id` est l'identifiant de la séquence parente. Sans ce corps, le serveur répond 400 ; `$filter` ne remplace pas le corps.
+
+:::
+
 ## Lister les sous-séquences
 
 ::: code-group
@@ -22,14 +28,14 @@ curl https://myapi.aimaira.net/GraphV1/SequenceSequence \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SequenceSequence",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2146037,
       "Nom": "",
       "Code": "",
       "SequenceId": 0,
       "SequenceFilsId": 0,
       "Obligatoire": false,
       "Globalisee": false,
-      "Credits": 0
+      "Credits": null
     }
   ]
 }
@@ -42,7 +48,7 @@ curl https://myapi.aimaira.net/GraphV1/SequenceSequence \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SequenceSequence/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SequenceSequence/2146037 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -55,14 +61,14 @@ curl https://myapi.aimaira.net/GraphV1/SequenceSequence/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SequenceSequence/$entity",
-  "Id": 1234567,
+  "Id": 2146037,
   "Nom": "",
   "Code": "",
   "SequenceId": 0,
   "SequenceFilsId": 0,
   "Obligatoire": false,
   "Globalisee": false,
-  "Credits": 0
+  "Credits": null
 }
 ```
 
@@ -88,8 +94,8 @@ curl https://myapi.aimaira.net/GraphV1/SequenceSequence \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "SequenceId": 1234567,
-  "SequenceFilsId": 1234567
+  "SequenceId": 2608789,
+  "SequenceFilsId": 2653305
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -103,14 +109,14 @@ curl https://myapi.aimaira.net/GraphV1/SequenceSequence \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SequenceSequence/$entity",
-  "Id": 1234567,
+  "Id": 2146037,
   "Nom": "",
   "Code": "",
-  "SequenceId": 1234567,
-  "SequenceFilsId": 1234567,
+  "SequenceId": 2608789,
+  "SequenceFilsId": 2653305,
   "Obligatoire": false,
   "Globalisee": false,
-  "Credits": 0
+  "Credits": null
 }
 ```
 
@@ -118,17 +124,21 @@ curl https://myapi.aimaira.net/GraphV1/SequenceSequence \
 
 ## Modifier une sous-séquence
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SequenceSequence/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SequenceSequence/2146037 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "SequenceId": 1234567,
-  "SequenceFilsId": 1234567
+  "Nom": "",
+  "Code": "",
+  "SequenceId": 2608789,
+  "SequenceFilsId": 2653305,
+  "Obligatoire": false,
+  "Credits": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -142,14 +152,14 @@ curl https://myapi.aimaira.net/GraphV1/SequenceSequence/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SequenceSequence/$entity",
-  "Id": 1234567,
+  "Id": 2146037,
   "Nom": "",
   "Code": "",
-  "SequenceId": 1234567,
-  "SequenceFilsId": 1234567,
+  "SequenceId": 2608789,
+  "SequenceFilsId": 2653305,
   "Obligatoire": false,
   "Globalisee": false,
-  "Credits": 0
+  "Credits": null
 }
 ```
 
@@ -160,7 +170,7 @@ curl https://myapi.aimaira.net/GraphV1/SequenceSequence/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SequenceSequence/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SequenceSequence/2146037 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

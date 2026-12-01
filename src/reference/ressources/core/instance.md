@@ -27,3 +27,13 @@ curl https://myapi.aimaira.net/GraphV1/Instance \
 ```
 
 :::
+
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+::: info À savoir
+
+Ressource en lecture seule.
+
+:::
+
+<!-- reference:end -->

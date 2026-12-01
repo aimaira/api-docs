@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/TypeJure/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/TypeJure/2312906 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,15 +20,15 @@ curl https://myapi.aimaira.net/GraphV1/selection/TypeJure/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#TypeJure/$entity",
-  "Code": "",
+  "Id": 2312906,
   "Nom": "",
+  "Code": "",
   "EcoleId": 0,
   "Un": false,
   "Deux": false,
   "Trois": false,
   "Apprenant": false,
-  "Enseignant": false,
-  "Id": 1234567
+  "Enseignant": false
 }
 ```
 
@@ -63,15 +63,15 @@ curl https://myapi.aimaira.net/GraphV1/selection/TypeJure \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#TypeJure/$entity",
-  "Code": "CODE",
+  "Id": 2312906,
   "Nom": "Nom",
+  "Code": "CODE",
   "EcoleId": 0,
   "Un": false,
   "Deux": false,
   "Trois": false,
   "Apprenant": false,
-  "Enseignant": false,
-  "Id": 1234567
+  "Enseignant": false
 }
 ```
 
@@ -79,17 +79,23 @@ curl https://myapi.aimaira.net/GraphV1/selection/TypeJure \
 
 ## Modifier un type de juré
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/TypeJure/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/TypeJure/2312906 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "Nom",
   "Code": "CODE",
-  "Nom": "Nom"
+  "EcoleId": 0,
+  "Un": false,
+  "Deux": false,
+  "Trois": false,
+  "Apprenant": false,
+  "Enseignant": false
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -103,15 +109,15 @@ curl https://myapi.aimaira.net/GraphV1/selection/TypeJure/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#TypeJure/$entity",
-  "Code": "CODE",
+  "Id": 2312906,
   "Nom": "Nom",
+  "Code": "CODE",
   "EcoleId": 0,
   "Un": false,
   "Deux": false,
   "Trois": false,
   "Apprenant": false,
-  "Enseignant": false,
-  "Id": 1234567
+  "Enseignant": false
 }
 ```
 
@@ -122,7 +128,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/TypeJure/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/TypeJure/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/TypeJure/2312906 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

@@ -50,7 +50,7 @@ curl https://myapi.aimaira.net/GraphV1/Origine
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Origine/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Origine/2719710 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -63,7 +63,7 @@ curl https://myapi.aimaira.net/GraphV1/Origine/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Origine/$entity",
-  "Id": 1234567,
+  "Id": 2719710,
   "Nom": "",
   "Code": "",
   "ConcoursON": false,
@@ -79,7 +79,7 @@ curl https://myapi.aimaira.net/GraphV1/Origine/1234567 \
 ### Données obligatoires
 
 - `Nom`, nom ou libellé de la ressource
-- `EntiteJuridiqueId`, identifiant de l'entité juridique à laquelle l'origine est rattachée *(voir [Entité juridique](/reference/ressources/herite/entite-juridique))*
+- `EntiteJuridiqueId`, identifiant de l'entité juridique à laquelle l'origine est rattachée *(voir [Campus](/reference/ressources/core/campus))*
 
 ::: code-group
 
@@ -89,7 +89,7 @@ curl https://myapi.aimaira.net/GraphV1/Origine \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "EntiteJuridiqueId": 1234567
+  "EntiteJuridiqueId": 2064583
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -103,12 +103,12 @@ curl https://myapi.aimaira.net/GraphV1/Origine \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Origine/$entity",
-  "Id": 1234567,
+  "Id": 2719710,
   "Nom": "Nom",
   "Code": "",
   "ConcoursON": false,
   "PartenaireON": false,
-  "EntiteJuridiqueId": 1234567
+  "EntiteJuridiqueId": 2064583
 }
 ```
 
@@ -116,17 +116,20 @@ curl https://myapi.aimaira.net/GraphV1/Origine \
 
 ## Modifier une origine
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Origine/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Origine/2719710 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "EntiteJuridiqueId": 1234567
+  "Code": "",
+  "ConcoursON": false,
+  "PartenaireON": false,
+  "EntiteJuridiqueId": 2064583
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -140,12 +143,12 @@ curl https://myapi.aimaira.net/GraphV1/Origine/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Origine/$entity",
-  "Id": 1234567,
+  "Id": 2719710,
   "Nom": "Nom",
   "Code": "",
   "ConcoursON": false,
   "PartenaireON": false,
-  "EntiteJuridiqueId": 1234567
+  "EntiteJuridiqueId": 2064583
 }
 ```
 
@@ -156,7 +159,7 @@ curl https://myapi.aimaira.net/GraphV1/Origine/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Origine/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Origine/2719710 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

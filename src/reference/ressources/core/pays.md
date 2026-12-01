@@ -43,7 +43,7 @@ curl https://myapi.aimaira.net/GraphV1/Pays
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Pays/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Pays/2469102 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -56,7 +56,7 @@ curl https://myapi.aimaira.net/GraphV1/Pays/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Pays/$entity",
-  "Id": 1234567,
+  "Id": 2469102,
   "Nom": "",
   "Code": "",
   "ContinentId": 0,
@@ -99,7 +99,7 @@ curl https://myapi.aimaira.net/GraphV1/Pays \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Pays/$entity",
-  "Id": 1234567,
+  "Id": 2469102,
   "Nom": "Nom",
   "Code": "CODE",
   "ContinentId": 0,
@@ -115,17 +115,23 @@ curl https://myapi.aimaira.net/GraphV1/Pays \
 
 ## Modifier un pays
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Pays/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Pays/2469102 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "ContinentId": 0,
+  "Nationalite": "",
+  "Prioritaire": false,
+  "Europeen": false,
+  "CodeSISE": "",
+  "CodeAlpha3": ""
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -139,7 +145,7 @@ curl https://myapi.aimaira.net/GraphV1/Pays/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Pays/$entity",
-  "Id": 1234567,
+  "Id": 2469102,
   "Nom": "Nom",
   "Code": "CODE",
   "ContinentId": 0,
@@ -158,7 +164,7 @@ curl https://myapi.aimaira.net/GraphV1/Pays/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Pays/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Pays/2469102 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

@@ -161,12 +161,18 @@ curl https://myapi.aimaira.net/GraphV1/SessionRecrutement \
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Elle est complète quand elle a un programme, une période, un nom, une date de début et une date de fin.
+
+:::
+
 ## Récupérer une voie d’admission avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/2227689 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -179,7 +185,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionRecrutement/$entity",
-  "Id": 1234567,
+  "Id": 2227689,
   "Nom": "",
   "Code": "",
   "ProgrammeId": 0,
@@ -193,9 +199,48 @@ curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/1234567 \
   "LibelleExterne": "",
   "LibelleExterneEn": "",
   "ReferenceCRM": "",
-  "ReferenceConcours": 0,
+  "ReferenceConcours": null,
   "CodesTests": "",
-  "LibellePeriodeRentree": "",
+  "LibellePeriodeRentree": null,
+  "DebutPeriodeRentree": null,
+  "FinPeriodeRentree": null,
+  "CibleId": 0,
+  "PeriodeRentreeId": 0,
+  "SurveyCandidatId": 0,
+  "SurveyReferentId": 0,
+  "SurveyEvaluateurId": 0,
+  "SessionId": 0,
+  "AutreInformation": "",
+  "Parametres": []
+}
+```
+
+:::
+
+## Modifier une voie d’admission
+
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/2227689 \
+  --request PUT \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Nom": "Nom",
+  "Code": "",
+  "ProgrammeId": 2619888,
+  "EtablissementId": 0,
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
+  "Payant": false,
+  "Frais": 0,
+  "CodesPieces": "",
+  "CodesPiecesOptionnelles": "",
+  "LibelleExterne": "",
+  "CodesTests": "",
+  "LibellePeriodeRentree": null,
   "DebutPeriodeRentree": null,
   "FinPeriodeRentree": null,
   "CibleId": 0,
@@ -205,26 +250,6 @@ curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/1234567 \
   "SurveyEvaluateurId": 0,
   "SessionId": 0,
   "AutreInformation": ""
-}
-```
-
-:::
-
-## Modifier une voie d’admission
-
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
-
-::: code-group
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/1234567 \
-  --request PUT \
-  --header 'Content-Type: application/json' \
-  --data '{
-  "Nom": "Nom",
-  "ProgrammeId": 1234567,
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -238,13 +263,13 @@ curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionRecrutement/$entity",
-  "Id": 1234567,
+  "Id": 2227689,
   "Nom": "Nom",
   "Code": "",
-  "ProgrammeId": 1234567,
+  "ProgrammeId": 2619888,
   "EtablissementId": 0,
-  "Debut": "2026-09-01T00:00:00+02:00",
-  "Fin": "2026-09-01T00:00:00+02:00",
+  "Debut": "2026-09-01T08:00:00+02:00",
+  "Fin": "2026-09-01T10:00:00+02:00",
   "Payant": false,
   "Frais": 0,
   "CodesPieces": "",
@@ -252,9 +277,9 @@ curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/1234567 \
   "LibelleExterne": "",
   "LibelleExterneEn": "",
   "ReferenceCRM": "",
-  "ReferenceConcours": 0,
+  "ReferenceConcours": null,
   "CodesTests": "",
-  "LibellePeriodeRentree": "",
+  "LibellePeriodeRentree": null,
   "DebutPeriodeRentree": null,
   "FinPeriodeRentree": null,
   "CibleId": 0,
@@ -263,7 +288,8 @@ curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/1234567 \
   "SurveyReferentId": 0,
   "SurveyEvaluateurId": 0,
   "SessionId": 0,
-  "AutreInformation": ""
+  "AutreInformation": "",
+  "Parametres": []
 }
 ```
 
@@ -274,7 +300,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/1234567 \
+curl https://myapi.aimaira.net/GraphV1/SessionRecrutement/2227689 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

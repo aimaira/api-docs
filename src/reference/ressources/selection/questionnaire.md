@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Survey/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Survey/2022264 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,15 +20,15 @@ curl https://myapi.aimaira.net/GraphV1/selection/Survey/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Survey/$entity",
+  "Id": 2022264,
+  "Nom": "",
+  "Code": "",
   "Json": "",
-  "Libelle": "",
+  "Libelle": null,
   "DebutOuverture": null,
   "FinOuverture": null,
   "CategorieSurveyId": 0,
-  "RefId": 0,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "RefId": null
 }
 ```
 
@@ -53,7 +53,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Survey \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "DebutOuverture": "2026-09-01T00:00:00+02:00"
+  "DebutOuverture": "2026-09-01T08:00:00+02:00"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -67,15 +67,15 @@ curl https://myapi.aimaira.net/GraphV1/selection/Survey \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Survey/$entity",
+  "Id": 2022264,
+  "Nom": "",
+  "Code": "",
   "Json": "",
-  "Libelle": "",
-  "DebutOuverture": "2026-09-01T00:00:00+02:00",
+  "Libelle": null,
+  "DebutOuverture": "2026-09-01T08:00:00+02:00",
   "FinOuverture": null,
   "CategorieSurveyId": 0,
-  "RefId": 0,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "RefId": null
 }
 ```
 
@@ -83,16 +83,23 @@ curl https://myapi.aimaira.net/GraphV1/selection/Survey \
 
 ## Modifier un questionnaire
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Survey/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Survey/2022264 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "DebutOuverture": "2026-09-01T00:00:00+02:00"
+  "Nom": "",
+  "Code": "",
+  "Json": "",
+  "Libelle": null,
+  "DebutOuverture": "2026-09-01T08:00:00+02:00",
+  "FinOuverture": null,
+  "CategorieSurveyId": 0,
+  "RefId": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -106,15 +113,15 @@ curl https://myapi.aimaira.net/GraphV1/selection/Survey/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Survey/$entity",
+  "Id": 2022264,
+  "Nom": "",
+  "Code": "",
   "Json": "",
-  "Libelle": "",
-  "DebutOuverture": "2026-09-01T00:00:00+02:00",
+  "Libelle": null,
+  "DebutOuverture": "2026-09-01T08:00:00+02:00",
   "FinOuverture": null,
   "CategorieSurveyId": 0,
-  "RefId": 0,
-  "Id": 1234567,
-  "Nom": "",
-  "Code": ""
+  "RefId": null
 }
 ```
 
@@ -125,7 +132,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Survey/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/Survey/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/Survey/2022264 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

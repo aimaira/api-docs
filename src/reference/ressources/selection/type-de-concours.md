@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/TypeConcours/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/TypeConcours/2543600 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -20,8 +20,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/TypeConcours/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#TypeConcours/$entity",
-  "Code": "",
+  "Id": 2543600,
   "Nom": "",
+  "Code": "",
   "IdLink": 0,
   "CodeDroit": "",
   "EcoleId": 0,
@@ -31,9 +32,8 @@ curl https://myapi.aimaira.net/GraphV1/selection/TypeConcours/1234567 \
   "MasquerCreneau": false,
   "MasquerOrganisation": false,
   "UrlAPI": "",
-  "Delai": 0,
-  "NbHeuresDelaisNotation": 0,
-  "Id": 1234567
+  "Delai": null,
+  "NbHeuresDelaisNotation": 0
 }
 ```
 
@@ -74,8 +74,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/TypeConcours \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#TypeConcours/$entity",
-  "Code": "CODE",
+  "Id": 2543600,
   "Nom": "Nom",
+  "Code": "CODE",
   "IdLink": 0,
   "CodeDroit": "",
   "EcoleId": 0,
@@ -85,9 +86,8 @@ curl https://myapi.aimaira.net/GraphV1/selection/TypeConcours \
   "MasquerCreneau": false,
   "MasquerOrganisation": false,
   "UrlAPI": "",
-  "Delai": 0,
-  "NbHeuresDelaisNotation": 0,
-  "Id": 1234567
+  "Delai": null,
+  "NbHeuresDelaisNotation": 0
 }
 ```
 
@@ -95,17 +95,28 @@ curl https://myapi.aimaira.net/GraphV1/selection/TypeConcours \
 
 ## Modifier un type de concours
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/TypeConcours/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/TypeConcours/2543600 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "Nom",
   "Code": "CODE",
-  "Nom": "Nom"
+  "IdLink": 0,
+  "CodeDroit": "",
+  "EcoleId": 0,
+  "ChoixSession": false,
+  "ChoixCreneau": false,
+  "ChoixHoraire": false,
+  "MasquerCreneau": false,
+  "MasquerOrganisation": false,
+  "UrlAPI": "",
+  "Delai": null,
+  "NbHeuresDelaisNotation": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -119,8 +130,9 @@ curl https://myapi.aimaira.net/GraphV1/selection/TypeConcours/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#TypeConcours/$entity",
-  "Code": "CODE",
+  "Id": 2543600,
   "Nom": "Nom",
+  "Code": "CODE",
   "IdLink": 0,
   "CodeDroit": "",
   "EcoleId": 0,
@@ -130,9 +142,8 @@ curl https://myapi.aimaira.net/GraphV1/selection/TypeConcours/1234567 \
   "MasquerCreneau": false,
   "MasquerOrganisation": false,
   "UrlAPI": "",
-  "Delai": 0,
-  "NbHeuresDelaisNotation": 0,
-  "Id": 1234567
+  "Delai": null,
+  "NbHeuresDelaisNotation": 0
 }
 ```
 
@@ -143,7 +154,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/TypeConcours/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/TypeConcours/1234567 \
+curl https://myapi.aimaira.net/GraphV1/selection/TypeConcours/2543600 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

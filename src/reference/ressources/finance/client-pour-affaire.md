@@ -68,12 +68,18 @@ curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire \
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+La liste ne renvoie des liaisons que si la requête filtre sur l'affaire : `$filter=AffaireId eq 1234567`. Sans ce filtre, la liste est vide.
+
+:::
+
 ## Lister les liens entre un client et une affaire
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire \
+curl 'https://myapi.aimaira.net/GraphV1/ClientPourAffaire?$filter=AffaireId%20eq%202238518' \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -88,7 +94,7 @@ curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ClientPourAffaire",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2061540,
       "Nom": "",
       "Code": "",
       "AffaireId": 0,
@@ -97,11 +103,11 @@ curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire \
       "Contentieux": false,
       "HorsReleve": false,
       "SituationParticuliere": false,
-      "Solde": 0,
+      "Solde": null,
       "TauxTVA": 0,
       "NotePourFactureId": 0,
       "ApprenantId": 0,
-      "EntiteJuridiqueId": 0,
+      "EntiteJuridiqueId": null,
       "Relance": false
     }
   ]
@@ -115,7 +121,7 @@ curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire/2061540 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -128,7 +134,7 @@ curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ClientPourAffaire/$entity",
-  "Id": 1234567,
+  "Id": 2061540,
   "Nom": "",
   "Code": "",
   "AffaireId": 0,
@@ -137,11 +143,11 @@ curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire/1234567 \
   "Contentieux": false,
   "HorsReleve": false,
   "SituationParticuliere": false,
-  "Solde": 0,
+  "Solde": null,
   "TauxTVA": 0,
   "NotePourFactureId": 0,
   "ApprenantId": 0,
-  "EntiteJuridiqueId": 0,
+  "EntiteJuridiqueId": null,
   "Relance": false
 }
 ```
@@ -150,17 +156,27 @@ curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire/1234567 \
 
 ## Modifier un lien entre un client et une affaire
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire/2061540 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "AffaireId": 1234567,
-  "ClientId": 1234567
+  "Nom": "",
+  "Code": "",
+  "AffaireId": 2238518,
+  "ClientId": 2314915,
+  "Principal": false,
+  "Contentieux": false,
+  "HorsReleve": false,
+  "SituationParticuliere": false,
+  "TauxTVA": 0,
+  "NotePourFactureId": 0,
+  "EntiteJuridiqueId": null,
+  "Relance": false
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -174,20 +190,20 @@ curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ClientPourAffaire/$entity",
-  "Id": 1234567,
+  "Id": 2061540,
   "Nom": "",
   "Code": "",
-  "AffaireId": 1234567,
-  "ClientId": 1234567,
+  "AffaireId": 2238518,
+  "ClientId": 2314915,
   "Principal": false,
   "Contentieux": false,
   "HorsReleve": false,
   "SituationParticuliere": false,
-  "Solde": 0,
+  "Solde": null,
   "TauxTVA": 0,
   "NotePourFactureId": 0,
   "ApprenantId": 0,
-  "EntiteJuridiqueId": 0,
+  "EntiteJuridiqueId": null,
   "Relance": false
 }
 ```
@@ -199,7 +215,7 @@ curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire/1234567 \
+curl https://myapi.aimaira.net/GraphV1/ClientPourAffaire/2061540 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```

@@ -22,7 +22,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeContratApprentissage \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeContratApprentissage",
   "value": [
     {
-      "Id": 1234567,
+      "Id": 2562912,
       "Nom": "",
       "Code": "",
       "LibelleExterne": ""
@@ -38,7 +38,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeContratApprentissage \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypeContratApprentissage/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypeContratApprentissage/2562912 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -51,7 +51,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeContratApprentissage/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeContratApprentissage/$entity",
-  "Id": 1234567,
+  "Id": 2562912,
   "Nom": "",
   "Code": "",
   "LibelleExterne": ""
@@ -89,7 +89,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeContratApprentissage \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeContratApprentissage/$entity",
-  "Id": 1234567,
+  "Id": 2562912,
   "Nom": "Nom",
   "Code": "CODE",
   "LibelleExterne": ""
@@ -100,17 +100,18 @@ curl https://myapi.aimaira.net/GraphV1/TypeContratApprentissage \
 
 ## Modifier un type de contrat d’apprentissage
 
-Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypeContratApprentissage/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypeContratApprentissage/2562912 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "Code": "CODE"
+  "Code": "CODE",
+  "LibelleExterne": ""
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -124,7 +125,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeContratApprentissage/1234567 \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TypeContratApprentissage/$entity",
-  "Id": 1234567,
+  "Id": 2562912,
   "Nom": "Nom",
   "Code": "CODE",
   "LibelleExterne": ""
@@ -138,7 +139,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeContratApprentissage/1234567 \
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/TypeContratApprentissage/1234567 \
+curl https://myapi.aimaira.net/GraphV1/TypeContratApprentissage/2562912 \
   --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```
