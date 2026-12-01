@@ -10,6 +10,8 @@ import ReleaseNotesLink from './ReleaseNotesLink.vue';
 import ApiConsole from './ApiConsole.vue';
 //@ts-ignore
 import UniversBar from './UniversBar.vue';
+//@ts-ignore
+import ReferenceIndex from './ReferenceIndex.vue';
 // Barre de relecture : serveur de dev seulement, absente du site publié.
 //@ts-ignore
 const CommentToolbar = import.meta.env.DEV ? defineAsyncComponent(() => import('./CommentToolbar.vue')) : null;
@@ -25,5 +27,6 @@ export default {
   },
   enhanceApp({ app }) {
     app.component('Mermaid', Mermaid);
+    app.component('ReferenceIndex', ReferenceIndex);
   },
 }

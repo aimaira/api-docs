@@ -93,3 +93,23 @@ img.w-96 {
 .VPLocalNav {
   --vp-c-gutter: var(--vp-c-divider);
 }
+
+/* Index Référence sur grand écran : deux colonnes en maçonnerie. Lignes de 1 px : ReferenceIndex.vue place chaque
+   univers dans sa colonne et lui donne sa hauteur en lignes. */
+@media (min-width: 1280px) {
+  .vp-doc .reference-index {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-rows: 1px;
+    column-gap: 32px;
+  }
+  .vp-doc .reference-index-univers {
+    align-self: start;
+  }
+  .vp-doc .reference-index-univers > h4:first-child {
+    margin-top: 0;
+  }
+  .vp-doc .reference-index-univers > ul:last-child {
+    margin-bottom: 0;
+  }
+}

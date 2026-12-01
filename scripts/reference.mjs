@@ -411,16 +411,24 @@ const INDEX_BLOCK = /<!-- reference:index:start[^>]*-->[\s\S]*?<!-- reference:in
 if (fs.existsSync(indexFile)) {
   const raw = fs.readFileSync(indexFile, 'utf8');
   const existing = raw.replace(/\r\n/g, '\n');
-  const sectionOrder = Object.keys(config.sections);
   const bySection = new Map();
   for (const entry of navEntries) bySection.set(entry.section, [...(bySection.get(entry.section) ?? []), entry]);
   const block = ['<!-- reference:index:start — liste générée depuis le modèle de l\'API publique (npm run reference), ne pas modifier à la main -->', ''];
-  for (const section of [...bySection.keys()].sort((a, b) => sectionOrder.indexOf(a) - sectionOrder.indexOf(b))) {
+  // Core et Fichiers d'abord, puis les univers par ordre alphabétique. Sur grand écran, ils se lisent de gauche à droite
+  // puis de haut en bas, sur deux colonnes en maçonnerie (theme/ReferenceIndex.vue).
+  const enTete = ['core', 'file'];
+  const nomSection = s => config.sections[s] ?? s;
+  const sections = [...bySection.keys()].sort((a, b) =>
+    (enTete.includes(a) ? enTete.indexOf(a) : enTete.length) - (enTete.includes(b) ? enTete.indexOf(b) : enTete.length)
+    || nomSection(a).localeCompare(nomSection(b), 'fr'));
+  block.push('<ReferenceIndex>', '');
+  for (const section of sections) {
     const couleur = config.couleurs?.[section] ?? 'var(--vp-c-text-3)';
-    block.push(`#### ${config.sections[section] ?? section} {.univers style="--univers-couleur: ${couleur}"}`, '',
-      ...bySection.get(section).map(e => `- [${e.text}](${e.link})`), '');
+    block.push('<div class="reference-index-univers">', '',
+      `#### ${config.sections[section] ?? section} {.univers style="--univers-couleur: ${couleur}"}`, '',
+      ...bySection.get(section).map(e => `- [${e.text}](${e.link})`), '', '</div>', '');
   }
-  block.push('<!-- reference:index:end -->');
+  block.push('</ReferenceIndex>', '', '<!-- reference:index:end -->');
   if (!INDEX_BLOCK.test(existing)) {
     problems.push('src/reference/index.md : marqueurs reference:index:start / reference:index:end absents.');
   } else {
