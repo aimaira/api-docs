@@ -146,7 +146,7 @@ de modifier ces entités pour pouvoir renseigner ces informations.
 #### Renseigner les informations de rémunération
 
 Certaines informations de rémunération sont directement portées par la convention. Voir la section 
-[propriétés spécifiques][convention-proprietes-specifiques] de la convention.
+[champs spécifiques][convention-proprietes-specifiques] de la convention.
 
 Les autres informations peuvent être renseignées en utilisant l’entité `Remuneration`.
 
@@ -207,7 +207,7 @@ Pour renseigner l’autre contact, il faut modifier le champ `ReferentId`.
 
 ### Contrat d’apprentissage
 
-Lors de la création d’une convention de type « contrat d’apprentissage », le premier mode contractuel disponible est
+Lors de la création d’une convention de type « contrat d’apprentissage », le premier [mode contractuel][mode-contractuel] disponible est
 automatiquement sélectionné.
 
 #### Renseigner un organisme financeur
@@ -242,11 +242,11 @@ Pour renseigner l’autre contact, il faut modifier le champ `ReferentId`.
 
 ## Modifier la convention
 
-Comme pour toute autre entité, il n’est pas possible de modifier seulement certaines propriétés d’une convention lors
+Comme pour toute autre entité, il n’est pas possible de modifier seulement certains champs d’une convention lors
 d’une modification *([voir la documentation de prise en main de l’API][prise-en-main-mise-a-jour])*.
 
-Avant toute modification, il est donc nécessaire de récupérer la convention choisie, de modifier les propriétés 
-appropriées et de mettre à jour intégralement l’entité.
+Avant toute modification, il est donc nécessaire de récupérer la convention choisie, de modifier les champs 
+appropriés et de mettre à jour intégralement l’entité.
 
 [Modifier une convention][modifier-une-convention]
 
@@ -263,6 +263,7 @@ appropriées et de mettre à jour intégralement l’entité.
 [creer-une-entreprise]: /reference/ressources/relation-entreprise/entreprise
 [lister-les-organismes-financeurs]: /reference/ressources/relation-entreprise/organisme-financeur#lister-les-organismes-financeurs
 [lister-les-types-de-convention]: /reference/ressources/relation-entreprise/type-de-convention
+[mode-contractuel]: /reference/ressources/relation-entreprise/mode-contractuel
 [creer-un-professionnel]: /reference/ressources/relation-entreprise/professionnel#creer-un-professionnel
 [creer-les-donnees-de-facturation]: /reference/ressources/relation-entreprise/convention#creer-les-donnees-de-facturation
 [convention-proprietes-specifiques]: /reference/ressources/relation-entreprise/convention#remuneration-de-l-apprenant

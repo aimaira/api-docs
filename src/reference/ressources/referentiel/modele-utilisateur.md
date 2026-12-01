@@ -1,7 +1,7 @@
 # Modèle d’utilisateur
 
 Un modèle d’utilisateur est une configuration créée depuis l’interface d’administration que l’on peut appliquer à un
-utilisateur pour configurer ses permissions et ses autorisations.
+[utilisateur](/reference/ressources/core/utilisateur) pour configurer ses permissions et ses autorisations.
 
 ## Lister les modèles d’utilisateur
 

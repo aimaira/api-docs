@@ -1,10 +1,10 @@
 # Apprenant
 
-Un apprenant représente un individu qui est inscrit à un programme.
+Un apprenant représente un individu qui est inscrit à un [programme][programme].
 
 ## Retrouver un apprenant
 
-### Avec son id
+### Avec son identifiant
 
 La façon la plus simple de retrouver un apprenant est d’utiliser son identifiant.
 
@@ -268,7 +268,7 @@ curl https://myapi.aimaira.net/GraphV1/Apprenant?$filter=Mail/Adresse eq 'emmanu
 
 ## Création d’un apprenant
 
-Afin de créer l’utilisateur lié à l’apprenant, il est nécessaire de renseigner la propriété `RefSysteme` avec un 
+Afin de créer l’utilisateur lié à l’apprenant, il est nécessaire de renseigner le champ `RefSysteme` avec un 
 identifiant d’utilisateur [créé au préalable][utilisateur].
 
 ### Données obligatoires
@@ -281,7 +281,7 @@ identifiant d’utilisateur [créé au préalable][utilisateur].
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Candidat \
+curl https://myapi.aimaira.net/GraphV1/Apprenant \
     --request POST \
     --header 'Content-Type: application/json' \
     --data '{
@@ -356,7 +356,7 @@ Comme pour toute autre mise à jour de données, [cette mise en garde][disclaime
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Candidat/1234567 \
+curl https://myapi.aimaira.net/GraphV1/Apprenant/1234567 \
     --request PUT \
     --header 'Content-Type: application/json' \
     --data '{
@@ -458,7 +458,7 @@ curl https://myapi.aimaira.net/GraphV1/Candidat/1234567 \
 ## Création d’un représentant légal
 
 Un représentant légal est obligatoire si l'apprenant est âgé de moins de 18 ans révolu.  
-Pour identifier le représentant légal d'un apprenant, utilisez la propriété `Tuteur1Id` afin d'[accéder à ses informations][retrouver-un-tuteur].
+Pour identifier le représentant légal d'un apprenant, utilisez le champ `Tuteur1Id` afin d'[accéder à ses informations][retrouver-un-tuteur].
 
 
 ## Ajouter un utilisateur à un apprenant existant
@@ -586,7 +586,28 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionCours?$filter=ApprenantId eq 2
 :::
 
 [civilite]: /reference/ressources/core/civilite
+[programme]: /reference/ressources/core/programme
 [e-mail]: /reference/ressources/core/e-mail
 [retrouver-un-tuteur]: /reference/ressources/inscription/tuteur
 [utilisateur]: /reference/ressources/core/utilisateur#creer-un-utilisateur
 [disclaimer]: /creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees
+
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+## Supprimer un apprenant
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Apprenant/1234567 \
+  --request DELETE \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+La réponse est vide (code HTTP 204).
+
+<!-- reference:end -->

@@ -79,8 +79,8 @@ Par exemple, l'URL de la requête ci-dessous une fois encodée est `https://myap
 :::
 
 Il est possible d’utiliser les instructions `$filter` et `$orderby` du protocole OData pour récupérer uniquement les
-lignes de balances clients liées à une affaire pour faire les calculs liées aux données financières du dossier de
-candidature.
+lignes de balances clients liées à une [affaire](/reference/ressources/finance/affaire) pour faire les calculs liées aux données financières du [dossier de
+candidature](/reference/ressources/admission/dossier).
 
 ::: code-group
 
@@ -91,3 +91,285 @@ curl https://myapi.aimaira.net/GraphV1/BalanceClient?$filter=AffaireId eq 123456
 ```
 
 :::
+
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+## Récupérer une ligne de balance client avec son identifiant
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/BalanceClient/1234567 \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#BalanceClient/$entity",
+  "Id": 1234567,
+  "Nom": "",
+  "Code": "",
+  "Montant": 0,
+  "MontantHT": 0,
+  "TauxTVA": 0,
+  "Date": null,
+  "CreditON": false,
+  "PaiementON": false,
+  "RejetON": false,
+  "ODON": false,
+  "OperationId": 0,
+  "LibelleOperation": "",
+  "EnNotrePossessionON": false,
+  "Compte": "",
+  "CodeAnalytique": "",
+  "ReferenceTransaction": "",
+  "Detail": "",
+  "ClientId": 0,
+  "AffaireId": 0,
+  "SessionExportPrelevementId": 0,
+  "SessionExportComptaId": 0,
+  "FactureId": 0,
+  "MailId": 0,
+  "MandatSEPAId": 0,
+  "TypePaiementId": 0,
+  "CategoriePrestationId": 0,
+  "PrestationId": 0,
+  "LibellePeriode": "",
+  "RefBalanceLiee": 0,
+  "ModalitePourPrestationId": 0,
+  "PeriodeId": 0,
+  "Debut": null,
+  "Fin": null,
+  "Relance1": null,
+  "Relance2": null,
+  "Relance3": null,
+  "ReferenceDossier": "",
+  "NoteDetailId": 0
+}
+```
+
+:::
+
+## Créer une ligne de balance client
+
+### Champs particuliers
+
+#### `Montant`
+
+Montant TTC de la ligne. Toujours positif : le sens de la ligne est donné par `CreditON`.
+
+#### `RejetON`
+
+Indique si la ligne est un rejet de paiement. Ignoré en écriture.
+
+#### `OperationId`
+
+Identifiant du type d'opération de la ligne. Toujours vide : utiliser `LibelleOperation`. Ignoré en écriture.
+
+#### `LibelleOperation`
+
+Type d'opération de la ligne. Déduit de `CreditON`, `PaiementON` et `RejetON` : `Facture`, `Avoir`, `Paiement`, `Remboursement` ou `Rejet`. Lecture seule.
+
+#### `EnNotrePossessionON`
+
+Indique si le règlement a été reçu. Forcé à `true` à la création d'un avoir.
+
+#### `ClientId`
+
+Identifiant du client. Le client doit être lié à l'affaire (voir `ClientPourAffaire`), sinon la ligne n'est pas créée. Voir [Client](/reference/ressources/finance/client).
+
+#### `TypePaiementId`
+
+Identifiant du type de paiement de la ligne. À la création, `TypePaiementId` ou `CategoriePrestationId` doit être renseigné, sinon la ligne est refusée. Voir [Type de paiement](/reference/ressources/finance/type-de-paiement).
+
+#### `CategoriePrestationId`
+
+Identifiant de la catégorie de prestation de la ligne. À la création, `TypePaiementId` ou `CategoriePrestationId` doit être renseigné, sinon la ligne est refusée. Voir [Catégorie de prestation](/reference/ressources/finance/categorie-de-prestation).
+
+#### `LibellePeriode`
+
+Libellé de la période de la ligne (ex. `2023/2024`). Déduit de l'affaire et de la date par le serveur si ni `LibellePeriode` ni `PeriodeId` ne sont fournis.
+
+#### `PeriodeId`
+
+Identifiant de la période de la ligne. Déduit de l'affaire et de la date par le serveur si ni `LibellePeriode` ni `PeriodeId` ne sont fournis. Voir [Période](/reference/ressources/core/periode).
+
+#### `Debut`
+
+Date de début de la période couverte par la ligne. Toujours vide : le champ n'est ni lu ni enregistré par le serveur.
+
+#### `Fin`
+
+Date de fin de la période couverte par la ligne. Toujours vide : le champ n'est ni lu ni enregistré par le serveur.
+
+#### `ReferenceDossier`
+
+Référence du dossier lié à l'affaire. Lecture seule.
+
+### Données obligatoires
+
+- `Date`, date de la ligne de balance
+- `ClientId`, identifiant du client *(voir [Client](/reference/ressources/finance/client))*
+- `AffaireId`, identifiant de l'affaire *(voir [Affaire](/reference/ressources/finance/affaire))*
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/BalanceClient \
+  --request POST \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Date": "2026-09-01T00:00:00+02:00",
+  "ClientId": 1234567,
+  "AffaireId": 1234567
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#BalanceClient/$entity",
+  "Id": 1234567,
+  "Nom": "",
+  "Code": "",
+  "Montant": 0,
+  "MontantHT": 0,
+  "TauxTVA": 0,
+  "Date": "2026-09-01T00:00:00+02:00",
+  "CreditON": false,
+  "PaiementON": false,
+  "RejetON": false,
+  "ODON": false,
+  "OperationId": 0,
+  "LibelleOperation": "",
+  "EnNotrePossessionON": false,
+  "Compte": "",
+  "CodeAnalytique": "",
+  "ReferenceTransaction": "",
+  "Detail": "",
+  "ClientId": 1234567,
+  "AffaireId": 1234567,
+  "SessionExportPrelevementId": 0,
+  "SessionExportComptaId": 0,
+  "FactureId": 0,
+  "MailId": 0,
+  "MandatSEPAId": 0,
+  "TypePaiementId": 0,
+  "CategoriePrestationId": 0,
+  "PrestationId": 0,
+  "LibellePeriode": "",
+  "RefBalanceLiee": 0,
+  "ModalitePourPrestationId": 0,
+  "PeriodeId": 0,
+  "Debut": null,
+  "Fin": null,
+  "Relance1": null,
+  "Relance2": null,
+  "Relance3": null,
+  "ReferenceDossier": "",
+  "NoteDetailId": 0
+}
+```
+
+:::
+
+## Modifier une ligne de balance client
+
+Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/BalanceClient/1234567 \
+  --request PUT \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Date": "2026-09-01T00:00:00+02:00",
+  "ClientId": 1234567,
+  "AffaireId": 1234567
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#BalanceClient/$entity",
+  "Id": 1234567,
+  "Nom": "",
+  "Code": "",
+  "Montant": 0,
+  "MontantHT": 0,
+  "TauxTVA": 0,
+  "Date": "2026-09-01T00:00:00+02:00",
+  "CreditON": false,
+  "PaiementON": false,
+  "RejetON": false,
+  "ODON": false,
+  "OperationId": 0,
+  "LibelleOperation": "",
+  "EnNotrePossessionON": false,
+  "Compte": "",
+  "CodeAnalytique": "",
+  "ReferenceTransaction": "",
+  "Detail": "",
+  "ClientId": 1234567,
+  "AffaireId": 1234567,
+  "SessionExportPrelevementId": 0,
+  "SessionExportComptaId": 0,
+  "FactureId": 0,
+  "MailId": 0,
+  "MandatSEPAId": 0,
+  "TypePaiementId": 0,
+  "CategoriePrestationId": 0,
+  "PrestationId": 0,
+  "LibellePeriode": "",
+  "RefBalanceLiee": 0,
+  "ModalitePourPrestationId": 0,
+  "PeriodeId": 0,
+  "Debut": null,
+  "Fin": null,
+  "Relance1": null,
+  "Relance2": null,
+  "Relance3": null,
+  "ReferenceDossier": "",
+  "NoteDetailId": 0
+}
+```
+
+:::
+
+## Supprimer une ligne de balance client
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/BalanceClient/1234567 \
+  --request DELETE \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+La réponse est vide (code HTTP 204).
+
+<!-- reference:end -->

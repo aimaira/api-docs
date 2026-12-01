@@ -72,7 +72,5 @@ curl https://myapi.aimaira.net/GraphV1/SocieteFacturation \
 :::
 
 [entite-juridique]: /reference/ressources/herite/entite-juridique
-[societe-de-facturation]: /reference/ressources/finance/societe-de-facturation
 
-[entite-juridique]: /reference/ressources/herite/entite-juridique
 [campus]: /reference/ressources/core/campus

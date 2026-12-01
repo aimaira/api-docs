@@ -1,0 +1,25 @@
+/* Généré depuis reference/pages.json (couleurs) par npm run reference : ne pas modifier à la main. */
+.VPSidebarItem:has(> .item [data-univers="admission"]) {
+  --univers-couleur: #75A633;
+}
+.VPSidebarItem:has(> .item [data-univers="inscription"]) {
+  --univers-couleur: #C2D994;
+}
+.VPSidebarItem:has(> .item [data-univers="finance"]) {
+  --univers-couleur: #ED7021;
+}
+.VPSidebarItem:has(> .item [data-univers="relation-entreprise"]) {
+  --univers-couleur: #CC6E0A;
+}
+.VPSidebarItem:has(> .item [data-univers="pedagogie"]) {
+  --univers-couleur: #F5A85C;
+}
+.VPSidebarItem:has(> .item [data-univers="planification"]) {
+  --univers-couleur: #263F53;
+}
+.VPSidebarItem:has(> .item [data-univers="academie"]) {
+  --univers-couleur: #38B3D2;
+}
+.VPSidebarItem:has(> .item [data-univers="referentiel"]) {
+  --univers-couleur: #82C92E;
+}

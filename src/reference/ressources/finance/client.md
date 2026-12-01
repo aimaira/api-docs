@@ -101,7 +101,7 @@ curl 'https://myapi.aimaira.net/GraphV1/Client?%24filter=ReferenceId+eq+2410937'
 
 ::: warning Note
 
-Lors de la création du client qui représente un `Apprenant` ou un `Candidat`, aucune donnée n’est copiée. Il est donc
+Lors de la création du client qui représente un [`Apprenant`][apprenant] ou un [`Candidat`][candidat], aucune donnée n’est copiée. Il est donc
 important de copier les coordonnées dans l’entité client.
 
 Les données suivantes doivent être dupliquées. Réutiliser les identifiants utilisés dans la source engendre des
@@ -243,11 +243,168 @@ curl https://myapi.aimaira.net/GraphV1/Client \
 
 ## Comment lier un `Client` à une `Affaire`
 
-Afin de lier un `Client` et une `Affaire`, il faut créer un [`ClientPourAffaire`][client-pour-affaire], l’entité qui représente cette relation.
+Afin de lier un `Client` et une [`Affaire`][affaire], il faut créer un [`ClientPourAffaire`][client-pour-affaire], l’entité qui représente cette relation.
 
 [client-pour-affaire]: /reference/ressources/finance/client-pour-affaire
+[apprenant]: /reference/ressources/inscription/apprenant
+[candidat]: /reference/ressources/admission/candidat
+[affaire]: /reference/ressources/finance/affaire
 [societe-de-facturation]: /reference/ressources/finance/societe-de-facturation
 [nature-du-client]: /reference/ressources/finance/nature-client
 [creer-une-adresse]: /reference/ressources/core/adresse
 [creer-un-e-mail]: /reference/ressources/core/e-mail
 [creer-un-telephone]: /reference/ressources/core/telephone
+
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+## Récupérer un client avec son identifiant
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Client/1234567 \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Client/$entity",
+  "Id": 1234567,
+  "Nom": "",
+  "Code": "",
+  "Login": "",
+  "Prenoms": "",
+  "NomUsage": "",
+  "PrenomUsage": "",
+  "Prenom2": "",
+  "Prenom3": "",
+  "NomJeuneFille": "",
+  "Fonction": "",
+  "VilleNaissance": "",
+  "DepartementNaissance": "",
+  "CodeCommuneNaissance": "",
+  "CiviliteId": 0,
+  "AdresseId": 0,
+  "MailId": 0,
+  "TelephoneId": 0,
+  "MobileId": 0,
+  "Nationalite1Id": 0,
+  "Nationalite2Id": 0,
+  "PaysNaissanceId": 0,
+  "DateNaissance": null,
+  "GenreMale": false,
+  "Handicap": false,
+  "RefSysteme": "",
+  "AutoriseCRM": false,
+  "HasChosenRGPD": false,
+  "HasChosenMarketing": false,
+  "TiersTemps": false,
+  "TiersTempsPrecision": "",
+  "EntrepriseId": 0,
+  "SignataireId": 0,
+  "Douteux": false,
+  "EntiteJuridiqueId": 0,
+  "NatureClientId": 0,
+  "ReferenceId": 0,
+  "ContactId": 0,
+  "TVAintracommunautaire": ""
+}
+```
+
+:::
+
+## Modifier un client
+
+Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Client/1234567 \
+  --request PUT \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Nom": "Nom",
+  "Prenoms": "texte",
+  "EntiteJuridiqueId": 1234567,
+  "NatureClientId": 1234567
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Client/$entity",
+  "Id": 1234567,
+  "Nom": "Nom",
+  "Code": "",
+  "Login": "",
+  "Prenoms": "texte",
+  "NomUsage": "",
+  "PrenomUsage": "",
+  "Prenom2": "",
+  "Prenom3": "",
+  "NomJeuneFille": "",
+  "Fonction": "",
+  "VilleNaissance": "",
+  "DepartementNaissance": "",
+  "CodeCommuneNaissance": "",
+  "CiviliteId": 0,
+  "AdresseId": 0,
+  "MailId": 0,
+  "TelephoneId": 0,
+  "MobileId": 0,
+  "Nationalite1Id": 0,
+  "Nationalite2Id": 0,
+  "PaysNaissanceId": 0,
+  "DateNaissance": null,
+  "GenreMale": false,
+  "Handicap": false,
+  "RefSysteme": "",
+  "AutoriseCRM": false,
+  "HasChosenRGPD": false,
+  "HasChosenMarketing": false,
+  "TiersTemps": false,
+  "TiersTempsPrecision": "",
+  "EntrepriseId": 0,
+  "SignataireId": 0,
+  "Douteux": false,
+  "EntiteJuridiqueId": 1234567,
+  "NatureClientId": 1234567,
+  "ReferenceId": 0,
+  "ContactId": 0,
+  "TVAintracommunautaire": ""
+}
+```
+
+:::
+
+## Supprimer un client
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Client/1234567 \
+  --request DELETE \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+La réponse est vide (code HTTP 204).
+
+<!-- reference:end -->

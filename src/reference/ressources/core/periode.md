@@ -42,3 +42,141 @@ curl https://myapi.aimaira.net/GraphV1/Periode \
 ```
 
 :::
+
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+## Récupérer une période avec son identifiant
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Periode/1234567 \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Periode/$entity",
+  "Id": 1234567,
+  "Nom": "",
+  "Code": "",
+  "Debut": null,
+  "Fin": null,
+  "LibelleExterne": "",
+  "EnCours": false
+}
+```
+
+:::
+
+## Créer une période
+
+### Champs particuliers
+
+#### `EnCours`
+
+Indique si la période est en cours. Calculé par le serveur : la période est en cours si elle couvre la date du jour plus trois mois. Lecture seule.
+
+### Données obligatoires
+
+- `Nom`, nom ou libellé de la ressource
+- `Debut`, date de début de la période
+- `Fin`, date de fin de la période
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Periode \
+  --request POST \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Nom": "Nom",
+  "Debut": "2026-09-01T00:00:00+02:00",
+  "Fin": "2026-09-01T00:00:00+02:00"
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Periode/$entity",
+  "Id": 1234567,
+  "Nom": "Nom",
+  "Code": "",
+  "Debut": "2026-09-01T00:00:00+02:00",
+  "Fin": "2026-09-01T00:00:00+02:00",
+  "LibelleExterne": "",
+  "EnCours": false
+}
+```
+
+:::
+
+## Modifier une période
+
+Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Periode/1234567 \
+  --request PUT \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Nom": "Nom",
+  "Debut": "2026-09-01T00:00:00+02:00",
+  "Fin": "2026-09-01T00:00:00+02:00"
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Periode/$entity",
+  "Id": 1234567,
+  "Nom": "Nom",
+  "Code": "",
+  "Debut": "2026-09-01T00:00:00+02:00",
+  "Fin": "2026-09-01T00:00:00+02:00",
+  "LibelleExterne": "",
+  "EnCours": false
+}
+```
+
+:::
+
+## Supprimer une période
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Periode/1234567 \
+  --request DELETE \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+La réponse est vide (code HTTP 204).
+
+<!-- reference:end -->

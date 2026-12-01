@@ -1,4 +1,4 @@
-# Directory
+# Dossier
 
 ## Afficher les informations d’un dossier à partir d’un chemin
 
@@ -25,6 +25,8 @@ vide.
 curl 'https://myapi.aimaira.net/GraphV1/Directory?$filter=path eq {FileSystemShareName}\{FilePath}'  \
   -u 'nomdutilisateur:motdepasse'
 ```
+
+:::
 
 ### Dossier racine
 
@@ -70,7 +72,7 @@ curl 'https://myapi.aimaira.net/GraphV1/Directory?$filter=path eq {FileSystemSha
 ## Créer un dossier
 
 Il est parfois nécessaire de créer un dossier de l’arborescence s’il n’existe pas encore.
-La propriété `Streamid` correspond à l’id du dossier parent. 
+Le champ `Streamid` correspond à l’identifiant du dossier parent. 
 
 Si ce dossier doit être à la racine, le `Streamid` correspond au dossier racine.
 
@@ -101,7 +103,7 @@ curl https://myapi.aimaira.net/GraphV1/Directory  \
 
 :::
 
-`value` correspond à l’id du dossier créé.
+`value` correspond à l’identifiant du dossier créé.
 
 ## Lister les dossiers et fichiers d’un dossier
 
@@ -149,3 +151,66 @@ curl https://myapi.aimaira.net/GraphV1/Directory/e41f31cf-faaa-4afe-a12f-5ec61cc
 ```
 
 [instance]: /reference/ressources/core/instance
+
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+## Modifier un dossier
+
+Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Directory/1234567 \
+  --request PUT \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Streamid": "00000000-0000-0000-0000-000000000000",
+  "Name": "texte"
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Directory/$entity",
+  "Streamid": "00000000-0000-0000-0000-000000000000",
+  "Name": "texte",
+  "Creation_time": null,
+  "Update_time": null,
+  "Delete_time": null,
+  "Last_access_time": null,
+  "Isdirectory": false,
+  "File_extension": "",
+  "Path": "",
+  "Size": 0,
+  "stream": null,
+  "Id": 1234567
+}
+```
+
+:::
+
+## Supprimer un dossier
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Directory/1234567 \
+  --request DELETE \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+La réponse est vide (code HTTP 204).
+
+<!-- reference:end -->

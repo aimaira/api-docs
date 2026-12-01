@@ -1,6 +1,6 @@
 # Récupérer la photo d’un apprenant
 
-Afin de récupérer la photo chargée pour le profil d’un apprenant, il faut avant toute chose retrouver le dossier
+Afin de récupérer la photo chargée pour le profil d’un [apprenant][apprenant], il faut avant toute chose retrouver le dossier
 correspondant à l’onglet Document accessible depuis l’interface d’administration.
 
 ## Récupérer le dossier parent de l’apprenant
@@ -17,5 +17,6 @@ profil qui correspond à ce format `A00001.jpg`.
 
 [Récupérer le contenu d’un fichier][recuperer-un-fichier]
 
+[apprenant]: /reference/ressources/inscription/apprenant
 [recuperer-un-dossier]: /reference/ressources/file/directory#afficher-les-informations-d-un-dossier-a-partir-d-un-chemin
 [recuperer-un-fichier]: /reference/ressources/file/file#recuperer-un-fichier-avec-son-identifiant

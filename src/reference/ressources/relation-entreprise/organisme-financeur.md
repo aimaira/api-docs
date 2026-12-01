@@ -2,7 +2,7 @@
 
 Tantôt appelé OPCA (Organismes Paritaires Collecteurs Agréés), tantôt appelé OPCO (OPérateurs de COmpétences) dans
 AIMAIRA pour des raisons historiques, l’entité appelée organisme financeur représentent le financeur d’une formation, en
-relation avec une convention.
+relation avec une [convention](/reference/ressources/relation-entreprise/convention).
 
 ## Lister les organismes financeurs
 
@@ -78,3 +78,180 @@ curl 'https://myapi.aimaira.net/GraphV1/OPCA' \
 ```
 
 :::
+
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+## Récupérer un organisme financeur avec son identifiant
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/OPCA/1234567 \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#OPCA/$entity",
+  "Id": 1234567,
+  "Nom": "",
+  "Code": "",
+  "EntiteJuridiqueId": 0,
+  "RefClient": 0,
+  "AdresseId": 0,
+  "EntrepriseId": 0,
+  "CommentaireId": 0,
+  "ContactId": 0,
+  "NouvelleReference": 0,
+  "LibelleExterne": "",
+  "ClefCFADock": "",
+  "CleAuthentification_DateFinValidite": null,
+  "CFADockdossier": false,
+  "CFADockfacture": false,
+  "FA13v10": false,
+  "CodeAdressage": ""
+}
+```
+
+:::
+
+## Créer un organisme financeur
+
+### Champs particuliers
+
+#### `RefClient`
+
+Identifiant du client associé à l'organisme financeur. S'il n'est pas renseigné à la création, le serveur crée le client et y rattache l'organisme.
+
+#### `CFADockdossier`
+
+Indique si les dossiers sont transmis à l'organisme financeur par CFADOCK. Toujours écrit : s'il est omis, il vaut `false` et remplace la valeur existante.
+
+#### `CFADockfacture`
+
+Indique si les factures sont transmises à l'organisme financeur par CFADOCK. Toujours écrit : s'il est omis, il vaut `false` et remplace la valeur existante.
+
+#### `FA13v10`
+
+Indique si l'organisme financeur utilise le format de facture FA13 v10. Toujours écrit : s'il est omis, il vaut `false` et remplace la valeur existante.
+
+### Données obligatoires
+
+- `Nom`, nom ou libellé de la ressource
+- `Code`, code de la ressource
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/OPCA \
+  --request POST \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Nom": "Nom",
+  "Code": "CODE"
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#OPCA/$entity",
+  "Id": 1234567,
+  "Nom": "Nom",
+  "Code": "CODE",
+  "EntiteJuridiqueId": 0,
+  "RefClient": 0,
+  "AdresseId": 0,
+  "EntrepriseId": 0,
+  "CommentaireId": 0,
+  "ContactId": 0,
+  "NouvelleReference": 0,
+  "LibelleExterne": "",
+  "ClefCFADock": "",
+  "CleAuthentification_DateFinValidite": null,
+  "CFADockdossier": false,
+  "CFADockfacture": false,
+  "FA13v10": false,
+  "CodeAdressage": ""
+}
+```
+
+:::
+
+## Modifier un organisme financeur
+
+Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/OPCA/1234567 \
+  --request PUT \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Nom": "Nom",
+  "Code": "CODE"
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#OPCA/$entity",
+  "Id": 1234567,
+  "Nom": "Nom",
+  "Code": "CODE",
+  "EntiteJuridiqueId": 0,
+  "RefClient": 0,
+  "AdresseId": 0,
+  "EntrepriseId": 0,
+  "CommentaireId": 0,
+  "ContactId": 0,
+  "NouvelleReference": 0,
+  "LibelleExterne": "",
+  "ClefCFADock": "",
+  "CleAuthentification_DateFinValidite": null,
+  "CFADockdossier": false,
+  "CFADockfacture": false,
+  "FA13v10": false,
+  "CodeAdressage": ""
+}
+```
+
+:::
+
+## Supprimer un organisme financeur
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/OPCA/1234567 \
+  --request DELETE \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+La réponse est vide (code HTTP 204).
+
+<!-- reference:end -->

@@ -1,7 +1,7 @@
 # Ressource d’événement du calendrier
 
-Une ressource d’événement représente une ressource (Apprenant, Enseignant, Salle, Matériel, ...) affectée à un
-événement du calendrier.
+Une ressource d’événement représente une [ressource](/reference/ressources/planification/ressource) (Apprenant, Enseignant, Salle, Matériel, ...) affectée à un
+[événement du calendrier](/reference/ressources/planification/evenement-du-calendrier).
 
 Au même titre qu’un événement du calendrier, une ressource d’événement dispose d’une date de début et d’une date de fin.
 
@@ -57,7 +57,7 @@ curl https://myapi.aimaira.net/GraphV1/PlanificationRessource/2218769 \
 
 Avant de modifier une ressource, il est nécessaire de récupérer les données existantes.
 
-Une fois les données à disposition, il suffit de modifier les propriétés nécessaires et de publier le nouvel objet
+Une fois les données à disposition, il suffit de modifier les champs nécessaires et de publier le nouvel objet
 obtenu comme suit :
 
 ::: code-group
@@ -184,3 +184,114 @@ curl  https://myapi.aimaira.net/GraphV1/TypeRessource \
 ```
 
 :::
+
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+## Créer une ressource d’événement
+
+### Champs particuliers
+
+#### `PlanificationDebut`
+
+Date et heure de début de l'événement du calendrier. Reprise de l'événement, ignorée à l'écriture. Lecture seule.
+
+#### `PlanificationFin`
+
+Date et heure de fin de l'événement du calendrier. Reprise de l'événement, ignorée à l'écriture. Lecture seule.
+
+#### `Presence`
+
+Indique si la ressource est présente. Vaut `true` si absent à la création.
+
+#### `IdProgramme`
+
+Identifiant du programme lié à la ressource. Non enregistré à l'écriture. Lecture seule.
+
+#### `IdSequence`
+
+Identifiant de la séquence liée à la ressource. Non enregistré à l'écriture. Lecture seule.
+
+#### `LibelleEtatInscription`
+
+Libellé de l'état d'inscription de l'apprenant affecté. Calculé par le serveur. Lecture seule.
+
+#### `RessourceCampusId`
+
+Identifiant de la ressource du campus. Ignoré en lecture comme en écriture : vaut toujours 0. Lecture seule.
+
+### Données obligatoires
+
+- `PlanificationId`, identifiant de l'événement du calendrier
+- `TypeRessourceId`, identifiant du type de ressource (salle, matériel, apprenant, enseignant, groupe) *(voir [Type de ressource](/reference/ressources/planification/type-de-ressource))*
+- `Reference`, identifiant de la ressource affectée : apprenant, enseignant, salle, matériel ou groupe selon `TypeRessourceId`
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/PlanificationRessource \
+  --request POST \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "PlanificationId": 1234567,
+  "TypeRessourceId": 1234567,
+  "Reference": 0
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#PlanificationRessource/$entity",
+  "Id": 1234567,
+  "Nom": "",
+  "Code": "",
+  "PlanificationId": 1234567,
+  "TypeRessourceId": 1234567,
+  "Debut": null,
+  "Fin": null,
+  "PlanificationDebut": null,
+  "PlanificationFin": null,
+  "Presence": false,
+  "Exclusion": false,
+  "Depart": false,
+  "Retard": false,
+  "Reference": 0,
+  "IdProgramme": 0,
+  "IdSequence": 0,
+  "Detail": "",
+  "ControlePresence": null,
+  "MotifId": 0,
+  "ReferenceTraitement": "",
+  "ProvenancePresence": "None",
+  "CommentaireId": 0,
+  "LibelleEtatInscription": "",
+  "RessourceCampusId": 0,
+  "GroupeId": 0
+}
+```
+
+:::
+
+## Supprimer une ressource d’événement
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/PlanificationRessource/1234567 \
+  --request DELETE \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+La réponse est vide (code HTTP 204).
+
+<!-- reference:end -->

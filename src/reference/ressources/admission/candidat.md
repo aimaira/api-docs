@@ -1,35 +1,25 @@
 # Candidat
 
-::: tip Sélection
-
-Si vous souhaitez créer, modifier, consulter ou supprimer des candidats de **Sélection**, veillez à utiliser les points
-d’entrée préfixés par `/selection`.
-
-**Exemple :** `/GraphV1/Candidat` devient `/GraphV1/selection/Candidat`
-
-> Bien qu’une attention particulière soit apportée à ce que la façon d’utiliser ces points d’entrée différents soit la 
-plus proche possible, il subsiste des différences d’usage. Dans ce cas, des encarts comme celui-ci décrivent les
-spécificités de **Sélection**.
-
-:::
-
 L’entité `Candidat` représente un individu qui souhaite s’inscrire à un ou plusieurs programmes.
+
+Les candidats aux concours de **Sélection** sont une autre ressource : voir
+[Candidat de Sélection](/reference/ressources/selection/candidat).
 
 ## Numéro de candidat
 
 Le numéro de candidat est un identifiant séquentiel qui identifie de manière unique un candidat. Il est généralement de
-la forme `C00000`. Il est possible de choisir la façon de générer cet identifiant depuis **Manage**,
+la forme `C00000`. Il est possible de choisir la façon de générer cet identifiant depuis l’interface d’administration,
 **Référentiel / Système / Campus / Code Système / Candidat**.
 
 Cet identifiant est généré automatiquement lors de la création d’un nouveau candidat.
 
 ## Lister les candidats
 
-Seuls les candidats qui disposent d’un [Dossier][dossier] complet sont listés sur ce point de terminaison.
+Seuls les candidats qui disposent d’un [dossier de candidature][dossier] complet sont listés sur ce point de terminaison.
 
 ## Rechercher un candidat par e-mail
 
-Il est parfois nécessaire de retrouver un candidat avec son e-mail. Pour ce faire, il est possible d’utiliser la requête
+Il est parfois nécessaire de retrouver un candidat avec son [e-mail][e-mail]. Pour ce faire, il est possible d’utiliser la requête
 OData ci-dessous :
 
 ```bash [cURL]
@@ -43,13 +33,6 @@ Avant de créer un candidat, il faut créer son [E-mail][e-mail].
 
 Une fois l’e-mail créé, il est nécessaire de passer au minimum le `Nom`, le `Login`, les `Prenoms` et le `MailId` pour
 créer un candidat.
-
-::: tip Sélection
-
-Lors de la création d’un candidat dans le contexte de **Sélection**, utilisez la propriété `NomUsage` à la place de la
-propriété `Nom` et renseignez la propriété `Numero` pour permettre la création.
-
-:::
 
 Un `Individu` est automatiquement créé si aucun `IndividuId` n’est passé lors de la création du candidat.
 
@@ -134,12 +117,162 @@ curl https://myapi.aimaira.net/GraphV1/Candidat \
 
 :::
 
-Une fois le candidat créé, il est nécessaire de créer le [Dossier][dossier] lié à ce candidat afin de permettre de
-le lister depuis l’API et de l’afficher dans Manage.
+Une fois le candidat créé, il est nécessaire de créer le [dossier de candidature][dossier] lié à ce candidat afin de permettre de
+le lister depuis l’API et de l’afficher dans l’interface d’administration.
 
 [dossier]: /reference/ressources/admission/dossier
 [e-mail]: /reference/ressources/core/e-mail
-[programme]: docs/api/reference/ressources/core/programme
 [voie-d-admission]: /reference/ressources/admission/voie-d-admission
 [canal-acquisition]: /reference/ressources/admission/canal-acquisition
-[creer-utilisateur]: /reference/ressources/core/utilisateur 
+[creer-utilisateur]: /reference/ressources/core/utilisateur
+
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+## Récupérer un candidat avec son identifiant
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Candidat/1234567 \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Candidat/$entity",
+  "Id": 1234567,
+  "Nom": "",
+  "Code": "",
+  "Login": "",
+  "Prenoms": "",
+  "NomUsage": "",
+  "PrenomUsage": "",
+  "Prenom2": "",
+  "Prenom3": "",
+  "NomJeuneFille": "",
+  "Fonction": "",
+  "VilleNaissance": "",
+  "DepartementNaissance": "",
+  "CodeCommuneNaissance": "",
+  "CiviliteId": 0,
+  "AdresseId": 0,
+  "MailId": 0,
+  "TelephoneId": 0,
+  "MobileId": 0,
+  "Nationalite1Id": 0,
+  "Nationalite2Id": 0,
+  "PaysNaissanceId": 0,
+  "DateNaissance": null,
+  "GenreMale": false,
+  "Handicap": false,
+  "RefSysteme": "",
+  "AutoriseCRM": false,
+  "HasChosenRGPD": false,
+  "HasChosenMarketing": false,
+  "TiersTemps": false,
+  "TiersTempsPrecision": "",
+  "Numero": "",
+  "Password": "",
+  "Tuteur1Id": 0,
+  "IndividuId": 0,
+  "Tuteur2Id": 0,
+  "CanalAcquisitionId": 0,
+  "ResidencePaysId": 0,
+  "ResidenceProvinceId": 0
+}
+```
+
+:::
+
+## Modifier un candidat
+
+Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Candidat/1234567 \
+  --request PUT \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Nom": "Nom"
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Candidat/$entity",
+  "Id": 1234567,
+  "Nom": "Nom",
+  "Code": "",
+  "Login": "",
+  "Prenoms": "",
+  "NomUsage": "",
+  "PrenomUsage": "",
+  "Prenom2": "",
+  "Prenom3": "",
+  "NomJeuneFille": "",
+  "Fonction": "",
+  "VilleNaissance": "",
+  "DepartementNaissance": "",
+  "CodeCommuneNaissance": "",
+  "CiviliteId": 0,
+  "AdresseId": 0,
+  "MailId": 0,
+  "TelephoneId": 0,
+  "MobileId": 0,
+  "Nationalite1Id": 0,
+  "Nationalite2Id": 0,
+  "PaysNaissanceId": 0,
+  "DateNaissance": null,
+  "GenreMale": false,
+  "Handicap": false,
+  "RefSysteme": "",
+  "AutoriseCRM": false,
+  "HasChosenRGPD": false,
+  "HasChosenMarketing": false,
+  "TiersTemps": false,
+  "TiersTempsPrecision": "",
+  "Numero": "",
+  "Password": "",
+  "Tuteur1Id": 0,
+  "IndividuId": 0,
+  "Tuteur2Id": 0,
+  "CanalAcquisitionId": 0,
+  "ResidencePaysId": 0,
+  "ResidenceProvinceId": 0
+}
+```
+
+:::
+
+## Supprimer un candidat
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Candidat/1234567 \
+  --request DELETE \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+La réponse est vide (code HTTP 204).
+
+<!-- reference:end -->

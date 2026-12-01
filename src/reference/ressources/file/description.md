@@ -2,7 +2,7 @@
 
 ## Créer une description
 
-- `Streamid` correspond à l’id du fichier qui vient d’être créé.
+- `Streamid` correspond à l’identifiant du [fichier](/reference/ressources/file/file) qui vient d’être créé.
 - `Contexte` correspond au code de l’entité liée (apprenant, candidat, convention...)
 - `Regroupement` correspond au code du type de pièce consultable depuis l’interface d'administration 
    Référentiel / Paramètres / Type de pièce.
@@ -51,3 +51,39 @@ curl https://myapi.aimaira.net/GraphV1/Description  \
 ```
 
 :::
+
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+## Récupérer une description avec son identifiant
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Description/1234567 \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Description/$entity",
+  "Streamid": "00000000-0000-0000-0000-000000000000",
+  "DateCreation": null,
+  "DateValidation": null,
+  "Contexte": "",
+  "Regroupement": "",
+  "DossierTemp": "",
+  "DossierCible": "",
+  "Statut": 0,
+  "Valideur": ""
+}
+```
+
+:::
+
+<!-- reference:end -->

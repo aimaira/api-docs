@@ -1,9 +1,9 @@
-# File
+# Fichier
 
 Cette entité représente un fichier lié à une autre entité et disponible dans l’onglet Fichier de l’interface
 d’administration.
 
-La valeur du champ `StreamId` correspond au `Streamid` dossier et le champ `stream` correspond contenu du fichier encodé
+La valeur du champ `StreamId` correspond au `Streamid` [dossier](/reference/ressources/file/directory) et le champ `stream` correspond contenu du fichier encodé
 en base64.
 
 ## Récupérer un fichier avec son identifiant
@@ -81,3 +81,65 @@ curl https://myapi.aimaira.net/GraphV1/File  \
 
 :::
 
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+## Modifier un fichier
+
+Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/File/1234567 \
+  --request PUT \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Streamid": "00000000-0000-0000-0000-000000000000",
+  "Name": "texte",
+  "stream": {}
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#File/$entity",
+  "Streamid": "00000000-0000-0000-0000-000000000000",
+  "Name": "texte",
+  "Creation_time": null,
+  "Update_time": null,
+  "Delete_time": null,
+  "Last_access_time": null,
+  "Isdirectory": false,
+  "File_extension": "",
+  "Size": 0,
+  "stream": {},
+  "Id": 1234567
+}
+```
+
+:::
+
+## Supprimer un fichier
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/File/1234567 \
+  --request DELETE \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+La réponse est vide (code HTTP 204).
+
+<!-- reference:end -->

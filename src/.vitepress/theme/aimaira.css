@@ -28,3 +28,68 @@ img.center {
 img.w-96 {
   max-width: 24rem;
 }
+
+/* Couleurs des univers (puces du menu de l'interface d'administration), données par --univers-couleur :
+   theme/univers.css pour le menu, attribut style des titres d'univers de l'index Référence. */
+
+/* Menu : barre de couleur à gauche du titre de chaque univers. Éclaircie en thème sombre, pour que les couleurs
+   foncées (Planification) restent visibles. */
+.VPSidebarItem:has(> .item [data-univers]) > .item {
+  --univers-barre: var(--univers-couleur, var(--vp-c-divider));
+  position: relative;
+  padding-left: 10px;
+}
+
+.VPSidebarItem:has(> .item [data-univers]) > .item::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--univers-barre);
+  transform: translateY(-50%);
+}
+
+.dark .VPSidebarItem:has(> .item [data-univers]) > .item {
+  --univers-barre: color-mix(in srgb, var(--univers-couleur, var(--vp-c-divider)) 70%, white);
+}
+
+/* Index Référence : titre de chaque univers dans sa couleur (même règle que la pastille des pages de ressources),
+   sur un trait de surligneur légèrement incliné. Couleurs éclaircies en thème sombre. */
+.vp-doc h4.univers {
+  --univers: var(--univers-couleur, var(--vp-c-text-3));
+  --univers-surligneur: color-mix(in srgb, var(--univers) 30%, transparent);
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  padding: 0 6px;
+  color: color-mix(in srgb, var(--univers) 45%, black);
+}
+
+.vp-doc h4.univers::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  right: 0;
+  bottom: 0.1em;
+  height: 0.7em;
+  border-radius: 2px;
+  background: var(--univers-surligneur);
+  transform: rotate(-1.5deg);
+}
+
+.dark .vp-doc h4.univers {
+  --univers-clair: color-mix(in srgb, var(--univers) 60%, white);
+  --univers-surligneur: color-mix(in srgb, var(--univers-clair) 28%, transparent);
+  color: var(--univers-clair);
+}
+
+/* Traits du header : même gris que ceux de la barre latérale. VitePress y met --vp-c-gutter, noir en thème sombre ;
+   la variable n'est redéfinie que dans le header, le reste du site n'est pas touché. */
+.VPNavBar,
+.VPLocalNav {
+  --vp-c-gutter: var(--vp-c-divider);
+}

@@ -5,9 +5,9 @@ pas d’une intégration native, vous pouvez utiliser l’API mise à votre disp
 
 ## Création de l’adresse e-mail
 
-Dans **Manage**, seuls les candidats dont l’adresse e-mail a été renseignée s’affichent dans le menu 
+Dans l’interface d’administration, seuls les candidats dont l’adresse e-mail a été renseignée s’affichent dans le menu 
 **Admission / Candidat**. Il est donc nécessaire de créer une nouvelle adresse e-mail avant de créer le candidat à qui 
-cette adresse appartient. Une fois l’e-mail créé, pensez à enregistrer l’id. Vous ne pourrez pas le retrouver via l’API.
+cette adresse appartient. Une fois l’e-mail créé, pensez à enregistrer l’identifiant. Vous ne pourrez pas le retrouver via l’API.
 
 [Comment créer une adresse e-mail][creer-un-email]
 
@@ -20,15 +20,15 @@ Une fois l’adresse e-mail créée, vous pouvez créer un candidat.
 ## Création ou récupération d’une voie d’admission
 
 Avant de pouvoir créer un dossier de candidature, il est nécessaire de disposer d’un `SessionRecrutementId` qui
-correspond à l’id d’une voie d’admission.
+correspond à l’identifiant d’une voie d’admission.
 
 Pour ce faire, vous avez deux possibilités :
 
 - Créer une voie d’admission
-- Lister les voies d’admission afin de récupérer l’id de la voie d’admission souhaitée
+- Lister les voies d’admission afin de récupérer l’identifiant de la voie d’admission souhaitée
 
 Si vous souhaitez créer une voie d’admission, il vous faudra disposer d’un `ProgrammeId` et d’un `PeriodeRentreeId` qui
-correspond à l’id d’une période.
+correspond à l’identifiant d’une période.
 
 [Comment créer une voie d’admission][creer-une-voie-d-admission]  
 [Comment lister les voies d’admission][lister-les-voies-d-admission]  
@@ -45,7 +45,7 @@ est nécessaire de disposer d’un `EtatCandidatureId`.
 ## Créer un dossier de candidature
 
 Une fois toutes les étapes préalables accomplies, vous pouvez créer le dossier de candidature. Une fois le dossier de
-candidature créé via l’API, vous pouvez vous le lister depuis l’API ou depuis **Manage**.
+candidature créé via l’API, vous pouvez le lister depuis l’API ou depuis l’interface d’administration.
 
 [Comment créer un dossier de candidature][creer-un-dossier]  
 [Comment lister les dossiers de candidature][lister-les-dossiers]

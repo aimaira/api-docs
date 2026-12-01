@@ -99,9 +99,9 @@ curl https://myapi.aimaira.net/GraphV1/DispositionFinanciere?$filter=ConventionI
 
 ## Créer les frais de formation d’une convention
 
-Toutes les propriétés spécifiées dans la requête ci-dessous sont obligatoires.
+Tous les champs spécifiés dans la requête ci-dessous sont obligatoires.
 
-La valeur de la propriété `TypeFrais` doit être issue d’un des libellés de la liste des types de frais de formation 
+La valeur du champ `TypeFrais` doit être issue d’un des libellés de la liste des types de frais de formation 
 [disponible via l’API][type-frais].
 
 Si une autre entrée de frais de formation existe pour cette convention avec le même type, créer une nouvelle entrée est
@@ -110,7 +110,7 @@ modifier l’entrée existante.
 
 ::: warning Note
 
-Les propriétés suivantes sont désuètes et ne doivent plus être utilisées :
+Les champs suivants sont désuets et ne doivent plus être utilisées :
 
 - `Nom`
 - `Code`
@@ -203,3 +203,98 @@ curl "https://myapi.aimaira.net/GraphV1/DispositionFinanciere/18442040" \
 :::
 
 [type-frais]: /reference/ressources/relation-entreprise/type-de-frais-de-formation
+
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+## Récupérer des frais de formation avec leur identifiant
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/DispositionFinanciere/1234567 \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#DispositionFinanciere/$entity",
+  "Id": 1234567,
+  "Nom": "",
+  "Code": "",
+  "Annee": "None",
+  "ConventionId": 0,
+  "CoutAnnuelFormation": 0,
+  "CoutContratOpco": 0,
+  "ResteChargeEntreprise": 0,
+  "TypeFrais": "None",
+  "MajorationRQTH": 0,
+  "ParticipationObligatoireEntreprise": 0
+}
+```
+
+:::
+
+## Modifier des frais de formation
+
+Comme pour toute autre mise à jour de données, [cette mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees) s’applique.
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/DispositionFinanciere/1234567 \
+  --request PUT \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "ConventionId": 1234567
+}' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#DispositionFinanciere/$entity",
+  "Id": 1234567,
+  "Nom": "",
+  "Code": "",
+  "Annee": "None",
+  "ConventionId": 1234567,
+  "CoutAnnuelFormation": 0,
+  "CoutContratOpco": 0,
+  "ResteChargeEntreprise": 0,
+  "TypeFrais": "None",
+  "MajorationRQTH": 0,
+  "ParticipationObligatoireEntreprise": 0
+}
+```
+
+:::
+
+## Supprimer des frais de formation
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/DispositionFinanciere/1234567 \
+  --request DELETE \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+La réponse est vide (code HTTP 204).
+
+<!-- reference:end -->

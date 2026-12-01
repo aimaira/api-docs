@@ -9,17 +9,17 @@ dispose pas d’une intégration native, vous pouvez utiliser l’API mise à vo
 
 #### Création de l’adresse e-mail
 
-Dans **Manage**, seuls les apprenants dont l’adresse e-mail a été renseignée s’affichent dans le menu
+Dans l’interface d’administration, seuls les apprenants dont l’adresse e-mail a été renseignée s’affichent dans le menu
 **Inscription / Suivi des inscriptions**. Il est donc nécessaire de créer une nouvelle adresse e-mail avant de créer
-l’apprenant à qui cette adresse appartient. Une fois l’e-mail créé, pensez à enregistrer l’id. Vous ne pourrez pas le
+l’apprenant à qui cette adresse appartient. Une fois l’e-mail créé, pensez à enregistrer l’identifiant. Vous ne pourrez pas le
 retrouver via l’API.
 
 [Comment créer une adresse e-mail][creer-un-email]
 
 #### Lister les civilités disponibles
 
-Afin de créer un apprenant, il est nécessaire de disposer d’un `CiviliteId` qui correspond à l’id de la civilité
-correspondant à l’apprenant à créer. Cela implique que les civilités soient configurées correctement dans **Manage**.
+Afin de créer un apprenant, il est nécessaire de disposer d’un `CiviliteId` qui correspond à l’identifiant de la civilité
+correspondant à l’apprenant à créer. Cela implique que les civilités soient configurées correctement dans l’interface d’administration.
 
 [Comment lister les civilités][lister-les-civilites]
 
@@ -33,7 +33,7 @@ Une fois le `MailId` et le `CiviliteId` récupérés, vous pouvez ajouter l’ap
 
 ### Lister les programmes
 
-Avant de pouvoir créer une inscription, il faut préalablement connaître l’id du programme auquel inscrire l’apprenant.
+Avant de pouvoir créer une inscription, il faut préalablement connaître l’identifiant du programme auquel inscrire l’apprenant.
 
 [Comment lister les programmes][lister-les-programmes]
 
@@ -68,7 +68,7 @@ l’inscription.
 
 Lors de la récupération de la voie d’entrée, récupérez le `ParcoursId`. 
 
-[Comment récupérer un parcours avec son id][recuperer-un-parcours-avec-son-id]
+[Comment récupérer un parcours avec son identifiant][recuperer-un-parcours-avec-son-identifiant]
 
 ### Inscrire l’apprenant sur les périodes du parcours choisi
 
@@ -90,7 +90,7 @@ Enfin, il est nécessaire de lier les périodes du parcours à l’inscription.
 [lister-les-voies-d-entrees]: /reference/ressources/inscription/voie-d-entree#listes-les-voies-d-entree
 [lister-les-etats-d-inscription]: /reference/ressources/inscription/issue-etat-d-inscription#lister-les-issues-etats-d-inscription
 [creer-un-dossier-d-inscription]: /reference/ressources/inscription/inscription#creation-d-un-dossier-d-inscription
-[recuperer-un-parcours-avec-son-id]: /reference/ressources/inscription/parcours#recuperer-un-parcours-avec-son-id
+[recuperer-un-parcours-avec-son-identifiant]: /reference/ressources/inscription/parcours#recuperer-un-parcours-avec-son-identifiant
 [lister-les-periodes-d-un-parcours]: /reference/ressources/inscription/parcours#lister-les-periodes-du-parcours
 [lier-une-periode-a-une-inscription]: /reference/ressources/inscription/inscription#lier-a-une-periode
 [creer-un-client]: /reference/ressources/finance/client#creer-un-client
