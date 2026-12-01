@@ -50,7 +50,7 @@ En création, `Code` est obligatoire, sauf si l'entité juridique numérote les 
 
 #### `Contentieux`
 
-Indique si l'affaire est en contentieux. Toujours `false` : le champ n'est ni lu ni enregistré par le serveur.
+Toujours `false` : le champ n'est ni lu ni enregistré par le serveur.
 
 ### Données obligatoires
 

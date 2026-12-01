@@ -48,7 +48,7 @@ Note obtenue au rattrapage. Doit être positive ou nulle, sinon l'enregistrement
 
 ### Données obligatoires
 
-- `InscriptionCoursId`, identifiant de l'inscription au cours rattrapée *(voir [Inscription à un cours](/reference/ressources/pedagogie/inscription-a-un-cours))*
+- `InscriptionCoursId` *(voir [Inscription à un cours](/reference/ressources/pedagogie/inscription-a-un-cours))*
 - `Note`, note obtenue au rattrapage
 
 ::: code-group

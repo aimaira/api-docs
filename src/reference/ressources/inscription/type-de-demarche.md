@@ -37,7 +37,7 @@ curl https://myapi.aimaira.net/GraphV1/TypeDemarche/2631012 \
 
 #### `Description`
 
-Description de la démarche. Ignoré en écriture.
+Ignoré en écriture.
 
 ### Données obligatoires
 

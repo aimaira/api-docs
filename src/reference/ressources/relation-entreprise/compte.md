@@ -40,8 +40,8 @@ curl https://myapi.aimaira.net/GraphV1/Compte/2225261 \
 
 ### Données obligatoires
 
-- `EntrepriseId`, identifiant de l'entreprise du compte *(voir [Entreprise](/reference/ressources/relation-entreprise/entreprise))*
-- `EntiteJuridiqueId`, identifiant de l'entité juridique du compte *(voir [Campus](/reference/ressources/core/campus))*
+- `EntrepriseId` *(voir [Entreprise](/reference/ressources/relation-entreprise/entreprise))*
+- `EntiteJuridiqueId` *(voir [Campus](/reference/ressources/core/campus))*
 
 ::: code-group
 

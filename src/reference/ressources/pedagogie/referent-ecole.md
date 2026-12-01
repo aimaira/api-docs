@@ -68,11 +68,11 @@ Prénom de l'individu à l'état civil. Enregistré avec une majuscule au début
 
 #### `NomUsage`
 
-Nom d'usage de l'individu. Enregistré en majuscules, hormis les particules (de, du, van…). Si `Nom` est vide, il reçoit le nom d'usage.
+Enregistré en majuscules, hormis les particules (de, du, van…). Si `Nom` est vide, il reçoit le nom d'usage.
 
 #### `PrenomUsage`
 
-Prénom d'usage de l'individu. Enregistré avec une majuscule au début de chaque mot et le reste en minuscules.
+Enregistré avec une majuscule au début de chaque mot et le reste en minuscules.
 
 #### `TiersTemps`
 
@@ -81,7 +81,7 @@ Indique si l'individu bénéficie d'un tiers-temps. Toujours écrit : s'il est o
 ### Données obligatoires
 
 - `Nom`, nom ou libellé de la ressource
-- `EntiteJuridiqueId`, identifiant de l'entité juridique du référent *(voir [Campus](/reference/ressources/core/campus))*
+- `EntiteJuridiqueId` *(voir [Campus](/reference/ressources/core/campus))*
 
 ::: code-group
 

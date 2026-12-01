@@ -201,7 +201,7 @@ Date et heure de fin de l'événement du calendrier. Reprise de l'événement, i
 
 #### `Presence`
 
-Indique si la ressource est présente. Vaut `true` si absent à la création ; absent en modification, la valeur enregistrée est conservée.
+Vaut `true` si absent à la création ; absent en modification, la valeur enregistrée est conservée.
 
 #### `IdProgramme`
 
@@ -217,7 +217,7 @@ Libellé de l'état d'inscription de l'apprenant affecté. Calculé par le serve
 
 #### `RessourceCampusId`
 
-Identifiant de la ressource du campus. Ignoré en lecture comme en écriture : vaut toujours 0. Lecture seule.
+Ignoré en lecture comme en écriture : vaut toujours 0. Lecture seule.
 
 ### Données obligatoires
 

@@ -84,9 +84,9 @@ curl https://myapi.aimaira.net/GraphV1/PeriodeConvention/2559052 \
 
 ### Données obligatoires
 
-- `ConventionId`, identifiant de la convention
-- `DateDebut`, date de début de la période
-- `DateFin`, date de fin de la période
+- `ConventionId`
+- `DateDebut`
+- `DateFin`
 
 ::: code-group
 

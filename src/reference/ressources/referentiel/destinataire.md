@@ -46,7 +46,7 @@ Numéro de téléphone du destinataire, pour un SMS. Non enregistré à l'écrit
 
 ### Données obligatoires
 
-- `MessageId`, identifiant du message *(voir [Message](/reference/ressources/referentiel/message))*
+- `MessageId` *(voir [Message](/reference/ressources/referentiel/message))*
 
 ::: code-group
 

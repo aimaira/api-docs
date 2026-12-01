@@ -150,12 +150,12 @@ Moyenne retenue pour la séquence. Calculée par le serveur : `NoteFinale` si re
 
 #### `CreditRetenu`
 
-Crédits retenus pour la séquence. Calculés par le serveur : `CreditFinal` si renseigné, sinon `CreditSurcharge` ou à défaut `NbCredits` (ou `CreditAvantRattrapage`), plus `CreditBonus`. Lecture seule.
+Calculés par le serveur : `CreditFinal` si renseigné, sinon `CreditSurcharge` ou à défaut `NbCredits` (ou `CreditAvantRattrapage`), plus `CreditBonus`. Lecture seule.
 
 ### Données obligatoires
 
-- `ApprenantId`, identifiant de l'apprenant inscrit *(voir [Apprenant](/reference/ressources/inscription/apprenant))*
-- `SequenceId`, identifiant de la séquence *(voir [Séquence](/reference/ressources/pedagogie/sequence))*
+- `ApprenantId` *(voir [Apprenant](/reference/ressources/inscription/apprenant))*
+- `SequenceId` *(voir [Séquence](/reference/ressources/pedagogie/sequence))*
 
 ::: code-group
 

@@ -73,7 +73,7 @@ Montant unitaire TTC. Renseigner `MontantUnitaire` ou `MontantUnitaireHT` : l'au
 
 #### `MontantUnitaireHT`
 
-Montant unitaire HT. Renseigner `MontantUnitaire` ou `MontantUnitaireHT` : l'autre est calculé avec `TauxTVA`. Le montant unitaire HT obtenu doit être différent de 0.
+Renseigner `MontantUnitaire` ou `MontantUnitaireHT` : l'autre est calculé avec `TauxTVA`. Le montant unitaire HT obtenu doit être différent de 0.
 
 #### `TauxTVA`
 

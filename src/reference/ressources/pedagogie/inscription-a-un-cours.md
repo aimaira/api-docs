@@ -114,7 +114,7 @@ curl https://myapi.aimaira.net/GraphV1/InscriptionCours/2680509 \
 
 #### `Ponderation`
 
-Pondération du cours. Lecture seule.
+Pondération du cours dans la séquence suivie, reprise du lien entre la séquence et le cours. Lecture seule.
 
 #### `NoteRetenu`
 
@@ -122,12 +122,12 @@ Moyenne retenue pour le cours. Calculée par le serveur : `NoteFinale` si rensei
 
 #### `CreditRetenu`
 
-Crédits retenus pour le cours. Calculés par le serveur : `CreditFinal`, sinon `CreditSurcharge`, sinon `NbCredits`, sinon `CreditAvantRattrapage`. Lecture seule.
+Calculés par le serveur : `CreditFinal`, sinon `CreditSurcharge`, sinon `NbCredits`, sinon `CreditAvantRattrapage`. Lecture seule.
 
 ### Données obligatoires
 
-- `ApprenantId`, identifiant de l'apprenant inscrit *(voir [Apprenant](/reference/ressources/inscription/apprenant))*
-- `CoursId`, identifiant du cours *(voir [Cours](/reference/ressources/pedagogie/cours))*
+- `ApprenantId` *(voir [Apprenant](/reference/ressources/inscription/apprenant))*
+- `CoursId` *(voir [Cours](/reference/ressources/pedagogie/cours))*
 
 ::: code-group
 

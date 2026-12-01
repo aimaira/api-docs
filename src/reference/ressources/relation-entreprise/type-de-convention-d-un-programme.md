@@ -70,8 +70,8 @@ curl https://myapi.aimaira.net/GraphV1/ProgrammeTypeConvention/2324074 \
 
 ### Données obligatoires
 
-- `ProgrammeId`, identifiant du programme *(voir [Programme](/reference/ressources/core/programme))*
-- `TypeConventionId`, identifiant du type de convention *(voir [Type de convention](/reference/ressources/relation-entreprise/type-de-convention))*
+- `ProgrammeId` *(voir [Programme](/reference/ressources/core/programme))*
+- `TypeConventionId` *(voir [Type de convention](/reference/ressources/relation-entreprise/type-de-convention))*
 
 ::: code-group
 

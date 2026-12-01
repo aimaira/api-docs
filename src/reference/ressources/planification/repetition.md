@@ -68,7 +68,7 @@ curl https://myapi.aimaira.net/GraphV1/Repetition/2226146 \
 
 #### `NumerosSemaines`
 
-Numéros des semaines de la répétition. Numéros séparés par des points-virgules (ex. `36;37;40`).
+Numéros séparés par des points-virgules (ex. `36;37;40`).
 
 ### Données obligatoires
 

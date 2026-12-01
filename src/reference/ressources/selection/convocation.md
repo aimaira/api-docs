@@ -84,7 +84,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Convocation/2758079 \
 
 #### `ConcoursId`
 
-Identifiant du concours. Déduit de la session par le serveur s'il est absent. Voir [Concours](/reference/ressources/selection/concours).
+Déduit de la session par le serveur s'il est absent. Voir [Concours](/reference/ressources/selection/concours).
 
 #### `Date`
 
@@ -96,8 +96,8 @@ Moyenne du candidat. Omis dans une modification, remis à 0.
 
 ### Données obligatoires
 
-- `CandidatId`, identifiant du candidat convoqué *(voir [Candidat](/reference/ressources/selection/candidat))*
-- `SessionId`, identifiant de la session *(voir [Session](/reference/ressources/selection/session))*
+- `CandidatId` *(voir [Candidat](/reference/ressources/selection/candidat))*
+- `SessionId` *(voir [Session](/reference/ressources/selection/session))*
 
 ::: code-group
 

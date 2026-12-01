@@ -56,11 +56,11 @@ curl https://myapi.aimaira.net/GraphV1/messages/Message/2310253 \
 
 #### `Source`
 
-Source du message. Non enregistré à l'écriture. Lecture seule.
+Non enregistré à l'écriture. Lecture seule.
 
 ### Données obligatoires
 
-- `MessageTypeId`, identifiant du type de message *(voir [Type de message](/reference/ressources/referentiel/type-de-message))*
+- `MessageTypeId` *(voir [Type de message](/reference/ressources/referentiel/type-de-message))*
 
 ::: code-group
 

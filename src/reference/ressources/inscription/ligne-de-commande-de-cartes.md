@@ -38,7 +38,7 @@ curl https://myapi.aimaira.net/GraphV1/CommandeCarteLigne/2880287 \
 
 ### Données obligatoires
 
-- `CommandeId`, identifiant de la commande de cartes *(voir [Commande de cartes](/reference/ressources/inscription/commande-de-cartes))*
+- `CommandeId` *(voir [Commande de cartes](/reference/ressources/inscription/commande-de-cartes))*
 - `IndividuId`, identifiant de l'individu pour qui la carte est commandée
 - `ReferencePorteur`, identifiant du porteur de la carte (par exemple l'apprenant)
 

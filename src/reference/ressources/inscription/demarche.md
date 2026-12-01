@@ -49,7 +49,7 @@ Nature de la pièce justificative. Valeurs utilisées : `Visa`, `CarteSejour`, `
 ### Données obligatoires
 
 - `ApprenantId`, identifiant de l'apprenant concerné *(voir [Apprenant](/reference/ressources/inscription/apprenant))*
-- `TypeDemarcheId`, identifiant du type de démarche *(voir [Type de démarche](/reference/ressources/inscription/type-de-demarche))*
+- `TypeDemarcheId` *(voir [Type de démarche](/reference/ressources/inscription/type-de-demarche))*
 
 ::: code-group
 

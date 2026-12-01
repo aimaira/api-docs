@@ -146,8 +146,8 @@ Note retenue quand une évaluation est rattrapée. Valeurs : 0 (aucune règle), 
 
 ### Données obligatoires
 
-- `EntiteJuridiqueId`, identifiant de l'entité juridique du type de calcul *(voir [Campus](/reference/ressources/core/campus))*
-- `Libelle`, libellé du type de calcul
+- `EntiteJuridiqueId` *(voir [Campus](/reference/ressources/core/campus))*
+- `Libelle`
 
 ::: code-group
 

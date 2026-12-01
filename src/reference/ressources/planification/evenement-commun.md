@@ -122,18 +122,22 @@ Référence de l'événement dans un système externe. Si un autre événement p
 
 Identifiant commun aux événements liés entre eux. Les événements qui partagent la même valeur s'affichent comme liés dans la planification.
 
+#### `ProgrammeId`
+
+Identifiant du programme associé à l'événement. Non enregistré à l'écriture. Lecture seule. Voir [Programme](/reference/ressources/core/programme).
+
 #### `SequenceId`
 
-Identifiant de la séquence de l'événement commun. Non enregistré à l'écriture. Lecture seule. Voir [Séquence](/reference/ressources/pedagogie/sequence).
+Identifiant de la séquence associée à l'événement. Non enregistré à l'écriture. Lecture seule. Voir [Séquence](/reference/ressources/pedagogie/sequence).
 
 #### `GroupeId`
 
-Identifiant du groupe de l'événement commun. Non enregistré à l'écriture. Lecture seule. Voir [Groupe](/reference/ressources/pedagogie/groupe).
+Non enregistré à l'écriture. Lecture seule. Voir [Groupe](/reference/ressources/pedagogie/groupe).
 
 ### Données obligatoires
 
 - `EntiteJuridiqueId`, identifiant du campus de l'événement *(voir [Campus](/reference/ressources/core/campus))*
-- `ProgrammeId`, identifiant du programme de l'événement commun *(voir [Programme](/reference/ressources/core/programme))*
+- `ProgrammeId`, identifiant du programme associé à l'événement *(voir [Programme](/reference/ressources/core/programme))*
 
 ::: code-group
 
@@ -205,8 +209,7 @@ curl https://myapi.aimaira.net/GraphV1/EvenementCommun/2343267 \
   "Annule": false,
   "Realise": false,
   "CommentaireInterneId": 0,
-  "CommentaireExterneId": 0,
-  "ProgrammeId": 2619888
+  "CommentaireExterneId": 0
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```

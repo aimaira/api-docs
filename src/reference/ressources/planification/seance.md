@@ -172,7 +172,7 @@ Noms des salles affectées à la séance. Renseigné seulement à la lecture d'u
 
 #### `NomTypeSeance`
 
-Nom du type de séance. Renseigné seulement à la lecture d'une séance par son identifiant. Lecture seule.
+Renseigné seulement à la lecture d'une séance par son identifiant. Lecture seule.
 
 #### `NomGroupe`
 
@@ -199,7 +199,7 @@ Nombre total d'apprenants attendus à la séance. Renseigné seulement à la lec
 - `EntiteJuridiqueId`, identifiant du campus de l'événement *(voir [Campus](/reference/ressources/core/campus))*
 - `Debut`, date et heure de début de l'événement
 - `Fin`, date et heure de fin de l'événement
-- `CoursId`, identifiant du cours de la séance *(voir [Cours](/reference/ressources/pedagogie/cours))*
+- `CoursId` *(voir [Cours](/reference/ressources/pedagogie/cours))*
 
 ::: code-group
 

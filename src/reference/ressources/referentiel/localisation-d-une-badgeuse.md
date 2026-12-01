@@ -38,8 +38,8 @@ curl https://myapi.aimaira.net/GraphV1/Localisation/2678829 \
 ### Données obligatoires
 
 - `TerminalId`, identifiant de la badgeuse *(voir [Badgeuse](/reference/ressources/referentiel/badgeuse))*
-- `EntiteJuridiqueId`, identifiant de l'entité juridique de la localisation *(voir [Campus](/reference/ressources/core/campus))*
-- `DateDebut`, date de début de la localisation
+- `EntiteJuridiqueId` *(voir [Campus](/reference/ressources/core/campus))*
+- `DateDebut`
 
 ::: code-group
 

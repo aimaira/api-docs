@@ -99,7 +99,7 @@ Référence de la référence ECTS dans un système externe. Une valeur vide n'e
 ### Données obligatoires
 
 - `Nom`, nom ou libellé de la ressource
-- `DepartementId`, identifiant du département de la référence ECTS *(voir [Département](/reference/ressources/pedagogie/departement))*
+- `DepartementId` *(voir [Département](/reference/ressources/pedagogie/departement))*
 
 ::: code-group
 

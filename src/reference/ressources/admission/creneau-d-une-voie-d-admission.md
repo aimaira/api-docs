@@ -34,7 +34,7 @@ curl https://myapi.aimaira.net/GraphV1/CreneauSessionRecrutement/2230740 \
 
 ### Données obligatoires
 
-- `CreneauId`, identifiant du créneau *(voir [Créneau](/reference/ressources/admission/creneau))*
+- `CreneauId` *(voir [Créneau](/reference/ressources/admission/creneau))*
 - `SessionRecrutementId`, identifiant de la voie d'admission *(voir [Voie d’admission](/reference/ressources/admission/voie-d-admission))*
 
 ::: code-group

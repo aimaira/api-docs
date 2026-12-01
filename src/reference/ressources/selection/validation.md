@@ -48,11 +48,11 @@ Identifiant de l'objet validé. Doit être strictement positif : la valeur 0 est
 
 #### `Date`
 
-Date de la validation. Date et heure courantes si absente à la création.
+Date et heure courantes si absente à la création.
 
 ### Données obligatoires
 
-- `TypeValidation`, type de validation
+- `TypeValidation`
 - `IdReference`, identifiant de l'objet validé
 
 ::: code-group

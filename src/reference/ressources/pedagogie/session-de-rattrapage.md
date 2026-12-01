@@ -36,7 +36,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionRattrapage/2574288 \
 ### Données obligatoires
 
 - `Nom`, nom ou libellé de la ressource
-- `CoursId`, identifiant du cours rattrapé *(voir [Cours](/reference/ressources/pedagogie/cours))*
+- `CoursId` *(voir [Cours](/reference/ressources/pedagogie/cours))*
 
 ::: code-group
 

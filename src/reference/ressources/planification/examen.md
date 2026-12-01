@@ -145,7 +145,7 @@ Identifiant de l'événement du calendrier porté par l'examen. Si absent à la 
 ### Données obligatoires
 
 - `EntiteJuridiqueId`, identifiant du campus de l'événement *(voir [Campus](/reference/ressources/core/campus))*
-- `CoursId`, identifiant du cours de l'examen *(voir [Cours](/reference/ressources/pedagogie/cours))*
+- `CoursId` *(voir [Cours](/reference/ressources/pedagogie/cours))*
 
 ::: code-group
 

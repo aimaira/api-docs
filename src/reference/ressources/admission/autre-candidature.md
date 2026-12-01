@@ -36,7 +36,7 @@ curl https://myapi.aimaira.net/GraphV1/AutreCandidature/2834944 \
 
 ### Données obligatoires
 
-- `DossierId`, identifiant du dossier de candidature *(voir [Dossier de candidature](/reference/ressources/admission/dossier))*
+- `DossierId` *(voir [Dossier de candidature](/reference/ressources/admission/dossier))*
 
 ::: code-group
 

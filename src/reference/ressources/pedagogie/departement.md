@@ -87,13 +87,13 @@ curl https://myapi.aimaira.net/GraphV1/Departement/2368130 \
 
 #### `Campus`
 
-Campus du département. Lecture seule.
+Lecture seule.
 
 ### Données obligatoires
 
 - `Nom`, nom ou libellé de la ressource
 - `Code`, code de la ressource
-- `EntiteJuridiqueId`, identifiant de l'entité juridique du département *(voir [Campus](/reference/ressources/core/campus))*
+- `EntiteJuridiqueId` *(voir [Campus](/reference/ressources/core/campus))*
 - `CodeDroit`, code de droits d'accès du département (10 caractères au plus)
 
 ::: code-group

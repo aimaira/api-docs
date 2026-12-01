@@ -48,7 +48,7 @@ Montant hors taxes de l'échéance. Doit être strictement positif.
 ### Données obligatoires
 
 - `MontantHT`, montant hors taxes de l'échéance
-- `Date`, date de l'échéance
+- `Date`
 - `ModalitePourPrestationId`, identifiant de la modalité de paiement de la prestation
 
 ::: code-group

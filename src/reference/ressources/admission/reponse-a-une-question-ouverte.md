@@ -36,7 +36,7 @@ curl https://myapi.aimaira.net/GraphV1/Reponse/2718161 \
 ### Données obligatoires
 
 - `DossierId`, identifiant du dossier de candidature *(voir [Dossier de candidature](/reference/ressources/admission/dossier))*
-- `QuestionOuverteId`, identifiant de la question ouverte *(voir [Question ouverte](/reference/ressources/admission/question-ouverte))*
+- `QuestionOuverteId` *(voir [Question ouverte](/reference/ressources/admission/question-ouverte))*
 
 ::: code-group
 

@@ -96,7 +96,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Session/2013442 \
 
 - `Code`, code de la ressource
 - `Nom`, nom ou libellé de la ressource
-- `ConcoursId`, identifiant du concours *(voir [Concours](/reference/ressources/selection/concours))*
+- `ConcoursId` *(voir [Concours](/reference/ressources/selection/concours))*
 
 ::: code-group
 

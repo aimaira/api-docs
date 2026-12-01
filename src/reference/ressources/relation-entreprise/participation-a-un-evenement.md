@@ -35,7 +35,7 @@ curl https://myapi.aimaira.net/GraphV1/ParticipationEvenement/2745917 \
 
 ### Données obligatoires
 
-- `EvenementCRMId`, identifiant de l'événement CRM *(voir [Événement CRM](/reference/ressources/relation-entreprise/evenement-crm))*
+- `EvenementCRMId` *(voir [Événement CRM](/reference/ressources/relation-entreprise/evenement-crm))*
 - `CompteId`, identifiant du compte CRM participant *(voir [Compte](/reference/ressources/relation-entreprise/compte))*
 
 ::: code-group

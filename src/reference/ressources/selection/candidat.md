@@ -211,19 +211,19 @@ curl https://myapi.aimaira.net/GraphV1/selection/Candidat/2095104 \
 
 #### `NumeroDossier`
 
-Numéro de dossier de candidature. Un filtre `$filter=NumeroDossier eq '…'` est traité par une recherche dédiée.
+Un filtre `$filter=NumeroDossier eq '…'` est traité par une recherche dédiée.
 
 #### `MoyenneAdmissibilite`
 
-Moyenne d'admissibilité du candidat. Calculée par le serveur. Lecture seule.
+Moyenne des notes définitives des épreuves d'admissibilité, pondérée par leurs coefficients. Calculée par le serveur. Lecture seule.
 
 #### `MoyenneAdmission`
 
-Moyenne d'admission du candidat. Calculée par le serveur. Lecture seule.
+Moyenne des notes définitives des épreuves d'admission, pondérée par leurs coefficients. Calculée par le serveur. Lecture seule.
 
 #### `MoyenneFinale`
 
-Moyenne finale du candidat. Calculée par le serveur. Lecture seule.
+Moyenne des notes définitives des épreuves d'admissibilité et d'admission, pondérée par leurs coefficients. Calculée par le serveur. Lecture seule.
 
 #### `Login`
 
@@ -235,15 +235,15 @@ Prénom(s) de la personne. Mis en forme par le serveur : initiale de chaque mot 
 
 #### `NomUsage`
 
-Nom d'usage. Converti en majuscules. Sert aussi de nom (`Nom`) si celui-ci est vide.
+Converti en majuscules. Sert aussi de nom (`Nom`) si celui-ci est vide.
 
 #### `PrenomUsage`
 
-Prénom d'usage. Mis en forme par le serveur : initiale de chaque mot en majuscule, le reste en minuscules.
+Mis en forme par le serveur : initiale de chaque mot en majuscule, le reste en minuscules.
 
 #### `CodeCommuneNaissance`
 
-Code de la commune de naissance. Non géré : toujours vide en lecture sur un candidat ou un juré, et ignoré en écriture.
+Non géré : toujours vide en lecture sur un candidat ou un juré, et ignoré en écriture.
 
 #### `RefSysteme`
 
@@ -255,7 +255,7 @@ Indique si la personne accepte d'être contactée par la relation client. Non g�
 
 ### Données obligatoires
 
-- `Numero`, numéro du candidat
+- `Numero`
 
 ::: code-group
 

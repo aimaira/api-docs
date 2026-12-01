@@ -35,8 +35,8 @@ curl https://myapi.aimaira.net/GraphV1/ParcoursSequence/2384099 \
 
 ### Données obligatoires
 
-- `ParcoursId`, identifiant du parcours *(voir [Parcours](/reference/ressources/inscription/parcours))*
-- `SequenceId`, identifiant de la séquence *(voir [Séquence](/reference/ressources/pedagogie/sequence))*
+- `ParcoursId` *(voir [Parcours](/reference/ressources/inscription/parcours))*
+- `SequenceId` *(voir [Séquence](/reference/ressources/pedagogie/sequence))*
 
 ::: code-group
 

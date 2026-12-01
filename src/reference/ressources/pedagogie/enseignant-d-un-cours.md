@@ -80,8 +80,8 @@ curl https://myapi.aimaira.net/GraphV1/EnseignantCours/2477861 \
 
 ### Données obligatoires
 
-- `EnseignantId`, identifiant de l'enseignant *(voir [Enseignant](/reference/ressources/academie/enseignant))*
-- `CoursId`, identifiant du cours *(voir [Cours](/reference/ressources/pedagogie/cours))*
+- `EnseignantId` *(voir [Enseignant](/reference/ressources/academie/enseignant))*
+- `CoursId` *(voir [Cours](/reference/ressources/pedagogie/cours))*
 
 ::: code-group
 

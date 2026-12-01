@@ -53,12 +53,12 @@ Statut de génération de l'export. Toujours vide. Ignoré en écriture.
 
 #### `TypeExportComptaId`
 
-Type d'export comptable. Toujours vide. Ignoré en écriture.
+Toujours vide. Ignoré en écriture.
 
 ### Données obligatoires
 
 - `EntiteJuridiqueId`, identifiant de l'entité juridique (société de facturation) de l'export
-- `Date`, date de l'export
+- `Date`
 
 ::: code-group
 

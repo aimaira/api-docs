@@ -48,7 +48,7 @@ Durée de l'expérience, en mois. Lecture seule.
 
 #### `Internationale`
 
-Indique si l'expérience est internationale. Lecture seule.
+Vrai quand le pays de l'expérience (`PaysId`) ne correspond à aucune des nationalités du candidat. Lecture seule.
 
 ### Données obligatoires
 

@@ -44,7 +44,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportVirement/2683729 \
 ### Données obligatoires
 
 - `EntiteJuridiqueId`, identifiant du campus émetteur des virements *(voir [Campus](/reference/ressources/core/campus))*
-- `DateOperation`, date d'opération des virements
+- `DateOperation`
 
 ::: code-group
 

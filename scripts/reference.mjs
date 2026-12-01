@@ -10,6 +10,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { buildOpenApi } from './openapi.mjs';
+import { tautologies } from './tautologies.mjs';
 
 const repo = path.resolve(import.meta.dirname, '..');
 const srcDir = path.join(repo, 'src');
@@ -440,15 +441,6 @@ if (fs.existsSync(indexFile)) {
   }
 }
 
-// Description OpenAPI 3, publiée avec le site (/api-docs/openapi.json).
-const openApi = buildOpenApi(model, config, isIgnored, vides);
-const openApiText = JSON.stringify(openApi.document, null, 2) + '\n';
-if (!fs.existsSync(openApiFile) || fs.readFileSync(openApiFile, 'utf8').replace(/\r\n/g, '\n') !== openApiText) {
-  outdated.push(path.relative(repo, openApiFile));
-  if (!checkMode) fs.writeFileSync(openApiFile, openApiText);
-}
-
-// ---------------------------------------------------------------------------------------------------------------------
 // Modèle du mode test de « Essayer l'API » (theme/mode-test.ts) : pour chaque ressource, ses opérations, ses champs,
 // ses données obligatoires, ses navigations, son entité vide (reference/entites-vides.json), le filtre exigé par sa
 // liste (pages.json, liste) et ses surcharges (reference/mode-test.json). Chargé par le navigateur seulement en mode test.
@@ -506,6 +498,15 @@ if (!fs.existsSync(modeTestFile) || fs.readFileSync(modeTestFile, 'utf8') !== mo
   }
 }
 
+// Description OpenAPI 3, publiée avec le site (/api-docs/openapi.json).
+const openApi = buildOpenApi(model, config, isIgnored, vides);
+const openApiText = JSON.stringify(openApi.document, null, 2) + '\n';
+if (!fs.existsSync(openApiFile) || fs.readFileSync(openApiFile, 'utf8').replace(/\r\n/g, '\n') !== openApiText) {
+  outdated.push(path.relative(repo, openApiFile));
+  if (!checkMode) fs.writeFileSync(openApiFile, openApiText);
+}
+
+// ---------------------------------------------------------------------------------------------------------------------
 // Tableau de correspondance des noms hérités (reference/noms-herites.json, produit par tools/export-noms-herites.mjs).
 
 const UNIVERS = { '': 'Core', Academie: 'Académie', CRM: 'CRM', Gestion: 'Finance', International: 'International', Internship: 'Relation entreprise', Intranet: 'Intranet', Pedagogie: 'Pédagogie', Planification: 'Planification', Recrutement: 'Admission', RH: 'Ressources humaines', Scolarite: 'Inscription', Signature: 'Signature', Tempo: 'Tempo' };
@@ -701,6 +702,8 @@ for (const route of model.routes) {
     }
   }
 }
+// Résumés tautologiques (« Libellé du contrat » pour Contrat.Libelle) : à retirer, ou à remplacer par une vraie information.
+for (const t of tautologies(model)) problems.push(`${t.clrType}.${t.champ} : résumé « ${t.description} » tautologique, le retirer ou dire ce que le nom ne dit pas.`);
 const uniqueStyleIssues = [...new Map(styleIssues.map(s => [`${s.where}|${s.word}`, s])).values()];
 for (const s of uniqueStyleIssues) problems.push(`${s.where} : « ${s.word} », ${s.message}.`);
 for (const m of requiredMismatches) {
@@ -727,11 +730,8 @@ function renderReport() {
   const lines = ['# GraphV1 : ce qu’il reste à documenter', '', `Modèle exporté de GraphV1 ${model.assemblyVersion}.`, ''];
   const missingRequired = [...pages.keys()].map(k => sets.get(k)).filter(Boolean)
     .filter(e => e.set.operations.some(o => o.verbs.includes('POST') && o.kind === 'collection') && !requiredOnCreate(e.route, e.typeName).length);
-  const undescribed = [...pages.keys()].map(k => sets.get(k)).filter(Boolean).map(e => {
-    const props = [...members(e.route, e.typeName).values()].filter(p => p.kind === 'property' && p.name !== 'Id');
-    const done = props.filter(p => p.description).length;
-    return { key: e.key, done, total: props.length };
-  }).filter(x => x.done < x.total).sort((a, b) => (a.done / a.total) - (b.done / b.total));
+  // Un champ sans résumé est voulu quand il n'y a rien à dire de plus que son nom : seules les tautologies sont listées.
+  const redondants = tautologies(model);
 
   lines.push('## Champs d’exemples qui n’existent plus', '');
   lines.push(...(staleFields.length ? ['| Page | Champ | Type | Où |', '|---|---|---|---|', ...staleFields.map(s => `| ${s.page} | \`${s.field}\` | ${s.type} | ${s.where} |`)] : ['Aucun.']), '');
@@ -743,8 +743,8 @@ function renderReport() {
     ...requiredMismatches.map(m => `| ${m.page} | ${m.missing.map(f => `\`${f}\``).join(', ')} | ${m.extra.map(f => `\`${f}\``).join(', ')} |`)] : ['Aucune.']), '');
   lines.push('## Champs obligatoires à la création non renseignés dans GraphV1', '', 'À compléter avec `[RequiredOnCreate(...)]` sur la classe du modèle.', '');
   lines.push(...(missingRequired.length ? missingRequired.map(e => `- \`${e.key}\` (${e.set.controller ?? 'sans contrôleur'})`) : ['Aucun.']), '');
-  lines.push('## Champs sans description', '', 'À compléter avec un commentaire `/// <summary>` sur la propriété du modèle.', '', '| Entity set | Décrits |', '|---|---|');
-  lines.push(...undescribed.map(u => `| \`${u.key}\` | ${u.done} / ${u.total} |`), '');
+  lines.push('## Résumés tautologiques', '', 'Le `/// <summary>` ne dit rien de plus que le nom du champ : le retirer, ou dire ce que le nom ne dit pas.', '');
+  lines.push(...(redondants.length ? ['| Champ | Résumé |', '|---|---|', ...redondants.map(t => `| \`${t.clrType}.${t.champ}\` | ${t.description} |`)] : ['Aucun.']), '');
   lines.push('## Entity sets à trier', '', 'À ajouter dans `reference/pages.json`, soit dans `pages` (une page sera créée), soit dans `ignore`.', '');
   const byNamespace = new Map();
   for (const key of unsorted) {

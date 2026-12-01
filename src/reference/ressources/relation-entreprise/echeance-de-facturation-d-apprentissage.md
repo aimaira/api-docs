@@ -90,8 +90,8 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturationApprentissage/2796943 
 
 ### Données obligatoires
 
-- `EcheancierId`, identifiant de l'échéancier de facturation d'apprentissage *(voir [Échéancier de facturation d’apprentissage](/reference/ressources/relation-entreprise/echeancier-de-facturation-d-apprentissage))*
-- `Compte`, compte comptable de l'échéance
+- `EcheancierId` *(voir [Échéancier de facturation d’apprentissage](/reference/ressources/relation-entreprise/echeancier-de-facturation-d-apprentissage))*
+- `Compte`
 
 ::: code-group
 

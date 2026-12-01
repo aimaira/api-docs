@@ -49,8 +49,8 @@ Identifiant créancier SEPA (ICS). Lecture seule.
 
 ### Données obligatoires
 
-- `Montant`, montant prélevé
-- `SessionExportPrelevementId`, identifiant de l'export de prélèvements *(voir [Export de prélèvements](/reference/ressources/finance/export-de-prelevements))*
+- `Montant`
+- `SessionExportPrelevementId` *(voir [Export de prélèvements](/reference/ressources/finance/export-de-prelevements))*
 
 ::: code-group
 

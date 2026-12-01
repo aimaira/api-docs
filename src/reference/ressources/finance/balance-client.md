@@ -188,7 +188,7 @@ Indique si le règlement a été reçu. Forcé à `true` à la création d'un av
 
 #### `ClientId`
 
-Identifiant du client. Le client doit être lié à l'affaire (voir `ClientPourAffaire`), sinon la ligne n'est pas créée. Voir [Client](/reference/ressources/finance/client).
+Le client doit être lié à l'affaire (voir `ClientPourAffaire`), sinon la ligne n'est pas créée. Voir [Client](/reference/ressources/finance/client).
 
 #### `TypePaiementId`
 
@@ -221,8 +221,8 @@ Référence du dossier lié à l'affaire. Lecture seule.
 ### Données obligatoires
 
 - `Date`, date de la ligne de balance
-- `ClientId`, identifiant du client *(voir [Client](/reference/ressources/finance/client))*
-- `AffaireId`, identifiant de l'affaire *(voir [Affaire](/reference/ressources/finance/affaire))*
+- `ClientId` *(voir [Client](/reference/ressources/finance/client))*
+- `AffaireId` *(voir [Affaire](/reference/ressources/finance/affaire))*
 
 ::: code-group
 

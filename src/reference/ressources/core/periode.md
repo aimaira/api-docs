@@ -81,7 +81,7 @@ curl https://myapi.aimaira.net/GraphV1/Periode/2529427 \
 
 #### `EnCours`
 
-Indique si la période est en cours. Calculé par le serveur : la période est en cours si elle couvre la date du jour plus trois mois. Lecture seule.
+Calculé par le serveur : la période est en cours si elle couvre la date du jour plus trois mois. Lecture seule.
 
 ### Données obligatoires
 

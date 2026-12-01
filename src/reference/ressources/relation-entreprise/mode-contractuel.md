@@ -68,7 +68,7 @@ curl https://myapi.aimaira.net/GraphV1/ModeContractuel/2509206 \
 
 #### `EstValeurParDefaut`
 
-Indique si ce mode contractuel est la valeur par défaut. Le mode par défaut est appliqué aux contrats d'apprentissage enregistrés sans mode contractuel.
+Le mode par défaut est appliqué aux contrats d'apprentissage enregistrés sans mode contractuel.
 
 ### Données obligatoires
 

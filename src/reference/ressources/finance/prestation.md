@@ -48,7 +48,7 @@ Montant total de la prestation. Lecture seule.
 ### Données obligatoires
 
 - `Nom`, nom ou libellé de la ressource
-- `CategoriePrestationId`, identifiant de la catégorie de prestation *(voir [Catégorie de prestation](/reference/ressources/finance/categorie-de-prestation))*
+- `CategoriePrestationId` *(voir [Catégorie de prestation](/reference/ressources/finance/categorie-de-prestation))*
 
 ::: code-group
 

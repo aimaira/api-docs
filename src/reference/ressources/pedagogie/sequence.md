@@ -265,7 +265,7 @@ curl https://myapi.aimaira.net/GraphV1/Sequence \
 
 #### `ScenarioLANId`
 
-Identifiant du scénario LAN de la séquence. À 0, le scénario existant est conservé.
+À 0, le scénario existant est conservé.
 
 #### `NbSequenceFille`
 
@@ -277,11 +277,11 @@ Nombre de séquences dont la séquence est une sous-séquence. Calculé par le s
 
 #### `Campus`
 
-Campus de la séquence. Lecture seule.
+Lecture seule.
 
 #### `Marque`
 
-Marque de la séquence. Lecture seule.
+Lecture seule.
 
 #### `RegleId`
 
@@ -289,7 +289,7 @@ Identifiant de la règle de calcul de la séquence. À 0, la règle existante es
 
 #### `MoyenneNotes`
 
-Moyenne des notes de la séquence. Lecture seule.
+Lecture seule.
 
 #### `NoteMin`
 
@@ -302,8 +302,8 @@ Note maximale de la séquence. Lecture seule.
 ### Données obligatoires
 
 - `Nom`, nom ou libellé de la ressource
-- `ProgrammeId`, identifiant du programme de la séquence *(voir [Programme](/reference/ressources/core/programme))*
-- `TypeSequenceId`, identifiant du type de séquence *(voir [Type de séquence](/reference/ressources/pedagogie/type-de-sequence))*
+- `ProgrammeId` *(voir [Programme](/reference/ressources/core/programme))*
+- `TypeSequenceId` *(voir [Type de séquence](/reference/ressources/pedagogie/type-de-sequence))*
 - `Debut`, date de début de la séquence
 - `Fin`, date de fin de la séquence
 

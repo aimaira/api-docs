@@ -39,16 +39,16 @@ curl https://myapi.aimaira.net/GraphV1/Avertissement/2690267 \
 
 #### `Resultat`
 
-Résultat de l'avertissement. Ni enregistré ni renseigné par le serveur : la valeur reste vide. Lecture seule.
+Ni enregistré ni renseigné par le serveur : la valeur reste vide. Lecture seule.
 
 #### `Valide`
 
-Indique si l'avertissement est validé. Ni enregistré ni renseigné par le serveur : la valeur reste à `false`. Lecture seule.
+Ni enregistré ni renseigné par le serveur : la valeur reste à `false`. Lecture seule.
 
 ### Données obligatoires
 
-- `ApprenantId`, identifiant de l'apprenant averti *(voir [Apprenant](/reference/ressources/inscription/apprenant))*
-- `TypeAvertissementId`, identifiant du type d'avertissement *(voir [Type d’avertissement](/reference/ressources/inscription/type-d-avertissement))*
+- `ApprenantId` *(voir [Apprenant](/reference/ressources/inscription/apprenant))*
+- `TypeAvertissementId` *(voir [Type d’avertissement](/reference/ressources/inscription/type-d-avertissement))*
 
 ::: code-group
 

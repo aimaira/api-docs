@@ -128,7 +128,7 @@ Classement auquel l'épreuve compte. Valeurs possibles : 0 (aucun), 1 (admission
 
 #### `EcoleId`
 
-Identifiant de l'école. Lecture seule. Voir [École](/reference/ressources/selection/ecole).
+Lecture seule. Voir [École](/reference/ressources/selection/ecole).
 
 ### Données obligatoires
 

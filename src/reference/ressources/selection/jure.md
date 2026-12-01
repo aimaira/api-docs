@@ -78,7 +78,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Jure/2680586 \
 
 #### `Promotion`
 
-Promotion du juré. Non enregistré : ignoré à la création et à la modification.
+Non enregistré : ignoré à la création et à la modification.
 
 #### `NbrMinimumVoeux`
 
@@ -90,15 +90,15 @@ Nombre maximal d'épreuves souhaitées par le juré. Omis dans une modification,
 
 #### `StatutJureId`
 
-Identifiant du statut du juré. Lecture seule.
+Lecture seule.
 
 #### `SituationProfessionnelleId`
 
-Identifiant de la situation professionnelle du juré. Lecture seule.
+Lecture seule.
 
 #### `SituationAdminstrativeId`
 
-Identifiant de la situation administrative du juré. Lecture seule.
+Lecture seule.
 
 #### `RemunerationId`
 
@@ -114,15 +114,15 @@ Prénom(s) de la personne. Mis en forme par le serveur : initiale de chaque mot 
 
 #### `NomUsage`
 
-Nom d'usage. Converti en majuscules. Sert aussi de nom (`Nom`) si celui-ci est vide.
+Converti en majuscules. Sert aussi de nom (`Nom`) si celui-ci est vide.
 
 #### `PrenomUsage`
 
-Prénom d'usage. Mis en forme par le serveur : initiale de chaque mot en majuscule, le reste en minuscules.
+Mis en forme par le serveur : initiale de chaque mot en majuscule, le reste en minuscules.
 
 #### `CodeCommuneNaissance`
 
-Code de la commune de naissance. Non géré : toujours vide en lecture sur un candidat ou un juré, et ignoré en écriture.
+Non géré : toujours vide en lecture sur un candidat ou un juré, et ignoré en écriture.
 
 #### `RefSysteme`
 

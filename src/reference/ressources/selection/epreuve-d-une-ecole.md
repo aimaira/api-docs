@@ -70,7 +70,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/EpreuveEcole/2177650 \
 
 ### Données obligatoires
 
-- `EpreuveId`, identifiant de l'épreuve *(voir [Épreuve](/reference/ressources/selection/epreuve))*
+- `EpreuveId` *(voir [Épreuve](/reference/ressources/selection/epreuve))*
 
 ::: code-group
 

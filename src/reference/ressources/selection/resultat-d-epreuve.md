@@ -118,7 +118,7 @@ Complément d'organisation du passage. Lecture seule.
 
 #### `IdJury`
 
-Identifiant du jury. La valeur 0 est enregistrée comme une absence de jury : elle détache le résultat de son jury.
+La valeur 0 est enregistrée comme une absence de jury : elle détache le résultat de son jury.
 
 ::: code-group
 

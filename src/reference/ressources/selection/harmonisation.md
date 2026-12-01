@@ -35,7 +35,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Harmonisation/2396374 \
 
 ### Données obligatoires
 
-- `EpreuveId`, identifiant de l'épreuve *(voir [Épreuve](/reference/ressources/selection/epreuve))*
+- `EpreuveId` *(voir [Épreuve](/reference/ressources/selection/epreuve))*
 - `OrganisationEpreuveId`, identifiant de la journée d'épreuves *(voir [Journée d’épreuves](/reference/ressources/selection/journee-d-epreuves))*
 
 ::: code-group

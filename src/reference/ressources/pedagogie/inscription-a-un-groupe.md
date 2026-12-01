@@ -48,7 +48,7 @@ Indique si l'inscription est héritée d'un autre groupe. Lecture seule.
 
 ### Données obligatoires
 
-- `GroupeId`, identifiant du groupe *(voir [Groupe](/reference/ressources/pedagogie/groupe))*
+- `GroupeId` *(voir [Groupe](/reference/ressources/pedagogie/groupe))*
 
 ::: code-group
 

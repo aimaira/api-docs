@@ -34,7 +34,7 @@ curl https://myapi.aimaira.net/GraphV1/SeanceGroupe/2502764 \
 
 ### Données obligatoires
 
-- `SeanceId`, identifiant de la séance *(voir [Séance](/reference/ressources/planification/seance))*
+- `SeanceId` *(voir [Séance](/reference/ressources/planification/seance))*
 - `GroupeId`, identifiant du groupe rattaché *(voir [Groupe](/reference/ressources/pedagogie/groupe))*
 
 ::: code-group

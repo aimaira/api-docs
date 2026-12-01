@@ -70,7 +70,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Statut/2097397 \
 
 #### `Type`
 
-Type de statut. `Admission` par défaut : omis dans une modification, remis à `Admission`.
+`Admission` par défaut : omis dans une modification, remis à `Admission`.
 
 ### Données obligatoires
 

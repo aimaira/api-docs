@@ -31,8 +31,8 @@ curl https://myapi.aimaira.net/GraphV1/Qualification/2114298 \
 
 ### Données obligatoires
 
-- `CandidatId`, identifiant du candidat *(voir [Candidat](/reference/ressources/admission/candidat))*
-- `TypeQualificationId`, identifiant du type de qualification *(voir [Type de qualification](/reference/ressources/admission/type-de-qualification))*
+- `CandidatId` *(voir [Candidat](/reference/ressources/admission/candidat))*
+- `TypeQualificationId` *(voir [Type de qualification](/reference/ressources/admission/type-de-qualification))*
 
 ::: code-group
 

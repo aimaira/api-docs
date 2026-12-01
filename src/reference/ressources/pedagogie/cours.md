@@ -161,7 +161,7 @@ curl https://myapi.aimaira.net/GraphV1/Cours \
 
 #### `Actif`
 
-Indique si le cours est actif. Lecture seule.
+Lecture seule.
 
 #### `TypeCalculId`
 
@@ -177,7 +177,7 @@ Code de droits d'accès du programme du cours. Lecture seule.
 
 #### `LibelleProgramme`
 
-Libellé du programme du cours. Lecture seule.
+Lecture seule.
 
 #### `ReferenceExterne`
 

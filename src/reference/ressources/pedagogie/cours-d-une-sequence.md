@@ -82,8 +82,8 @@ curl https://myapi.aimaira.net/GraphV1/SequenceCours/2816298 \
 
 ### Données obligatoires
 
-- `SequenceId`, identifiant de la séquence *(voir [Séquence](/reference/ressources/pedagogie/sequence))*
-- `CoursId`, identifiant du cours
+- `SequenceId` *(voir [Séquence](/reference/ressources/pedagogie/sequence))*
+- `CoursId`
 
 ::: code-group
 

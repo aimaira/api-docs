@@ -45,7 +45,7 @@ Montant hors taxes du détail. Doit être positif ou nul.
 
 ### Données obligatoires
 
-- `PrestationId`, identifiant de la prestation *(voir [Prestation](/reference/ressources/finance/prestation))*
+- `PrestationId` *(voir [Prestation](/reference/ressources/finance/prestation))*
 
 ::: code-group
 

@@ -68,7 +68,7 @@ curl https://myapi.aimaira.net/GraphV1/Cycle/2100465 \
 
 - `Nom`, nom ou libellé de la ressource
 - `Code`, code de la ressource
-- `EntiteJuridiqueId`, identifiant de l'entité juridique du cycle *(voir [Campus](/reference/ressources/core/campus))*
+- `EntiteJuridiqueId` *(voir [Campus](/reference/ressources/core/campus))*
 
 ::: code-group
 

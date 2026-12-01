@@ -73,11 +73,11 @@ curl https://myapi.aimaira.net/GraphV1/EntiteJuridique/1234567 \
 
 #### `Acronyme`
 
-Acronyme de l'entité juridique. Lecture seule.
+Lecture seule.
 
 #### `NumeroTVAIntracommunautaire`
 
-Numéro de TVA intracommunautaire de l'entité juridique. Lecture seule.
+Lecture seule.
 
 #### `SIRET`
 
@@ -85,23 +85,23 @@ Numéro SIRET de l'entité juridique. Lecture seule.
 
 #### `CodeAPE`
 
-Code APE de l'entité juridique. Lecture seule.
+Lecture seule.
 
 #### `CodeNAF`
 
-Code NAF de l'entité juridique. Lecture seule.
+Lecture seule.
 
 #### `CodeMedecineTravail`
 
-Code de la médecine du travail. Lecture seule.
+Lecture seule.
 
 #### `CodeURSSAF`
 
-Code URSSAF de l'entité juridique. Lecture seule.
+Lecture seule.
 
 #### `AdresseId`
 
-Identifiant de l'adresse de l'entité juridique. Lecture seule. Voir [Adresse](/reference/ressources/core/adresse).
+Lecture seule. Voir [Adresse](/reference/ressources/core/adresse).
 
 #### `TelephoneId`
 
@@ -117,7 +117,7 @@ Identifiant du numéro de fax de l'entité juridique. Lecture seule.
 
 #### `NomDomaine`
 
-Nom de domaine de l'entité juridique. Lecture seule.
+Lecture seule.
 
 #### `MerchantID`
 
@@ -189,7 +189,7 @@ Nom du partage de stockage de fichiers de l'entité juridique. Lecture seule.
 
 #### `NomSysteme`
 
-Nom système de l'entité juridique. Vaut le `Nom` s'il n'est pas renseigné.
+Vaut le `Nom` s'il n'est pas renseigné.
 
 #### `MailDefaut`
 
@@ -201,7 +201,7 @@ Identifiant de la société de facturation utilisée par défaut. Toujours écri
 
 #### `TypeCfaId`
 
-Identifiant du type de CFA. Toujours écrit : s'il est omis, il vaut 0 et remplace la valeur existante.
+Toujours écrit : s'il est omis, il vaut 0 et remplace la valeur existante.
 
 ### Données obligatoires
 

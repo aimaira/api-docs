@@ -72,7 +72,7 @@ curl https://myapi.aimaira.net/GraphV1/Etablissement/2396281 \
 
 #### `EntiteJuridiqueId`
 
-Identifiant de l'entité juridique de l'établissement. Lecture seule. Voir [Campus](/reference/ressources/core/campus).
+Lecture seule. Voir [Campus](/reference/ressources/core/campus).
 
 ### Données obligatoires
 

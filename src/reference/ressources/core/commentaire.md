@@ -102,7 +102,7 @@ curl https://myapi.aimaira.net/GraphV1/Commentaire/2325293 \
 
 ### Données obligatoires
 
-- `Texte`, texte du commentaire
+- `Texte`
 - `Reference`, identifiant de l'objet commenté
 
 ::: code-group

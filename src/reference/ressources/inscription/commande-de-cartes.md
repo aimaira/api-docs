@@ -88,11 +88,11 @@ curl https://myapi.aimaira.net/GraphV1/CommandeCarte/2025262 \
 
 #### `Status`
 
-Statut de la commande. Vaut 2 par défaut à la création.
+État de traitement de la commande : 0 créée, 1 envoyée, 2 reçue, 3 en cours de traitement, 9 en erreur. Vaut 2 par défaut à la création.
 
 #### `TypeCommandeId`
 
-Type de commande. Valeurs : 0 commande initiale, 1 revalidation, 2 renouvellement, 3 commande initiale virtuelle. Lecture seule.
+Valeurs : 0 commande initiale, 1 revalidation, 2 renouvellement, 3 commande initiale virtuelle. Lecture seule.
 
 #### `Retry`
 

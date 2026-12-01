@@ -118,7 +118,7 @@ Identifiant de l'organisme financeur facturé, pour une échéance due par l'org
 
 #### `Date`
 
-Date de l'échéance. À la création, la période de l'échéance (`PeriodeNom`) est déduite de cette date si elle ne correspond pas à une période d'inscription de l'apprenant.
+À la création, la période de l'échéance (`PeriodeNom`) est déduite de cette date si elle ne correspond pas à une période d'inscription de l'apprenant.
 
 #### `RefPrestationId`
 
@@ -138,9 +138,9 @@ Identifiant de l'échéance liée. Non renseigné par l'API et ignoré en écrit
 
 ### Données obligatoires
 
-- `ConventionId`, identifiant de la convention *(voir [Convention](/reference/ressources/relation-entreprise/convention))*
-- `Date`, date de l'échéance
-- `Compte`, compte comptable de l'échéance
+- `ConventionId` *(voir [Convention](/reference/ressources/relation-entreprise/convention))*
+- `Date`
+- `Compte`
 
 ::: code-group
 

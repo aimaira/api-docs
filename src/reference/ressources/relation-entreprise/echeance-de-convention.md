@@ -144,9 +144,9 @@ Identifiant de l'échéance liée. Non renseigné par l'API et ignoré en écrit
 
 ### Données obligatoires
 
-- `ConventionId`, identifiant de la convention *(voir [Convention](/reference/ressources/relation-entreprise/convention))*
-- `Date`, date de l'échéance
-- `Compte`, compte comptable de l'échéance
+- `ConventionId` *(voir [Convention](/reference/ressources/relation-entreprise/convention))*
+- `Date`
+- `Compte`
 
 ::: code-group
 

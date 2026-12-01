@@ -44,13 +44,13 @@ Montant total de la prestation selon cette modalité. Lecture seule.
 
 #### `TotalRemisesFrais`
 
-Total des remises et frais de la modalité. Calculé par le serveur. Lecture seule.
+Calculé par le serveur. Lecture seule.
 
 ### Données obligatoires
 
-- `PrestationId`, identifiant de la prestation *(voir [Prestation](/reference/ressources/finance/prestation))*
-- `ModalitePaiementId`, identifiant de la modalité de paiement *(voir [Modalité de paiement](/reference/ressources/finance/modalite-de-paiement))*
-- `TypePaiementId`, identifiant du type de paiement *(voir [Type de paiement](/reference/ressources/finance/type-de-paiement))*
+- `PrestationId` *(voir [Prestation](/reference/ressources/finance/prestation))*
+- `ModalitePaiementId` *(voir [Modalité de paiement](/reference/ressources/finance/modalite-de-paiement))*
+- `TypePaiementId` *(voir [Type de paiement](/reference/ressources/finance/type-de-paiement))*
 
 ::: code-group
 

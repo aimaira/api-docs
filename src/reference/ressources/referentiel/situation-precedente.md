@@ -64,12 +64,12 @@ curl https://myapi.aimaira.net/GraphV1/SituationPrecedente/2679224 \
 
 #### `Code`
 
-Code de la situation. Un seul caractère : un code plus long est tronqué à son premier caractère.
+Code de la ressource. Un seul caractère : un code plus long est tronqué à son premier caractère.
 
 ### Données obligatoires
 
 - `Nom`, nom ou libellé de la ressource
-- `Code`, code de la situation
+- `Code`, code de la ressource
 
 ::: code-group
 

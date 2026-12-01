@@ -71,7 +71,7 @@ curl https://myapi.aimaira.net/GraphV1/Module/2074173 \
 ### Données obligatoires
 
 - `Nom`, nom ou libellé de la ressource
-- `ProgrammeId`, identifiant du programme du module *(voir [Programme](/reference/ressources/core/programme))*
+- `ProgrammeId` *(voir [Programme](/reference/ressources/core/programme))*
 
 ::: code-group
 

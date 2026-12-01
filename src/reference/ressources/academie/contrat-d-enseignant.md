@@ -60,11 +60,11 @@ curl https://myapi.aimaira.net/GraphV1/Contrat/2605072 \
 
 #### `EtatContratId`
 
-Identifiant de l'état du contrat. Si absent, le serveur pose l'état « Créé » (code `CREE`), à la création comme en modification : un PUT qui ne le renvoie pas remet le contrat à l'état « Créé ».
+Si absent, le serveur pose l'état « Créé » (code `CREE`), à la création comme en modification : un PUT qui ne le renvoie pas remet le contrat à l'état « Créé ».
 
 #### `EmployeurId`
 
-Identifiant de l'employeur du contrat. Ignoré à l'écriture. Lecture seule. Voir [Employeur](/reference/ressources/academie/employeur).
+Ignoré à l'écriture. Lecture seule. Voir [Employeur](/reference/ressources/academie/employeur).
 
 #### `NomEntreprise`
 
@@ -76,7 +76,7 @@ Nom du campus du contrat. Non enregistré à l'écriture. Lecture seule.
 
 ### Données obligatoires
 
-- `EnseignantId`, identifiant de l'enseignant du contrat *(voir [Enseignant](/reference/ressources/academie/enseignant))*
+- `EnseignantId` *(voir [Enseignant](/reference/ressources/academie/enseignant))*
 
 ::: code-group
 

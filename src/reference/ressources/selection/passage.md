@@ -43,11 +43,11 @@ curl https://myapi.aimaira.net/GraphV1/selection/Passage/2514598 \
 
 #### `HoraireMJ`
 
-Horaire de passage MJ. Heure au format durée ISO 8601, par exemple `PT8H30M`.
+Heure au format durée ISO 8601, par exemple `PT8H30M`.
 
 #### `HoraireEntretien`
 
-Horaire de l'entretien. Heure au format durée ISO 8601, par exemple `PT8H30M`.
+Heure au format durée ISO 8601, par exemple `PT8H30M`.
 
 ::: code-group
 

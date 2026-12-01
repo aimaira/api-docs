@@ -35,11 +35,11 @@ curl https://myapi.aimaira.net/GraphV1/selection/Telephone/2828822 \
 
 #### `Numero`
 
-Numéro de téléphone. En modification, une valeur vide supprime le téléphone.
+En modification, une valeur vide supprime le téléphone.
 
 ### Données obligatoires
 
-- `Numero`, numéro de téléphone
+- `Numero`
 
 ::: code-group
 

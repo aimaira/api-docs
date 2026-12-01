@@ -138,8 +138,8 @@ Une valeur à `-1.0` indique qu’une note n’est pas renseignée.
 ### Données obligatoires
 
 - `Nom`, nom ou libellé de la ressource
-- `CoursId`, identifiant du cours évalué
-- `TypeEvaluationId`, identifiant du type d'évaluation
+- `CoursId`
+- `TypeEvaluationId`
 
 ::: code-group
 

@@ -48,7 +48,7 @@ Libellé d'affichage du partenaire. Lecture seule.
 
 - `Nom`, nom ou libellé de la ressource
 - `Code`, code de la ressource
-- `EntiteJuridiqueId`, identifiant de l'entité juridique du partenaire *(voir [Campus](/reference/ressources/core/campus))*
+- `EntiteJuridiqueId` *(voir [Campus](/reference/ressources/core/campus))*
 
 ::: code-group
 

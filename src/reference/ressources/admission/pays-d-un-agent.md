@@ -34,7 +34,7 @@ curl https://myapi.aimaira.net/GraphV1/AgentPays/2734377 \
 
 ### Données obligatoires
 
-- `AgentId`, identifiant de l'agent *(voir [Agent](/reference/ressources/admission/agent))*
+- `AgentId` *(voir [Agent](/reference/ressources/admission/agent))*
 - `PaysId`, identifiant du pays rattaché à l'agent *(voir [Pays](/reference/ressources/core/pays))*
 
 ::: code-group

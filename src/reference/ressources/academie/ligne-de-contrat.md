@@ -37,7 +37,7 @@ curl https://myapi.aimaira.net/GraphV1/LigneContrat/2006253 \
 
 ### Données obligatoires
 
-- `ContratId`, identifiant du contrat de la ligne *(voir [Contrat d’enseignant](/reference/ressources/academie/contrat-d-enseignant))*
+- `ContratId` *(voir [Contrat d’enseignant](/reference/ressources/academie/contrat-d-enseignant))*
 
 ::: code-group
 

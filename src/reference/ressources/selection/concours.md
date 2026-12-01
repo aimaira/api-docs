@@ -72,7 +72,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Concours/2844496 \
 
 #### `Archive`
 
-Indique si le concours est archivé. Omis dans une modification, remis à `false` : le concours est alors désarchivé.
+Omis dans une modification, remis à `false` : le concours est alors désarchivé.
 
 ### Données obligatoires
 

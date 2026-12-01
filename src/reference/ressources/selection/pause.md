@@ -78,7 +78,7 @@ Heure de fin de la pause. Heure au format durée ISO 8601, par exemple `PT8H30M`
 
 ### Données obligatoires
 
-- `EpreuveId`, identifiant de l'épreuve
+- `EpreuveId`
 
 ::: code-group
 

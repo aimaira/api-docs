@@ -34,7 +34,7 @@ curl https://myapi.aimaira.net/GraphV1/CibleSessionRecrutement/2460162 \
 
 ### Données obligatoires
 
-- `CibleId`, identifiant de la cible *(voir [Cible](/reference/ressources/admission/cible))*
+- `CibleId` *(voir [Cible](/reference/ressources/admission/cible))*
 - `SessionRecrutementId`, identifiant de la voie d'admission *(voir [Voie d’admission](/reference/ressources/admission/voie-d-admission))*
 
 ::: code-group

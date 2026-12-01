@@ -34,7 +34,7 @@ curl https://myapi.aimaira.net/GraphV1/EnseignantType/2132533 \
 
 ### Données obligatoires
 
-- `EnseignantId`, identifiant de l'enseignant *(voir [Enseignant](/reference/ressources/academie/enseignant))*
+- `EnseignantId` *(voir [Enseignant](/reference/ressources/academie/enseignant))*
 - `TypeEnseignantId`, identifiant de la catégorie d'enseignant *(voir [Catégorie d’enseignant](/reference/ressources/academie/categorie-d-enseignant))*
 
 ::: code-group

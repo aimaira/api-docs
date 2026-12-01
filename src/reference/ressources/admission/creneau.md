@@ -72,7 +72,7 @@ curl https://myapi.aimaira.net/GraphV1/Creneau/2236212 \
 
 #### `Ouvert`
 
-Indique si le créneau est ouvert. Vaut `true` par défaut : omis dans une modification, le créneau est rouvert.
+Vaut `true` par défaut : omis dans une modification, le créneau est rouvert.
 
 ### Données obligatoires
 

@@ -37,7 +37,7 @@ curl https://myapi.aimaira.net/GraphV1/PeriodeFacturation/2899743 \
 
 ### Données obligatoires
 
-- `ConventionId`, identifiant de la convention
+- `ConventionId`
 
 ::: code-group
 

@@ -90,9 +90,9 @@ curl https://myapi.aimaira.net/GraphV1/EcheanceFacturation/2793633 \
 
 ### Données obligatoires
 
-- `EcheancierId`, identifiant de l'échéancier de facturation *(voir [Échéancier de facturation](/reference/ressources/relation-entreprise/echeancier-de-facturation))*
-- `Date`, date de l'échéance
-- `Compte`, compte comptable de l'échéance
+- `EcheancierId` *(voir [Échéancier de facturation](/reference/ressources/relation-entreprise/echeancier-de-facturation))*
+- `Date`
+- `Compte`
 
 ::: code-group
 

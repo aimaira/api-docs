@@ -44,7 +44,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Entreprise/2317627 \
 
 #### `ConventionCollective`
 
-Convention collective de l'entreprise. Non enregistré : toujours vide en lecture et ignoré en écriture.
+Non enregistré : toujours vide en lecture et ignoré en écriture.
 
 #### `IDCC`
 

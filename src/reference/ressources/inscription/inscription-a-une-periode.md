@@ -152,7 +152,7 @@ Identifiant de l'issue ou état de l'inscription sur la période. Sur la périod
 
 #### `LibellePeriode`
 
-Libellé de la période. À la création, `PeriodeId` ou `LibellePeriode` doit être renseigné.
+À la création, `PeriodeId` ou `LibellePeriode` doit être renseigné.
 
 #### `DisplayLibellePeriode`
 

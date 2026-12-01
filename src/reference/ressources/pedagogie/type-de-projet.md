@@ -76,20 +76,20 @@ curl https://myapi.aimaira.net/GraphV1/TypeProjet/2750863 \
 
 #### `Code`
 
-Code du type de projet. 50 caractères au plus, en majuscules, chiffres, « _ » et « - » uniquement.
+50 caractères au plus, en majuscules, chiffres, « _ » et « - » uniquement.
 
 #### `Libelle`
 
-Libellé du type de projet. En lecture, dans la langue de l'utilisateur. 400 caractères au plus.
+En lecture, dans la langue de l'utilisateur. 400 caractères au plus.
 
 #### `LibelleExterne`
 
-Libellé externe du type de projet. En lecture, dans la langue de l'utilisateur.
+En lecture, dans la langue de l'utilisateur.
 
 ### Données obligatoires
 
-- `Code`, code du type de projet
-- `Libelle`, libellé du type de projet
+- `Code`
+- `Libelle`
 
 ::: code-group
 

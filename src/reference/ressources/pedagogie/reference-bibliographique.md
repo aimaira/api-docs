@@ -36,7 +36,7 @@ curl https://myapi.aimaira.net/GraphV1/Bibliographie/2459348 \
 
 - `Nom`, nom ou libellé de la ressource
 - `CoursId`, identifiant du cours auquel la référence est rattachée *(voir [Cours](/reference/ressources/pedagogie/cours))*
-- `TypeReferenceBibliographiqueId`, identifiant du type de référence bibliographique *(voir [Type de référence bibliographique](/reference/ressources/referentiel/type-de-reference-bibliographique))*
+- `TypeReferenceBibliographiqueId` *(voir [Type de référence bibliographique](/reference/ressources/referentiel/type-de-reference-bibliographique))*
 
 ::: code-group
 
