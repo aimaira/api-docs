@@ -330,7 +330,6 @@ function afficherReponse(output: HTMLElement, statut: number, texteStatut: strin
     element('span', 'essayer-duree', `${duree} ms`),
   )
   if (type) entete.append(element('span', 'essayer-type', type))
-  if (acces.value === 'test') entete.append(element('span', 'essayer-test', 'Mode test'))
   output.replaceChildren(entete)
   if (!texte) {
     output.append(element('p', 'essayer-note', 'Réponse vide.'))
@@ -346,9 +345,7 @@ async function envoyerEnTest(example: ParsedCurl, output: HTMLElement) {
   output.hidden = false
   const started = performance.now()
   const r = await executer(example.method, example.url, example.body)
-  afficherReponse(output, r.status, r.statusText, r.status < 400, Math.round(performance.now() - started), r.type.split(';')[0] || null, r.corps)
-  output.append(element('p', 'essayer-note', 'Exécutée dans ce navigateur : les données du mode test sont enregistrées dans ce navigateur, rien n’est envoyé à une API.'))
-}
+  afficherReponse(output, r.status, r.statusText, r.status < 400, Math.round(performance.now() - started), r.type.split(';')[0] || null, r.corps)}
 
 async function send(example: ParsedCurl, output: HTMLElement) {
   if (acces.value === 'test') return envoyerEnTest(example, output)
@@ -491,7 +488,7 @@ function enhance() {
       if (actif() && manquants(e)) return
       send(renseigne(e), output)
     })
-    bar.append(button)
+    bar.append(button, element('span', 'essayer-mention', 'Mode test'))
     container.after(e.champs, bar, output)
     exemples.push(e)
     afficher(e)
@@ -542,6 +539,8 @@ watch(() => route.path, () => {
   nextTick(enhance)
 })
 watch(acces, () => {
+  // Boutons « Envoyer » aux couleurs du mode test, et mention « Mode test » dessous (voir .essayer-mode-test-actif).
+  document.documentElement.classList.toggle('essayer-mode-test-actif', acces.value === 'test')
   majBoutons()
   for (const e of exemples.filter(x => x.code.isConnected)) afficher(e)
 })
@@ -563,29 +562,44 @@ watch(acces, () => {
       <form method="dialog" @submit.prevent="save">
         <h2>Essayer l’API</h2>
         <div class="essayer-mode-test">
-          <label class="essayer-case">
-            <input v-model="modeTest" type="checkbox" @change="basculerModeTest">
-            Mode test, sans API
-          </label>
-          <span>
-            Les requêtes sont exécutées dans ce navigateur, comme l’API publique les traiterait : les données créées sont
-            <strong>enregistrées dans ce navigateur</strong> (stockage local) et rien n’est envoyé.
-          </span>
+          <div class="essayer-mode-test-tete">
+            <label for="essayer-mode-test-interrupteur" class="essayer-mode-test-texte">
+              <span class="essayer-mode-test-titre">Mode test</span>
+              <span id="essayer-mode-test-description">
+                Les requêtes s’exécutent dans ce navigateur, comme l’API publique les traiterait. Les données créées
+                restent dans ce navigateur : rien n’est envoyé.
+              </span>
+            </label>
+            <button
+              id="essayer-mode-test-interrupteur"
+              type="button"
+              role="switch"
+              class="essayer-interrupteur"
+              :aria-checked="modeTest"
+              aria-describedby="essayer-mode-test-description"
+              @click="modeTest = !modeTest; basculerModeTest()"
+            >
+              <span class="essayer-interrupteur-curseur" aria-hidden="true" />
+            </button>
+          </div>
           <span v-if="modeTest" class="essayer-mode-test-donnees">
             {{ entitesTest ? `${entitesTest} entité${entitesTest > 1 ? 's' : ''} enregistrée${entitesTest > 1 ? 's' : ''}.` : 'Aucune donnée enregistrée.' }}
             <button v-if="entitesTest" type="button" class="essayer-bouton secondaire" @click="viderTest">Vider les données</button>
           </span>
         </div>
         <template v-if="!modeTest">
-        <p>
-          Les boutons sous les exemples envoient la requête à votre API, avec ces identifiants, qui ne sont envoyés qu’à
-          cette URL. L’URL et l’utilisateur restent dans ce navigateur ; le mot de passe est oublié à la fermeture de
-          l’onglet.
-        </p>
-        <p class="essayer-note">
-          Utilisez les accès de <strong>pré-production</strong> : ces identifiants ont des droits étendus, et les
-          exemples de création, de modification ou de suppression écrivent réellement dans l’API.
-        </p>
+        <div class="essayer-groupe">
+          <p>
+            Les boutons sous les exemples envoient la requête à votre API, avec ces identifiants, qui ne sont envoyés
+            qu’à cette URL. L’URL et l’utilisateur restent dans ce navigateur ; le mot de passe est oublié à la
+            fermeture de l’onglet.
+          </p>
+          <p class="essayer-note">
+            Utilisez les accès de <strong>pré-production</strong> : ces identifiants ont des droits étendus, et les
+            exemples de création, de modification ou de suppression écrivent réellement dans l’API.
+          </p>
+        </div>
+        <div v-if="accesLocal || verificationEnCours || message" class="essayer-groupe">
         <div v-if="accesLocal" class="essayer-local">
           <span v-if="config?.local">
             Connecté avec l’accès local du serveur de dev : <strong>{{ accesLocal.user }}</strong>. Le mot de passe reste sur
@@ -602,23 +616,25 @@ watch(acces, () => {
           <span>{{ message.texte }}</span>
           <span v-if="message.note" class="essayer-verif-note">{{ message.note }}</span>
         </div>
-        <label>
-          URL de l’API
-          <input v-model="form.url" type="url" required placeholder="https://monclientapi.aimaira.net/GraphV1" autocomplete="off" spellcheck="false">
-        </label>
-        <label>
-          Utilisateur
-          <input v-model="form.user" required placeholder="DOMAINE\utilisateur" autocomplete="off" spellcheck="false">
-        </label>
-        <label>
-          Mot de passe
-          <input v-model="form.password" type="password" autocomplete="off">
-        </label>
-
-        <p v-if="!verificationEnCours && !message" class="essayer-note">
-          À l’enregistrement, on vérifie que l’API accepte les appels depuis ce site.
-          Les requêtes de création, de modification et de suppression demandent une confirmation.
-        </p>
+        </div>
+        <div class="essayer-champs">
+          <label>
+            URL de l’API
+            <input v-model="form.url" type="url" required placeholder="https://monclientapi.aimaira.net/GraphV1" autocomplete="off" spellcheck="false">
+          </label>
+          <label>
+            Utilisateur
+            <input v-model="form.user" required placeholder="DOMAINE\utilisateur" autocomplete="off" spellcheck="false">
+          </label>
+          <label>
+            Mot de passe
+            <input v-model="form.password" type="password" autocomplete="off">
+          </label>
+          <p v-if="!verificationEnCours && !message" class="essayer-note">
+            À l’enregistrement, on vérifie que l’API accepte les appels depuis ce site.
+            Les requêtes de création, de modification et de suppression demandent une confirmation.
+          </p>
+        </div>
         </template>
 
         <div v-if="modeTest" class="essayer-actions">
@@ -639,9 +655,11 @@ watch(acces, () => {
       @close="confirmationFermee"
     >
       <form v-if="demande" method="dialog">
-        <h2 id="essayer-confirmation-titre">{{ demande.methode === 'DELETE' ? 'Supprimer ces données ?' : 'Modifier ces données ?' }}</h2>
-        <p>Cette requête écrit réellement dans l’API de <strong>{{ demande.hote }}</strong> :</p>
-        <p class="essayer-confirmation-requete"><code>{{ demande.methode }} {{ demande.url }}</code></p>
+        <div class="essayer-groupe">
+          <h2 id="essayer-confirmation-titre">{{ demande.methode === 'DELETE' ? 'Supprimer ces données ?' : 'Modifier ces données ?' }}</h2>
+          <p>Cette requête écrit réellement dans l’API de <strong>{{ demande.hote }}</strong> :</p>
+          <p class="essayer-confirmation-requete"><code>{{ demande.methode }} {{ demande.url }}</code></p>
+        </div>
         <div class="essayer-actions">
           <button type="submit" value="" class="essayer-bouton secondaire">Annuler</button>
           <button type="submit" value="envoyer" class="essayer-bouton" :class="{ danger: demande.methode === 'DELETE' }">
@@ -693,53 +711,92 @@ watch(acces, () => {
 .essayer-point.copie { background: var(--vp-c-warning-1); }
 .essayer-point.test { background: var(--vp-c-indigo-1, var(--vp-c-brand-1)); }
 
-/* Mode test : encart en tête de la fenêtre, et étiquette sur chaque réponse. */
+/* Mode test : encart en tête de la fenêtre (intitulé et description à gauche, interrupteur à droite), dans la couleur
+   du point de « Essayer l'API » ; la même couleur passe sur les boutons « Envoyer » quand il est actif. */
 .essayer-mode-test {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin: 0 0 16px;
-  padding: 10px 12px;
+  gap: 10px;
+  padding: 14px 16px;
   border-radius: 8px;
   background: var(--vp-c-indigo-soft, var(--vp-c-default-soft));
   font-size: 14px;
   line-height: 1.5;
   color: var(--vp-c-text-2);
 }
-.essayer-dialogue label.essayer-case { flex-direction: row; align-items: center; gap: 8px; margin: 0; color: var(--vp-c-text-1); font-weight: 600; }
-.essayer-dialogue .essayer-case input { width: 16px; height: 16px; padding: 0; }
+.essayer-mode-test-tete { display: flex; align-items: flex-start; gap: 16px; }
+.essayer-dialogue label.essayer-mode-test-texte { flex: 1; gap: 2px; margin: 0; font-weight: 400; cursor: pointer; }
+.essayer-mode-test-titre { color: var(--vp-c-text-1); font-weight: 600; }
 .essayer-mode-test-donnees { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
-.vp-doc .essayer-test {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: var(--vp-c-indigo-soft, var(--vp-c-default-soft));
-  color: var(--vp-c-indigo-1, var(--vp-c-text-1));
-  font-weight: 600;
+
+.essayer-interrupteur {
+  flex: none;
+  position: relative;
+  width: 40px;
+  height: 24px;
+  margin-top: 1px;
+  border-radius: 12px;
+  background: var(--vp-c-text-3);
+  transition: background-color 150ms ease;
+}
+.essayer-interrupteur[aria-checked="true"] { background: var(--vp-c-indigo-1, var(--vp-c-brand-1)); }
+.essayer-interrupteur:focus-visible { outline: 2px solid var(--vp-c-indigo-1, var(--vp-c-brand-1)); outline-offset: 2px; }
+.essayer-interrupteur-curseur {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .25);
+  transition: transform 150ms ease;
+}
+.essayer-interrupteur[aria-checked="true"] .essayer-interrupteur-curseur { transform: translateX(16px); }
+@media (prefers-reduced-motion: reduce) {
+  .essayer-interrupteur, .essayer-interrupteur-curseur { transition: none; }
 }
 
+/* Boutons « Envoyer » en mode test, et mention discrète dessous. */
+.essayer-mode-test-actif .vp-doc .essayer-envoyer {
+  background: var(--vp-c-indigo-soft, var(--vp-c-default-soft));
+  color: var(--vp-c-indigo-1, var(--vp-c-text-1));
+}
+.essayer-mode-test-actif .vp-doc .essayer-envoyer:hover {
+  background: color-mix(in srgb, var(--vp-c-indigo-1, var(--vp-c-brand-1)) 22%, transparent);
+}
+.vp-doc .essayer-mention { display: none; font-size: 12px; line-height: 1; color: var(--vp-c-indigo-1, var(--vp-c-text-2)); }
+.essayer-mode-test-actif .vp-doc .essayer-mention { display: block; }
+
+/* Fenêtres sans bordure : la surface surélevée et l'ombre suffisent à les détacher du fond assombri. */
 .essayer-dialogue {
-  width: min(480px, calc(100vw - 32px));
-  padding: 24px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg);
+  width: min(520px, calc(100vw - 32px));
+  padding: 32px;
+  border: none;
+  border-radius: 16px;
+  background: var(--vp-c-bg-elv, var(--vp-c-bg));
+  box-shadow: var(--vp-shadow-5, 0 16px 48px rgba(0, 0, 0, .3));
   color: var(--vp-c-text-1);
 }
 .essayer-dialogue::backdrop { background: rgba(0, 0, 0, .5); }
+/* Rien ne déborde en largeur : quand la fenêtre rapetisse (mode test activé), Chrome gardait sinon une barre de
+   défilement horizontale fantôme. */
+.essayer-dialogue { overflow-x: hidden; }
 
 /* Confirmation d'une écriture : centrée sur ordinateur, tiroir montant du bas sur iOS / iPadOS
    (-webkit-touch-callout n'existe que dans Safari iOS). */
 .essayer-confirmation {
-  width: min(440px, calc(100vw - 32px));
-  padding: 24px;
-  border: 1px solid var(--vp-c-divider);
-  border-radius: 12px;
-  background: var(--vp-c-bg);
+  width: min(460px, calc(100vw - 32px));
+  padding: 32px;
+  border: none;
+  border-radius: 16px;
+  background: var(--vp-c-bg-elv, var(--vp-c-bg));
+  box-shadow: var(--vp-shadow-5, 0 16px 48px rgba(0, 0, 0, .3));
   color: var(--vp-c-text-1);
 }
 .essayer-confirmation::backdrop { background: rgba(0, 0, 0, .5); }
-.essayer-confirmation h2 { margin: 0 0 8px; font-size: 18px; font-weight: 600; }
-.essayer-confirmation p { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--vp-c-text-2); }
+.essayer-confirmation h2 { font-size: 18px; font-weight: 600; }
+.essayer-confirmation p { font-size: 14px; line-height: 1.5; color: var(--vp-c-text-2); }
 .essayer-confirmation-requete code {
   display: block;
   padding: 8px 10px;
@@ -756,8 +813,7 @@ watch(acces, () => {
     width: 100%;
     max-width: 100%;
     margin: auto 0 0;
-    padding: 20px 20px calc(20px + env(safe-area-inset-bottom));
-    border: none;
+    padding: 28px 24px calc(24px + env(safe-area-inset-bottom));
     border-radius: 16px 16px 0 0;
   }
   .essayer-confirmation[open] { animation: essayer-tiroir 250ms cubic-bezier(0.38, 0.7, 0.125, 1); }
@@ -773,7 +829,6 @@ watch(acces, () => {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  margin: 0 0 16px;
   padding: 10px 12px;
   border-radius: 8px;
   background: var(--vp-c-default-soft);
@@ -793,9 +848,9 @@ watch(acces, () => {
 @media (prefers-reduced-motion: reduce) {
   .essayer-dialogue { transition: none; }
 }
-.essayer-dialogue h2 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
-.essayer-dialogue p { margin: 0 0 16px; font-size: 14px; line-height: 1.5; color: var(--vp-c-text-2); }
-.essayer-dialogue label { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; font-size: 14px; font-weight: 500; }
+.essayer-dialogue h2 { font-size: 20px; font-weight: 600; }
+.essayer-dialogue p { font-size: 14px; line-height: 1.5; color: var(--vp-c-text-2); }
+.essayer-dialogue label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; }
 .essayer-dialogue input {
   padding: 8px 10px;
   border: 1px solid var(--vp-c-divider);
@@ -807,11 +862,21 @@ watch(acces, () => {
 .essayer-dialogue input:focus { outline: 2px solid var(--vp-c-brand-1); outline-offset: -1px; }
 .essayer-actions { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
 
+/* Espacement : de l'air entre les blocs (24 px), des écarts serrés dans un bloc (texte et sa note, champs d'un
+   formulaire). Les marges des éléments sont remises à zéro, seuls les écarts comptent. */
+.essayer-dialogue form,
+.essayer-confirmation form { display: flex; flex-direction: column; gap: 24px; }
+.essayer-dialogue form :is(h2, p, label, .essayer-verif, .essayer-local),
+.essayer-confirmation form :is(h2, p) { margin: 0; }
+.essayer-groupe { display: flex; flex-direction: column; gap: 8px; }
+.essayer-champs { display: flex; flex-direction: column; gap: 14px; }
+.essayer-champs > .essayer-note { margin-top: -4px; }
+.essayer-actions { margin-top: 4px; }
+
 .essayer-dialogue .essayer-verif {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  margin: 4px 0 16px;
   padding: 10px 12px;
   border-left: 3px solid var(--vp-c-text-3);
   border-radius: 0 6px 6px 0;
@@ -839,7 +904,7 @@ watch(acces, () => {
 .essayer-bouton:disabled { opacity: .6; cursor: default; }
 .essayer-bouton.secondaire { background: var(--vp-c-default-soft); color: var(--vp-c-text-1); font-weight: 500; }
 
-.vp-doc .essayer-barre { display: flex; justify-content: flex-end; margin: -8px 0 16px; }
+.vp-doc .essayer-barre { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin: -8px 0 16px; }
 
 /* Paramètres d'un exemple : badge dans la requête (nom du paramètre, ou valeur saisie) et champs sous l'encart. */
 .essayer-param {
