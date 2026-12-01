@@ -113,3 +113,24 @@ img.w-96 {
     margin-bottom: 0;
   }
 }
+
+/* Serveur de dev : badge « Généré » sur les titres des parties produites par npm run reference (voir
+   .vitepress/genere-plugin.ts). Le bloc n'existe pas sur le site publié. */
+.vp-doc .reference-generee > h2::after,
+.vp-doc .reference-generee.index::before {
+  content: "Généré";
+  display: inline-block;
+  margin-left: 10px;
+  padding: 0 8px;
+  border: 1px dashed var(--vp-c-divider);
+  border-radius: 999px;
+  color: var(--vp-c-text-3);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: normal;
+  vertical-align: middle;
+}
+.vp-doc .reference-generee.index::before {
+  margin: 0 0 8px;
+}

@@ -4,6 +4,7 @@ import { defineConfig, MarkdownOptions } from 'vitepress'
 import sidebar from './nav'
 import commentaires from './commentaires-plugin'
 import essayerProxy from './essayer-proxy-plugin'
+import genere from './genere-plugin'
 import { fileURLToPath } from 'node:url'
 
 const markdownOptions: MarkdownOptions = {
@@ -32,6 +33,7 @@ export default defineConfig({
         plugins: [
             commentaires(fileURLToPath(new URL('../../commentaires.json', import.meta.url))),
             essayerProxy(),
+            genere(),
             // Serveur de dev : les fichiers Markdown statiques (skills/…/SKILL.md) partent sans charset et Safari les lit
             // en Latin-1. GitHub Pages précise déjà utf-8.
             {
