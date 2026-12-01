@@ -1,5 +1,16 @@
 # Créer un nouvel utilisateur
 
+Un [utilisateur][utilisateur] est un compte de connexion à AIMAIRA. Il peut ensuite être rattaché à un apprenant.
+
+## Enchaînement
+
+| Étape | Requête                                          | Objectif                                                           |
+|-------|--------------------------------------------------|--------------------------------------------------------------------|
+| 1     | `GET /User?$filter=Login eq '…'`                 | Vérifier que l’identifiant de connexion est libre                  |
+| 2     | chiffrement du mot de passe, de votre côté       | Préparer le mot de passe (authentification `Standalone` seulement) |
+| 3     | `POST /User`                                     | Créer l’utilisateur                                                |
+| 4     | `GET /Apprenant/{id}` puis `PUT /Apprenant/{id}` | Rattacher l’utilisateur à un apprenant (facultatif)                |
+
 ## Prérequis
 
 Avant toute tentative de création d’utilisateur, assurez-vous de disposer de la clé de chiffrement permettant de créer
@@ -22,23 +33,45 @@ K3SoISoU05eSQGO6M4Z/mMAzn9azIfurVtyoPnNVaHIfHh85HEB9pFymiXEiQUS8
 
 :::
 
-La clé de chiffrement est lié à un compte et une instance spécifique de l’API, il faudra donc utiliser la clé appropriée
+La clé de chiffrement est liée à un compte et une instance spécifique de l’API, il faudra donc utiliser la clé appropriée
 à l’environnement utilisé.
 
-## Choix de l’identifiant
+## 1. Choisir l’identifiant de connexion
 
-Généralement, l’identifiant choisi correspond à une stratégie globale fixée par la DSI de votre école (notamment dans
-le cadre de la mise en place de l’authentification unique, aussi appelée SSO). Il peut s’agir d’une suite de caractères
-arbitraires, un e-mail ou toute autre chaîne de caractère en fonction de vos règles métier.
+Généralement, l’identifiant de connexion (`Login`) correspond à une stratégie globale fixée par la DSI de votre école
+(notamment dans le cadre de la mise en place de l’authentification unique, aussi appelée SSO). Il peut s’agir d’une suite
+de caractères arbitraires, d’un e-mail ou de toute autre chaîne de caractères en fonction de vos règles métier.
 
-Cet identifiant doit être unique. Un doublon dans la base engendrerait des comportements imprévisibles lors de la
-récupération des utilisateurs.
+Cet identifiant doit être unique : la recherche par `Login` ne renvoie qu’un seul utilisateur, et un doublon rendrait
+imprévisible celui qui est renvoyé. Vérifiez qu’il est libre avant de créer l’utilisateur :
 
-## Chiffrement du mot de passe
+::: code-group
 
-Avant de pouvoir créer l’utilisateur, il vous faut au préalable créer le mot de passe associé selon la méthodologie de
-votre choix. Il vous faut ensuite chiffrer ce mot de passe en utilisant la clé publique. Veillez à utiliser le type
-de padding OAEP.
+```bash [cURL]
+curl "https://myapi.aimaira.net/GraphV1/User?\$filter=Login eq 'michel.dupont@monecole.fr'" \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+Le choix du mode d’authentification (`TypeAuthentification`) est décrit sur la page [utilisateur][type-authentification].
+
+## 2. Chiffrer le mot de passe
+
+Le mot de passe n’est utilisé qu’avec l’authentification `Standalone` : il est ignoré avec les autres modes.
+
+Chiffrez le mot de passe avec la clé publique, en RSA avec le padding OAEP (SHA-1), puis encodez le résultat en base 64.
+
+::: danger Un mot de passe mal chiffré n’est pas refusé
+
+Si le serveur ne parvient pas à déchiffrer le mot de passe (mauvaise clé, mauvais padding, résultat encodé en
+hexadécimal plutôt qu’en base 64…), il ne renvoie pas d’erreur : l’utilisateur est enregistré avec un mot de passe vide.
+Testez la connexion du nouvel utilisateur avant de généraliser votre intégration.
+
+Le mot de passe déchiffré est lu en ASCII : un caractère accentué ou hors ASCII ne sera pas enregistré tel quel. Limitez
+les mots de passe aux caractères ASCII.
+
+:::
 
 Voici comment le faire dans différents langages :
 
@@ -74,17 +107,18 @@ import (
 	"crypto/rand"
 	"crypto/rsa"
 	"crypto/sha1"
+	"crypto/x509"
 	"encoding/base64"
+	"encoding/pem"
 	"fmt"
 	"os"
-	"io/ioutil"
 )
 
 func main() {
 	data := []byte("My_p@ssw0rd")
 
 	// Read the public key
-	publicKeyBytes, err := ioutil.ReadFile("public.pem")
+	publicKeyBytes, err := os.ReadFile("public.pem")
 	if err != nil {
 		fmt.Println("Error reading public key:", err)
 		return
@@ -146,9 +180,10 @@ echo base64_encode($encryptedData);
 ```
 
 ```Python
+import base64
+
 from cryptography.hazmat.primitives.asymmetric import padding
 from cryptography.hazmat.primitives.hashes import SHA1
-from cryptography.hazmat.primitives.asymmetric import rsa
 from cryptography.hazmat.primitives.serialization import load_pem_public_key
 
 # Load public key
@@ -166,14 +201,53 @@ encrypted_data = public_key.encrypt(
     )
 )
 
-print(encrypted_data.hex())
+print(base64.b64encode(encrypted_data).decode())
 ```
 
 :::
 
-## Création de l’utilisateur
+## 3. Créer l’utilisateur
 
-[Comment créer un utilisateur][creer-un-utilisateur]
+[Créez l’utilisateur][creer-un-utilisateur] avec le mot de passe chiffré dans `Password`. `ProfilUser` n’accepte que
+`2` (utilisateur) ou `4` (désactivé) : toute autre valeur est remplacée par `2`.
 
-[creer-un-email]: /reference/ressources/core/e-mail#creation-d-un-e-mail
-[creer-un-utilisateur]: /reference/ressources/core/utilisateur#creation-d-un-utilisateur
+La réponse contient seulement l’identifiant de l’utilisateur créé, pas l’entité complète. Elle vaut `-1` si
+`TypeAuthentification` est `Standalone` et que `Password` manque.
+
+Les droits de l’utilisateur se donnent ensuite avec les [autorisations][ajouter-des-autorisations] ou en
+[appliquant un modèle][appliquer-un-modele].
+
+::: warning Modifier un utilisateur
+
+Une [modification][modifier-un-utilisateur] réenregistre toujours le mot de passe, qui n’est jamais renvoyé en lecture :
+avec l’authentification `Standalone`, chaque `PUT` doit contenir de nouveau le mot de passe chiffré, sans quoi il
+répond `-1`.
+
+:::
+
+## 4. Rattacher l’utilisateur à un apprenant
+
+Un apprenant est rattaché à son utilisateur par le champ `RefSysteme`, qui contient l’identifiant de l’utilisateur.
+Lisez l’apprenant, renseignez `RefSysteme` avec l’identifiant obtenu à l’étape 3, puis renvoyez l’apprenant complet
+(voir [ajouter un utilisateur à un apprenant existant][ajouter-un-utilisateur-a-un-apprenant]). Un `PUT` enregistre
+l’entité telle qu’elle est envoyée : un champ omis peut être remis à zéro (voir [mise à jour des données][mise-a-jour]).
+
+Pour vérifier le rattachement, lisez l’utilisateur de l’apprenant :
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Apprenant/2253466/User \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+[utilisateur]: /reference/ressources/core/utilisateur
+[type-authentification]: /reference/ressources/core/utilisateur#typeauthentification
+[creer-un-utilisateur]: /reference/ressources/core/utilisateur#creer-un-utilisateur
+[modifier-un-utilisateur]: /reference/ressources/core/utilisateur#modifier-un-utilisateur
+[ajouter-des-autorisations]: /reference/ressources/core/utilisateur#ajouter-des-autorisations-a-un-utilisateur
+[appliquer-un-modele]: /reference/ressources/core/utilisateur#appliquer-un-modele-a-un-utilisateur
+[ajouter-un-utilisateur-a-un-apprenant]: /reference/ressources/inscription/apprenant#ajouter-un-utilisateur-a-un-apprenant-existant
+[mise-a-jour]: /creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees

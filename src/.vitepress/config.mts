@@ -2,6 +2,10 @@ import Mermaid from './mermaid-plugin';
 import Attrs from 'markdown-it-attrs';
 import { defineConfig, MarkdownOptions } from 'vitepress'
 import sidebar from './nav'
+import commentaires from './commentaires-plugin'
+import essayerProxy from './essayer-proxy-plugin'
+import genere from './genere-plugin'
+import { fileURLToPath } from 'node:url'
 
 const markdownOptions: MarkdownOptions = {
     async config(md) {
@@ -25,6 +29,25 @@ export default defineConfig({
     cleanUrls: true,
     markdown: markdownOptions,
     ignoreDeadLinks: true,
+    vite: {
+        plugins: [
+            commentaires(fileURLToPath(new URL('../../commentaires.json', import.meta.url))),
+            essayerProxy(),
+            genere(),
+            // Serveur de dev : les fichiers Markdown statiques (skills/…/SKILL.md) partent sans charset et Safari les lit
+            // en Latin-1. GitHub Pages précise déjà utf-8.
+            {
+                name: 'markdown-statique-utf8',
+                apply: 'serve',
+                configureServer(server) {
+                    server.middlewares.use((req, res, next) => {
+                        if (/\/skills\/.+\.md(\?|$)/.test(req.url ?? '')) res.setHeader('Content-Type', 'text/markdown; charset=utf-8')
+                        next()
+                    })
+                },
+            },
+        ],
+    },
     themeConfig: {
         search: {
             provider: 'local',
@@ -46,6 +69,7 @@ export default defineConfig({
             next: 'Page suivante',
         },
         footer: {
+            message: '<a href="/api-docs/notes-de-version">Notes de version</a>',
             copyright: 'Copyright © 2022 – 2023 AIMAIRA',
         }
     }
