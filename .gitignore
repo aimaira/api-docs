@@ -6,3 +6,6 @@ src/.vitepress/cache
 
 commentaires.json
 reference/rapport.md
+
+# Accès local du serveur de dev (identifiants de test) : jamais commité
+.env.local
