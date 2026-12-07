@@ -31,7 +31,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Validation/2018573 \
   "Code": "",
   "TypeValidation": "",
   "IdReference": 0,
-  "Date": "2026-12-01T14:03:47.111953+01:00",
+  "Date": "2026-12-07T19:53:49.6792957+01:00",
   "Rejete": false
 }
 ```
@@ -82,7 +82,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Validation \
   "Code": "",
   "TypeValidation": "texte",
   "IdReference": 2057597,
-  "Date": "2026-12-01T14:03:47.111953+01:00",
+  "Date": "2026-12-07T19:53:49.6792957+01:00",
   "Rejete": false
 }
 ```
@@ -104,7 +104,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Validation/2018573 \
   "Code": "",
   "TypeValidation": "texte",
   "IdReference": 2057597,
-  "Date": "2026-12-01T14:03:47.111953+01:00",
+  "Date": "2026-12-07T19:53:49.6792957+01:00",
   "Rejete": false
 }' \
   -u 'nomdutilisateur:motdepasse'
@@ -124,7 +124,7 @@ curl https://myapi.aimaira.net/GraphV1/selection/Validation/2018573 \
   "Code": "",
   "TypeValidation": "texte",
   "IdReference": 2057597,
-  "Date": "2026-12-01T14:03:47.111953+01:00",
+  "Date": "2026-12-07T19:53:49.6792957+01:00",
   "Rejete": false
 }
 ```

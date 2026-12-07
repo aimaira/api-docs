@@ -12,7 +12,7 @@
 import { withBase } from 'vitepress'
 import {
   ErreurOData, analyserFiltre, analyserSelection, analyserTri, appliquer, aujourdhuiParis, compteOption, contexteSelection,
-  dateParis, entierOption, faconner, selectionVide, trier, versParis,
+  dateParis, decimaliser, entierOption, faconner, selectionVide, trier, versParis,
   type Champ, type Contexte, type Entite, type Filtre, type Navigation, type Selection, type Tri, type TypeInfo, type Valeur,
 } from './odata'
 
@@ -21,16 +21,25 @@ interface Ressource extends TypeInfo {
   cleType: string
   controleur: string
   ops: { liste: 0 | 1; lire: 0 | 1; creer: 0 | 1; modifier: 0 | 1; supprimer: 0 | 1 }
+  actions: Action[]
+  cle: [nom: string, type: string]
+  lectureParCle?: { champ: string }
   requete: { liste: Requete | null; lire: Requete | null }
   obligatoires: string[]
   vide: { entite?: Entite; erreur?: { statut: number; type: string; corps: string } } | null
   liste?: { filtre?: string[]; parametre?: string }
   refus?: { id?: number; statut?: number; message?: string; valeur?: Valeur }
   listeSansFiltre?: { statut: number; message?: string }
+  listeSansResultat?: { statut: number; message: string; classe: string }
   code?: { champ: string; format: string }
   serveur?: Record<string, Valeur>
 }
-interface Modele { baseUrl: string; ressources: Record<string, Ressource>; types: Record<string, TypeInfo> }
+interface Modele {
+  baseUrl: string
+  ressources: Record<string, Ressource>
+  types: Record<string, TypeInfo>
+  fonctions?: { nom: string; ressource: string; params: string[] }[]
+}
 interface Stockage { prochainId: number; compteurs: Record<string, number>; donnees: Record<string, Record<string, Entite>> }
 
 export interface ReponseTest { status: number; statusText: string; type: string; corps: string }
@@ -79,7 +88,7 @@ export function nombreDEntites(): number {
 const echapper = (json: string) => json.replace(/[\u0080-\uffff]/g, c => `\\u${c.charCodeAt(0).toString(16).padStart(4, '0')}`)
 const reponse = (status: number, corps: string, type = JSON_ODATA): ReponseTest =>
   // Corps vide : pas de Content-Type (BadRequest(), NotFound()…).
-  ({ status, statusText: STATUTS[status] ?? '', type: corps === '' ? '' : type, corps: type === JSON_ODATA ? echapper(corps) : corps })
+  ({ status, statusText: STATUTS[status] ?? '', type: corps === '' ? '' : type, corps: type === JSON_ODATA ? echapper(decimaliser(corps)) : corps })
 // Réponse de /Set/$count : texte brut précédé d'une marque d'ordre d'octets, comme le sérialiseur OData l'écrit.
 const nombre = (n: number) => reponse(200, `﻿${n}`, 'text/plain')
 
@@ -186,7 +195,7 @@ interface Analyse { filtre: Filtre | null; tri: Tri | null; selection: Selection
 // Analyse les options dans l'ordre de GraphV1. `requete` : ce que l'action fait des options (EnableQuery, options lues).
 // Renvoie une réponse d'erreur, ou l'analyse.
 function analyserOptions(options: Map<string, string>, doubles: Set<string>, requete: Requete | null, collection: boolean, r: Ressource, ctx: Contexte,
-  avantEnableQuery?: (a: Analyse) => ReponseTest | null): ReponseTest | Analyse {
+  avantEnableQuery?: (a: Analyse) => ReponseTest | null, type = r.cleType): ReponseTest | Analyse {
   const a: Analyse = { filtre: null, tri: null, selection: null, top: null, skip: null, compte: false, apply: null }
   if (!requete || (!requete.eq && !requete.lues.length)) return a
   const lues = new Set(requete.lues)
@@ -207,13 +216,13 @@ function analyserOptions(options: Map<string, string>, doubles: Set<string>, req
     for (const n of noms) if (doubles.has(n)) throw new ErreurOData(`Query option '${n}' was specified more than once, but it must be specified at most once.`, 'Microsoft.OData.UriParser.ODataQueryOptionParser')
   }
   const etapes: Record<string, () => void> = {
-    Filter: () => { unique('$filter'); if (options.has('$filter')) a.filtre = analyserFiltre(options.get('$filter')!, r.cleType, ctx) },
-    OrderBy: () => { unique('$orderby'); if (options.has('$orderby')) a.tri = analyserTri(options.get('$orderby')!, r.cleType, ctx) },
+    Filter: () => { unique('$filter'); if (options.has('$filter')) a.filtre = analyserFiltre(options.get('$filter')!, type, ctx) },
+    OrderBy: () => { unique('$orderby'); if (options.has('$orderby')) a.tri = analyserTri(options.get('$orderby')!, type, ctx) },
     SelectExpand: () => {
       unique('$select', '$expand')
       if (options.has('$select') || options.has('$expand')) {
         const vide = (n: string) => (options.get(n)?.trim() ? options.get(n)! : null)
-        a.selection = analyserSelection(vide('$select'), vide('$expand'), r.cleType, ctx)
+        a.selection = analyserSelection(vide('$select'), vide('$expand'), type, ctx)
       }
     },
     Top: () => { unique('$top'); if (options.has('$top')) a.top = entierOption(options.get('$top')!, 'top') },
@@ -268,11 +277,20 @@ function delai() {
   return new Promise(r => setTimeout(r, 60 + Math.random() * 140))
 }
 
-// Clé d'une entité dans l'URL : 12, 12L, Id=12 (espaces tolérés). null : clé illisible.
-function lireCle(texte: string): number | null {
-  const m = /^\s*(?:id\s*=\s*)?(\d+)(l)?\s*$/i.exec(texte)
-  return m ? Number(m[1]) : null
+// Clé d'une entité dans l'URL, selon le type de la clé : 12, 12L, Id=12 (espaces tolérés) ; Guid sans guillemets.
+// null : clé illisible. `segment` : clé écrite en segment (/Set/12), qui n'admet ni suffixe L ni nom.
+function lireCle(texte: string, type: string, segment = false): string | null {
+  if (type === 'Guid') {
+    const g = new RegExp(`^\\s*${segment ? '' : '(?:\\w+\\s*=\\s*)?'}([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\\s*$`, 'i').exec(texte)
+    return g ? g[1].toLowerCase() : null
+  }
+  const m = (segment ? /^\s*(\d+)\s*$/ : /^\s*(?:\w+\s*=\s*)?(\d+)(l)?\s*$/i).exec(texte)
+  return m ? String(Number(m[1])) : null
 }
+
+interface Action { nom: string; verbes: string[]; params: string[]; collection: 0 | 1; eq: 0 | 1; lues: string[] }
+type Genre = 'entityset' | 'key' | '$count' | 'navigation' | 'property' | 'unresolved' | 'function'
+interface Segment { genre: Genre; nom?: string; cle?: string; nav?: Navigation }
 
 export async function executer(methode: string, url: string, corps?: string): Promise<ReponseTest> {
   const m = await chargerModele()
@@ -283,10 +301,10 @@ export async function executer(methode: string, url: string, corps?: string): Pr
   let chemin: string[]
   try { chemin = decodeURIComponent(u.pathname).replace(/^\/+/, '').split('/') } catch { return introuvable() }
   const racine = new URL(base).pathname.replace(/^\/+/, '').split('/').filter(Boolean)
-  const parties = chemin.slice(racine.length).filter((x, i, t) => x !== '' || i < t.length - 1)
+  const parties = chemin.slice(racine.length)
   while (parties.length && parties[parties.length - 1] === '') parties.pop()
 
-  // Préfixe de route et ensemble, sans tenir compte de la casse.
+  // ---- Chemin OData : ensemble (préfixe de route compris), clé, $count, navigation, fonction. Noms sans la casse.
   let prefixe: string | null = null
   if (['selection', 'messages'].includes(parties[0]?.toLowerCase())) prefixe = parties.shift()!.toLowerCase()
   const tete = /^([^(]+)(?:\((.*)\))?$/s.exec(parties.shift() ?? '')
@@ -296,21 +314,58 @@ export async function executer(methode: string, url: string, corps?: string): Pr
   if (!cle) return introuvable()
   const r = m.ressources[cle]
   const setNom = cle.replace(/^\w+\//, '')
+  const [nomCle, typeCle] = r.cle
+  const infoDe = (type: string): TypeInfo | undefined => Object.values(m.ressources).find(x => x.cleType === type) ?? m.types?.[type]
 
-  let id: number | null = null
-  let compter = false
+  const segments: Segment[] = [{ genre: 'entityset', nom: setNom }]
   if (tete[2] !== undefined) {
-    id = lireCle(tete[2])
-    if (id === null) return introuvable()
-  } else if (parties[0] !== undefined) {
-    if (parties[0] === '$count') { compter = true; parties.shift() } else {
-      // /Set/12 : la clé en segment n'admet pas le suffixe L.
-      if (!/^\s*\d+\s*$/.test(parties[0])) return introuvable()
-      id = Number(parties.shift())
-    }
+    const k = lireCle(tete[2], typeCle)
+    if (k === null) return introuvable()
+    segments.push({ genre: 'key', cle: k })
   }
-  const navTexte = parties.shift()
-  if (parties.length || (compter && navTexte !== undefined)) return introuvable()
+  // Type et nature de ce que désigne le chemin à ce point.
+  let courant = { type: r.cleType, collection: tete[2] === undefined }
+  for (const partie of parties) {
+    const dernier = segments[segments.length - 1].genre
+    if (partie === '$count') {
+      // $count sur une entité : le chemin n'est pas analysable (page 404 d'IIS).
+      if (!courant.collection) return introuvable()
+      segments.push({ genre: '$count' })
+      continue
+    }
+    if (courant.collection) {
+      const k = lireCle(partie, courant.type === r.cleType ? typeCle : 'Int64', true)
+      if (k !== null && dernier !== '$count') { segments.push({ genre: 'key', cle: k }); courant = { ...courant, collection: false }; continue }
+      // Fonction liée à la collection de l'ensemble : Cours/GetByDepartementId(departementId=1).
+      const f = /^(?:GraphV1\.)?(\w+)\((.*)\)$/s.exec(partie)
+      const fonction = f && dernier === 'entityset' ? m.fonctions?.find(x => x.ressource === cle && x.nom.toLowerCase() === f[1].toLowerCase()) : undefined
+      if (fonction) {
+        const args = Object.fromEntries(f![2].split(',').filter(Boolean).map(a => a.split('=').map(x => x.trim())))
+        if (fonction.params.some(p => !(p in args))) return introuvable()
+        segments.push({ genre: 'function', nom: fonction.nom })
+        continue
+      }
+      if (dernier === 'entityset') return introuvable()
+      segments.push({ genre: 'unresolved', nom: partie })
+      continue
+    }
+    // Sur une entité : navigation, propriété ou nom inconnu. Une navigation peut porter sa clé : Cartes(1).
+    const info = infoDe(courant.type)
+    const n = /^([^(]+)(?:\((.*)\))?$/s.exec(partie)
+    const nom = n?.[1] ?? partie
+    const navNom = Object.keys(info?.navigations ?? {}).find(x => x.toLowerCase() === nom.toLowerCase())
+    if (navNom) {
+      const nav = info!.navigations[navNom]
+      segments.push({ genre: 'navigation', nom: navNom, nav })
+      courant = { type: nav.type, collection: !!nav.collection }
+      if (n?.[2] !== undefined) { segments.push({ genre: 'key', cle: n[2] }); courant = { ...courant, collection: false } }
+      continue
+    }
+    const champ = info?.champs.find(c => c[0].toLowerCase() === nom.toLowerCase())
+    segments.push({ genre: champ ? 'property' : 'unresolved', nom })
+    courant = { type: '', collection: false }
+  }
+  const gabarit = `~/${segments.map(x => x.genre).join('/')}`
 
   const { options, double, doubles } = lireOptions(u.search)
   if (double) return introuvable()
@@ -324,17 +379,41 @@ export async function executer(methode: string, url: string, corps?: string): Pr
   for (const res of Object.values(m.ressources)) parCleType.set(res.cleType, res)
   for (const [k, t] of Object.entries(m.types ?? {})) parCleType.set(k, t)
   const parType = new Map(Object.values(m.ressources).map(res => [res.cleType, res]))
-  const naviguer = (e: Entite, nav: Navigation): Entite | Entite[] | null => {
-    if (vides.has(e)) {
+  const naviguer = (e: Entite, nav: Navigation, nom?: string): Entite | Entite[] | null => {
+    // Entité vide capturée avec ses navigations développées d'office (AutoExpand) : GraphV1 les remplit aussi pour un
+    // identifiant inconnu (Parametres d'un Programme tirés de la configuration du client).
+    if (vides.has(e) && nom && e[nom] !== undefined && e[nom] !== null) return e[nom] as Entite | Entite[]
+    if (vides.has(e) || !nav.cible || !nav.fk) {
+      // Entité vide, ou navigation que les données du mode test ne relient pas : liste vide, ou entité vide du type.
       const t = parCleType.get(nav.type)
-      return nav.collection ? [] : t ? videDuType(t, parType.get(nav.type)) : null
+      return nav.collection ? [] : vides.has(e) && t ? videDuType(t, parType.get(nav.type)) : null
     }
-    if (!nav.cible || !nav.fk) return nav.collection ? [] : null
     const cibles = s.donnees[nav.cible] ?? {}
     if (nav.collection) return Object.values(cibles).filter(c => c[nav.fk!] === e.Id)
     return cibles[String(e[nav.fk])] ?? null
   }
   const ctx: Contexte = { typeDe: k => parCleType.get(k), naviguer }
+
+  // ---- Choix de l'action, par les conventions de routage d'OData : noms candidats dans l'ordre, verbe, puis
+  // paramètres tous fournis (clé de la route, chaîne de requête, corps pour POST et PUT).
+  const requete = new Map([...options].filter(([k]) => !k.startsWith('$')).map(([k, v]) => [k.toLowerCase(), v]))
+  const choisir = (noms: string[], parCle: boolean): Action | null => {
+    for (const nom of noms) {
+      for (const a of r.actions.filter(x => x.nom.toLowerCase() === nom.toLowerCase() && x.verbes.includes(methode))) {
+        const corpsParam = ['POST', 'PUT', 'PATCH'].includes(methode) ? a.params.filter(p => p !== 'key').pop() : undefined
+        // Sur une route à clé, l'action doit la prendre ; ailleurs, elle ne peut pas.
+        if (parCle !== a.params.includes('key')) continue
+        if (a.params.every(p => p === 'key' || requete.has(p.toLowerCase()) || p === corpsParam)) return a
+      }
+    }
+    return null
+  }
+  const verbe = methode.charAt(0) + methode.slice(1).toLowerCase()
+  // Clé lue dans la chaîne de requête par une action qui ne la prend pas dans la route (TypeSignature : ?id=1).
+  const cleRequete = (a: Action) => {
+    const p = a.params.find(x => x !== 'key' && requete.has(x.toLowerCase()))
+    return p ? lireCle(requete.get(p.toLowerCase())!, typeCle) : null
+  }
 
   const ecrireCorps = (): Entite | ReponseTest => {
     try {
@@ -346,16 +425,16 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     }
   }
 
-  // Champs que l'API accepte en écriture : connus, hors Id, hors lecture seule ; dates relues à l'heure de Paris.
+  // Champs que l'API accepte en écriture : connus, hors clé, hors lecture seule ; dates relues à l'heure de Paris.
   const ecrivables = (corpsJson: Entite) => Object.fromEntries(Object.entries(corpsJson)
-    .filter(([k]) => k !== 'Id' && champs.has(k) && !champs.get(k)![3])
+    .filter(([k]) => k !== nomCle && k !== 'Id' && champs.has(k) && !champs.get(k)![3])
     .map(([k, v]) => [k, champs.get(k)![1] === 'DateTimeOffset' ? dateParis(v) : v]))
 
   const refuser = (proposee: Entite): ReponseTest => {
     const f = r.refus ?? {}
     if (f.statut) return erreurException(f.statut, f.message ?? '', r.controleur)
     if ('valeur' in f) return reponse(200, JSON.stringify({ '@odata.context': `${base}/$metadata#Edm.Boolean`, value: f.valeur }))
-    return reponse(200, JSON.stringify({ '@odata.context': contexte(base, prefixe, setNom, '/$entity'), ...proposee, Id: f.id ?? -1 }))
+    return reponse(200, JSON.stringify({ '@odata.context': contexte(base, prefixe, setNom, '/$entity'), ...faconner(proposee, null, r.cleType, ctx), Id: f.id ?? -1 }))
   }
 
   const manque = (e: Entite) => r.obligatoires.filter(n => {
@@ -363,100 +442,186 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     return v === undefined || v === null || v === '' || (champs.get(n)?.[1] === 'Int64' && /Id$/.test(n) && v === 0)
   })
 
-  // Réponse d'une entité seule, façonnée par $select / $expand quand la requête les porte.
-  const entiteReponse = (e: Entite, selection: Selection | null = null) => {
-    const sel = selectionVide(selection) ? null : selection
-    const suffixe = sel ? `(${contexteSelection(sel)})/$entity` : '/$entity'
-    return reponse(200, JSON.stringify({ '@odata.context': contexte(base, prefixe, setNom, suffixe), ...faconner(e, sel, r.cleType, ctx) }))
+  // Sélection de la réponse : $select / $expand quand EnableQuery les applique, navigations [AutoExpand] toujours.
+  const selectionDe = (a: Analyse, action: Requete | null, type: string): Selection | null => {
+    if (!action?.eq) return null
+    const sel = a.selection ? { ...a.selection, developpements: [...a.selection.developpements] } : analyserSelection(null, null, type, ctx)
+    const autos = analyserSelection(null, null, type, ctx, true).developpements.filter(d => !sel.developpements.some(x => x.nom === d.nom))
+    sel.developpements.unshift(...autos)
+    return selectionVide(sel) ? null : sel
+  }
+  // Contexte : `cible` (ensemble ou chemin contenu), la sélection, puis le suffixe d'une entité seule.
+  const contexteDe = (cible: string, sel: Selection | null, entite: boolean) =>
+    contexte(base, prefixe, `${cible}${sel ? `(${contexteSelection(sel)})` : ''}${entite ? '/$entity' : ''}`)
+
+  // Réponse d'une entité seule, façonnée par $select / $expand.
+  const entiteReponse = (e: Entite, sel: Selection | null = null, cible = setNom, type = r.cleType) =>
+    reponse(200, JSON.stringify({ '@odata.context': contexteDe(cible, sel, true), ...faconner(e, sel, type, ctx) }))
+  // Contexte d'une navigation : chemin contenu (#Set(1)/Nav), ensemble lié, ou type seul (null).
+  const cibleNavigation = (nav: Navigation, nomNav: string, k: string) => {
+    if (nav.contenue) return `${setNom}(${k})/${nomNav}`
+    if (nav.lie) return nav.lie.replace(/^\w+\//, '')
+    return null
   }
 
-  // ---- Navigation /Ressource/{id}/Navigation
-  if (navTexte !== undefined) {
-    if (id === null) return introuvable()
-    if (methode !== 'GET') return nonPermis(methode)
-    const navNom = Object.keys(r.navigations).find(n => n.toLowerCase() === navTexte.toLowerCase())
-    const nav = navNom ? r.navigations[navNom] : undefined
-    if (!nav || !nav.cible) return introuvable()
-    const source = table[String(id)]
-    const cibleR = m.ressources[nav.cible]
-    const cibleSet = nav.cible.replace(/^\w+\//, '')
-    if (nav.collection) {
-      const liste = source ? (naviguer(source, nav) as Entite[]) : []
-      return reponse(200, JSON.stringify({ '@odata.context': contexte(base, prefixe, cibleSet), value: liste }))
+  // Liste : options de l'action, filtre exigé, $apply, $count, tri, pagination, sélection.
+  const repondreListe = (depart: Entite[], action: Action, cible: string | null, type: string, compter: boolean, exigences: boolean): ReponseTest => {
+    let liste = depart
+    let listeFiltree = false
+    const exiger = (a: Analyse): ReponseTest | null => {
+      listeFiltree = true
+      if (!exigences || !r.liste) return null
+      const exige = (r.liste.filtre ?? []).map(c => c.toLowerCase())
+      const presents = (a.filtre?.champs ?? (options.get('$filter') ? [...options.get('$filter')!.matchAll(/[A-Za-z_]\w*/g)].map(x => x[0]) : []))
+        .map(c => c.toLowerCase())
+      const parametre = r.liste.parametre ? requete.get(r.liste.parametre.toLowerCase()) : undefined
+      const sansFiltre = r.liste.parametre ? !parametre : exige.some(c => !presents.includes(c))
+      if (sansFiltre) {
+        if (r.listeSansFiltre) {
+          // BadRequest() sans message : corps vide.
+          return r.listeSansFiltre.message ? erreurException(r.listeSansFiltre.statut, r.listeSansFiltre.message, r.controleur) : reponse(r.listeSansFiltre.statut, '')
+        }
+        liste = []
+      } else if (r.listeSansResultat) {
+        // L'action cherche l'entité du code lu dans $filter et lève une exception si elle n'existe pas.
+        const champ = r.liste.filtre![0]
+        const m = (options.get('$filter') ?? '').match(new RegExp(`\\b${champ}\\s+eq\\s+'((?:[^']|'')*)'`))
+        const valeur = m ? m[1].replace(/''/g, "'") : null
+        if (!liste.some(e => e[champ] === valeur)) {
+          const f = r.listeSansResultat
+          return erreurException(f.statut, f.message, f.classe)
+        }
+      } else if (parametre) {
+        const champ = `${r.liste.parametre!.charAt(0).toUpperCase()}${r.liste.parametre!.slice(1)}`
+        liste = liste.filter(e => e[champ] === Number(parametre))
+      }
+      return null
     }
-    const cible = source ? (naviguer(source, nav) as Entite | null) : null
-    return reponse(200, JSON.stringify({ '@odata.context': contexte(base, prefixe, cibleSet, '/$entity'), ...(cible ?? (cibleR ? entiteVide(cibleR) : {})) }))
+    const a = analyserOptions(options, doubles, action, true, parType.get(type) ?? r, ctx, exiger, type)
+    if ('status' in a) return a
+    if (!listeFiltree) { const err = exiger(a); if (err) return err }
+    const eq = !!action.eq
+    const nomContexte = cible ?? `Collection(GraphV1.${parCleType.get(type)?.type ?? type})`
+
+    if (eq && a.apply !== null) {
+      try {
+        const agregat = appliquer(a.apply, liste, type, ctx)
+        liste = agregat.lignes
+        if (agregat.elements.length) {
+          if (compter) return nombre(liste.length)
+          const resultat: Entite = { '@odata.context': contexte(base, prefixe, `${nomContexte}(${agregat.elements.join(',')})`) }
+          if (a.compte) resultat['@odata.count'] = liste.length
+          const debut = a.skip ?? 0
+          resultat.value = liste.slice(debut, a.top === null ? undefined : debut + a.top)
+          return reponse(200, JSON.stringify(resultat))
+        }
+      } catch (e) {
+        if (e instanceof ErreurOData) return action.lues.includes('Apply') ? erreurException(400, e.message, e.interne?.lanceur ?? e.classe, e.interne?.message ?? '') : erreurEnableQuery(e.message, e.interne)
+        throw e
+      }
+    }
+    if (eq && a.filtre) liste = liste.filter(e => a.filtre!.ev(e))
+    if (compter) return nombre(liste.length)
+    const total = liste.length
+    const sel = selectionDe(a, action, type)
+    if (eq) {
+      liste = trier(liste, a.tri, a.top !== null || a.skip !== null)
+      const debut = a.skip ?? 0
+      liste = liste.slice(debut, a.top === null ? undefined : debut + a.top)
+    }
+    // Liste d'un type sans ensemble : #Collection(GraphV1.Cours), sans sélection.
+    const resultat: Entite = { '@odata.context': cible ? contexteDe(cible, sel, false) : contexte(base, prefixe, nomContexte) }
+    if (eq && a.compte) resultat['@odata.count'] = total
+    resultat.value = liste.map(e => faconner(e, sel, type, ctx))
+    return reponse(200, JSON.stringify(resultat))
   }
 
-  // ---- Collection /Ressource et /Ressource/$count
-  if (id === null) {
+  // Entité seule lue par une action : options de l'action, puis sélection. Sans ensemble : contexte #GraphV1.Type.
+  const repondreEntite = (e: Entite, action: Action, cible: string | null, type: string): ReponseTest => {
+    const a = analyserOptions(options, doubles, action, false, parType.get(type) ?? r, ctx, undefined, type)
+    if ('status' in a) return a
+    const sel = selectionDe(a, action, type)
+    if (cible === null) return reponse(200, JSON.stringify({ '@odata.context': contexte(base, prefixe, `GraphV1.${parCleType.get(type)?.type ?? type}`), ...faconner(e, sel, type, ctx) }))
+    return entiteReponse(e, sel, cible, type)
+  }
+  const pasDeConvention = () => reponse(404, JSON.stringify({
+    error: {
+      code: '', message: `No HTTP resource was found that matches the request URI '${url}'.`,
+      innererror: { message: `No routing convention was found to select an action for the OData path with template '${gabarit}'.`, type: '', stacktrace: '' },
+    },
+  }))
+
+  // PUT ou DELETE d'une entité désignée par sa clé.
+  const ecrireEntite = (k: string): ReponseTest => {
+    const existante = table[k]
+    if (methode === 'DELETE') {
+      delete table[k]
+      ecrire(s)
+      return reponse(204, '', '')
+    }
+    const lu = ecrireCorps()
+    if ('status' in lu) return lu as ReponseTest
+    if (!existante) return refuser({ ...entiteVide(r), ...ecrivables(lu) })
+    // L'entité est remplacée : champ nullable absent ou null conservé (IgnoreSourceWhenNull), champ non nullable
+    // absent remis à sa valeur par défaut (c'est ce qu'AutoMapper lit dans le modèle reçu). Sur un PUT en Delta<T>,
+    // les champs que le mapping lit avec IsPresent sont effacés par une clé envoyée à null (effaceParNull).
+    const recu = ecrivables(lu)
+    const modifiee: Entite = { ...existante }
+    for (const [nom, type, nullable, lectureSeule, collection, effaceParNull] of r.champs as Champ[]) {
+      if (nom === nomCle || lectureSeule) continue
+      if (nom in recu && (recu[nom] !== null || effaceParNull)) modifiee[nom] = recu[nom]
+      else if (!nullable && !collection && !(nom in recu)) modifiee[nom] = defautType(type, false, false)
+    }
+    modifiee[nomCle] = typeCle === 'Guid' ? k : Number(k)
+    table[k] = modifiee
+    ecrire(s)
+    return entiteReponse(modifiee)
+  }
+
+  // ---- Navigation /Ressource(1)/Navigation[/$count] : action Get<Nav>From<Type> ou Get<Nav>.
+  if (gabarit === '~/entityset/key/navigation' || gabarit === '~/entityset/key/navigation/$count') {
+    const { nom: nomNav, nav } = segments[2] as Required<Pick<Segment, 'nom' | 'nav'>>
+    if (methode !== 'GET') return pasDeConvention()
+    const action = choisir([`Get${nomNav}From${r.type}`, `Get${nomNav}`], true)
+    if (!action) return pasDeConvention()
+    const k = segments[1].cle!
+    const source = table[k] ?? entiteVide(r)
+    const valeur = naviguer(source, nav, nomNav)
+    const cible = cibleNavigation(nav, nomNav, k)
+    const compter = gabarit.endsWith('$count')
+    if (nav.collection) return repondreListe((valeur as Entite[] | null) ?? [], action, cible, nav.type, compter, false)
+    if (compter) return pasDeConvention()
+    const t = parCleType.get(nav.type)
+    return repondreEntite((valeur as Entite | null) ?? (t ? videDuType(t, parType.get(nav.type)) : {}), action, cible, nav.type)
+  }
+
+  // ---- Fonction liée à la collection : contexte #Collection(GraphV1.Type). Les données du mode test ne relient
+  // pas les lignes à ses paramètres : liste vide.
+  if (gabarit === '~/entityset/function') {
+    if (methode !== 'GET') return pasDeConvention()
+    const action = r.actions.find(x => x.nom === segments[1].nom && x.verbes.includes('GET'))
+    if (!action) return pasDeConvention()
+    return repondreListe([], action, null, r.cleType, false, false)
+  }
+
+  if (gabarit !== '~/entityset' && gabarit !== '~/entityset/$count' && gabarit !== '~/entityset/key') return pasDeConvention()
+
+  // ---- Collection /Ressource et /Ressource/$count : Get<Ensemble> ou Get, Post<Type> ou Post.
+  if (gabarit !== '~/entityset/key') {
+    const compter = gabarit === '~/entityset/$count'
     if (methode === 'GET') {
-      if (!r.ops.liste) return sansAction(url, setNom)
-      let liste = Object.values(table)
-      let listeFiltree = false
-
-      // Liste qui exige un filtre (ou un paramètre) : vide sans lui, ou l'erreur de la ressource. L'action le vérifie
-      // après avoir lu ses options, avant qu'EnableQuery ne valide le reste.
-      const exiger = (a: Analyse): ReponseTest | null => {
-        if (!r.liste) return null
-        const exige = (r.liste.filtre ?? []).map(c => c.toLowerCase())
-        const presents = (a.filtre?.champs ?? (options.get('$filter') ? [...options.get('$filter')!.matchAll(/[A-Za-z_]\w*/g)].map(x => x[0]) : []))
-          .map(c => c.toLowerCase())
-        const parametre = r.liste.parametre ? [...options].find(([k]) => k.toLowerCase() === r.liste!.parametre!.toLowerCase())?.[1] : undefined
-        const sansFiltre = r.liste.parametre ? !parametre : exige.some(c => !presents.includes(c))
-        if (sansFiltre) {
-          if (r.listeSansFiltre) {
-            // BadRequest() sans message : corps vide.
-            return r.listeSansFiltre.message ? erreurException(r.listeSansFiltre.statut, r.listeSansFiltre.message, r.controleur) : reponse(r.listeSansFiltre.statut, '')
-          }
-          liste = []
-        } else if (parametre) {
-          const champ = `${r.liste.parametre!.charAt(0).toUpperCase()}${r.liste.parametre!.slice(1)}`
-          liste = liste.filter(e => e[champ] === Number(parametre))
-        }
-        listeFiltree = true
-        return null
+      const action = choisir([`Get${setNom}`, 'Get'], false)
+      if (!action) return sansAction(url, setNom)
+      // Action de liste qui lit une clé dans la chaîne de requête (TypeSignature : ?id=1) : une entité.
+      if (!action.collection) {
+        const k = cleRequete(action)
+        return repondreEntite((k !== null && table[k]) || entiteVide(r), action, setNom, r.cleType)
       }
-
-      const a = analyserOptions(options, doubles, r.requete.liste, true, r, ctx, exiger)
-      if ('status' in a) return a
-      if (!listeFiltree) { const err = exiger(a); if (err) return err }
-      const eq = !!r.requete.liste?.eq
-
-      if (eq && a.apply !== null) {
-        try {
-          const agregat = appliquer(a.apply, liste, r.cleType, ctx)
-          liste = agregat.lignes
-          if (agregat.elements.length) {
-            if (compter) return nombre(liste.length)
-            const resultat: Entite = { '@odata.context': contexte(base, prefixe, setNom, `(${agregat.elements.join(',')})`) }
-            if (a.compte) resultat['@odata.count'] = liste.length
-            const debut = a.skip ?? 0
-            resultat.value = liste.slice(debut, a.top === null ? undefined : debut + a.top)
-            return reponse(200, JSON.stringify(resultat))
-          }
-        } catch (e) {
-          if (e instanceof ErreurOData) return r.requete.liste?.lues.includes('Apply') ? erreurException(400, e.message, e.interne?.lanceur ?? e.classe, e.interne?.message ?? '') : erreurEnableQuery(e.message, e.interne)
-          throw e
-        }
-      }
-      if (eq && a.filtre) liste = liste.filter(e => a.filtre!.ev(e))
-      if (compter) return nombre(liste.length)
-      const total = liste.length
-      const sel = eq && !selectionVide(a.selection) ? a.selection : null
-      if (eq) {
-        liste = trier(liste, a.tri, a.top !== null || a.skip !== null)
-        const debut = a.skip ?? 0
-        liste = liste.slice(debut, a.top === null ? undefined : debut + a.top)
-      }
-      const resultat: Entite = { '@odata.context': contexte(base, prefixe, setNom, sel ? `(${contexteSelection(sel)})` : '') }
-      if (eq && a.compte) resultat['@odata.count'] = total
-      resultat.value = liste.map(e => faconner(e, sel, r.cleType, ctx))
-      return reponse(200, JSON.stringify(resultat))
+      return repondreListe(Object.values(table), action, setNom, r.cleType, compter, true)
     }
     if (compter) return nonPermis(methode)
     if (methode === 'POST') {
-      if (!r.ops.creer) return nonPermis(methode)
+      if (!choisir([`Post${r.type}`, 'Post'], false)) return nonPermis(methode)
       const lu = ecrireCorps()
       if ('status' in lu) return lu as ReponseTest
       const proposee: Entite = { ...entiteVide(r), ...ecrivables(lu) }
@@ -471,50 +636,34 @@ export async function executer(methode: string, url: string, corps?: string): Pr
         if (proposee[champ] !== null && proposee[champ] !== undefined && proposee[champ] !== '') continue
         proposee[champ] = valeur === 'maintenant' ? versParis(maintenant) : valeur === 'aujourdhui' ? aujourdhuiParis() : valeur
       }
-      const nouvelId = s.prochainId++
-      const creee = { ...proposee, Id: nouvelId }
-      table[String(nouvelId)] = creee
+      const nouvelle = typeCle === 'Guid' ? crypto.randomUUID() : s.prochainId++
+      const creee = { ...proposee, [nomCle]: nouvelle }
+      table[String(nouvelle)] = creee
       ecrire(s)
       return entiteReponse(creee)
     }
-    return nonPermis(methode)
+    // PUT et DELETE d'une action qui prend la clé dans la chaîne de requête (TypeSignature : ?id=1).
+    const action = methode === 'PUT' || methode === 'DELETE' ? choisir([`${verbe}${r.type}`, verbe], false) : null
+    const k = action ? cleRequete(action) : null
+    return k === null ? nonPermis(methode) : ecrireEntite(k)
   }
 
-  // ---- Entité /Ressource/{id}
-  const existante = table[String(id)]
+  // ---- Entité /Ressource(1) : Get<Type> ou Get, Put<Type> ou Put, Delete<Type> ou Delete.
+  const k = segments[1].cle!
   if (methode === 'GET') {
-    if (!r.ops.lire) return nonPermis(methode)
+    const action = choisir([`Get${r.type}`, 'Get'], true)
+    if (!action) return sansAction(url, setNom)
+    // Lecture par clé qui rend une liste (GetScolarite : les lignes du dossier).
+    if (action.collection) {
+      const champ = r.lectureParCle?.champ
+      return repondreListe(champ ? Object.values(table).filter(e => String(e[champ]) === k) : [], action, setNom, r.cleType, false, false)
+    }
+    const existante = table[k]
     // Identifiant inconnu : ce que l'API publique renvoie réellement (entité vide, ou erreur de la ressource).
     if (!existante && r.vide?.erreur) return reponse(r.vide.erreur.statut, r.vide.erreur.corps, r.vide.erreur.type)
-    const a = analyserOptions(options, doubles, r.requete.lire, false, r, ctx)
-    if ('status' in a) return a
-    return entiteReponse(existante ?? entiteVide(r), r.requete.lire?.eq ? a.selection : null)
+    return repondreEntite(existante ?? entiteVide(r), action, setNom, r.cleType)
   }
-  if (methode === 'PUT') {
-    if (!r.ops.modifier) return nonPermis(methode)
-    const lu = ecrireCorps()
-    if ('status' in lu) return lu as ReponseTest
-    if (!existante) return refuser({ ...entiteVide(r), ...ecrivables(lu) })
-    // L'entité est remplacée : champ nullable absent ou null conservé (IgnoreSourceWhenNull), champ non nullable
-    // absent remis à sa valeur par défaut (c'est ce qu'AutoMapper lit dans le modèle reçu). Sur un PUT en Delta<T>,
-    // les champs que le mapping lit avec IsPresent sont effacés par une clé envoyée à null (effaceParNull).
-    const recu = ecrivables(lu)
-    const modifiee: Entite = { ...existante }
-    for (const [nom, type, nullable, lectureSeule, collection, effaceParNull] of r.champs as Champ[]) {
-      if (nom === 'Id' || lectureSeule) continue
-      if (nom in recu && (recu[nom] !== null || effaceParNull)) modifiee[nom] = recu[nom]
-      else if (!nullable && !collection && !(nom in recu)) modifiee[nom] = defautType(type, false, false)
-    }
-    modifiee.Id = id
-    table[String(id)] = modifiee
-    ecrire(s)
-    return entiteReponse(modifiee)
-  }
-  if (methode === 'DELETE') {
-    if (!r.ops.supprimer) return nonPermis(methode)
-    delete table[String(id)]
-    ecrire(s)
-    return reponse(204, '', '')
-  }
-  return nonPermis(methode)
+  if (methode !== 'PUT' && methode !== 'DELETE') return nonPermis(methode)
+  if (!choisir([`${verbe}${r.type}`, verbe], true)) return nonPermis(methode)
+  return ecrireEntite(k)
 }

@@ -25,7 +25,6 @@ curl https://myapi.aimaira.net/GraphV1/Cycle \
       "Id": 2100465,
       "Nom": "",
       "Code": "",
-      "@odata.type": "#GraphV1.Cycle",
       "EntiteJuridiqueId": 0
     }
   ]
@@ -55,7 +54,6 @@ curl https://myapi.aimaira.net/GraphV1/Cycle/2100465 \
   "Id": 2100465,
   "Nom": "",
   "Code": "",
-  "@odata.type": "#GraphV1.Cycle",
   "EntiteJuridiqueId": 0
 }
 ```
@@ -96,7 +94,6 @@ curl https://myapi.aimaira.net/GraphV1/Cycle \
   "Id": 2100465,
   "Nom": "Nom",
   "Code": "CODE",
-  "@odata.type": "#GraphV1.Cycle",
   "EntiteJuridiqueId": 2064583
 }
 ```
@@ -133,7 +130,6 @@ curl https://myapi.aimaira.net/GraphV1/Cycle/2100465 \
   "Id": 2100465,
   "Nom": "Nom",
   "Code": "CODE",
-  "@odata.type": "#GraphV1.Cycle",
   "EntiteJuridiqueId": 2064583
 }
 ```

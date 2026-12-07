@@ -29,17 +29,7 @@ curl https://myapi.aimaira.net/GraphV1/Directory \
   "value": [
     {
       "Id": 2383368,
-      "Streamid": "00000000-0000-0000-0000-000000000000",
-      "Name": "",
-      "Creation_time": null,
-      "Update_time": null,
-      "Delete_time": null,
-      "Last_access_time": null,
-      "Isdirectory": false,
-      "File_extension": "",
-      "Path": "",
-      "Size": 0,
-      "stream": null
+      "value": []
     }
   ]
 }
@@ -66,17 +56,7 @@ curl https://myapi.aimaira.net/GraphV1/Directory/2383368 \
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Directory/$entity",
   "Id": 2383368,
-  "Streamid": "00000000-0000-0000-0000-000000000000",
-  "Name": "",
-  "Creation_time": null,
-  "Update_time": null,
-  "Delete_time": null,
-  "Last_access_time": null,
-  "Isdirectory": false,
-  "File_extension": "",
-  "Path": "",
-  "Size": 0,
-  "stream": null
+  "value": []
 }
 ```
 
@@ -154,17 +134,9 @@ curl https://myapi.aimaira.net/GraphV1/Directory \
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Directory/$entity",
   "Id": 2383368,
+  "value": [],
   "Streamid": "00000000-0000-0000-0000-000000000000",
-  "Name": "texte",
-  "Creation_time": null,
-  "Update_time": null,
-  "Delete_time": null,
-  "Last_access_time": null,
-  "Isdirectory": false,
-  "File_extension": "",
-  "Path": "",
-  "Size": 0,
-  "stream": null
+  "Name": "texte"
 }
 ```
 
@@ -197,17 +169,9 @@ curl https://myapi.aimaira.net/GraphV1/Directory/2383368 \
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Directory/$entity",
   "Id": 2383368,
+  "value": [],
   "Streamid": "00000000-0000-0000-0000-000000000000",
-  "Name": "texte",
-  "Creation_time": null,
-  "Update_time": null,
-  "Delete_time": null,
-  "Last_access_time": null,
-  "Isdirectory": false,
-  "File_extension": "",
-  "Path": "",
-  "Size": 0,
-  "stream": null
+  "Name": "texte"
 }
 ```
 

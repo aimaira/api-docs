@@ -349,7 +349,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "Bibliographie": {
@@ -372,7 +372,7 @@
     "erreur": {
       "statut": 400,
       "type": "text/plain; charset=utf-8",
-      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Sequence contains no elements\",\"Target\":null,\"Details\":null}"
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Sequence contains no elements\",\"Target\":null,\"Details\":null,\"InnerError\":{\"Properties\":{\"message\":{\"Value\":\"\",\"TypeAnnotation\":null},\"type\":{\"Value\":\"System.Linq.Enumerable\",\"TypeAnnotation\":null},\"stacktrace\":{\"Value\":\"\",\"TypeAnnotation\":null}},\"Message\":\"\",\"TypeName\":\"System.Linq.Enumerable\",\"StackTrace\":\"\",\"InnerError\":null},\"InstanceAnnotations\":[],\"TypeAnnotation\":null}"
     }
   },
   "CanalAcquisition": {
@@ -660,7 +660,7 @@
     "erreur": {
       "statut": 400,
       "type": "text/plain; charset=utf-8",
-      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Error mapping types.\\r\\n\\r\\nMapping types:\\r\\nEnt_Contrat -> Contrat\\r\\nMyApplication.Entities.RH.Ent_Contrat -> GraphV1.Models.RH.Contrat\\r\\n\\r\\nType Map configuration:\\r\\nEnt_Contrat -> Contrat\\r\\nMyApplication.Entities.RH.Ent_Contrat -> GraphV1.Models.RH.Contrat\\r\\n\\r\\nDestination Member:\\r\\nEtatContrat\\r\\n\",\"Target\":null,\"Details\":null}"
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Error mapping types.\\r\\n\\r\\nMapping types:\\r\\nEnt_Contrat -> Contrat\\r\\nMyApplication.Entities.RH.Ent_Contrat -> GraphV1.Models.RH.Contrat\\r\\n\\r\\nType Map configuration:\\r\\nEnt_Contrat -> Contrat\\r\\nMyApplication.Entities.RH.Ent_Contrat -> GraphV1.Models.RH.Contrat\\r\\n\\r\\nDestination Member:\\r\\nEtatContrat\\r\\n\",\"Target\":null,\"Details\":null,\"InnerError\":{\"Properties\":{\"message\":{\"Value\":\"Cannot create an instance of abstract type GraphV1.Models.Base.\\r\\nParameter name: type\",\"TypeAnnotation\":null},\"type\":{\"TypeAnnotation\":null},\"stacktrace\":{\"Value\":\"\",\"TypeAnnotation\":null}},\"Message\":\"Cannot create an instance of abstract type GraphV1.Models.Base.\\r\\nParameter name: type\",\"TypeName\":null,\"StackTrace\":\"\",\"InnerError\":null},\"InstanceAnnotations\":[],\"TypeAnnotation\":null}"
     }
   },
   "Convention": {
@@ -796,7 +796,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "Cours": {
@@ -869,7 +869,6 @@
   },
   "Cycle": {
     "entite": {
-      "@odata.type": "#GraphV1.Cycle",
       "Id": 0,
       "Nom": "",
       "Code": "",
@@ -989,10 +988,16 @@
     }
   },
   "Description": {
-    "erreur": {
-      "statut": 404,
-      "type": "text/html",
-      "corps": "The resource you are looking for has been removed, had its name changed, or is temporarily unavailable."
+    "entite": {
+      "Streamid": "00000000-0000-0000-0000-000000000000",
+      "DateCreation": "0001-01-01T00:00:00Z",
+      "DateValidation": null,
+      "Contexte": null,
+      "Regroupement": null,
+      "DossierTemp": null,
+      "DossierCible": null,
+      "Statut": 0,
+      "Valideur": null
     }
   },
   "DetailBalance": {
@@ -1051,14 +1056,12 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "Directory": {
-    "erreur": {
-      "statut": 404,
-      "type": "text/html",
-      "corps": "The resource you are looking for has been removed, had its name changed, or is temporarily unavailable."
+    "entite": {
+      "value": []
     }
   },
   "DispositionFinanciere": {
@@ -1160,7 +1163,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "EcheanceConvention": {
@@ -1217,7 +1220,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "EcheancierFacturation": {
@@ -1253,7 +1256,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "Employeur": {
@@ -1594,7 +1597,7 @@
       "Code": "",
       "EntiteJuridiqueId": 0,
       "TypeEvenementCRMId": 0,
-      "Debut": "2026-12-01T14:03:04.7525753+01:00",
+      "Debut": "2026-12-07T19:53:10.3417699+01:00",
       "Fin": null
     }
   },
@@ -1683,9 +1686,9 @@
   },
   "File": {
     "erreur": {
-      "statut": 404,
-      "type": "text/html",
-      "corps": "The resource you are looking for has been removed, had its name changed, or is temporarily unavailable."
+      "statut": 500,
+      "type": "application/json; odata.metadata=minimal",
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "FonctionExerce": {
@@ -1921,7 +1924,7 @@
     "erreur": {
       "statut": 400,
       "type": "text/plain; charset=utf-8",
-      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Error mapping types.\\r\\n\\r\\nMapping types:\\r\\nEnt_LigneContrat -> LigneContrat\\r\\nMyApplication.Entities.RH.Ent_LigneContrat -> GraphV1.Models.RH.LigneContrat\\r\\n\\r\\nType Map configuration:\\r\\nEnt_LigneContrat -> LigneContrat\\r\\nMyApplication.Entities.RH.Ent_LigneContrat -> GraphV1.Models.RH.LigneContrat\\r\\n\\r\\nDestination Member:\\r\\nContrat\\r\\n\",\"Target\":null,\"Details\":null}"
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Error mapping types.\\r\\n\\r\\nMapping types:\\r\\nEnt_LigneContrat -> LigneContrat\\r\\nMyApplication.Entities.RH.Ent_LigneContrat -> GraphV1.Models.RH.LigneContrat\\r\\n\\r\\nType Map configuration:\\r\\nEnt_LigneContrat -> LigneContrat\\r\\nMyApplication.Entities.RH.Ent_LigneContrat -> GraphV1.Models.RH.LigneContrat\\r\\n\\r\\nDestination Member:\\r\\nContrat\\r\\n\",\"Target\":null,\"Details\":null,\"InnerError\":{\"Properties\":{\"message\":{\"Value\":\"Error mapping types.\\r\\n\\r\\nMapping types:\\r\\nEnt_Contrat -> Contrat\\r\\nMyApplication.Entities.RH.Ent_Contrat -> GraphV1.Models.RH.Contrat\\r\\n\\r\\nType Map configuration:\\r\\nEnt_Contrat -> Contrat\\r\\nMyApplication.Entities.RH.Ent_Contrat -> GraphV1.Models.RH.Contrat\\r\\n\\r\\nDestination Member:\\r\\nEtatContrat\\r\\n\",\"TypeAnnotation\":null},\"type\":{\"TypeAnnotation\":null},\"stacktrace\":{\"Value\":\"\",\"TypeAnnotation\":null}},\"Message\":\"Error mapping types.\\r\\n\\r\\nMapping types:\\r\\nEnt_Contrat -> Contrat\\r\\nMyApplication.Entities.RH.Ent_Contrat -> GraphV1.Models.RH.Contrat\\r\\n\\r\\nType Map configuration:\\r\\nEnt_Contrat -> Contrat\\r\\nMyApplication.Entities.RH.Ent_Contrat -> GraphV1.Models.RH.Contrat\\r\\n\\r\\nDestination Member:\\r\\nEtatContrat\\r\\n\",\"TypeName\":null,\"StackTrace\":\"\",\"InnerError\":null},\"InstanceAnnotations\":[],\"TypeAnnotation\":null}"
     }
   },
   "LignePrelevement": {
@@ -1994,14 +1997,14 @@
     "erreur": {
       "statut": 400,
       "type": "text/plain; charset=utf-8",
-      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"T_Mail: Could not find row with id of 999999999\",\"Target\":null,\"Details\":null}"
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"T_Mail: Could not find row with id of 999999999\",\"Target\":null,\"Details\":null,\"InnerError\":{\"Properties\":{\"message\":{\"Value\":\"\",\"TypeAnnotation\":null},\"type\":{\"Value\":\"Structure.Message.DAL.Message.DATA.T_Mail\",\"TypeAnnotation\":null},\"stacktrace\":{\"Value\":\"\",\"TypeAnnotation\":null}},\"Message\":\"\",\"TypeName\":\"Structure.Message.DAL.Message.DATA.T_Mail\",\"StackTrace\":\"\",\"InnerError\":null},\"InstanceAnnotations\":[],\"TypeAnnotation\":null}"
     }
   },
   "MinimumSocial": {
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "Modalite": {
@@ -2089,7 +2092,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "NatureTuteur": {
@@ -2118,7 +2121,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "NiveauLangue": {
@@ -2363,7 +2366,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "Prestation": {
@@ -2499,7 +2502,7 @@
   "ProgrammeRncp": {
     "erreur": {
       "statut": 404,
-      "type": "text/plain",
+      "type": "",
       "corps": ""
     }
   },
@@ -2540,7 +2543,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "QuestionOuverte": {
@@ -2719,7 +2722,7 @@
   "ReferentielCompetenceRncp": {
     "erreur": {
       "statut": 404,
-      "type": "text/plain",
+      "type": "",
       "corps": ""
     }
   },
@@ -2836,7 +2839,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "Scolarite": {
@@ -2848,7 +2851,7 @@
     "erreur": {
       "statut": 400,
       "type": "text/plain; charset=utf-8",
-      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Object reference not set to an instance of an object.\",\"Target\":null,\"Details\":null}"
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Object reference not set to an instance of an object.\",\"Target\":null,\"Details\":null,\"InnerError\":{\"Properties\":{\"message\":{\"Value\":\"\",\"TypeAnnotation\":null},\"type\":{\"Value\":\"GraphV1.Controllers.Planification.SeanceController\",\"TypeAnnotation\":null},\"stacktrace\":{\"Value\":\"\",\"TypeAnnotation\":null}},\"Message\":\"\",\"TypeName\":\"GraphV1.Controllers.Planification.SeanceController\",\"StackTrace\":\"\",\"InnerError\":null},\"InstanceAnnotations\":[],\"TypeAnnotation\":null}"
     }
   },
   "SeanceGroupe": {
@@ -2956,7 +2959,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "SessionExportCompta": {
@@ -2964,6 +2967,7 @@
       "Id": 0,
       "Nom": "",
       "Code": "",
+      "EntiteJuridiqueId": 0,
       "Piece": "",
       "Date": null,
       "ForceDate": false,
@@ -2982,6 +2986,7 @@
       "Id": 0,
       "Nom": "",
       "Code": "",
+      "EntiteJuridiqueId": 0,
       "IBAN": "",
       "ICS": "",
       "EntNom": "",
@@ -3059,7 +3064,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "SituationAvantContratApprentissage": {
@@ -3074,7 +3079,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "SituationPrecedente": {
@@ -3088,7 +3093,7 @@
     "erreur": {
       "statut": 400,
       "type": "text/plain; charset=utf-8",
-      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Sequence contains no elements\",\"Target\":null,\"Details\":null}"
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Sequence contains no elements\",\"Target\":null,\"Details\":null,\"InnerError\":{\"Properties\":{\"message\":{\"Value\":\"\",\"TypeAnnotation\":null},\"type\":{\"Value\":\"System.Linq.Enumerable\",\"TypeAnnotation\":null},\"stacktrace\":{\"Value\":\"\",\"TypeAnnotation\":null}},\"Message\":\"\",\"TypeName\":\"System.Linq.Enumerable\",\"StackTrace\":\"\",\"InnerError\":null},\"InstanceAnnotations\":[],\"TypeAnnotation\":null}"
     }
   },
   "Specialite": {
@@ -3114,7 +3119,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "StructureCours": {
@@ -3257,7 +3262,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "TypeCertification": {
@@ -3290,7 +3295,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; odata.metadata=minimal",
-      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\"}}"
+      "corps": "{\"error\":{\"code\":\"\",\"message\":\"An error has occurred.\",\"innererror\":{\"message\":\"The 'ObjectContent`1' type failed to serialize the response body for content type 'application/json; odata.metadata=minimal'.\",\"type\":\"System.InvalidOperationException\",\"stacktrace\":\"\",\"internalexception\":{\"message\":\"Cannot serialize a null 'Resource'.\",\"type\":\"System.Runtime.Serialization.SerializationException\",\"stacktrace\":\"\"}}}}"
     }
   },
   "TypeConvention": {
@@ -3384,7 +3389,7 @@
     "erreur": {
       "statut": 500,
       "type": "application/json; charset=utf-8",
-      "corps": "{\"Message\":\"An error has occurred.\"}"
+      "corps": "{\"Message\":\"An error has occurred.\",\"ExceptionMessage\":\"An error occurred when trying to create a controller of type 'TypeProjetController'. Make sure that the controller has a parameterless public constructor.\",\"ExceptionType\":\"System.InvalidOperationException\",\"StackTrace\":\"\",\"InnerException\":{\"Message\":\"An error has occurred.\",\"ExceptionMessage\":\"Unable to resolve service for type 'Aimaira.Pedagogie.Domain.Interfaces.Repositories.ITypeProjetParameterRepository' while attempting to activate 'Aimaira.Pedagogie.Application.TypeProjetParameterService'.\",\"ExceptionType\":\"System.InvalidOperationException\",\"StackTrace\":\"\"}}"
     }
   },
   "TypeQualification": {
@@ -3448,6 +3453,14 @@
       "Id": 0,
       "Nom": "",
       "Code": ""
+    }
+  },
+  "TypeSignature": {
+    "entite": {
+      "Id": 0,
+      "Nom": "",
+      "Code": "",
+      "LibelleExterne": ""
     }
   },
   "TypeTest": {
@@ -3516,7 +3529,7 @@
     "erreur": {
       "statut": 400,
       "type": "text/plain; charset=utf-8",
-      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Sequence contains no elements\",\"Target\":null,\"Details\":null}"
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Sequence contains no elements\",\"Target\":null,\"Details\":null,\"InnerError\":{\"Properties\":{\"message\":{\"Value\":\"\",\"TypeAnnotation\":null},\"type\":{\"Value\":\"System.Linq.Enumerable\",\"TypeAnnotation\":null},\"stacktrace\":{\"Value\":\"\",\"TypeAnnotation\":null}},\"Message\":\"\",\"TypeName\":\"System.Linq.Enumerable\",\"StackTrace\":\"\",\"InnerError\":null},\"InstanceAnnotations\":[],\"TypeAnnotation\":null}"
     }
   },
   "selection/Adresse": {
@@ -3539,7 +3552,7 @@
     "erreur": {
       "statut": 400,
       "type": "text/plain; charset=utf-8",
-      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Cannot create an instance of abstract type GraphV1.Models.Selection.Base.\\r\\nParameter name: type\",\"Target\":null,\"Details\":null}"
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Cannot create an instance of abstract type GraphV1.Models.Selection.Base.\\r\\nParameter name: type\",\"Target\":null,\"Details\":null,\"InnerError\":{\"Properties\":{\"message\":{\"Value\":\"\",\"TypeAnnotation\":null},\"type\":{\"TypeAnnotation\":null},\"stacktrace\":{\"Value\":\"\",\"TypeAnnotation\":null}},\"Message\":\"\",\"TypeName\":null,\"StackTrace\":\"\",\"InnerError\":null},\"InstanceAnnotations\":[],\"TypeAnnotation\":null}"
     }
   },
   "selection/Barres": {
@@ -3555,9 +3568,9 @@
   },
   "selection/CSP": {
     "entite": {
-      "Id": 0,
+      "Code": "",
       "Nom": "",
-      "Code": ""
+      "Id": 0
     }
   },
   "selection/Candidat": {
@@ -3638,20 +3651,20 @@
   },
   "selection/CentreExamen": {
     "entite": {
+      "Code": "",
+      "Nom": "",
       "EcoleId": 0,
       "IdLink": 0,
-      "Id": 0,
-      "Nom": "",
-      "Code": ""
+      "Id": 0
     }
   },
   "selection/Civilite": {
     "entite": {
+      "Nom": "",
       "NomLong": "",
       "GenreMale": false,
       "IdLink": 0,
       "Id": 0,
-      "Nom": "",
       "Code": ""
     }
   },
@@ -3664,20 +3677,20 @@
   },
   "selection/Concours": {
     "entite": {
+      "Code": "",
+      "Nom": "",
       "LibelleExterne": "",
       "Annee": "",
       "TypeConcoursId": 0,
       "Archive": false,
-      "Id": 0,
-      "Nom": "",
-      "Code": ""
+      "Id": 0
     }
   },
   "selection/Continent": {
     "entite": {
-      "Id": 0,
+      "Code": "",
       "Nom": "",
-      "Code": ""
+      "Id": 0
     }
   },
   "selection/Convocation": {
@@ -3699,13 +3712,15 @@
   },
   "selection/Domaine": {
     "entite": {
-      "Id": 0,
+      "Code": "",
       "Nom": "",
-      "Code": ""
+      "Id": 0
     }
   },
   "selection/Ecole": {
     "entite": {
+      "Code": "",
+      "Nom": "",
       "Acronyme": "",
       "Siret": "",
       "AdresseId": 0,
@@ -3713,9 +3728,7 @@
       "TelephoneId": 0,
       "FaxId": 0,
       "IdLink": 0,
-      "Id": 0,
-      "Nom": "",
-      "Code": ""
+      "Id": 0
     }
   },
   "selection/Entreprise": {
@@ -3737,6 +3750,8 @@
   },
   "selection/Epreuve": {
     "entite": {
+      "Code": "",
+      "Nom": "",
       "LibelleExterne": "",
       "TypeId": 0,
       "LangueId": 0,
@@ -3756,9 +3771,7 @@
       "InformationComplementaire": "",
       "Affectation": 0,
       "EcoleId": 0,
-      "Id": 0,
-      "Nom": "",
-      "Code": ""
+      "Id": 0
     }
   },
   "selection/EpreuveEcole": {
@@ -3880,18 +3893,18 @@
   },
   "selection/Langue": {
     "entite": {
-      "IdLink": 0,
-      "Id": 0,
+      "Code": "",
       "Nom": "",
-      "Code": ""
+      "IdLink": 0,
+      "Id": 0
     }
   },
   "selection/Lycee": {
     "entite": {
-      "AdresseId": 0,
-      "Id": 0,
+      "Code": "",
       "Nom": "",
-      "Code": ""
+      "AdresseId": 0,
+      "Id": 0
     }
   },
   "selection/Mail": {
@@ -3904,26 +3917,26 @@
   },
   "selection/Mention": {
     "entite": {
-      "IdLink": 0,
-      "Id": 0,
+      "Code": "",
       "Nom": "",
-      "Code": ""
+      "IdLink": 0,
+      "Id": 0
     }
   },
   "selection/Nationalite": {
     "entite": {
-      "IdLink": 0,
-      "Id": 0,
+      "Code": "",
       "Nom": "",
-      "Code": ""
+      "IdLink": 0,
+      "Id": 0
     }
   },
   "selection/Niveau": {
     "entite": {
-      "IdLink": 0,
-      "Id": 0,
+      "Code": "",
       "Nom": "",
-      "Code": ""
+      "IdLink": 0,
+      "Id": 0
     }
   },
   "selection/Note": {
@@ -3989,14 +4002,14 @@
   },
   "selection/Pays": {
     "entite": {
+      "Code": "",
+      "Nom": "",
       "ContinentId": 0,
       "Prioritaire": false,
       "Europeen": false,
       "CodeSISE": "",
       "IdLink": 0,
-      "Id": 0,
-      "Nom": "",
-      "Code": ""
+      "Id": 0
     }
   },
   "selection/ReferenceExterne": {
@@ -4054,17 +4067,19 @@
   },
   "selection/Salle": {
     "entite": {
+      "Code": "",
+      "Nom": "",
       "Etage": "",
       "NbPLace": 0,
       "IdSysteme": 0,
       "EcoleId": 0,
-      "Id": 0,
-      "Nom": "",
-      "Code": ""
+      "Id": 0
     }
   },
   "selection/Session": {
     "entite": {
+      "Code": "",
+      "Nom": "",
       "LibelleExterne": "",
       "ConcoursId": 0,
       "DateDebut": null,
@@ -4081,19 +4096,17 @@
       "CollecteVoeuxOuverteJureTypeUn": true,
       "CollecteVoeuxOuverteJureTypeDeux": true,
       "CollecteVoeuxOuverteJureTypeTrois": true,
-      "Id": 0,
-      "Nom": "",
-      "Code": ""
+      "Id": 0
     }
   },
   "selection/Statut": {
     "entite": {
+      "Code": "",
+      "Nom": "",
       "IdLink": 0,
       "Type": "Admission",
       "Ref": "",
-      "Id": 0,
-      "Nom": "",
-      "Code": ""
+      "Id": 0
     }
   },
   "selection/Survey": {
@@ -4119,14 +4132,16 @@
   },
   "selection/Type": {
     "entite": {
-      "IdLink": 0,
-      "Id": 0,
+      "Code": "",
       "Nom": "",
-      "Code": ""
+      "IdLink": 0,
+      "Id": 0
     }
   },
   "selection/TypeConcours": {
     "entite": {
+      "Code": "",
+      "Nom": "",
       "IdLink": 0,
       "CodeDroit": "",
       "EcoleId": 0,
@@ -4138,29 +4153,27 @@
       "UrlAPI": "",
       "Delai": null,
       "NbHeuresDelaisNotation": 0,
-      "Id": 0,
-      "Nom": "",
-      "Code": ""
+      "Id": 0
     }
   },
   "selection/TypeJure": {
     "entite": {
+      "Code": "",
+      "Nom": "",
       "EcoleId": 0,
       "Un": false,
       "Deux": false,
       "Trois": false,
       "Apprenant": false,
       "Enseignant": false,
-      "Id": 0,
-      "Nom": "",
-      "Code": ""
+      "Id": 0
     }
   },
   "selection/Validation": {
     "entite": {
       "TypeValidation": "",
       "IdReference": 0,
-      "Date": "2026-12-01T14:03:47.111953+01:00",
+      "Date": "2026-12-07T19:53:49.6792957+01:00",
       "Rejete": false,
       "Id": 0,
       "Nom": "",
@@ -4182,7 +4195,7 @@
     "erreur": {
       "statut": 400,
       "type": "text/plain; charset=utf-8",
-      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Could not load file or assembly 'System.Diagnostics.DiagnosticSource, Version=6.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' or one of its dependencies. The located assembly's manifest definition does not match the assembly reference. (Exception from HRESULT: 0x80131040)\",\"Target\":null,\"Details\":null}"
+      "corps": "{\"ErrorCode\":\"Exception\",\"Message\":\"Could not load file or assembly 'System.Diagnostics.DiagnosticSource, Version=6.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' or one of its dependencies. The located assembly's manifest definition does not match the assembly reference. (Exception from HRESULT: 0x80131040)\",\"Target\":null,\"Details\":null,\"InnerError\":{\"Properties\":{\"message\":{\"Value\":\"Could not load file or assembly 'System.Diagnostics.DiagnosticSource, Version=4.0.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' or one of its dependencies. The located assembly's manifest definition does not match the assembly reference. (Exception from HRESULT: 0x80131040)\",\"TypeAnnotation\":null},\"type\":{\"Value\":\"Azure.Core.Pipeline.DiagnosticScopeFactory\",\"TypeAnnotation\":null},\"stacktrace\":{\"Value\":\"\",\"TypeAnnotation\":null}},\"Message\":\"Could not load file or assembly 'System.Diagnostics.DiagnosticSource, Version=4.0.4.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51' or one of its dependencies. The located assembly's manifest definition does not match the assembly reference. (Exception from HRESULT: 0x80131040)\",\"TypeName\":\"Azure.Core.Pipeline.DiagnosticScopeFactory\",\"StackTrace\":\"\",\"InnerError\":null},\"InstanceAnnotations\":[],\"TypeAnnotation\":null}"
     }
   },
   "messages/Message": {

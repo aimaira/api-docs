@@ -23,6 +23,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/2752225 \
   "Id": 2752225,
   "Nom": "",
   "Code": "",
+  "EntiteJuridiqueId": 0,
   "Piece": "",
   "Date": null,
   "ForceDate": false,
@@ -85,6 +86,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportCompta \
   "Id": 2752225,
   "Nom": "",
   "Code": "",
+  "EntiteJuridiqueId": 2064583,
   "Piece": "",
   "Date": "2026-09-01T08:00:00+02:00",
   "ForceDate": false,
@@ -95,8 +97,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportCompta \
   "DateGeneration": "0001-01-01T00:00:00Z",
   "EmailDemandeur": "",
   "Workflow": "",
-  "UneFactureParLigne": true,
-  "EntiteJuridiqueId": 2064583
+  "UneFactureParLigne": true
 }
 ```
 
@@ -115,6 +116,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/2752225 \
   --data '{
   "Nom": "",
   "Code": "",
+  "EntiteJuridiqueId": 2064583,
   "Piece": "",
   "Date": "2026-09-01T08:00:00+02:00",
   "ForceDate": false,
@@ -125,8 +127,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/2752225 \
   "DateGeneration": "0001-01-01T00:00:00Z",
   "EmailDemandeur": "",
   "Workflow": "",
-  "UneFactureParLigne": true,
-  "EntiteJuridiqueId": 2064583
+  "UneFactureParLigne": true
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -143,6 +144,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/2752225 \
   "Id": 2752225,
   "Nom": "",
   "Code": "",
+  "EntiteJuridiqueId": 2064583,
   "Piece": "",
   "Date": "2026-09-01T08:00:00+02:00",
   "ForceDate": false,
@@ -153,8 +155,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportCompta/2752225 \
   "DateGeneration": "0001-01-01T00:00:00Z",
   "EmailDemandeur": "",
   "Workflow": "",
-  "UneFactureParLigne": true,
-  "EntiteJuridiqueId": 2064583
+  "UneFactureParLigne": true
 }
 ```
 

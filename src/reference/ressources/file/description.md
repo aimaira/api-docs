@@ -22,14 +22,14 @@ curl https://myapi.aimaira.net/GraphV1/Description/2556265 \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Description/$entity",
   "Id": 2556265,
   "Streamid": "00000000-0000-0000-0000-000000000000",
-  "DateCreation": null,
+  "DateCreation": "0001-01-01T00:00:00Z",
   "DateValidation": null,
-  "Contexte": "",
-  "Regroupement": "",
-  "DossierTemp": "",
-  "DossierCible": "",
+  "Contexte": null,
+  "Regroupement": null,
+  "DossierTemp": null,
+  "DossierCible": null,
   "Statut": 0,
-  "Valideur": ""
+  "Valideur": null
 }
 ```
 
@@ -82,14 +82,14 @@ curl https://myapi.aimaira.net/GraphV1/Description \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Description/$entity",
   "Id": 2556265,
   "Streamid": "00000000-0000-0000-0000-000000000000",
-  "DateCreation": null,
+  "DateCreation": "0001-01-01T00:00:00Z",
   "DateValidation": null,
-  "Contexte": "",
-  "Regroupement": "",
-  "DossierTemp": "",
-  "DossierCible": "",
+  "Contexte": null,
+  "Regroupement": null,
+  "DossierTemp": null,
+  "DossierCible": null,
   "Statut": 0,
-  "Valideur": ""
+  "Valideur": null
 }
 ```
 

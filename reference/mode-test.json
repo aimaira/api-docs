@@ -5,8 +5,10 @@
     "Ici, seulement ce que ni l'un ni l'autre ne dit, vérifié dans le code de GraphV1 :",
     "  refus : réponse d'une écriture refusée, si ce n'est pas l'entité avec Id à -1 ({ \"id\": 0 }, { \"statut\": 400, \"message\": \"…\" }, { \"valeur\": false }) ;",
     "  listeSansFiltre : réponse d'une liste sans son filtre obligatoire, si ce n'est pas une liste vide ({ \"statut\": 400 } pour un BadRequest() sans corps, message en plus s'il y en a un) ;",
+    "  listeSansResultat : réponse d'une liste filtrée sur un code inconnu, quand l'action lève une exception au lieu de rendre une liste vide (statut, message, classe de l'exception) ;",
     "  code : numérotation posée par le serveur quand le champ est vide ({ \"champ\": \"Numero\", \"format\": \"C{000000}\" }) ;",
-    "  serveur : champs posés par le serveur à la création ({ \"Champ\": \"maintenant\" | \"aujourdhui\" | valeur }).",
+    "  serveur : champs posés par le serveur à la création ({ \"Champ\": \"maintenant\" | \"aujourdhui\" | valeur }) ;",
+    "  lectureParCle : champ des lignes renvoyées quand la lecture par clé rend une liste (GetScolarite : les lignes du dossier, { \"champ\": \"DossierId\" }).",
     "npm run reference:check signale une surcharge qui vise une ressource ou un champ disparu."
   ],
   "ressources": {
@@ -24,10 +26,13 @@
     "Enseignant": { "refus": { "statut": 400, "message": "L'enseignant n'a pas pu être enregistré." } },
     "MinimumSocial": { "refus": { "valeur": false } },
     "NatureContrat": { "refus": { "valeur": false } },
+    "Convention": { "listeSansResultat": { "statut": 400, "message": "Sequence contains no elements", "classe": "System.Linq.Enumerable" } },
     "EcheanceApprentissageConvention": { "listeSansFiltre": { "statut": 400 } },
     "EcheanceConvention": { "listeSansFiltre": { "statut": 400 } },
     "EcheanceFacturation": { "listeSansFiltre": { "statut": 400 } },
     "EcheanceFacturationApprentissage": { "listeSansFiltre": { "statut": 400 } },
-    "MandatSEPA": { "serveur": { "Date": "aujourdhui" } }
+    "MandatSEPA": { "serveur": { "Date": "aujourdhui" } },
+    "Qualification": { "lectureParCle": { "champ": "CandidatId" } },
+    "Scolarite": { "lectureParCle": { "champ": "DossierId" } }
   }
 }

@@ -13324,7 +13324,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Trouvé.",
+            "description": "Trouvé. Un identifiant inconnu renvoie une entité vide.",
             "content": {
               "application/json": {
                 "schema": {
@@ -13332,9 +13332,6 @@
                 }
               }
             }
-          },
-          "404": {
-            "description": "Réponse de GraphV1 pour un identifiant inconnu (text/html)."
           }
         },
         "externalDocs": {
@@ -14867,7 +14864,7 @@
         ],
         "responses": {
           "200": {
-            "description": "Trouvé.",
+            "description": "Trouvé. Un identifiant inconnu renvoie une entité vide.",
             "content": {
               "application/json": {
                 "schema": {
@@ -14875,9 +14872,6 @@
                 }
               }
             }
-          },
-          "404": {
-            "description": "Réponse de GraphV1 pour un identifiant inconnu (text/html)."
           }
         },
         "externalDocs": {
@@ -23276,8 +23270,8 @@
               }
             }
           },
-          "404": {
-            "description": "Réponse de GraphV1 pour un identifiant inconnu (text/html)."
+          "500": {
+            "description": "Réponse de GraphV1 pour un identifiant inconnu (application/json)."
           }
         },
         "externalDocs": {
@@ -37728,7 +37722,7 @@
             }
           },
           "404": {
-            "description": "Réponse de GraphV1 pour un identifiant inconnu (text/plain)."
+            "description": "Réponse de GraphV1 pour un identifiant inconnu ()."
           }
         },
         "externalDocs": {
@@ -40511,7 +40505,7 @@
             }
           },
           "404": {
-            "description": "Réponse de GraphV1 pour un identifiant inconnu (text/plain)."
+            "description": "Réponse de GraphV1 pour un identifiant inconnu ()."
           }
         },
         "externalDocs": {

@@ -23,6 +23,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/2741604 \
   "Id": 2741604,
   "Nom": "",
   "Code": "",
+  "EntiteJuridiqueId": 0,
   "IBAN": "",
   "ICS": "",
   "EntNom": "",
@@ -82,6 +83,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement \
   "Id": 2741604,
   "Nom": "",
   "Code": "",
+  "EntiteJuridiqueId": 2064583,
   "IBAN": "",
   "ICS": "",
   "EntNom": "",
@@ -93,8 +95,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement \
   "Reference": "",
   "DateOperation": "2026-09-01T08:00:00+02:00",
   "DateGeneration": null,
-  "OperationSEPAId": null,
-  "EntiteJuridiqueId": 2064583
+  "OperationSEPAId": null
 }
 ```
 
@@ -113,6 +114,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/2741604 \
   --data '{
   "Nom": "",
   "Code": "",
+  "EntiteJuridiqueId": 2064583,
   "IBAN": "",
   "ICS": "",
   "EntNom": "",
@@ -124,8 +126,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/2741604 \
   "Reference": "",
   "DateOperation": "2026-09-01T08:00:00+02:00",
   "DateGeneration": null,
-  "OperationSEPAId": null,
-  "EntiteJuridiqueId": 2064583
+  "OperationSEPAId": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -142,6 +143,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/2741604 \
   "Id": 2741604,
   "Nom": "",
   "Code": "",
+  "EntiteJuridiqueId": 2064583,
   "IBAN": "",
   "ICS": "",
   "EntNom": "",
@@ -153,8 +155,7 @@ curl https://myapi.aimaira.net/GraphV1/SessionExportPrelevement/2741604 \
   "Reference": "",
   "DateOperation": "2026-09-01T08:00:00+02:00",
   "DateGeneration": null,
-  "OperationSEPAId": null,
-  "EntiteJuridiqueId": 2064583
+  "OperationSEPAId": null
 }
 ```
 

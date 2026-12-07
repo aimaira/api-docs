@@ -25,7 +25,7 @@ curl https://myapi.aimaira.net/GraphV1/EvenementCRM/2706964 \
   "Code": "",
   "EntiteJuridiqueId": 0,
   "TypeEvenementCRMId": 0,
-  "Debut": "2026-12-01T14:03:04.7525753+01:00",
+  "Debut": "2026-12-07T19:53:10.3417699+01:00",
   "Fin": null
 }
 ```

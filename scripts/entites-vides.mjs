@@ -26,29 +26,51 @@ if (!url || (!process.env.AIMAIRA_API_KEY && !process.env.AIMAIRA_API_USER)) {
 
 // Un identifiant qui n'existe sur aucune instance.
 const INCONNU = 999999999; // tient dans un int, certaines clés en sont
+const GUID_INCONNU = '00000000-0000-0000-0000-000000000000';
+
+// Type de la clé (Streamid de File est un Guid), en remontant les types de base.
+function typeDeCle(route, typeName) {
+  for (let name = typeName; name && route.types[name]; name = route.types[name].baseType) {
+    const t = route.types[name];
+    if (t.key) {
+      for (let n = typeName; n && route.types[n]; n = route.types[n].baseType) {
+        const p = route.types[n].properties.find(x => x.name === t.key[0]);
+        if (p) return p.type;
+      }
+    }
+  }
+  return 'Edm.Int64';
+}
+// Piles d'appels vidées : elles changent à chaque déploiement et ne disent rien du comportement.
+const sansPile = v => Array.isArray(v) ? v.map(sansPile) : v && typeof v === 'object'
+  ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, !/^stacktrace$/i.test(k) ? sansPile(x) : x && typeof x === 'object' ? { ...x, Value: '' } : '']))
+  : v;
 
 const vides = {};
 const echecs = [];
 for (const route of model.routes) {
   for (const set of route.entitySets) {
-    if (!set.operations.some(o => o.kind === 'entity' && o.verbs.includes('GET'))) continue;
     const key = route.prefix ? `${route.prefix}/${set.name}` : set.name;
+    // Lecture par clé dans la route, ou action de liste qui prend la clé dans la chaîne de requête (TypeSignature : ?id=).
+    const parCle = set.operations.some(o => o.kind === 'entity' && o.verbs.includes('GET'));
+    const parRequete = set.operations.find(o => o.kind === 'collection' && o.verbs.includes('GET') && o.parameters.length === 1 && o.returnsCollection === false);
+    if (!parCle && !parRequete) continue;
+    const inconnu = typeDeCle(route, set.entityType) === 'Edm.Guid' ? GUID_INCONNU : INCONNU;
+    const adresse = parCle ? `${url}/${key}/${inconnu}` : `${url}/${key}?${parRequete.parameters[0]}=${inconnu}`;
     try {
-      const response = await fetch(`${url}/${key}/${INCONNU}`, { headers: { ...auth, Accept: 'application/json' } });
+      const response = await fetch(adresse, { headers: { ...auth, Accept: 'application/json' } });
       if (!response.ok) {
-        // Certaines ressources répondent une erreur pour un identifiant inconnu : le mode test la rejoue. Seul le
-        // message de premier niveau est gardé (le fichier est publié avec le site) : ni pile d'appels, ni innererror.
-        // Une erreur de passerelle (502, 503, 504) est passagère : elle n'est pas un comportement de GraphV1.
+        // Certaines ressources répondent une erreur pour un identifiant inconnu : le mode test la rejoue telle quelle,
+        // piles d'appels vidées (le fichier est publié avec le site). Une erreur de passerelle (502, 503, 504) est
+        // passagère : elle n'est pas un comportement de GraphV1.
         echecs.push(`${key} : ${response.status}`);
         if (response.status >= 502) continue;
-        const type = response.headers.get('content-type') ?? 'text/plain';
+        const type = response.headers.get('content-type') ?? '';
         const texte = await response.text();
         let corps = type.startsWith('text/html') ? texte.slice(0, 300) : '';
         try {
           const json = JSON.parse(texte);
-          if (json.error) corps = JSON.stringify({ error: { code: json.error.code ?? '', message: json.error.message ?? '' } });
-          else if (json.ErrorCode !== undefined) corps = JSON.stringify({ ErrorCode: json.ErrorCode, Message: json.Message, Target: null, Details: null });
-          else if (json.Message) corps = JSON.stringify({ Message: json.Message });
+          corps = JSON.stringify(sansPile(json));
         } catch { /* corps non JSON : HTML ou vide */ }
         vides[key] = { erreur: { statut: response.status, type, corps } };
         continue;

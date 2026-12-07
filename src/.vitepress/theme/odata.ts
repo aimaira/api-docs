@@ -6,13 +6,13 @@
 export type Valeur = unknown
 export type Entite = Record<string, Valeur>
 export type Champ = [nom: string, type: string, nullable: 0 | 1, lectureSeule: 0 | 1, collection: 0 | 1, effaceParNull: 0 | 1]
-export interface Navigation { type: string; collection: 0 | 1; cible: string | null; fk: string | null }
+export interface Navigation { type: string; collection: 0 | 1; cible: string | null; fk: string | null; auto?: 0 | 1; contenue?: 0 | 1; lie?: string | null }
 export interface TypeInfo { type: string; herites?: Record<string, string[]>; champs: Champ[]; navigations: Record<string, Navigation> }
 
 // Accès au modèle et aux données de l'émulateur.
 export interface Contexte {
   typeDe(cleType: string): TypeInfo | undefined
-  naviguer(e: Entite, nav: Navigation): Entite | Entite[] | null
+  naviguer(e: Entite, nav: Navigation, nom?: string): Entite | Entite[] | null
 }
 
 // Erreur d'OData. `classe` : type .NET qui la lève, cité par le filtre d'exception de GraphV1 quand l'action lit
@@ -597,7 +597,7 @@ class Analyseur {
     if (p.nav) {
       const nav = p.nav
       const tn: Type = nav.collection ? `coll:entite:${nav.type}` : `entite:${nav.type}`
-      return { t: tn, nom: p.nom, lire: e => this.ctx.naviguer(e, nav) }
+      return { t: tn, nom: p.nom, lire: e => this.ctx.naviguer(e, nav, p.nom) }
     }
     const c = p.champ!
     const tc: Type = c[4] ? `coll:${edm(c[1])}` : edm(c[1])
@@ -694,7 +694,8 @@ function decouper(texte: string, sep: string): string[] {
   return parts.map(p => p.trim())
 }
 
-export function analyserSelection(select: string | null, expand: string | null, cleType: string, ctx: Contexte): Selection {
+// `racine` : niveau de la réponse, où EnableQuery développe toujours les navigations [AutoExpand] (pas dans un $expand).
+export function analyserSelection(select: string | null, expand: string | null, cleType: string, ctx: Contexte, racine = false): Selection {
   const info = ctx.typeDe(cleType)
   const nomT = `${NS}.${info?.type ?? cleType}`
   const s: Selection = { tout: false, champs: null, elements: [], developpements: [] }
@@ -752,6 +753,12 @@ export function analyserSelection(select: string | null, expand: string | null, 
       })
     }
   }
+  if (racine) {
+    // Navigations [AutoExpand] non demandées : développées avant celles du $expand, dans l'ordre du modèle.
+    const autos = Object.entries(info?.navigations ?? {}).filter(([n, nav]) => nav.auto && !s.developpements.some(d => d.nom === n))
+      .map(([n, nav]) => ({ nom: n, nav, sous: analyserSelection(null, null, nav.type, ctx), filtre: null, tri: null, top: null, skip: null, compte: false }))
+    s.developpements.unshift(...autos)
+  }
   return s
 }
 
@@ -765,16 +772,35 @@ export function selectionVide(s: Selection | null): boolean {
 }
 
 // Façonne une entité : champs choisis (dans l'ordre du modèle), puis navigations développées.
+// Edm.Double s'écrit avec une décimale (0.0) ; JSON.stringify écrirait 0. Le marqueur est remplacé après sérialisation
+// (voir decimaliser), Edm.Decimal garde l'écriture entière.
+const MARQUE_DOUBLE = String.fromCharCode(1)
+export const decimaliser = (json: string) => json.replace(/"\\u0001(-?\d+)"/g, '$1.0')
+const doubles = (e: Entite, info: TypeInfo | undefined): Entite => {
+  if (!info) return e
+  let r = e
+  for (const [nom, type, , , collection] of info.champs) {
+    const v = e[nom]
+    if (type !== 'Double') continue
+    const marquer = (x: Valeur) => typeof x === 'number' && Number.isInteger(x) ? MARQUE_DOUBLE + x : x
+    if (collection ? Array.isArray(v) && v.some(x => typeof x === 'number' && Number.isInteger(x)) : typeof v === 'number' && Number.isInteger(v)) {
+      if (r === e) r = { ...e }
+      r[nom] = collection ? (v as Valeur[]).map(marquer) : marquer(v)
+    }
+  }
+  return r
+}
+
 export function faconner(e: Entite, s: Selection | null, cleType: string, ctx: Contexte): Entite {
-  if (!s) return e
   const info = ctx.typeDe(cleType)
+  if (!s) return doubles(e, info)
   const structure = new Set(info?.champs.map(c => c[0]) ?? Object.keys(e))
   const garder = s.champs === null || s.tout ? null : new Set(s.champs)
   const r: Entite = {}
   // Ordre du modèle, quel que soit l'ordre de $select.
   for (const k of info ? info.champs.map(c => c[0]) : Object.keys(e)) if (k in e && structure.has(k) && (!garder || garder.has(k))) r[k] = e[k]
   for (const d of s.developpements) {
-    const v = ctx.naviguer(e, d.nav)
+    const v = ctx.naviguer(e, d.nav, d.nom)
     if (d.nav.collection) {
       let liste = (v as Entite[] | null) ?? []
       if (d.filtre) liste = liste.filter(x => d.filtre!.ev(x))
@@ -787,7 +813,7 @@ export function faconner(e: Entite, s: Selection | null, cleType: string, ctx: C
       r[d.nom] = v ? faconner(v as Entite, d.sous, d.nav.type, ctx) : null
     }
   }
-  return r
+  return doubles(r, info)
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
