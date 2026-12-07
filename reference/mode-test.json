@@ -4,7 +4,7 @@
     "Le modèle exporté donne les champs, les données obligatoires et les opérations ; reference/entites-vides.json les valeurs par défaut et la réponse à un identifiant inconnu.",
     "Ici, seulement ce que ni l'un ni l'autre ne dit, vérifié dans le code de GraphV1 :",
     "  refus : réponse d'une écriture refusée, si ce n'est pas l'entité avec Id à -1 ({ \"id\": 0 }, { \"statut\": 400, \"message\": \"…\" }, { \"valeur\": false }) ;",
-    "  listeSansFiltre : réponse d'une liste sans son filtre obligatoire, si ce n'est pas une liste vide ({ \"statut\": 400, \"message\": \"…\" }) ;",
+    "  listeSansFiltre : réponse d'une liste sans son filtre obligatoire, si ce n'est pas une liste vide ({ \"statut\": 400 } pour un BadRequest() sans corps, message en plus s'il y en a un) ;",
     "  code : numérotation posée par le serveur quand le champ est vide ({ \"champ\": \"Numero\", \"format\": \"C{000000}\" }) ;",
     "  serveur : champs posés par le serveur à la création ({ \"Champ\": \"maintenant\" | \"aujourdhui\" | valeur }).",
     "npm run reference:check signale une surcharge qui vise une ressource ou un champ disparu."
@@ -24,10 +24,10 @@
     "Enseignant": { "refus": { "statut": 400, "message": "L'enseignant n'a pas pu être enregistré." } },
     "MinimumSocial": { "refus": { "valeur": false } },
     "NatureContrat": { "refus": { "valeur": false } },
-    "EcheanceApprentissageConvention": { "listeSansFiltre": { "statut": 400, "message": "Un filtre sur ConventionId est obligatoire." } },
-    "EcheanceConvention": { "listeSansFiltre": { "statut": 400, "message": "Un filtre sur ConventionId est obligatoire." } },
-    "EcheanceFacturation": { "listeSansFiltre": { "statut": 400, "message": "Un filtre sur EcheancierId est obligatoire." } },
-    "EcheanceFacturationApprentissage": { "listeSansFiltre": { "statut": 400, "message": "Un filtre sur EcheancierId est obligatoire." } },
+    "EcheanceApprentissageConvention": { "listeSansFiltre": { "statut": 400 } },
+    "EcheanceConvention": { "listeSansFiltre": { "statut": 400 } },
+    "EcheanceFacturation": { "listeSansFiltre": { "statut": 400 } },
+    "EcheanceFacturationApprentissage": { "listeSansFiltre": { "statut": 400 } },
     "MandatSEPA": { "serveur": { "Date": "aujourdhui" } }
   }
 }

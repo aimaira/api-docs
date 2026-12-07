@@ -555,23 +555,46 @@ if (fs.existsSync(indexFile)) {
 const modeTestFile = path.join(srcDir, 'public', 'mode-test', 'modele.json');
 const surcharges = fs.existsSync(path.join(repo, 'reference/mode-test.json')) ? readJson('reference/mode-test.json').ressources ?? {} : {};
 const SURCHARGES_CONNUES = ['refus', 'listeSansFiltre', 'code', 'serveur'];
-const modeTest = { baseUrl: config.baseUrl, ressources: {} };
+const modeTest = { baseUrl: config.baseUrl, ressources: {}, types: {} };
+// Type d'entité désigné dans le modèle du mode test : préfixe de route compris (selection/Adresse n'est pas Adresse).
+const cleType = (route, typeName) => `${route.prefix ? `${route.prefix}/` : ''}${shortName(typeName)}`;
+const typesAvecRessource = new Set([...sets.values()].filter(e => !isIgnored(e.key)).map(e => cleType(e.route, e.typeName)));
+const typesAExporter = new Map();
+const champsDuType = all => [...all.values()].filter(p => p.kind === 'property')
+  .map(p => [p.name, unwrap(p.type).replace(/^Edm\./, ''), p.nullable ? 1 : 0, /lecture seule/i.test(p.remarks ?? '') ? 1 : 0, p.type.startsWith('Collection(') ? 1 : 0, p.nullClears ? 1 : 0]);
+// Toutes les navigations du type, pour valider $expand, $select et les chemins de $filter comme GraphV1 ; cible et fk
+// seulement quand l'émulateur sait résoudre la navigation dans ses données.
+function navigationsDuType(route, typeName, all) {
+  const navigations = {};
+  for (const p of [...all.values()].filter(p => p.kind === 'navigation')) {
+    const type = cleType(route, unwrap(p.type));
+    if (!typesAvecRessource.has(type)) typesAExporter.set(type, { route, typeName: unwrap(p.type) });
+    const cible = setForType(route, unwrap(p.type));
+    const collection = p.type.startsWith('Collection(');
+    // Singleton : la clé étrangère XId de la source. Collection : le champ <TypeSource>Id de la cible.
+    const fk = collection ? `${shortName(typeName)}Id` : `${p.name}Id`;
+    const fkOk = cible && !isIgnored(cible.key) && (collection ? members(route, cible.typeName).has(fk) : all.has(fk));
+    navigations[p.name] = { type, collection: collection ? 1 : 0, cible: fkOk ? cible.key : null, fk: fkOk ? fk : null };
+  }
+  return navigations;
+}
+// Champs hérités, par type qui les déclare : GraphV1 nomme ce type dans certains messages d'erreur ($expand=Nom :
+// « Property 'Nom' on type 'GraphV1.Base' … »).
+function heritesDuType(route, typeName) {
+  const herites = {};
+  for (let name = route.types[typeName]?.baseType; name && route.types[name]; name = route.types[name].baseType) {
+    if (route.types[name].properties.length) herites[shortName(name)] = route.types[name].properties.map(p => p.name);
+  }
+  return herites;
+}
+// Options de requête que l'action lit elle-même : leurs erreurs sortent par le filtre d'exception de GraphV1.
+const requeteDe = o => o ? { eq: o.enableQuery ? 1 : 0, lues: o.queryOptionsRead ?? [] } : null;
 for (const [key, entry] of sets) {
   if (isIgnored(key)) continue;
   const { route, set, typeName } = entry;
   const all = members(route, typeName);
-  const champs = [...all.values()].filter(p => p.kind === 'property')
-    .map(p => [p.name, unwrap(p.type).replace(/^Edm\./, ''), p.nullable ? 1 : 0, /lecture seule/i.test(p.remarks ?? '') ? 1 : 0, p.type.startsWith('Collection(') ? 1 : 0, p.nullClears ? 1 : 0]);
-  const navigations = {};
-  for (const p of [...all.values()].filter(p => p.kind === 'navigation')) {
-    const cible = setForType(route, unwrap(p.type));
-    if (!cible) continue;
-    const collection = p.type.startsWith('Collection(');
-    // Singleton : la clé étrangère XId de la source. Collection : le champ <TypeSource>Id de la cible.
-    const fk = collection ? `${shortName(typeName)}Id` : `${p.name}Id`;
-    const fkOk = collection ? members(route, cible.typeName).has(fk) : all.has(fk);
-    if (fkOk) navigations[p.name] = { cible: cible.key, collection: collection ? 1 : 0, fk };
-  }
+  const champs = champsDuType(all);
+  const navigations = navigationsDuType(route, typeName, all);
   const ops = { liste: 0, lire: 0, creer: 0, modifier: 0, supprimer: 0 };
   for (const o of set.operations) {
     if (o.kind === 'collection' && o.verbs.includes('GET')) ops.liste = 1;
@@ -580,21 +603,30 @@ for (const [key, entry] of sets) {
     if (o.kind === 'entity' && o.verbs.includes('PUT')) ops.modifier = 1;
     if (o.kind === 'entity' && o.verbs.includes('DELETE')) ops.supprimer = 1;
   }
-  const requete = pages.get(key)?.liste?.requete;
-  const filtre = requete ? [...new Set([...requete.matchAll(/(\w+) (?:eq|ge|le|gt|lt)\b/g)].map(m => m[1]))] : [];
-  const parametre = requete && !requete.startsWith('$') ? requete.split('=')[0] : null;
+  const requeteListe = pages.get(key)?.liste?.requete;
+  const filtre = requeteListe ? [...new Set([...requeteListe.matchAll(/(\w+) (?:eq|ge|le|gt|lt)\b/g)].map(m => m[1]))] : [];
+  const parametre = requeteListe && !requeteListe.startsWith('$') ? requeteListe.split('=')[0] : null;
+  const requete = {
+    liste: requeteDe(set.operations.find(o => o.kind === 'collection' && o.verbs.includes('GET'))),
+    lire: requeteDe(set.operations.find(o => o.kind === 'entity' && o.verbs.includes('GET'))),
+  };
   const surcharge = surcharges[key] ?? {};
   for (const nom of Object.keys(surcharge)) if (!SURCHARGES_CONNUES.includes(nom)) problems.push(`reference/mode-test.json : ${key}.${nom} n'est pas une surcharge connue.`);
   for (const champ of [surcharge.code?.champ, ...Object.keys(surcharge.serveur ?? {})].filter(Boolean)) {
     if (!all.has(champ)) problems.push(`reference/mode-test.json : ${key}.${champ} n'existe plus dans GraphV1.`);
   }
   modeTest.ressources[key] = {
-    type: shortName(typeName), ops, champs, navigations,
+    type: shortName(typeName), cleType: cleType(route, typeName), controleur: set.controller, herites: heritesDuType(route, typeName), ops, champs, navigations, requete,
     obligatoires: requiredOnCreate(route, typeName),
     vide: vides[key] ?? null,
     ...(filtre.length || parametre ? { liste: parametre ? { parametre } : { filtre } } : {}),
     ...surcharge,
   };
+}
+// Types atteints par une navigation sans ressource dans le mode test : leurs champs, pour valider les requêtes.
+for (const [type, { route, typeName }] of typesAExporter) {
+  const all = members(route, typeName);
+  modeTest.types[type] = { type: shortName(typeName), herites: heritesDuType(route, typeName), champs: champsDuType(all), navigations: navigationsDuType(route, typeName, all) };
 }
 for (const key of Object.keys(surcharges)) if (!modeTest.ressources[key]) problems.push(`reference/mode-test.json : la ressource ${key} n'existe plus dans GraphV1.`);
 const modeTestText = JSON.stringify(modeTest) + '\n';
