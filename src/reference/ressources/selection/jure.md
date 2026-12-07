@@ -2,6 +2,12 @@
 
 <!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
+::: info À savoir
+
+Dans une modification, `MailId`, `AdresseId`, `TelephoneId` et `MobileId` à null sont ignorés : le lien enregistré est gardé, il faut envoyer 0 pour le retirer.
+
+:::
+
 ## Récupérer un juré avec son identifiant
 
 ::: code-group

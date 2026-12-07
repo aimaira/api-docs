@@ -24627,7 +24627,7 @@
         ],
         "operationId": "InscriptionCours_list",
         "summary": "Lister les inscriptions aux cours",
-        "description": "Récupération liste de InscriptionCours À la création, le serveur crée les notes de l'apprenant pour les évaluations du cours et l'ajoute aux séances planifiées des groupes du cours. La liste `GET InscriptionCours` exige un filtre sur l'apprenant ou sur le cours : `$filter=ApprenantId eq 1234567` ou `$filter=CoursId eq 1234567`. Sans l'un de ces filtres, la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API.",
+        "description": "Récupération liste de InscriptionCours À la création, le serveur crée les notes de l'apprenant pour les évaluations du cours et l'ajoute aux séances planifiées des groupes du cours. La liste `GET InscriptionCours` exige un filtre sur l'apprenant ou sur le cours : `$filter=ApprenantId eq 1234567` ou `$filter=CoursId eq 1234567`. Sans l'un de ces filtres, la liste est vide. En modification, une clé absente du corps garde sa valeur enregistrée ; une clé présente à `null` n'efface que les moyennes, crédits, résultats et identifiants de lien (`ResultatSurcharge: null` retire une surcharge) ; pour les autres champs, `null` est ignoré.",
         "parameters": [
           {
             "in": "query",
@@ -25491,7 +25491,7 @@
         ],
         "operationId": "InscriptionSequence_list",
         "summary": "Lister les inscriptions aux séquences",
-        "description": "Récupération liste de InscriptionSequence À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres ni inscription dans le corps de la requête (voir la liste), la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API.",
+        "description": "Récupération liste de InscriptionSequence À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres ni inscription dans le corps de la requête (voir la liste), la liste est vide. En modification, une clé absente du corps garde sa valeur enregistrée ; une clé présente à `null` n'efface que les moyennes, crédits, résultats et identifiants de lien (`NoteSurcharge: null` retire une surcharge) ; pour les autres champs, `null` est ignoré.",
         "parameters": [
           {
             "in": "query",
@@ -66644,19 +66644,19 @@
                 "type": "integer",
                 "format": "int64",
                 "nullable": true,
-                "description": "Identifiant du premier tuteur de l'apprenant, son représentant légal s'il est mineur. Absent ou null, le tuteur enregistré est gardé ; à 0, il est retiré."
+                "description": "Identifiant du premier tuteur de l'apprenant, son représentant légal s'il est mineur. Absent, le tuteur enregistré est gardé ; null ou 0, il est retiré."
               },
               "Tuteur2Id": {
                 "type": "integer",
                 "format": "int64",
                 "nullable": true,
-                "description": "Identifiant du second tuteur de l'apprenant. Absent ou null, le tuteur enregistré est gardé ; à 0, il est retiré."
+                "description": "Identifiant du second tuteur de l'apprenant. Absent, le tuteur enregistré est gardé ; null ou 0, il est retiré."
               },
               "EntrepriseId": {
                 "type": "integer",
                 "format": "int64",
                 "nullable": true,
-                "description": "Absent ou null, l'entreprise enregistrée est gardée ; à 0, elle est retirée."
+                "description": "Absent, l'entreprise enregistrée est gardée ; null ou 0, elle est retirée."
               },
               "ReferenceExterneId": {
                 "type": "integer",
@@ -66673,7 +66673,7 @@
               "NumeroIne": {
                 "type": "string",
                 "nullable": true,
-                "description": "Identifiant national étudiant (INE) de l'apprenant. Enregistré en majuscules. Absent ou null, l'INE enregistré est gardé ; une chaîne vide l'efface."
+                "description": "Identifiant national étudiant (INE) de l'apprenant. Enregistré en majuscules. Absent, l'INE enregistré est gardé ; null ou une chaîne vide l'efface."
               },
               "NumeroInsee": {
                 "type": "string",
@@ -76195,7 +76195,7 @@
                 "description": "Notes de l'apprenant aux évaluations du cours."
               }
             },
-            "description": "Inscription d'un apprenant à un cours, avec ses notes, crédits et résultats. À la création, le serveur crée les notes de l'apprenant pour les évaluations du cours et l'ajoute aux séances planifiées des groupes du cours. La liste `GET InscriptionCours` exige un filtre sur l'apprenant ou sur le cours : `$filter=ApprenantId eq 1234567` ou `$filter=CoursId eq 1234567`. Sans l'un de ces filtres, la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API."
+            "description": "Inscription d'un apprenant à un cours, avec ses notes, crédits et résultats. À la création, le serveur crée les notes de l'apprenant pour les évaluations du cours et l'ajoute aux séances planifiées des groupes du cours. La liste `GET InscriptionCours` exige un filtre sur l'apprenant ou sur le cours : `$filter=ApprenantId eq 1234567` ou `$filter=CoursId eq 1234567`. Sans l'un de ces filtres, la liste est vide. En modification, une clé absente du corps garde sa valeur enregistrée ; une clé présente à `null` n'efface que les moyennes, crédits, résultats et identifiants de lien (`ResultatSurcharge: null` retire une surcharge) ; pour les autres champs, `null` est ignoré."
           }
         ]
       },
@@ -76871,7 +76871,7 @@
                 "description": "Inscriptions de l'apprenant aux cours de la séquence."
               }
             },
-            "description": "Inscription d'un apprenant à une séquence, avec ses moyennes, crédits et résultats. À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres ni inscription dans le corps de la requête (voir la liste), la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API."
+            "description": "Inscription d'un apprenant à une séquence, avec ses moyennes, crédits et résultats. À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres ni inscription dans le corps de la requête (voir la liste), la liste est vide. En modification, une clé absente du corps garde sa valeur enregistrée ; une clé présente à `null` n'efface que les moyennes, crédits, résultats et identifiants de lien (`NoteSurcharge: null` retire une surcharge) ; pour les autres champs, `null` est ignoré."
           }
         ]
       },
@@ -82149,13 +82149,13 @@
             "type": "integer",
             "format": "int64",
             "nullable": true,
-            "description": "Omis dans une modification, la session enregistrée est conservée."
+            "description": "Omis ou null dans une modification, la session enregistrée est conservée."
           },
           "EcoleId": {
             "type": "integer",
             "format": "int64",
             "nullable": true,
-            "description": "Omis dans une modification, l'école enregistrée est conservée."
+            "description": "Omis ou null dans une modification, l'école enregistrée est conservée."
           },
           "Admission": {
             "type": "number",
@@ -84192,7 +84192,7 @@
             "description": "Entité liée, renvoyée avec `$expand`."
           }
         },
-        "description": "Juré, membre des jurys des épreuves orales."
+        "description": "Juré, membre des jurys des épreuves orales. Dans une modification, `MailId`, `AdresseId`, `TelephoneId` et `MobileId` à null sont ignorés : le lien enregistré est gardé, il faut envoyer 0 pour le retirer."
       },
       "selection.Jury": {
         "type": "object",

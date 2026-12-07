@@ -177,15 +177,15 @@ Indique si l'individu bénéficie d'un tiers-temps. Toujours écrit : s'il est o
 
 #### `Tuteur1Id`
 
-Identifiant du premier tuteur de l'apprenant, son représentant légal s'il est mineur. Absent ou null, le tuteur enregistré est gardé ; à 0, il est retiré. Voir [Tuteur](/reference/ressources/inscription/tuteur).
+Identifiant du premier tuteur de l'apprenant, son représentant légal s'il est mineur. Absent, le tuteur enregistré est gardé ; null ou 0, il est retiré. Voir [Tuteur](/reference/ressources/inscription/tuteur).
 
 #### `Tuteur2Id`
 
-Identifiant du second tuteur de l'apprenant. Absent ou null, le tuteur enregistré est gardé ; à 0, il est retiré. Voir [Tuteur](/reference/ressources/inscription/tuteur).
+Identifiant du second tuteur de l'apprenant. Absent, le tuteur enregistré est gardé ; null ou 0, il est retiré. Voir [Tuteur](/reference/ressources/inscription/tuteur).
 
 #### `EntrepriseId`
 
-Absent ou null, l'entreprise enregistrée est gardée ; à 0, elle est retirée. Voir [Entreprise](/reference/ressources/relation-entreprise/entreprise).
+Absent, l'entreprise enregistrée est gardée ; null ou 0, elle est retirée. Voir [Entreprise](/reference/ressources/relation-entreprise/entreprise).
 
 #### `ReferenceExterneId`
 
@@ -197,7 +197,7 @@ Identifiant de l'individu correspondant à l'apprenant. Posé par le serveur à 
 
 #### `NumeroIne`
 
-Identifiant national étudiant (INE) de l'apprenant. Enregistré en majuscules. Absent ou null, l'INE enregistré est gardé ; une chaîne vide l'efface.
+Identifiant national étudiant (INE) de l'apprenant. Enregistré en majuscules. Absent, l'INE enregistré est gardé ; null ou une chaîne vide l'efface.
 
 #### `Photo`
 

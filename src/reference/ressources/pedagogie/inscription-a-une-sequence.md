@@ -4,7 +4,7 @@
 
 ::: info À savoir
 
-À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres ni inscription dans le corps de la requête (voir la liste), la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API.
+À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres ni inscription dans le corps de la requête (voir la liste), la liste est vide. En modification, une clé absente du corps garde sa valeur enregistrée ; une clé présente à `null` n'efface que les moyennes, crédits, résultats et identifiants de lien (`NoteSurcharge: null` retire une surcharge) ; pour les autres champs, `null` est ignoré.
 
 :::
 

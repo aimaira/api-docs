@@ -44,11 +44,11 @@ curl https://myapi.aimaira.net/GraphV1/selection/Barres/2399271 \
 
 #### `SessionId`
 
-Omis dans une modification, la session enregistrée est conservée. Voir [Session](/reference/ressources/selection/session).
+Omis ou null dans une modification, la session enregistrée est conservée. Voir [Session](/reference/ressources/selection/session).
 
 #### `EcoleId`
 
-Omis dans une modification, l'école enregistrée est conservée. Voir [École](/reference/ressources/selection/ecole).
+Omis ou null dans une modification, l'école enregistrée est conservée. Voir [École](/reference/ressources/selection/ecole).
 
 #### `Admission`
 

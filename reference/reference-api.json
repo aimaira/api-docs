@@ -1257,7 +1257,7 @@
               "navigation": null,
               "parameters": [
                 "key",
-                "apprenant"
+                "delta"
               ],
               "remarks": "Pour rattacher un compte utilisateur à l'apprenant, renseigner `RefSysteme` avec l'identifiant d'un [[GraphV1.Models.User]] créé au préalable.",
               "returns": null,
@@ -8543,7 +8543,7 @@
               "navigation": null,
               "parameters": [
                 "key",
-                "InscriptionCours"
+                "delta"
               ],
               "remarks": null,
               "returns": null,
@@ -8820,7 +8820,7 @@
               "navigation": null,
               "parameters": [
                 "key",
-                "InscriptionSequence"
+                "delta"
               ],
               "remarks": null,
               "returns": null,
@@ -19570,7 +19570,7 @@
               "kind": "property",
               "name": "Tuteur1Id",
               "nullable": true,
-              "remarks": "Absent ou null, le tuteur enregistré est gardé ; à 0, il est retiré.",
+              "remarks": "Absent, le tuteur enregistré est gardé ; null ou 0, il est retiré.",
               "type": "Edm.Int64"
             },
             {
@@ -19578,7 +19578,7 @@
               "kind": "property",
               "name": "Tuteur2Id",
               "nullable": true,
-              "remarks": "Absent ou null, le tuteur enregistré est gardé ; à 0, il est retiré.",
+              "remarks": "Absent, le tuteur enregistré est gardé ; null ou 0, il est retiré.",
               "type": "Edm.Int64"
             },
             {
@@ -19586,7 +19586,7 @@
               "kind": "property",
               "name": "EntrepriseId",
               "nullable": true,
-              "remarks": "Absent ou null, l'entreprise enregistrée est gardée ; à 0, elle est retirée.",
+              "remarks": "Absent, l'entreprise enregistrée est gardée ; null ou 0, elle est retirée.",
               "type": "Edm.Int64"
             },
             {
@@ -19610,7 +19610,7 @@
               "kind": "property",
               "name": "NumeroIne",
               "nullable": true,
-              "remarks": "Enregistré en majuscules. Absent ou null, l'INE enregistré est gardé ; une chaîne vide l'efface.",
+              "remarks": "Enregistré en majuscules. Absent, l'INE enregistré est gardé ; null ou une chaîne vide l'efface.",
               "type": "Edm.String"
             },
             {
@@ -32088,7 +32088,7 @@
               "type": "Collection(GraphV1.ApprenantEvaluation)"
             }
           ],
-          "remarks": "À la création, le serveur crée les notes de l'apprenant pour les évaluations du cours et l'ajoute aux séances planifiées des groupes du cours. La liste `GET InscriptionCours` exige un filtre sur l'apprenant ou sur le cours : `$filter=ApprenantId eq 1234567` ou `$filter=CoursId eq 1234567`. Sans l'un de ces filtres, la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API.",
+          "remarks": "À la création, le serveur crée les notes de l'apprenant pour les évaluations du cours et l'ajoute aux séances planifiées des groupes du cours. La liste `GET InscriptionCours` exige un filtre sur l'apprenant ou sur le cours : `$filter=ApprenantId eq 1234567` ou `$filter=CoursId eq 1234567`. Sans l'un de ces filtres, la liste est vide. En modification, une clé absente du corps garde sa valeur enregistrée ; une clé présente à `null` n'efface que les moyennes, crédits, résultats et identifiants de lien (`ResultatSurcharge: null` retire une surcharge) ; pour les autres champs, `null` est ignoré.",
           "requiredOnCreate": [
             "ApprenantId",
             "CoursId"
@@ -32953,7 +32953,7 @@
               "type": "Collection(GraphV1.InscriptionCours)"
             }
           ],
-          "remarks": "À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres ni inscription dans le corps de la requête (voir la liste), la liste est vide. En modification, un champ absent ou null garde sa valeur enregistrée, y compris les moyennes, crédits, résultats et identifiants de lien : une moyenne, un crédit ou un résultat enregistré ne peut donc pas être effacé par l'API.",
+          "remarks": "À la création, le serveur inscrit aussi l'apprenant aux cours et aux sous-séquences obligatoires de la séquence. La liste `GET InscriptionSequence` exige un filtre sur l'apprenant ou sur la séquence : `$filter=ApprenantId eq 1234567` ou `$filter=SequenceId eq 1234567`. Sans l'un de ces filtres ni inscription dans le corps de la requête (voir la liste), la liste est vide. En modification, une clé absente du corps garde sa valeur enregistrée ; une clé présente à `null` n'efface que les moyennes, crédits, résultats et identifiants de lien (`NoteSurcharge: null` retire une surcharge) ; pour les autres champs, `null` est ignoré.",
           "requiredOnCreate": [
             "ApprenantId",
             "SequenceId"
@@ -47310,7 +47310,7 @@
               "kind": "property",
               "name": "SessionId",
               "nullable": true,
-              "remarks": "Omis dans une modification, la session enregistrée est conservée.",
+              "remarks": "Omis ou null dans une modification, la session enregistrée est conservée.",
               "type": "Edm.Int64"
             },
             {
@@ -47318,7 +47318,7 @@
               "kind": "property",
               "name": "EcoleId",
               "nullable": true,
-              "remarks": "Omis dans une modification, l'école enregistrée est conservée.",
+              "remarks": "Omis ou null dans une modification, l'école enregistrée est conservée.",
               "type": "Edm.Int64"
             },
             {
@@ -50238,7 +50238,7 @@
               "type": "GraphV1.Pays"
             }
           ],
-          "remarks": null,
+          "remarks": "Dans une modification, `MailId`, `AdresseId`, `TelephoneId` et `MobileId` à null sont ignorés : le lien enregistré est gardé, il faut envoyer 0 pour le retirer.",
           "requiredOnCreate": []
         },
         "GraphV1.Jury": {
