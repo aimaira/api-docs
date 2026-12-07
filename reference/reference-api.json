@@ -19570,6 +19570,7 @@
               "kind": "property",
               "name": "Tuteur1Id",
               "nullable": true,
+              "nullClears": true,
               "remarks": "Absent, le tuteur enregistré est gardé ; null ou 0, il est retiré.",
               "type": "Edm.Int64"
             },
@@ -19578,6 +19579,7 @@
               "kind": "property",
               "name": "Tuteur2Id",
               "nullable": true,
+              "nullClears": true,
               "remarks": "Absent, le tuteur enregistré est gardé ; null ou 0, il est retiré.",
               "type": "Edm.Int64"
             },
@@ -19586,6 +19588,7 @@
               "kind": "property",
               "name": "EntrepriseId",
               "nullable": true,
+              "nullClears": true,
               "remarks": "Absent, l'entreprise enregistrée est gardée ; null ou 0, elle est retirée.",
               "type": "Edm.Int64"
             },
@@ -19610,6 +19613,7 @@
               "kind": "property",
               "name": "NumeroIne",
               "nullable": true,
+              "nullClears": true,
               "remarks": "Enregistré en majuscules. Absent, l'INE enregistré est gardé ; null ou une chaîne vide l'efface.",
               "type": "Edm.String"
             },
@@ -31835,6 +31839,7 @@
               "kind": "property",
               "name": "ApprenantId",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Int64"
             },
@@ -31843,6 +31848,7 @@
               "kind": "property",
               "name": "CoursId",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Int64"
             },
@@ -31851,6 +31857,7 @@
               "kind": "property",
               "name": "AppreciationId",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Int64"
             },
@@ -31875,6 +31882,7 @@
               "kind": "property",
               "name": "Note",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -31883,6 +31891,7 @@
               "kind": "property",
               "name": "Bonus",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -31891,6 +31900,7 @@
               "kind": "property",
               "name": "NoteAvantRattrapage",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -31931,6 +31941,7 @@
               "kind": "property",
               "name": "CreditAvantRattrapage",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -31939,6 +31950,7 @@
               "kind": "property",
               "name": "NbCredits",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -31947,6 +31959,7 @@
               "kind": "property",
               "name": "CreditSurcharge",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -31955,6 +31968,7 @@
               "kind": "property",
               "name": "CreditFinal",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -31987,6 +32001,7 @@
               "kind": "property",
               "name": "NoteFinale",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -32039,6 +32054,7 @@
               "kind": "navigation",
               "name": "ResultatCalcule",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "GraphV1.TypeResultat"
             },
@@ -32048,6 +32064,7 @@
               "kind": "navigation",
               "name": "ResultatFinal",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "GraphV1.TypeResultat"
             },
@@ -32057,6 +32074,7 @@
               "kind": "navigation",
               "name": "ResultatAvantRattrapage",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "GraphV1.TypeResultat"
             },
@@ -32066,6 +32084,7 @@
               "kind": "navigation",
               "name": "ResultatSurcharge",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "GraphV1.TypeResultat"
             },
@@ -32611,6 +32630,7 @@
               "kind": "property",
               "name": "ApprenantId",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Int64"
             },
@@ -32619,6 +32639,7 @@
               "kind": "property",
               "name": "SequenceId",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Int64"
             },
@@ -32643,6 +32664,7 @@
               "kind": "property",
               "name": "PointsCorrectionNote",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -32651,6 +32673,7 @@
               "kind": "property",
               "name": "CreditBonus",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -32675,6 +32698,7 @@
               "kind": "property",
               "name": "AppreciationId",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Int64"
             },
@@ -32683,6 +32707,7 @@
               "kind": "property",
               "name": "EtatCandidatureParcoursId",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Int64"
             },
@@ -32691,6 +32716,7 @@
               "kind": "property",
               "name": "ReponseSurveyCandidatureId",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Int64"
             },
@@ -32739,6 +32765,7 @@
               "kind": "property",
               "name": "Note",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -32747,6 +32774,7 @@
               "kind": "property",
               "name": "NoteAvantRattrapage",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -32771,6 +32799,7 @@
               "kind": "property",
               "name": "NbCredits",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -32795,6 +32824,7 @@
               "kind": "property",
               "name": "NoteFinale",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -32803,6 +32833,7 @@
               "kind": "property",
               "name": "CreditFinal",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -32811,6 +32842,7 @@
               "kind": "property",
               "name": "NoteSurcharge",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -32819,6 +32851,7 @@
               "kind": "property",
               "name": "CreditAvantRattrapage",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -32827,6 +32860,7 @@
               "kind": "property",
               "name": "CreditSurcharge",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -32851,6 +32885,7 @@
               "kind": "property",
               "name": "DecisionJuryId",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Int64"
             },
@@ -32859,6 +32894,7 @@
               "kind": "property",
               "name": "CreditMax",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "Edm.Double"
             },
@@ -32895,6 +32931,7 @@
               "kind": "navigation",
               "name": "ResultatCalcule",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "GraphV1.TypeResultat"
             },
@@ -32904,6 +32941,7 @@
               "kind": "navigation",
               "name": "ResultatFinal",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "GraphV1.TypeResultat"
             },
@@ -32913,6 +32951,7 @@
               "kind": "navigation",
               "name": "ResultatAvantRattrapage",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "GraphV1.TypeResultat"
             },
@@ -32922,6 +32961,7 @@
               "kind": "navigation",
               "name": "ResultatSurcharge",
               "nullable": true,
+              "nullClears": true,
               "remarks": null,
               "type": "GraphV1.TypeResultat"
             },

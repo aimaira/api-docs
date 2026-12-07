@@ -561,7 +561,7 @@ for (const [key, entry] of sets) {
   const { route, set, typeName } = entry;
   const all = members(route, typeName);
   const champs = [...all.values()].filter(p => p.kind === 'property')
-    .map(p => [p.name, unwrap(p.type).replace(/^Edm\./, ''), p.nullable ? 1 : 0, /lecture seule/i.test(p.remarks ?? '') ? 1 : 0, p.type.startsWith('Collection(') ? 1 : 0]);
+    .map(p => [p.name, unwrap(p.type).replace(/^Edm\./, ''), p.nullable ? 1 : 0, /lecture seule/i.test(p.remarks ?? '') ? 1 : 0, p.type.startsWith('Collection(') ? 1 : 0, p.nullClears ? 1 : 0]);
   const navigations = {};
   for (const p of [...all.values()].filter(p => p.kind === 'navigation')) {
     const cible = setForType(route, unwrap(p.type));

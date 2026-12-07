@@ -4,14 +4,15 @@
 //     données obligatoires, navigations), l'entité vide que l'API publique renvoie pour un identifiant inconnu
 //     (reference/entites-vides.json) et les surcharges vérifiées dans le code (reference/mode-test.json) ;
 //   - les règles communes de l'API publique : une écriture refusée répond 200 (Id à -1, sauf surcharge), un PUT remplace
-//     l'entité (champ nullable absent conservé, non nullable absent remis à sa valeur par défaut), un identifiant inconnu
+//     l'entité (champ nullable absent ou null conservé, sauf champ effacé par null, non nullable absent remis à sa
+//     valeur par défaut), un identifiant inconnu
 //     renvoie l'entité vide, une liste qui exige un filtre est vide sans lui, les options OData s'appliquent ensuite.
 // Ce que ni le modèle ni les surcharges ne disent n'est pas reproduit : le mode test est une aide, pas l'API.
 import { withBase } from 'vitepress'
 
 type Valeur = unknown
 type Entite = Record<string, Valeur>
-type Champ = [nom: string, type: string, nullable: 0 | 1, lectureSeule: 0 | 1, collection: 0 | 1]
+type Champ = [nom: string, type: string, nullable: 0 | 1, lectureSeule: 0 | 1, collection: 0 | 1, effaceParNull: 0 | 1]
 
 interface Ressource {
   type: string
@@ -397,12 +398,13 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     if ('status' in lu) return lu as ReponseTest
     if (!existante) return refuser({ ...entiteVide(r), ...ecrivables(lu) })
     // L'entité est remplacée : champ nullable absent ou null conservé (IgnoreSourceWhenNull), champ non nullable
-    // absent remis à sa valeur par défaut (c'est ce qu'AutoMapper lit dans le modèle reçu).
+    // absent remis à sa valeur par défaut (c'est ce qu'AutoMapper lit dans le modèle reçu). Sur un PUT en Delta<T>,
+    // les champs que le mapping lit avec IsPresent sont effacés par une clé envoyée à null (effaceParNull).
     const recu = ecrivables(lu)
     const modifiee: Entite = { ...existante }
-    for (const [nom, type, nullable, lectureSeule, collection] of r.champs) {
+    for (const [nom, type, nullable, lectureSeule, collection, effaceParNull] of r.champs) {
       if (nom === 'Id' || lectureSeule) continue
-      if (nom in recu && recu[nom] !== null) modifiee[nom] = recu[nom]
+      if (nom in recu && (recu[nom] !== null || effaceParNull)) modifiee[nom] = recu[nom]
       else if (!nullable && !collection && !(nom in recu)) modifiee[nom] = defautType(type, false, false)
     }
     modifiee.Id = id
