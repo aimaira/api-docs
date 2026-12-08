@@ -555,7 +555,9 @@ if (fs.existsSync(indexFile)) {
 // liste (pages.json, liste) et ses surcharges (reference/mode-test.json). Chargé par le navigateur seulement en mode test.
 const modeTestFile = path.join(srcDir, 'public', 'mode-test', 'modele.json');
 const surcharges = fs.existsSync(path.join(repo, 'reference/mode-test.json')) ? readJson('reference/mode-test.json').ressources ?? {} : {};
-const SURCHARGES_CONNUES = ['refus', 'listeSansFiltre', 'listeSansResultat', 'code', 'serveur', 'lectureParCle'];
+const SURCHARGES_CONNUES = ['refus', 'listeSansFiltre', 'listeSansResultat', 'code', 'serveur', 'remplace', 'lectureParCle', 'coherent', 'unique', 'refusSuppression'];
+// Propriétés citées par une expression $filter de mode-test.json (chaînes retirées ; fonctions et mots-clés en minuscules).
+const proprietesDe = expr => [...(expr ?? '').replace(/'(?:[^']|'')*'/g, '').matchAll(/\b[A-Z]\w*/g)].map(m => m[0]);
 const modeTest = { baseUrl: config.baseUrl, ressources: {}, types: {}, fonctions: [] };
 // Type d'entité désigné dans le modèle du mode test : préfixe de route compris (selection/Adresse n'est pas Adresse).
 const cleType = (route, typeName) => `${route.prefix ? `${route.prefix}/` : ''}${shortName(typeName)}`;
@@ -610,6 +612,8 @@ const actionsDe = set => set.operations.map(o => ({ nom: o.method, verbes: o.ver
   ...(o.returnsBody ? { renvoieCorps: 1 } : {}), ...(o.refusalId != null ? { refusId: o.refusalId } : {}),
   // Paramètre lu dans le corps par un GET : sans corps, Web API échoue à le lier (400).
   ...(o.verbs.includes('GET') && o.bodyParameter ? { corpsGet: o.bodyParameter } : {}),
+  // Retour qui n'est pas une entité (void, bool, long…) : 204 ou valeur primitive.
+  ...(o.returnPrimitive && !o.verbs.includes('DELETE') ? { retour: o.returnPrimitive } : {}),
   // Filtres que l'action cherche dans $filter pour présélectionner ses lignes, dans l'ordre de ses tests.
   ...(o.listFilters ? { filtres: o.listFilters.map(f => ({ aide: AIDES_FILTRE[f.helper], champs: f.properties })) } : {}) }));
 // Assistants de GraphV1.Extensions.ODataQueryOptionsExtensions : égalité trouvée n'importe où sous des opérateurs binaires
@@ -669,7 +673,8 @@ for (const [key, entry] of sets) {
   };
   const surcharge = surcharges[key] ?? {};
   for (const nom of Object.keys(surcharge)) if (!SURCHARGES_CONNUES.includes(nom)) problems.push(`reference/mode-test.json : ${key}.${nom} n'est pas une surcharge connue.`);
-  for (const champ of [surcharge.code?.champ, surcharge.listeSansFiltre?.champNul, ...Object.keys(surcharge.serveur ?? {})].filter(Boolean)) {
+  for (const champ of [surcharge.code?.champ, surcharge.listeSansFiltre?.champNul, ...Object.keys(surcharge.serveur ?? {}), ...Object.keys(surcharge.remplace ?? {}),
+    ...proprietesDe(surcharge.coherent), ...(surcharge.unique?.champs ?? []), surcharge.unique?.inchange, ...(surcharge.refusSuppression ?? []).flatMap(r => proprietesDe(r.si))].filter(Boolean)) {
     if (!all.has(champ)) problems.push(`reference/mode-test.json : ${key}.${champ} n'existe plus dans GraphV1.`);
   }
   modeTest.ressources[key] = {
@@ -680,6 +685,14 @@ for (const [key, entry] of sets) {
     ...(filtre.length || parametre ? { liste: parametre ? { parametre } : { filtre } } : {}),
     ...surcharge,
   };
+}
+// Suppressions refusées : la ressource liée et son champ doivent exister.
+for (const [key, r] of Object.entries(modeTest.ressources)) {
+  for (const f of r.refusSuppression ?? []) {
+    if (f.ressource && !modeTest.ressources[f.ressource]?.champs.some(c => c[0] === f.champ)) {
+      problems.push(`reference/mode-test.json : ${key}.refusSuppression vise ${f.ressource}.${f.champ}, qui n'existe plus dans GraphV1.`);
+    }
+  }
 }
 // Types atteints par une navigation sans ressource dans le mode test : leurs champs, pour valider les requêtes.
 for (const [type, { route, typeName }] of typesAExporter) {

@@ -34,6 +34,13 @@ interface Ressource extends TypeInfo {
   refus?: { id?: number; echo?: boolean; statut?: number; message?: string; valeur?: Valeur }
   listeSansFiltre?: { statut?: number; message?: string; champNul?: string }
   listeSansResultat?: { statut: number; message: string; classe: string }
+  // Coherent de l'entité, en expression $filter ; clé d'unicité (portée comprise, casse ignorée pour un code de DTO,
+  // création seule, champ inchangé accepté en PUT, refus en écho) ; suppressions refusées (ligne liée d'une autre
+  // ressource, ou condition sur la ligne) ; champs remplacés par le serveur à la création, valeur reçue comprise.
+  coherent?: string
+  unique?: { champs: string[]; casse?: 1; creationSeule?: 1; inchange?: string; echo?: 1 }
+  refusSuppression?: { ressource?: string; champ?: string; si?: string; supprimesAussi?: 1; message?: string; classe?: string }[]
+  remplace?: Record<string, Valeur>
   code?: { champ: string; format: string }
   serveur?: Record<string, Valeur>
   // Ce que la base garde d'une écriture (Dal_* et procédures stockées de GraphV1).
@@ -309,6 +316,8 @@ function lireCle(texte: string, type: string, segment = false): string | null {
 interface Action {
   nom: string; verbes: string[]; params: string[]; collection: 0 | 1; eq: 0 | 1; lues: string[]; corpsLu?: 'avant' | 'apres'
   renvoieCorps?: 1; refusId?: number; corpsGet?: string; filtres?: FiltreAction[]
+  // Retour qui n'est pas une entité : void (204 sans corps), booléen (succès) ou long (Id, -1 pour un refus).
+  retour?: 'void' | 'Edm.Boolean' | 'Edm.Int64' | 'Edm.Int32' | 'Edm.String' | 'Edm.Guid'
 }
 type Genre = 'entityset' | 'key' | '$count' | 'navigation' | 'property' | 'unresolved' | 'function'
 interface Segment { genre: Genre; nom?: string; cle?: string; nav?: Navigation }
@@ -515,6 +524,26 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     return v === undefined || v === null || v === '' || (champs.get(n)?.[1] === 'Int64' && /Id$/.test(n) && v === 0)
   })
 
+  // Contrôles d'une écriture : champs obligatoires, Coherent de l'entité (expression $filter de mode-test.json), unicité
+  // parmi les lignes actives (la ligne elle-même exclue). « echo » : l'action renvoie alors l'entité reçue, non enregistrée.
+  // avant : la ligne remplacée par un PUT.
+  const invalide = (e: Entite, avant?: Entite): 'refus' | 'echo' | null => {
+    if (manque(e).length) return 'refus'
+    if (r.coherent && !analyserFiltre(r.coherent, r.cleType, ctx).ev(e)) return 'refus'
+    const u = r.unique
+    if (!u || (u.creationSeule && avant) || (u.inchange && avant && avant[u.inchange] === e[u.inchange])) return null
+    // Code d'Ent_* : coupé des deux côtés ; code d'un DTO (casse ignorée) : reçu tel quel, stocké coupé.
+    const norme = (v: Valeur, recu: boolean) => {
+      if (typeof v !== 'string') return v
+      const t = recu && u.casse ? v : v.trim()
+      return u.casse ? t.toLowerCase() : t
+    }
+    const doublon = Object.values(table).some(x => String(x[nomCle]) !== String(e[nomCle]) && u.champs.every(c => norme(x[c], false) === norme(e[c], true)))
+    return doublon ? (u.echo ? 'echo' : 'refus') : null
+  }
+  const refuserSi = (raison: 'refus' | 'echo', e: Entite, action: Action) =>
+    raison === 'echo' ? entiteReponse({ ...e, [nomCle]: e[nomCle] ?? 0 }) : refuser(e, action)
+
   // Sélection de la réponse : $select / $expand quand EnableQuery les applique, navigations [AutoExpand] toujours.
   const selectionDe = (a: Analyse, action: Requete | null, type: string): Selection | null => {
     if (!action?.eq) return null
@@ -625,10 +654,28 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     },
   }))
 
+  // Action d'écriture qui ne renvoie pas d'entité : la réponse d'entité devient 204 (void) ou une valeur primitive. Les
+  // erreurs (4xx) et une valeur déjà primitive (refus d'une action booléenne) restent telles quelles.
+  const retourPrimitif = (action: Action, rep: ReponseTest): ReponseTest => {
+    if (!action.retour || (methode !== 'POST' && methode !== 'PUT') || rep.status !== 200 || !rep.corps.includes('/$entity"')) return rep
+    if (action.retour === 'void') return reponse(204, '')
+    const e = JSON.parse(rep.corps) as Entite
+    const id = typeof e[nomCle] === 'number' ? (e[nomCle] as number) : -1
+    const valeur = action.retour === 'Edm.Boolean' ? id > 0 : action.retour === 'Edm.Int64' || action.retour === 'Edm.Int32' ? (id > 0 ? id : -1) : null
+    if (valeur === null) return rep
+    return reponse(200, JSON.stringify({ '@odata.context': `${base}/$metadata#${action.retour}`, value: valeur }))
+  }
   // PUT ou DELETE d'une entité désignée par sa clé.
   const ecrireEntite = (k: string, action: Action): ReponseTest => {
     const existante = trouver(k)
     if (methode === 'DELETE') {
+      // Suppression refusée (CanDelete) : exception (400) ou rien de supprimé (204), selon l'action.
+      for (const f of existante ? r.refusSuppression ?? [] : []) {
+        const lies = (t: Record<string, Entite> | undefined) => Object.values(t ?? {}).some(x => x[f.champ!] === existante[nomCle])
+        const bloque = f.si ? analyserFiltre(f.si, r.cleType, ctx).ev(existante)
+          : lies(s.donnees[f.ressource!]) || (!!f.supprimesAussi && lies(s.supprimes?.[f.ressource!]))
+        if (bloque) return f.message ? erreurException(400, f.message, f.classe ?? r.controleur) : reponse(204, '', '')
+      }
       if (r.suppression && k in table) supprimes[k] = table[k]
       delete table[k]
       ecrire(s)
@@ -639,7 +686,9 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     // Action qui renvoie le corps reçu : DTO rempli de tous ses champs, refus en entité neuve (identifiant inconnu compris).
     if (action.renvoieCorps && lu !== null) {
       const recu = { ...modeleRecu(lu), [nomCle]: typeCle === 'Guid' ? k : Number(k) }
-      if (!existante || manque(recu).length) return refuser(recu, action)
+      if (!existante) return refuser(recu, action)
+      const raison = invalide(recu, existante)
+      if (raison) return refuserSi(raison, recu, action)
       enregistrer(k, stocker(recu))
       ecrire(s)
       return entiteReponse(recu)
@@ -657,7 +706,8 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     // L'entité est remplacée par le modèle reçu, puis contrôlée comme à la création.
     const modifiee = appliquerCorps(existante, lu)
     modifiee[nomCle] = typeCle === 'Guid' ? k : Number(k)
-    if (manque(modifiee).length) return refuser(modifiee, action)
+    const raison = invalide(modifiee, existante)
+    if (raison) return refuserSi(raison, modifiee, action)
     enregistrer(k, stocker(modifiee))
     ecrire(s)
     return entiteReponse(modifiee)
@@ -710,11 +760,13 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     if (methode === 'POST') {
       const action = choisir([`Post${r.type}`, 'Post'], false)
       if (!action) return nonPermis(methode)
+      return retourPrimitif(action, (() => {
       const lu = lireCorps()
       if (lu === null && action.corpsLu === 'avant') return corpsNull()
       if (action.renvoieCorps && lu !== null) {
         const recu = modeleRecu(lu)
-        if (manque(recu).length) return refuser(recu, action)
+        const raison = invalide(recu)
+        if (raison) return refuserSi(raison, recu, action)
         const id = typeCle === 'Guid' ? crypto.randomUUID() : s.prochainId++
         table[String(id)] = stocker({ ...recu, [nomCle]: id })
         ecrire(s)
@@ -731,23 +783,27 @@ export async function executer(methode: string, url: string, corps?: string): Pr
         const n = (s.compteurs[cle] = (s.compteurs[cle] ?? 0) + 1)
         proposee[r.code.champ] = r.code.format.replace(/\{(0+)\}/, (_, zeros: string) => String(n).padStart(zeros.length, '0'))
       }
-      if (manque(proposee).length) return refuser(proposee, action)
+      const raison = invalide(proposee)
+      if (raison) return refuserSi(raison, proposee, action)
       if (idRecu !== null && !existante) return entiteReponse(proposee)
       const maintenant = Date.now()
+      const valeurServeur = (v: Valeur) => v === 'maintenant' ? versParis(maintenant) : v === 'aujourdhui' ? aujourdhuiParis() : v === 'guid' ? crypto.randomUUID() : v
       for (const [champ, valeur] of Object.entries(existante ? {} : r.serveur ?? {})) {
         if (proposee[champ] !== null && proposee[champ] !== undefined && proposee[champ] !== '') continue
-        proposee[champ] = valeur === 'maintenant' ? versParis(maintenant) : valeur === 'aujourdhui' ? aujourdhuiParis() : valeur
+        proposee[champ] = valeurServeur(valeur)
       }
+      for (const [champ, valeur] of Object.entries(existante ? {} : r.remplace ?? {})) proposee[champ] = valeurServeur(valeur)
       const nouvelle = existante ? Number(idRecu) : typeCle === 'Guid' ? crypto.randomUUID() : s.prochainId++
       const creee = { ...proposee, [nomCle]: nouvelle }
       enregistrer(String(nouvelle), stocker(creee))
       ecrire(s)
       return entiteReponse(creee)
+      })())
     }
     // PUT et DELETE d'une action qui prend la clé dans la chaîne de requête (TypeSignature : ?id=1).
     const action = methode === 'PUT' || methode === 'DELETE' ? choisir([`${verbe}${r.type}`, verbe], false) : null
     const k = action ? cleRequete(action) : null
-    return k === null ? nonPermis(methode) : ecrireEntite(k, action!)
+    return k === null ? nonPermis(methode) : retourPrimitif(action!, ecrireEntite(k, action!))
   }
 
   // ---- Entité /Ressource(1) : Get<Type> ou Get, Put<Type> ou Put, Delete<Type> ou Delete.
@@ -768,5 +824,5 @@ export async function executer(methode: string, url: string, corps?: string): Pr
   if (methode !== 'PUT' && methode !== 'DELETE') return nonPermis(methode)
   const action = choisir([`${verbe}${r.type}`, verbe], true)
   if (!action) return nonPermis(methode)
-  return ecrireEntite(k, action)
+  return retourPrimitif(action, ecrireEntite(k, action))
 }
