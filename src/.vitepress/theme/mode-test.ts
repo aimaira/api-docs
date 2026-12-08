@@ -7,11 +7,13 @@
 //   - les règles communes de l'API publique : une écriture refusée répond 200 (Id à -1, sauf surcharge), un PUT remplace
 //     l'entité (champ nullable absent ou null conservé, sauf champ effacé par null, non nullable absent remis à sa
 //     valeur par défaut), un identifiant inconnu renvoie l'entité vide, une liste qui exige un filtre est vide sans lui ;
+//   - ce que la base garde d'une écriture, lu dans les Dal_* et les procédures stockées (champs non stockés, colonnes
+//     DATE, chaînes coupées, NULL relu ""), et la suppression logique (DEL_ID) que la lecture par clé voit encore ;
 //   - le moteur OData de ./odata.ts pour les options de requête.
 // Un écart avec l'API publique est un défaut à corriger, jamais une limite admise.
 import { withBase } from 'vitepress'
 import {
-  ErreurOData, analyserFiltre, analyserSelection, analyserTri, appliquer, aujourdhuiParis, compteOption, contexteSelection,
+  ErreurOData, analyserFiltre, analyserSelection, analyserTri, appliquer, aujourdhuiParis, minuitParis, compteOption, contexteSelection,
   decimaliser, entierOption, faconner, selectionVide, trier, versParis,
   type Champ, type Contexte, type Entite, type Filtre, type Navigation, type Selection, type Tri, type TypeInfo, type Valeur,
 } from './odata'
@@ -34,6 +36,10 @@ interface Ressource extends TypeInfo {
   listeSansResultat?: { statut: number; message: string; classe: string }
   code?: { champ: string; format: string }
   serveur?: Record<string, Valeur>
+  // Ce que la base garde d'une écriture (Dal_* et procédures stockées de GraphV1).
+  stockage?: { nonStockes?: string[]; datesSeules?: string[]; coupeEcriture?: 1; coupeLecture?: string[]; finCoupee?: string[] }
+  // Suppression logique : la ligne reste lisible par clé (cleVoit) ou en liste (listeVoit).
+  suppression?: { cleVoit: 0 | 1; listeVoit: 0 | 1 }
 }
 interface Modele {
   baseUrl: string
@@ -43,7 +49,10 @@ interface Modele {
   enums: Record<string, Record<string, number>>
   complexes: Record<string, Champ[]>
 }
-interface Stockage { prochainId: number; compteurs: Record<string, number>; donnees: Record<string, Record<string, Entite>> }
+interface Stockage {
+  prochainId: number; compteurs: Record<string, number>; donnees: Record<string, Record<string, Entite>>
+  supprimes?: Record<string, Record<string, Entite>>
+}
 
 export interface ReponseTest { status: number; statusText: string; type: string; corps: string }
 
@@ -293,7 +302,12 @@ function lireCle(texte: string, type: string, segment = false): string | null {
 
 // corpsLu : l'action lit le corps reçu avant (« avant ») ou après (« apres ») son premier contrôle ; un corps null y
 // lève alors une NullReferenceException.
-interface Action { nom: string; verbes: string[]; params: string[]; collection: 0 | 1; eq: 0 | 1; lues: string[]; corpsLu?: 'avant' | 'apres' }
+// renvoieCorps : l'action renvoie le corps reçu (DTO rempli à la main) ; refusId : Id de l'entité neuve qu'elle renvoie
+// pour un refus (return new Modele { Id = -1 }).
+interface Action {
+  nom: string; verbes: string[]; params: string[]; collection: 0 | 1; eq: 0 | 1; lues: string[]; corpsLu?: 'avant' | 'apres'
+  renvoieCorps?: 1; refusId?: number
+}
 type Genre = 'entityset' | 'key' | '$count' | 'navigation' | 'property' | 'unresolved' | 'function'
 interface Segment { genre: Genre; nom?: string; cle?: string; nav?: Navigation }
 
@@ -377,6 +391,11 @@ export async function executer(methode: string, url: string, corps?: string): Pr
 
   const s = lire()
   const table = (s.donnees[cle] ??= {})
+  // Lignes supprimées logiquement (DEL_ID) : GraphV1 les relit encore par clé, et parfois en liste.
+  const supprimes = ((s.supprimes ??= {})[cle] ??= {})
+  const trouver = (k: string): Entite | undefined => table[k] ?? (r.suppression?.cleVoit ? supprimes[k] : undefined)
+  const lignes = () => [...Object.values(table), ...(r.suppression?.listeVoit ? Object.values(supprimes) : [])]
+  const enregistrer = (k: string, e: Entite) => { if (k in supprimes && !(k in table)) supprimes[k] = e; else table[k] = e }
   const champs = new Map(r.champs.map(c => [c[0], c]))
 
   // Accès au modèle et aux données pour le moteur OData.
@@ -452,12 +471,37 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     return e
   }
 
+  // Ligne telle que la base la garde et la relit : champ non stocké remis à vide, colonne DATE sans l'heure, chaîne
+  // coupée par la couche d'accès (NULL relu "").
+  const stocker = (e: Entite): Entite => {
+    const st = r.stockage
+    if (!st) return e
+    const v: Entite = { ...e }
+    for (const [nom, type, nullable, , collection] of r.champs) {
+      if (st.nonStockes?.includes(nom)) { v[nom] = r.vide?.entite?.[nom] ?? defautType(type, !!nullable, !!collection); continue }
+      if (st.datesSeules?.includes(nom) && typeof v[nom] === 'string') v[nom] = minuitParis((v[nom] as string).slice(0, 10))
+      if (type !== 'String') continue
+      let t = v[nom]
+      if (st.coupeEcriture && typeof t === 'string') t = t.trim()
+      if (st.coupeLecture?.includes(nom)) t = typeof t === 'string' ? t.trim() : ''
+      else if (st.finCoupee?.includes(nom)) t = typeof t === 'string' ? t.trimEnd() : ''
+      v[nom] = t
+    }
+    return v
+  }
+
+  // Modèle tel qu'une action le reçoit : champ absent à sa valeur par défaut (null, 0, false).
+  const modeleRecu = (recu: Entite): Entite => Object.fromEntries(r.champs.map(([nom, type, nullable, , collection]) =>
+    [nom, nom in recu ? recu[nom] : collection ? null : defautType(type, !!nullable, false)]))
+
   // Écriture refusée : entité vide avec l'Id du refus (-1, ou l'Id propre à la ressource), ou entité reçue renvoyée
-  // telle quelle (echo) ; erreur ou booléen pour les actions qui répondent autrement.
-  const refuser = (proposee: Entite): ReponseTest => {
+  // telle quelle (echo) ; erreur ou booléen pour les actions qui répondent autrement ; entité neuve (new Modele) pour
+  // les actions qui la renvoient elles-mêmes.
+  const refuser = (proposee: Entite, action?: Action): ReponseTest => {
     const f = r.refus ?? {}
     if (f.statut) return erreurException(f.statut, f.message ?? '', r.controleur)
     if ('valeur' in f) return reponse(200, JSON.stringify({ '@odata.context': `${base}/$metadata#Edm.Boolean`, value: f.valeur }))
+    if (!r.refus && action?.refusId !== undefined) return entiteReponse({ ...modeleRecu({}), Id: action.refusId })
     if (!f.echo && r.vide?.erreur) return reponse(r.vide.erreur.statut, r.vide.erreur.corps, r.vide.erreur.type)
     const e = f.echo ? proposee : entiteVide(r)
     const id = f.id ?? (f.echo ? e.Id : -1)
@@ -580,14 +624,23 @@ export async function executer(methode: string, url: string, corps?: string): Pr
 
   // PUT ou DELETE d'une entité désignée par sa clé.
   const ecrireEntite = (k: string, action: Action): ReponseTest => {
-    const existante = table[k]
+    const existante = trouver(k)
     if (methode === 'DELETE') {
+      if (r.suppression && k in table) supprimes[k] = table[k]
       delete table[k]
       ecrire(s)
       return reponse(204, '', '')
     }
     const lu = lireCorps()
     if (lu === null && action.corpsLu === 'avant') return corpsNull()
+    // Action qui renvoie le corps reçu : DTO rempli de tous ses champs, refus en entité neuve (identifiant inconnu compris).
+    if (action.renvoieCorps && lu !== null) {
+      const recu = { ...modeleRecu(lu), [nomCle]: typeCle === 'Guid' ? k : Number(k) }
+      if (!existante || manque(recu).length) return refuser(recu, action)
+      enregistrer(k, stocker(recu))
+      ecrire(s)
+      return entiteReponse(recu)
+    }
     // Identifiant inconnu : l'action répond ce qu'elle a lu, comme une lecture de cet identifiant.
     if (!existante) {
       if (r.vide?.erreur) return reponse(r.vide.erreur.statut, r.vide.erreur.corps, r.vide.erreur.type)
@@ -601,8 +654,8 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     // L'entité est remplacée par le modèle reçu, puis contrôlée comme à la création.
     const modifiee = appliquerCorps(existante, lu)
     modifiee[nomCle] = typeCle === 'Guid' ? k : Number(k)
-    if (manque(modifiee).length) return refuser(modifiee)
-    table[k] = modifiee
+    if (manque(modifiee).length) return refuser(modifiee, action)
+    enregistrer(k, stocker(modifiee))
     ecrire(s)
     return entiteReponse(modifiee)
   }
@@ -614,7 +667,7 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     const action = choisir([`Get${nomNav}From${r.type}`, `Get${nomNav}`], true)
     if (!action) return pasDeConvention()
     const k = segments[1].cle!
-    const source = table[k] ?? entiteVide(r)
+    const source = trouver(k) ?? entiteVide(r)
     const valeur = naviguer(source, nav, nomNav)
     const cible = cibleNavigation(nav, nomNav, k)
     const compter = gabarit.endsWith('$count')
@@ -644,9 +697,9 @@ export async function executer(methode: string, url: string, corps?: string): Pr
       // Action de liste qui lit une clé dans la chaîne de requête (TypeSignature : ?id=1) : une entité.
       if (!action.collection) {
         const k = cleRequete(action)
-        return repondreEntite((k !== null && table[k]) || entiteVide(r), action, setNom, r.cleType)
+        return repondreEntite((k !== null && trouver(k)) || entiteVide(r), action, setNom, r.cleType)
       }
-      return repondreListe(Object.values(table), action, setNom, r.cleType, compter, true)
+      return repondreListe(lignes(), action, setNom, r.cleType, compter, true)
     }
     if (compter) return nonPermis(methode)
     if (methode === 'POST') {
@@ -654,10 +707,18 @@ export async function executer(methode: string, url: string, corps?: string): Pr
       if (!action) return nonPermis(methode)
       const lu = lireCorps()
       if (lu === null && action.corpsLu === 'avant') return corpsNull()
+      if (action.renvoieCorps && lu !== null) {
+        const recu = modeleRecu(lu)
+        if (manque(recu).length) return refuser(recu, action)
+        const id = typeCle === 'Guid' ? crypto.randomUUID() : s.prochainId++
+        table[String(id)] = stocker({ ...recu, [nomCle]: id })
+        ecrire(s)
+        return entiteReponse({ ...recu, [nomCle]: id })
+      }
       // Corps null : l'entité neuve reste telle quelle. Id positif reçu : l'entité neuve le garde, et l'enregistrement
       // remplace la ligne de cet Id (champs absents compris) ; sans ligne, rien n'est écrit et l'entité est renvoyée.
       const idRecu = typeCle !== 'Guid' && typeof lu?.[nomCle] === 'number' && (lu[nomCle] as number) > 0 ? String(lu[nomCle]) : null
-      const existante = idRecu !== null ? table[idRecu] : undefined
+      const existante = idRecu !== null ? trouver(idRecu) : undefined
       const proposee: Entite = lu === null ? { ...entiteVide(r) } : appliquerCorps(entiteVide(r), lu)
       if (idRecu !== null) proposee[nomCle] = Number(idRecu)
       // Numérotation posée par le serveur quand le champ est vide (avant le contrôle des obligatoires).
@@ -665,7 +726,7 @@ export async function executer(methode: string, url: string, corps?: string): Pr
         const n = (s.compteurs[cle] = (s.compteurs[cle] ?? 0) + 1)
         proposee[r.code.champ] = r.code.format.replace(/\{(0+)\}/, (_, zeros: string) => String(n).padStart(zeros.length, '0'))
       }
-      if (manque(proposee).length) return refuser(proposee)
+      if (manque(proposee).length) return refuser(proposee, action)
       if (idRecu !== null && !existante) return entiteReponse(proposee)
       const maintenant = Date.now()
       for (const [champ, valeur] of Object.entries(existante ? {} : r.serveur ?? {})) {
@@ -674,7 +735,7 @@ export async function executer(methode: string, url: string, corps?: string): Pr
       }
       const nouvelle = existante ? Number(idRecu) : typeCle === 'Guid' ? crypto.randomUUID() : s.prochainId++
       const creee = { ...proposee, [nomCle]: nouvelle }
-      table[String(nouvelle)] = creee
+      enregistrer(String(nouvelle), stocker(creee))
       ecrire(s)
       return entiteReponse(creee)
     }
@@ -692,9 +753,9 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     // Lecture par clé qui rend une liste (GetScolarite : les lignes du dossier).
     if (action.collection) {
       const champ = r.lectureParCle?.champ
-      return repondreListe(champ ? Object.values(table).filter(e => String(e[champ]) === k) : [], action, setNom, r.cleType, false, false)
+      return repondreListe(champ ? lignes().filter(e => String(e[champ]) === k) : [], action, setNom, r.cleType, false, false)
     }
-    const existante = table[k]
+    const existante = trouver(k)
     // Identifiant inconnu : ce que l'API publique renvoie réellement (entité vide, ou erreur de la ressource).
     if (!existante && r.vide?.erreur) return reponse(r.vide.erreur.statut, r.vide.erreur.corps, r.vide.erreur.type)
     return repondreEntite(existante ?? entiteVide(r), action, setNom, r.cleType)

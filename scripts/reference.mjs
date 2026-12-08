@@ -604,7 +604,26 @@ const requeteDe = o => o ? { eq: o.enableQuery ? 1 : 0, lues: o.queryOptionsRead
 const actionsDe = set => set.operations.map(o => ({ nom: o.method, verbes: o.verbs, params: o.parameters,
   collection: (o.returnsCollection ?? o.kind === 'collection') ? 1 : 0, ...requeteDe(o),
   // Corps déréférencé par l'action : un corps impossible à lier (null) y lève une NullReferenceException.
-  ...(o.bodyDereference ? { corpsLu: o.bodyDereference === 'beforeCheck' ? 'avant' : 'apres' } : {}) }));
+  ...(o.bodyDereference ? { corpsLu: o.bodyDereference === 'beforeCheck' ? 'avant' : 'apres' } : {}),
+  // Action qui renvoie le corps reçu (DTO rempli à la main) ; Id de l'entité neuve renvoyée pour un refus.
+  ...(o.returnsBody ? { renvoieCorps: 1 } : {}), ...(o.refusalId != null ? { refusId: o.refusalId } : {}) }));
+// Ce que la base garde d'une écriture : champs non stockés, colonnes DATE, chaînes coupées à l'écriture (nouvelle couche
+// d'accès) et à la relecture (coupe : des deux côtés ; fin : espaces de fin), NULL relu "" ; suppression logique
+// (DEL_ID) et lectures qui voient encore la ligne supprimée.
+function stockageDe(set) {
+  const st = set.storage;
+  if (!st) return {};
+  const liste = l => l?.length ? l : undefined;
+  const stockage = Object.fromEntries(Object.entries({
+    nonStockes: liste(st.notStored), datesSeules: liste(st.dateOnly), coupeEcriture: st.writesTrimmed ? 1 : undefined,
+    coupeLecture: liste(st.readTrimmed), finCoupee: liste(st.readTrimmedEnd),
+  }).filter(([, v]) => v !== undefined));
+  const d = st.deletion;
+  return {
+    ...(Object.keys(stockage).length ? { stockage } : {}),
+    ...(d ? { suppression: { cleVoit: d.keyReadFilters === false ? 1 : 0, listeVoit: d.listFilters === false ? 1 : 0 } } : {}),
+  };
+}
 // Clé de l'entité : nom et type (Streamid en Guid pour File).
 function cleDuType(route, typeName, all) {
   const nom = typeChain(route, typeName).map(t => t.key).filter(Boolean).pop()?.[0] ?? 'Id';
@@ -645,6 +664,7 @@ for (const [key, entry] of sets) {
     type: shortName(typeName), cleType: cleType(route, typeName), controleur: set.controller, herites: heritesDuType(route, typeName), ops, actions: actionsDe(set), cle: cleDuType(route, typeName, all), champs, navigations, requete,
     obligatoires: requiredOnCreate(route, typeName),
     vide: vides[key] ?? null,
+    ...stockageDe(set),
     ...(filtre.length || parametre ? { liste: parametre ? { parametre } : { filtre } } : {}),
     ...surcharge,
   };

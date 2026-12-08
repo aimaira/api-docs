@@ -78,10 +78,14 @@ export function versParis(instant: number): string {
   return `${jour}T${deuxChiffres(d.getUTCHours())}:${deuxChiffres(d.getUTCMinutes())}:${deuxChiffres(d.getUTCSeconds())}${fraction}${fuseau}`
 }
 
+// Minuit à Paris, le jour donné (AAAA-MM-JJ).
+export function minuitParis(jour: string): string {
+  return `${jour}T00:00:00${versParis(Date.parse(`${jour}T12:00:00Z`)).slice(19)}`
+}
+
 // Minuit à Paris, le jour courant.
 export function aujourdhuiParis(): string {
-  const jour = versParis(Date.now()).slice(0, 10)
-  return `${jour}T00:00:00${versParis(Date.parse(`${jour}T12:00:00Z`)).slice(19)}`
+  return minuitParis(versParis(Date.now()).slice(0, 10))
 }
 
 // ---------------------------------------------------------------------------------------------------------------------
