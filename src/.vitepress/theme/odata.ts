@@ -5,7 +5,10 @@
 
 export type Valeur = unknown
 export type Entite = Record<string, Valeur>
-export type Champ = [nom: string, type: string, nullable: 0 | 1, lectureSeule: 0 | 1, collection: 0 | 1, effaceParNull: 0 | 1]
+export type Champ = [
+  nom: string, type: string, nullable: 0 | 1, lectureSeule: 0 | 1, collection: 0 | 1, effaceParNull: 0 | 1,
+  effaceSiAbsent: 0 | 1, ignoreEnEcriture: 0 | 1, coupe: 0 | 1,
+]
 export interface Navigation { type: string; collection: 0 | 1; cible: string | null; fk: string | null; auto?: 0 | 1; contenue?: 0 | 1; lie?: string | null }
 export interface TypeInfo { type: string; herites?: Record<string, string[]>; champs: Champ[]; navigations: Record<string, Navigation> }
 
@@ -44,26 +47,35 @@ const C = {
 // ---------------------------------------------------------------------------------------------------------------------
 // Dates : GraphV1 stocke des DateTime et les renvoie à l'heure de Paris (décalage +01:00 ou +02:00).
 
-const formatParis = new Intl.DateTimeFormat('en-US', {
-  timeZone: 'Europe/Paris', hourCycle: 'h23', year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit',
-})
-
-export function versParis(instant: number): string {
-  const p = Object.fromEntries(formatParis.formatToParts(new Date(instant)).map(x => [x.type, x.value]))
-  const ms = ((instant % 1000) + 1000) % 1000
-  const local = Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second, ms)
-  const decalage = Math.round((local - instant) / 60000)
-  const signe = decalage < 0 ? '-' : '+'
-  const hh = String(Math.floor(Math.abs(decalage) / 60)).padStart(2, '0'), mm = String(Math.abs(decalage) % 60).padStart(2, '0')
-  const fraction = ms ? `.${String(ms).padStart(3, '0').replace(/0+$/, '')}` : ''
-  return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}:${p.second}${fraction}${signe}${hh}:${mm}`
+// Le fuseau « Romance Standard Time » de Windows n'a qu'une règle, appliquée à toutes les années (pas l'historique
+// français que suit Intl) : heure d'été du dernier dimanche de mars au dernier dimanche d'octobre, à 01:00 UTC.
+function dernierDimanche(annee: number, mois: number): number {
+  const d = new Date(0)
+  d.setUTCFullYear(annee, mois + 1, 0)
+  d.setUTCHours(1, 0, 0, 0)
+  d.setUTCDate(d.getUTCDate() - d.getUTCDay())
+  return d.getTime()
 }
 
-// Date reçue dans un corps d'écriture : convertie comme GraphV1 la relira (heure de Paris). Texte illisible : inchangé.
-export function dateParis(valeur: Valeur): Valeur {
-  if (typeof valeur !== 'string') return valeur
-  const t = Date.parse(valeur)
-  return Number.isNaN(t) ? valeur : versParis(t)
+// Décalage de Paris, en minutes, à l'instant UTC donné.
+export function decalageParis(instant: number): number {
+  const annee = new Date(instant).getUTCFullYear()
+  return instant >= dernierDimanche(annee, 2) && instant < dernierDimanche(annee, 9) ? 120 : 60
+}
+
+const LOCAL_MAX = 253402300800000 // 10000-01-01T00:00:00 : ToLocalTime borne à DateTime.MaxValue
+const deuxChiffres = (n: number) => String(n).padStart(2, '0')
+
+export function versParis(instant: number): string {
+  const decalage = decalageParis(instant)
+  const fuseau = `+${deuxChiffres(decalage / 60)}:00`
+  const local = instant + decalage * 60000
+  if (local >= LOCAL_MAX) return `9999-12-31T23:59:59.9999999${fuseau}`
+  const d = new Date(local)
+  const ms = d.getUTCMilliseconds()
+  const fraction = ms ? `.${String(ms).padStart(3, '0').replace(/0+$/, '')}` : ''
+  const jour = `${String(d.getUTCFullYear()).padStart(4, '0')}-${deuxChiffres(d.getUTCMonth() + 1)}-${deuxChiffres(d.getUTCDate())}`
+  return `${jour}T${deuxChiffres(d.getUTCHours())}:${deuxChiffres(d.getUTCMinutes())}:${deuxChiffres(d.getUTCSeconds())}${fraction}${fuseau}`
 }
 
 // Minuit à Paris, le jour courant.

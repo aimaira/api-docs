@@ -560,8 +560,17 @@ const modeTest = { baseUrl: config.baseUrl, ressources: {}, types: {}, fonctions
 const cleType = (route, typeName) => `${route.prefix ? `${route.prefix}/` : ''}${shortName(typeName)}`;
 const typesAvecRessource = new Set([...sets.values()].filter(e => !isIgnored(e.key)).map(e => cleType(e.route, e.typeName)));
 const typesAExporter = new Map();
-const champsDuType = all => [...all.values()].filter(p => p.kind === 'property')
-  .map(p => [p.name, unwrap(p.type).replace(/^Edm\./, ''), p.nullable ? 1 : 0, /lecture seule/i.test(p.remarks ?? '') ? 1 : 0, p.type.startsWith('Collection(') ? 1 : 0, p.nullClears ? 1 : 0]);
+// Sort d'un champ à l'écriture, lu dans le mapping AutoMapper de GraphV1 : effacé s'il est absent (ForPath sans
+// Condition), ignoré (ni le mapping ni l'action ne le lisent), espaces retirés (setter de l'entité). Un champ hérité suit
+// le mapping du type dérivé (inheritedWrite).
+const ecritureDe = (p, type) => {
+  const herite = type?.inheritedWrite?.[p.name];
+  const declare = !type || type.properties.some(x => x.name === p.name);
+  const a = flag => (declare || !herite ? p[flag] : herite.includes(flag)) ? 1 : 0;
+  return [a('clearedWhenAbsent'), a('ignoredOnWrite'), a('trimmedOnWrite')];
+};
+const champsDuType = (all, type) => [...all.values()].filter(p => p.kind === 'property')
+  .map(p => [p.name, unwrap(p.type).replace(/^Edm\./, ''), p.nullable ? 1 : 0, /lecture seule/i.test(p.remarks ?? '') ? 1 : 0, p.type.startsWith('Collection(') ? 1 : 0, p.nullClears ? 1 : 0, ...ecritureDe(p, type)]);
 // Toutes les navigations du type, pour valider $expand, $select et les chemins de $filter comme GraphV1 ; cible et fk
 // seulement quand l'émulateur sait résoudre la navigation dans ses données.
 function navigationsDuType(route, typeName, all) {
@@ -593,7 +602,9 @@ const requeteDe = o => o ? { eq: o.enableQuery ? 1 : 0, lues: o.queryOptionsRead
 // Actions du contrôleur, que l'émulateur choisit par les conventions de routage d'OData (Get<Type>, Get<Nav>…).
 // Retour inconnu (IHttpActionResult) : une action de liste rend une liste.
 const actionsDe = set => set.operations.map(o => ({ nom: o.method, verbes: o.verbs, params: o.parameters,
-  collection: (o.returnsCollection ?? o.kind === 'collection') ? 1 : 0, ...requeteDe(o) }));
+  collection: (o.returnsCollection ?? o.kind === 'collection') ? 1 : 0, ...requeteDe(o),
+  // Corps déréférencé par l'action : un corps impossible à lier (null) y lève une NullReferenceException.
+  ...(o.bodyDereference ? { corpsLu: o.bodyDereference === 'beforeCheck' ? 'avant' : 'apres' } : {}) }));
 // Clé de l'entité : nom et type (Streamid en Guid pour File).
 function cleDuType(route, typeName, all) {
   const nom = typeChain(route, typeName).map(t => t.key).filter(Boolean).pop()?.[0] ?? 'Id';
@@ -603,7 +614,7 @@ for (const [key, entry] of sets) {
   if (isIgnored(key)) continue;
   const { route, set, typeName } = entry;
   const all = members(route, typeName);
-  const champs = champsDuType(all);
+  const champs = champsDuType(all, route.types[typeName]);
   const navigations = navigationsDuType(route, typeName, all);
   // Ensemble lié à la navigation : le contexte d'une navigation non contenue le nomme.
   for (const [nom, nav] of Object.entries(navigations)) {
@@ -641,13 +652,28 @@ for (const [key, entry] of sets) {
 // Types atteints par une navigation sans ressource dans le mode test : leurs champs, pour valider les requêtes.
 for (const [type, { route, typeName }] of typesAExporter) {
   const all = members(route, typeName);
-  modeTest.types[type] = { type: shortName(typeName), herites: heritesDuType(route, typeName), champs: champsDuType(all), navigations: navigationsDuType(route, typeName, all) };
+  modeTest.types[type] = { type: shortName(typeName), herites: heritesDuType(route, typeName), champs: champsDuType(all, route.types[typeName]), navigations: navigationsDuType(route, typeName, all) };
 }
 // Fonctions OData liées à une collection (Cours/GetByDepartementId(departementId=1)).
 for (const route of model.routes) {
   for (const o of route.operations.filter(o => o.kind === 'function' && (o.boundTo ?? '').startsWith('Collection('))) {
     const set = setForType(route, unwrap(o.boundTo));
     if (set && !isIgnored(set.key)) modeTest.fonctions.push({ nom: o.name, ressource: set.key, params: o.parameters.map(x => x.name), retour: o.returns });
+  }
+}
+// Énumérations et types complexes des champs : le mode test lie le corps d'une écriture comme Web API OData (corps.ts).
+modeTest.enums = {};
+modeTest.complexes = {};
+for (const route of model.routes) {
+  const utilises = [...new Set([...Object.values(modeTest.ressources), ...Object.values(modeTest.types)].flatMap(t => t.champs.map(c => c[1])))];
+  // Un type complexe peut en contenir un autre (CampusAdresse.Pays).
+  for (let i = 0; i < utilises.length; i++) {
+    const nom = utilises[i], t = route.types[nom];
+    if (t?.kind === 'enum') modeTest.enums[nom] = Object.fromEntries(t.members.map(x => [x.name, Number(x.value)]));
+    else if (t?.kind === 'complex') {
+      modeTest.complexes[nom] = champsDuType(members(route, nom), t);
+      for (const c of modeTest.complexes[nom]) if (!utilises.includes(c[1])) utilises.push(c[1]);
+    }
   }
 }
 for (const key of Object.keys(surcharges)) if (!modeTest.ressources[key]) problems.push(`reference/mode-test.json : la ressource ${key} n'existe plus dans GraphV1.`);

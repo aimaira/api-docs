@@ -12,9 +12,10 @@
 import { withBase } from 'vitepress'
 import {
   ErreurOData, analyserFiltre, analyserSelection, analyserTri, appliquer, aujourdhuiParis, compteOption, contexteSelection,
-  dateParis, decimaliser, entierOption, faconner, selectionVide, trier, versParis,
+  decimaliser, entierOption, faconner, selectionVide, trier, versParis,
   type Champ, type Contexte, type Entite, type Filtre, type Navigation, type Selection, type Tri, type TypeInfo, type Valeur,
 } from './odata'
+import { lierCorps, type ModeleCorps } from './corps'
 
 interface Requete { eq: 0 | 1; lues: string[] }
 interface Ressource extends TypeInfo {
@@ -28,7 +29,7 @@ interface Ressource extends TypeInfo {
   obligatoires: string[]
   vide: { entite?: Entite; erreur?: { statut: number; type: string; corps: string } } | null
   liste?: { filtre?: string[]; parametre?: string }
-  refus?: { id?: number; statut?: number; message?: string; valeur?: Valeur }
+  refus?: { id?: number; echo?: boolean; statut?: number; message?: string; valeur?: Valeur }
   listeSansFiltre?: { statut: number; message?: string }
   listeSansResultat?: { statut: number; message: string; classe: string }
   code?: { champ: string; format: string }
@@ -39,6 +40,8 @@ interface Modele {
   ressources: Record<string, Ressource>
   types: Record<string, TypeInfo>
   fonctions?: { nom: string; ressource: string; params: string[] }[]
+  enums: Record<string, Record<string, number>>
+  complexes: Record<string, Champ[]>
 }
 interface Stockage { prochainId: number; compteurs: Record<string, number>; donnees: Record<string, Record<string, Entite>> }
 
@@ -288,7 +291,9 @@ function lireCle(texte: string, type: string, segment = false): string | null {
   return m ? String(Number(m[1])) : null
 }
 
-interface Action { nom: string; verbes: string[]; params: string[]; collection: 0 | 1; eq: 0 | 1; lues: string[] }
+// corpsLu : l'action lit le corps reçu avant (« avant ») ou après (« apres ») son premier contrôle ; un corps null y
+// lève alors une NullReferenceException.
+interface Action { nom: string; verbes: string[]; params: string[]; collection: 0 | 1; eq: 0 | 1; lues: string[]; corpsLu?: 'avant' | 'apres' }
 type Genre = 'entityset' | 'key' | '$count' | 'navigation' | 'property' | 'unresolved' | 'function'
 interface Segment { genre: Genre; nom?: string; cle?: string; nav?: Navigation }
 
@@ -415,26 +420,48 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     return p ? lireCle(requete.get(p.toLowerCase())!, typeCle) : null
   }
 
-  const ecrireCorps = (): Entite | ReponseTest => {
-    try {
-      const v = JSON.parse(corps || '{}')
-      if (!v || typeof v !== 'object' || Array.isArray(v)) throw new Error()
-      return v as Entite
-    } catch {
-      return erreurException(400, 'The request body is not valid JSON.', r.controleur)
+  // Corps lié comme Web API OData le lie au paramètre de l'action : null, sans erreur, quand il ne sait pas le lier
+  // (JSON invalide, champ inconnu, valeur du mauvais type…). Les dates arrivent à l'heure de Paris.
+  const modeleCorps: ModeleCorps = {
+    typeDe: k => parCleType.get(k),
+    assignables: t => [...new Set([t, ...[...parCleType.values()].filter(x => x.herites && t in x.herites).map(x => x.type)])],
+    enumDe: n => m.enums[n],
+    complexeDe: n => m.complexes[n],
+  }
+  const lireCorps = () => lierCorps(corps ?? '', r.cleType, modeleCorps)
+  // Action qui lit un corps null : NullReferenceException passée par le filtre d'exception.
+  const corpsNull = () => erreurException(400, 'Object reference not set to an instance of an object.', r.controleur)
+
+  // Modèle reçu écrit sur l'entité par le mapping de GraphV1 : champ ignoré à l'écriture conservé ; champ recopié sans
+  // condition (ForPath) effacé s'il est absent ou null ; champ nullable null conservé (IgnoreSourceWhenNull), sauf champ
+  // effacé par null (Delta<T>) ; champ non nullable absent remis à sa valeur par défaut ; Nom et Code coupés, null en "".
+  const appliquerCorps = (depart: Entite, recu: Entite): Entite => {
+    const e: Entite = { ...depart }
+    for (const [nom, type, nullable, lectureSeule, collection, effaceParNull, effaceSiAbsent, ignore, coupe] of r.champs) {
+      if (nom === nomCle || nom === 'Id' || lectureSeule || ignore) continue
+      const present = nom in recu
+      let v: Valeur
+      if (present && (recu[nom] !== null || effaceParNull || effaceSiAbsent)) v = recu[nom]
+      else if (effaceSiAbsent) v = null
+      else if (!nullable && !collection && !present) v = defautType(type, false, false)
+      else continue
+      if (coupe) v = typeof v === 'string' ? v.trim() : ''
+      else if (v === null && effaceSiAbsent) v = r.vide?.entite?.[nom] ?? defautType(type, !!nullable, !!collection)
+      e[nom] = v
     }
+    return e
   }
 
-  // Champs que l'API accepte en écriture : connus, hors clé, hors lecture seule ; dates relues à l'heure de Paris.
-  const ecrivables = (corpsJson: Entite) => Object.fromEntries(Object.entries(corpsJson)
-    .filter(([k]) => k !== nomCle && k !== 'Id' && champs.has(k) && !champs.get(k)![3])
-    .map(([k, v]) => [k, champs.get(k)![1] === 'DateTimeOffset' ? dateParis(v) : v]))
-
+  // Écriture refusée : entité vide avec l'Id du refus (-1, ou l'Id propre à la ressource), ou entité reçue renvoyée
+  // telle quelle (echo) ; erreur ou booléen pour les actions qui répondent autrement.
   const refuser = (proposee: Entite): ReponseTest => {
     const f = r.refus ?? {}
     if (f.statut) return erreurException(f.statut, f.message ?? '', r.controleur)
     if ('valeur' in f) return reponse(200, JSON.stringify({ '@odata.context': `${base}/$metadata#Edm.Boolean`, value: f.valeur }))
-    return reponse(200, JSON.stringify({ '@odata.context': contexte(base, prefixe, setNom, '/$entity'), ...faconner(proposee, null, r.cleType, ctx), Id: f.id ?? -1 }))
+    if (!f.echo && r.vide?.erreur) return reponse(r.vide.erreur.statut, r.vide.erreur.corps, r.vide.erreur.type)
+    const e = f.echo ? proposee : entiteVide(r)
+    const id = f.id ?? (f.echo ? e.Id : -1)
+    return reponse(200, JSON.stringify({ '@odata.context': contexte(base, prefixe, setNom, '/$entity'), ...faconner(e, null, r.cleType, ctx), Id: id }))
   }
 
   const manque = (e: Entite) => r.obligatoires.filter(n => {
@@ -552,27 +579,29 @@ export async function executer(methode: string, url: string, corps?: string): Pr
   }))
 
   // PUT ou DELETE d'une entité désignée par sa clé.
-  const ecrireEntite = (k: string): ReponseTest => {
+  const ecrireEntite = (k: string, action: Action): ReponseTest => {
     const existante = table[k]
     if (methode === 'DELETE') {
       delete table[k]
       ecrire(s)
       return reponse(204, '', '')
     }
-    const lu = ecrireCorps()
-    if ('status' in lu) return lu as ReponseTest
-    if (!existante) return refuser({ ...entiteVide(r), ...ecrivables(lu) })
-    // L'entité est remplacée : champ nullable absent ou null conservé (IgnoreSourceWhenNull), champ non nullable
-    // absent remis à sa valeur par défaut (c'est ce qu'AutoMapper lit dans le modèle reçu). Sur un PUT en Delta<T>,
-    // les champs que le mapping lit avec IsPresent sont effacés par une clé envoyée à null (effaceParNull).
-    const recu = ecrivables(lu)
-    const modifiee: Entite = { ...existante }
-    for (const [nom, type, nullable, lectureSeule, collection, effaceParNull] of r.champs as Champ[]) {
-      if (nom === nomCle || lectureSeule) continue
-      if (nom in recu && (recu[nom] !== null || effaceParNull)) modifiee[nom] = recu[nom]
-      else if (!nullable && !collection && !(nom in recu)) modifiee[nom] = defautType(type, false, false)
+    const lu = lireCorps()
+    if (lu === null && action.corpsLu === 'avant') return corpsNull()
+    // Identifiant inconnu : l'action répond ce qu'elle a lu, comme une lecture de cet identifiant.
+    if (!existante) {
+      if (r.vide?.erreur) return reponse(r.vide.erreur.statut, r.vide.erreur.corps, r.vide.erreur.type)
+      return entiteReponse(entiteVide(r))
     }
+    if (lu === null) {
+      if (action.corpsLu === 'apres') return corpsNull()
+      // Mapper.Map(null, entité) ne change rien : l'entité est enregistrée telle quelle.
+      return entiteReponse(existante)
+    }
+    // L'entité est remplacée par le modèle reçu, puis contrôlée comme à la création.
+    const modifiee = appliquerCorps(existante, lu)
     modifiee[nomCle] = typeCle === 'Guid' ? k : Number(k)
+    if (manque(modifiee).length) return refuser(modifiee)
     table[k] = modifiee
     ecrire(s)
     return entiteReponse(modifiee)
@@ -621,10 +650,15 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     }
     if (compter) return nonPermis(methode)
     if (methode === 'POST') {
-      if (!choisir([`Post${r.type}`, 'Post'], false)) return nonPermis(methode)
-      const lu = ecrireCorps()
-      if ('status' in lu) return lu as ReponseTest
-      const proposee: Entite = { ...entiteVide(r), ...ecrivables(lu) }
+      const action = choisir([`Post${r.type}`, 'Post'], false)
+      if (!action) return nonPermis(methode)
+      const lu = lireCorps()
+      if (lu === null && action.corpsLu === 'avant') return corpsNull()
+      // Id d'une ligne existante : le POST la met à jour. Corps null : l'entité neuve reste telle quelle.
+      const idRecu = typeCle !== 'Guid' && typeof lu?.[nomCle] === 'number' && (lu[nomCle] as number) > 0 ? String(lu[nomCle]) : null
+      const existante = idRecu !== null ? table[idRecu] : undefined
+      const proposee: Entite = lu === null ? { ...entiteVide(r) } : appliquerCorps(existante ?? entiteVide(r), lu)
+      if (existante) proposee[nomCle] = Number(idRecu)
       // Numérotation posée par le serveur quand le champ est vide (avant le contrôle des obligatoires).
       if (r.code && !proposee[r.code.champ]) {
         const n = (s.compteurs[cle] = (s.compteurs[cle] ?? 0) + 1)
@@ -632,11 +666,11 @@ export async function executer(methode: string, url: string, corps?: string): Pr
       }
       if (manque(proposee).length) return refuser(proposee)
       const maintenant = Date.now()
-      for (const [champ, valeur] of Object.entries(r.serveur ?? {})) {
+      for (const [champ, valeur] of Object.entries(existante ? {} : r.serveur ?? {})) {
         if (proposee[champ] !== null && proposee[champ] !== undefined && proposee[champ] !== '') continue
         proposee[champ] = valeur === 'maintenant' ? versParis(maintenant) : valeur === 'aujourdhui' ? aujourdhuiParis() : valeur
       }
-      const nouvelle = typeCle === 'Guid' ? crypto.randomUUID() : s.prochainId++
+      const nouvelle = existante ? Number(idRecu) : typeCle === 'Guid' ? crypto.randomUUID() : s.prochainId++
       const creee = { ...proposee, [nomCle]: nouvelle }
       table[String(nouvelle)] = creee
       ecrire(s)
@@ -645,7 +679,7 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     // PUT et DELETE d'une action qui prend la clé dans la chaîne de requête (TypeSignature : ?id=1).
     const action = methode === 'PUT' || methode === 'DELETE' ? choisir([`${verbe}${r.type}`, verbe], false) : null
     const k = action ? cleRequete(action) : null
-    return k === null ? nonPermis(methode) : ecrireEntite(k)
+    return k === null ? nonPermis(methode) : ecrireEntite(k, action!)
   }
 
   // ---- Entité /Ressource(1) : Get<Type> ou Get, Put<Type> ou Put, Delete<Type> ou Delete.
@@ -664,6 +698,7 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     return repondreEntite(existante ?? entiteVide(r), action, setNom, r.cleType)
   }
   if (methode !== 'PUT' && methode !== 'DELETE') return nonPermis(methode)
-  if (!choisir([`${verbe}${r.type}`, verbe], true)) return nonPermis(methode)
-  return ecrireEntite(k)
+  const action = choisir([`${verbe}${r.type}`, verbe], true)
+  if (!action) return nonPermis(methode)
+  return ecrireEntite(k, action)
 }
