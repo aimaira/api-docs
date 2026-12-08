@@ -34,7 +34,7 @@ interface Ressource extends TypeInfo {
   // Refus : entité vide (Id -1 ou id), écho, booléen, ou erreur (messagePut pour un PUT ; simple : erreur de
   // Request.CreateErrorResponse, {"error":{"code":"","message":…}} en JSON, au lieu du filtre d'exception) ; neuve :
   // entité Ent_* neuve mappée (chaîne vide, zéro, false ; date et Guid nuls), les champs nuls exceptés (non mappés par GraphV1).
-  refus?: { id?: number; echo?: boolean; statut?: number; message?: string; messagePut?: string; simple?: 1; valeur?: Valeur; neuve?: 1; nuls?: string[] }
+  refus?: { id?: number; echo?: boolean; statut?: number; message?: string; messagePut?: string; simple?: 1; valeur?: Valeur; neuve?: 1; nuls?: string[]; valeurs?: Record<string, Valeur> }
   // Contrôles de l'action avant tout enregistrement, en erreur simple : champ absent ou vide à la création, liste
   // vidée en PUT ; identifiant inconnu en PUT ({cle} remplacé par la clé).
   exige?: { champ: string; message: string; creation?: 1; vide?: 1 }[]
@@ -45,6 +45,21 @@ interface Ressource extends TypeInfo {
   // création seule, champ inchangé accepté en PUT, refus en écho) ; suppressions refusées (ligne liée d'une autre
   // ressource, ou condition sur la ligne) ; champs remplacés par le serveur à la création, valeur reçue comprise.
   coherent?: string
+  // Formats contrôlés par Coherent hors expression $filter (mail : Ent_Mail ; iban : Tools.IBAN) ; valeurs reçues
+  // transformées par le setter de l'entité, réponse comprise (NORMALISATIONS ; nomUsage : en majuscules, et Nom vide
+  // reçoit le nom d'usage) ; champs passés en majuscules par la DAL, à l'enregistrement seulement.
+  formats?: Record<string, 'mail' | 'iban'>
+  normalise?: Record<string, string>
+  stockeMajuscules?: string[]
+  // Champ vide après normalisation : la ligne est supprimée (PUT) et une entité neuve renvoyée (Telephone de
+  // selection/) ; ou rien n'est écrit et l'entité reçue est renvoyée telle quelle (Note de selection/). Aucun contrôle
+  // n'a lieu avant (la DAL est appelée directement).
+  videSupprime?: string
+  videIgnore?: string
+  // Champs recalculés à chaque lecture et dans la réponse d'une écriture (CALCULS).
+  calcules?: string
+  // Champs que la procédure ne met pas à jour en PUT (la réponse renvoie pourtant la valeur reçue).
+  figesEnPut?: string[]
   unique?: { champs: string[]; casse?: 1; creationSeule?: 1; inchange?: string; echo?: 1 }
   refusSuppression?: { ressource?: string; champ?: string; si?: string; supprimesAussi?: 1; message?: string; classe?: string }[]
   remplace?: Record<string, Valeur>
@@ -154,6 +169,157 @@ const sansAction = (url: string, controleur: string) => reponse(404, JSON.string
 function contexte(base: string, prefixe: string | null, set: string, suffixe = '') {
   return `${base}/${prefixe ? `${prefixe}/` : ''}$metadata#${set}${suffixe}`
 }
+
+// ---------------------------------------------------------------------------------------------------------------------
+// Formats contrôlés par les Ent_*.Coherent
+
+// Ent_Mail.IsValidEmail (MyApplication.Ent) : domaine passé par IdnMapping.GetAscii, puis l'expression de la
+// documentation .NET, sans casse. Ses conditionnelles (?("")…) et (?(\[)…) deviennent des alternatives gardées par
+// une anticipation ; \w et \d y sont Unicode ; $ accepte aussi un saut de ligne final. Adresse vide refusée.
+const MAIL = new RegExp(
+  `^(?:(?=")(".+?(?<!\\\\)"@)|(?!")(([0-9a-z]((\\.(?!\\.))|[-!#$%&'*+/=?^\`{}|~\\p{L}\\p{Mn}\\p{Nd}\\p{Pc}])*)(?<=[-0-9a-z])@))`
+  + `(?:(?=\\[)(\\[(\\p{Nd}{1,3}\\.){3}\\p{Nd}{1,3}\\])|(?!\\[)(([0-9a-z][-0-9a-z]*[0-9a-z]*\\.)+[a-z0-9][-a-z0-9]{0,22}[a-z0-9]))\\n?$`, 'iu')
+function estMail(v: string): boolean {
+  if (v.trim() === '') return false
+  const m = /@(.+)\n?$/.exec(v)
+  if (m) {
+    // GetAscii : étiquette vide ou de plus de 63 caractères refusée ; domaine non ASCII converti en punycode.
+    let domaine = m[1]
+    if (/^[\x00-\x7f]*$/.test(domaine)) {
+      if (domaine.length > 255 || domaine.split('.').some((l, i, t) => (l === '' && i < t.length - 1) || l.length > 63)) return false
+    } else {
+      try { domaine = new URL(`http://${domaine}`).hostname } catch { return false }
+    }
+    v = v.slice(0, m.index) + '@' + domaine
+  }
+  return MAIL.test(v)
+}
+// ---------------------------------------------------------------------------------------------------------------------
+// Champs calculés par les getters des Ent_* (et l'IL des profils AutoMapper) à chaque lecture
+
+// Math.Round(double, n) de .NET Framework : mise à l'échelle, arrondi au pair, retour à l'échelle.
+function arrondi(x: number, n: number): number {
+  const p = 10 ** n
+  const v = x * p
+  const r = Math.abs(v % 1) === 0.5 ? 2 * Math.round(v / 2) : Math.round(v)
+  return r / p
+}
+const nombreOu0 = (v: Valeur) => (typeof v === 'number' ? v : 0)
+const nombreOuNull = (v: Valeur) => (typeof v === 'number' ? v : null)
+// OperationBalance : « Null » tant qu'aucun indicateur n'a été posé (POST qui n'en envoie aucun).
+function libelleOperation(e: Entite, rejet: boolean, recu?: Entite): string {
+  if (recu && !['CreditON', 'PaiementON', ...(rejet ? ['RejetON'] : [])].some(c => recu[c] !== null && recu[c] !== undefined)) return 'Null'
+  if (e.CreditON) return e.PaiementON ? 'Paiement' : 'Avoir'
+  return e.PaiementON ? (rejet && e.RejetON ? 'Rejet' : 'Remboursement') : 'Facture'
+}
+// Paris, comme les dates que l'émulateur pose (DateTime.Now du serveur).
+const dansTroisMois = () => {
+  const d = new Date(versParis(Date.now()).slice(0, 19))
+  const jour = d.getDate()
+  d.setDate(1)
+  d.setMonth(d.getMonth() + 3)
+  // AddMonths ramène le jour au dernier du mois.
+  d.setDate(Math.min(jour, new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate()))
+  return d
+}
+const heureLocale = (v: Valeur) => (typeof v === 'string' ? new Date(v.slice(0, 19)) : null)
+type Lecture = 'cle' | 'liste' | 'ecriture'
+type Calcul = (e: Entite, lecture: Lecture, donnees: Stockage['donnees'], recu?: Entite) => void
+const CALCULS: Record<string, Calcul> = {
+  // MoyenneCours, CreditCours (InscriptionCours) ; MoyenneSequence, CreditSequence (InscriptionSequence).
+  inscriptionCours: e => {
+    const note = nombreOuNull(e.Note) ?? nombreOuNull(e.NoteAvantRattrapage)
+    e.NoteRetenu = e.NoteFinale !== null && e.NoteFinale !== undefined ? e.NoteFinale : note === null ? null : note + nombreOu0(e.Bonus)
+    e.CreditRetenu = nombreOuNull(e.CreditFinal) ?? nombreOuNull(e.CreditSurcharge) ?? nombreOuNull(e.NbCredits) ?? nombreOuNull(e.CreditAvantRattrapage)
+  },
+  inscriptionSequence: e => {
+    const note = nombreOuNull(e.NoteSurcharge) ?? nombreOuNull(e.Note) ?? nombreOuNull(e.NoteAvantRattrapage)
+    e.NoteRetenu = e.NoteFinale !== null && e.NoteFinale !== undefined ? e.NoteFinale : note === null ? null : note + nombreOu0(e.PointsCorrectionNote)
+    const credit = nombreOuNull(e.CreditSurcharge) ?? nombreOuNull(e.NbCredits) ?? nombreOuNull(e.CreditAvantRattrapage)
+    e.CreditRetenu = e.CreditFinal !== null && e.CreditFinal !== undefined ? e.CreditFinal : credit === null ? null : credit + nombreOu0(e.CreditBonus)
+  },
+  // Ent_Periode.EnCours : Debut ≤ maintenant + 3 mois < Fin.
+  periode: e => {
+    const debut = heureLocale(e.Debut), fin = heureLocale(e.Fin), borne = dansTroisMois()
+    e.EnCours = !!debut && !!fin && debut <= borne && fin > borne
+  },
+  // Ent_Partenaire.Display : le pays n'est pas chargé (profondeur 0), son nom reste vide.
+  partenaire: e => { e.Display = e.Nom === '_' ? '_' : `${e.Nom ?? ''} ()` },
+  echeancierFacturationApprentissage: e => {
+    e.MontantTotal = nombreOu0(e.MontantFraisPedagogique) + nombreOu0(e.MontantFraisAnnexe) + nombreOu0(e.MontantPoe)
+  },
+  // GET_CONVENTION et GET_CONVENTION_BY_CODE (la liste exige le code) : début et fin = min et max des périodes
+  // actives de la convention ; une écriture renvoie les valeurs reçues.
+  convention: (e, lecture, donnees) => {
+    if (lecture === 'ecriture') return
+    const periodes = Object.values(donnees.PeriodeConvention ?? {}).filter(p => p.ConventionId === e.Id)
+    const extreme = (champ: string, plus: boolean) => periodes.map(p => p[champ]).filter((v): v is string => typeof v === 'string')
+      .reduce<string | null>((a, v) => (a === null || (plus ? heureLocale(v)! > heureLocale(a)! : heureLocale(v)! < heureLocale(a)!) ? v : a), null)
+    e.DateDebut = extreme('DateDebut', false)
+    e.DateFin = extreme('DateFin', true)
+  },
+  // Ent_BalanceClient : montant et HT déduits l'un de l'autre, arrondis à 4 décimales ; la liste (procédure lue
+  // colonne par colonne) rend les valeurs brutes, sans libellé ni référence de dossier.
+  balanceClient: (e, lecture, _d, recu) => {
+    if (lecture === 'liste') { e.LibelleOperation = null; e.ReferenceDossier = null; return }
+    const tva = arrondi(nombreOu0(e.TauxTVA), 4)
+    let ttc = nombreOu0(e.Montant), ht = nombreOu0(e.MontantHT)
+    if (ttc === 0) ttc = ht * (1 + tva)
+    if (ht === 0) ht = ttc / (1 + tva)
+    Object.assign(e, { Montant: arrondi(ttc, 4), MontantHT: arrondi(ht, 4), TauxTVA: tva, LibelleOperation: libelleOperation(e, true, recu) })
+    if (lecture === 'cle') e.ReferenceDossier = ''
+  },
+  // Ent_BalanceEnseignant : getters lus dans l'ordre du modèle, qui réécrivent le montant unitaire calculé.
+  balanceEnseignant: (e, _l, _d, recu) => {
+    const tva = arrondi(nombreOu0(e.TauxTVA), 4)
+    let mu = nombreOu0(e.MontantUnitaire), muht = nombreOu0(e.MontantUnitaireHT)
+    if (mu === 0) mu = muht * (1 + tva)
+    if (muht === 0) muht = mu / (1 + tva)
+    const total = mu * nombreOu0(e.Quantite)
+    Object.assign(e, {
+      MontantUnitaire: arrondi(mu, 4), MontantUnitaireHT: arrondi(muht, 4), TauxTVA: tva,
+      Montant: e.CreditON ? total : -1 * total, MontantCredit: e.CreditON ? total : 0, MontantDebit: e.CreditON ? 0 : total,
+      MontantTVA: arrondi(mu - muht, 2), OperationId: null, libelleOperation: libelleOperation(e, false, recu),
+      // Enseignant non chargé (profondeur 0) : son code est vide.
+      CompteC: e.PaiementON ? '' : e.Compte, CompteD: e.PaiementON ? e.Compte : '',
+      EstGele: nombreOu0(e.SessionExportComptaId) > 0 || nombreOu0(e.SessionExportVirementId) > 0,
+    })
+  },
+}
+
+// Setters des entités : appliqués quand le corps donne une valeur, la réponse en tient compte.
+const sansDiacritiques = (v: string) => v.normalize('NFD').replace(/\p{Mn}/gu, '').normalize('NFC')
+// Helper.UpperCaseFirstEachWord : mots séparés par des espaces puis par des tirets, « - » isolé retiré, première lettre
+// en majuscule.
+const majusculeInitiale = (m: string) => m.charAt(0).toUpperCase() + m.slice(1)
+const premieresMajuscules = (v: string) => v.toLowerCase().trim().split(' ').filter(m => m !== '' && m !== '-').map(majusculeInitiale).join(' ')
+  .trim().split('-').filter(m => m !== '').map(majusculeInitiale).join('-')
+const NORMALISATIONS: Record<string, (v: string) => string> = {
+  majuscules: v => v.toUpperCase(),
+  minuscules: v => v.toLowerCase(),
+  // MyApplication.Entities.Ent_Mail.Adresse.
+  adresseMail: v => sansDiacritiques(v).toLowerCase().replaceAll(' ', ''),
+  // Link.Entities.Ent_Telephone.Numero : espaces retirés, 0 initial remplacé par +33.
+  telephone: v => { const t = v.replaceAll(' ', ''); return t.startsWith('0') ? `+33${t.slice(1)}` : t },
+  prenom: premieresMajuscules,
+  sansEspaces: v => v.replaceAll(' ', ''),
+}
+// Tools.IBAN.EstIBANValue : 14 à 34 caractères espaces compris, puis clé modulo 97 sans les espaces (lettres = 10 à 35).
+function estIban(v: string): boolean {
+  if (v.length < 14 || v.length > 34) return false
+  const iban = v.replaceAll(' ', '')
+  let reste = 0
+  for (let i = 0; i < iban.length; i++) {
+    const c = iban[(i + 4) % iban.length]
+    let chiffres: string
+    if (c >= '0' && c <= '9') chiffres = c
+    else if (/[A-Za-z]/.test(c)) chiffres = String(c.toUpperCase().charCodeAt(0) - 55)
+    else return false
+    for (const d of chiffres) reste = (reste * 10 + Number(d)) % 97
+  }
+  return reste === 1
+}
+const FORMATS: Record<string, (v: string) => boolean> = { mail: estMail, iban: estIban }
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Valeurs par défaut
@@ -415,6 +581,14 @@ export async function executer(methode: string, url: string, corps?: string): Pr
   const supprimes = ((s.supprimes ??= {})[cle] ??= {})
   const trouver = (k: string): Entite | undefined => table[k] ?? (r.suppression?.cleVoit ? supprimes[k] : undefined)
   const lignes = () => [...Object.values(table), ...(r.suppression?.listeVoit ? Object.values(supprimes) : [])]
+  // Champs calculés par les getters de l'entité : sur une copie, la ligne stockée garde ses valeurs reçues.
+  const calculer = (e: Entite, lecture: Lecture, recu?: Entite): Entite => {
+    const f = r.calcules ? CALCULS[r.calcules] : undefined
+    if (!f) return e
+    const c = { ...e }
+    f(c, lecture, s.donnees, recu)
+    return c
+  }
   const enregistrer = (k: string, e: Entite) => { if (k in supprimes && !(k in table)) supprimes[k] = e; else table[k] = e }
   const champs = new Map(r.champs.map(c => [c[0], c]))
 
@@ -506,10 +680,13 @@ export async function executer(methode: string, url: string, corps?: string): Pr
 
   // Ligne telle que la base la garde et la relit : champ non stocké remis à vide, colonne DATE sans l'heure, chaîne
   // coupée par la couche d'accès (NULL relu "").
+  const maintenant = Date.now()
+  const valeurServeur = (v: Valeur) => v === 'maintenant' ? versParis(maintenant) : v === 'aujourdhui' ? aujourdhuiParis() : v === 'guid' ? crypto.randomUUID() : v
   const stocker = (e: Entite): Entite => {
     const st = r.stockage
-    if (!st) return e
     const v: Entite = { ...e }
+    for (const c of r.stockeMajuscules ?? []) if (typeof v[c] === 'string') v[c] = (v[c] as string).toUpperCase()
+    if (!st) return v
     for (const [nom, type, nullable, , collection] of r.champs) {
       if (st.nonStockes?.includes(nom)) { v[nom] = r.vide?.entite?.[nom] ?? defautType(type, !!nullable, !!collection); continue }
       if (st.datesSeules?.includes(nom) && typeof v[nom] === 'string') v[nom] = minuitParis((v[nom] as string).slice(0, 10))
@@ -527,6 +704,11 @@ export async function executer(methode: string, url: string, corps?: string): Pr
   const modeleRecu = (recu: Entite): Entite => Object.fromEntries(r.champs.map(([nom, type, nullable, , collection]) =>
     [nom, nom in recu ? recu[nom] : collection ? null : defautType(type, !!nullable, false)]))
 
+  // Entité Ent_* neuve mappée : chaîne vide, zéro, false ; date et Guid nuls, comme les champs non mappés (nuls).
+  const entiteNeuve = (nuls?: string[]): Entite => Object.fromEntries(r.champs.map(([nom, type, , , collection]) => [nom, nuls?.includes(nom) ? null
+    : collection ? [] : type === 'String' ? '' : type === 'Boolean' ? false : typeof defautType(type, false, false) === 'number' ? 0 : null]))
+  const estVide = (e: Entite, champ?: string) => !!champ && (e[champ] === null || e[champ] === undefined || e[champ] === '')
+
   // Écriture refusée : entité vide avec l'Id du refus (-1, ou l'Id propre à la ressource), ou entité reçue renvoyée
   // telle quelle (echo) ; erreur ou booléen pour les actions qui répondent autrement ; entité neuve (new Modele) pour
   // les actions qui la renvoient elles-mêmes.
@@ -539,12 +721,21 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     if ('valeur' in f) return reponse(200, JSON.stringify({ '@odata.context': `${base}/$metadata#Edm.Boolean`, value: f.valeur }))
     if (!r.refus && action?.refusId !== undefined) return entiteReponse({ ...modeleRecu({}), Id: action.refusId })
     if (!f.echo && f.id === undefined && r.vide?.erreur) return reponse(r.vide.erreur.statut, r.vide.erreur.corps, r.vide.erreur.type)
-    const e = f.echo ? proposee : f.neuve ? Object.fromEntries(r.champs.map(([nom, type, , , collection]) => [nom, f.nuls?.includes(nom) ? null
-      : collection ? [] : type === 'String' ? '' : type === 'Boolean' ? false : typeof defautType(type, false, false) === 'number' ? 0 : null])) : entiteVide(r)
+    const e = f.echo ? proposee : f.neuve ? entiteNeuve(f.nuls) : entiteVide(r)
+    for (const [champ, v] of Object.entries(f.valeurs ?? {})) e[champ] = valeurServeur(v)
     const id = f.id ?? (f.echo ? e.Id : -1)
     return reponse(200, JSON.stringify({ '@odata.context': contexte(base, prefixe, setNom, '/$entity'), ...faconner(e, null, r.cleType, ctx), Id: id }))
   }
 
+  // Setters de l'entité appliqués au modèle reçu (normalise).
+  const normaliser = (e: Entite) => {
+    for (const [c, n] of Object.entries(r.normalise ?? {})) {
+      if (typeof e[c] !== 'string') continue
+      if (n !== 'nomUsage') { e[c] = NORMALISATIONS[n](e[c] as string); continue }
+      e[c] = (e[c] as string).toUpperCase()
+      if (!e.Nom) e.Nom = e[c]
+    }
+  }
   // Navigation exigée (Campus d'Enseignant) : contrôlée à la création seulement, la ligne enregistrée ne la porte pas.
   const manque = (e: Entite, avant?: Entite) => r.obligatoires.filter(n => {
     if (avant && !champs.has(n)) return false
@@ -558,6 +749,7 @@ export async function executer(methode: string, url: string, corps?: string): Pr
   const invalide = (e: Entite, avant?: Entite): 'refus' | 'echo' | null => {
     if (manque(e, avant).length) return 'refus'
     if (r.coherent && !analyserFiltre(r.coherent, r.cleType, ctx).ev(e)) return 'refus'
+    for (const [champ, format] of Object.entries(r.formats ?? {})) if (!FORMATS[format](typeof e[champ] === 'string' ? e[champ] as string : '')) return 'refus'
     const u = r.unique
     if (!u || (u.creationSeule && avant) || (u.inchange && avant && avant[u.inchange] === e[u.inchange])) return null
     // Code d'Ent_* : coupé des deux côtés ; code d'un DTO (casse ignorée) : reçu tel quel, stocké coupé.
@@ -700,8 +892,8 @@ export async function executer(methode: string, url: string, corps?: string): Pr
       // Suppression refusée (CanDelete) : exception (400) ou rien de supprimé (204), selon l'action.
       for (const f of existante ? r.refusSuppression ?? [] : []) {
         const lies = (t: Record<string, Entite> | undefined) => Object.values(t ?? {}).some(x => x[f.champ!] === existante[nomCle])
-        const bloque = f.si ? analyserFiltre(f.si, r.cleType, ctx).ev(existante)
-          : lies(s.donnees[f.ressource!]) || (!!f.supprimesAussi && lies(s.supprimes?.[f.ressource!]))
+        const bloque = (!f.si || analyserFiltre(f.si, r.cleType, ctx).ev(existante))
+          && (!f.ressource || lies(s.donnees[f.ressource]) || (!!f.supprimesAussi && lies(s.supprimes?.[f.ressource])))
         if (bloque) return f.message ? erreurException(400, f.message, f.classe ?? r.controleur) : reponse(204, '', '')
       }
       if (r.suppression && k in table) supprimes[k] = table[k]
@@ -738,11 +930,19 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     // L'entité est remplacée par le modèle reçu, puis contrôlée comme à la création.
     const modifiee = appliquerCorps(existante, lu)
     modifiee[nomCle] = typeCle === 'Guid' ? k : Number(k)
+    normaliser(modifiee)
+    if (estVide(modifiee, r.videSupprime)) {
+      if (r.suppression) supprimes[k] = table[k]
+      delete table[k]
+      ecrire(s)
+      return entiteReponse({ ...entiteNeuve(), [nomCle]: 0 })
+    }
+    if (estVide(modifiee, r.videIgnore)) return entiteReponse(modifiee)
     const raison = invalide(modifiee, existante)
     if (raison) return refuserSi(raison, modifiee, action)
-    enregistrer(k, stocker(modifiee))
+    enregistrer(k, stocker({ ...modifiee, ...Object.fromEntries((r.figesEnPut ?? []).map(c => [c, existante[c]])) }))
     ecrire(s)
-    return entiteReponse(modifiee)
+    return entiteReponse(calculer(modifiee, 'ecriture'))
   }
 
   // ---- Navigation /Ressource(1)/Navigation[/$count] : action Get<Nav>From<Type> ou Get<Nav>.
@@ -786,7 +986,7 @@ export async function executer(methode: string, url: string, corps?: string): Pr
         const k = cleRequete(action)
         return repondreEntite((k !== null && trouver(k)) || entiteVide(r), action, setNom, r.cleType)
       }
-      return repondreListe(lignes(), action, setNom, r.cleType, compter, true)
+      return repondreListe(lignes().map(e => calculer(e, 'liste')), action, setNom, r.cleType, compter, true)
     }
     if (compter) return nonPermis(methode)
     if (methode === 'POST') {
@@ -817,11 +1017,13 @@ export async function executer(methode: string, url: string, corps?: string): Pr
         const n = (s.compteurs[cle] = (s.compteurs[cle] ?? 0) + 1)
         proposee[r.code.champ] = r.code.format.replace(/\{(0+)\}/, (_, zeros: string) => String(n).padStart(zeros.length, '0'))
       }
+      normaliser(proposee)
+      // Valeur vide : rien n'est créé (Telephone : entité neuve ; Note : entité reçue).
+      if (estVide(proposee, r.videSupprime)) return entiteReponse({ ...entiteNeuve(), [nomCle]: 0 })
+      if (estVide(proposee, r.videIgnore)) return entiteReponse(proposee)
       const raison = invalide(proposee)
       if (raison) return refuserSi(raison, proposee, action)
       if (idRecu !== null && !existante) return entiteReponse(proposee)
-      const maintenant = Date.now()
-      const valeurServeur = (v: Valeur) => v === 'maintenant' ? versParis(maintenant) : v === 'aujourdhui' ? aujourdhuiParis() : v === 'guid' ? crypto.randomUUID() : v
       for (const [champ, valeur] of Object.entries(existante ? {} : r.serveur ?? {})) {
         if (proposee[champ] !== null && proposee[champ] !== undefined && proposee[champ] !== '') continue
         proposee[champ] = valeurServeur(valeur)
@@ -831,7 +1033,7 @@ export async function executer(methode: string, url: string, corps?: string): Pr
       const creee = { ...proposee, [nomCle]: nouvelle }
       enregistrer(String(nouvelle), stocker(creee))
       ecrire(s)
-      return entiteReponse(creee)
+      return entiteReponse(calculer(creee, 'ecriture', lu ?? {}))
       })())
     }
     // PUT et DELETE d'une action qui prend la clé dans la chaîne de requête (TypeSignature : ?id=1).
@@ -853,7 +1055,7 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     const existante = trouver(k)
     // Identifiant inconnu : ce que l'API publique renvoie réellement (entité vide, ou erreur de la ressource).
     if (!existante && r.vide?.erreur) return reponse(r.vide.erreur.statut, r.vide.erreur.corps, r.vide.erreur.type)
-    return repondreEntite(existante ?? entiteVide(r), action, setNom, r.cleType)
+    return repondreEntite(existante ? calculer(existante, 'cle') : entiteVide(r), action, setNom, r.cleType)
   }
   if (methode !== 'PUT' && methode !== 'DELETE') return nonPermis(methode)
   const action = choisir([`${verbe}${r.type}`, verbe], true)

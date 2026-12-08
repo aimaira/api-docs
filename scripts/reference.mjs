@@ -555,7 +555,11 @@ if (fs.existsSync(indexFile)) {
 // liste (pages.json, liste) et ses surcharges (reference/mode-test.json). Chargé par le navigateur seulement en mode test.
 const modeTestFile = path.join(srcDir, 'public', 'mode-test', 'modele.json');
 const surcharges = fs.existsSync(path.join(repo, 'reference/mode-test.json')) ? readJson('reference/mode-test.json').ressources ?? {} : {};
-const SURCHARGES_CONNUES = ['refus', 'listeSansFiltre', 'listeSansResultat', 'code', 'serveur', 'remplace', 'lectureParCle', 'coherent', 'unique', 'refusSuppression', 'exige', 'introuvable'];
+// Normalisations de mode-test.ts (NORMALISATIONS, et nomUsage).
+const NORMALISATIONS_CONNUES = ['majuscules', 'minuscules', 'adresseMail', 'telephone', 'prenom', 'sansEspaces', 'nomUsage'];
+// Calculs de mode-test.ts (CALCULS).
+const CALCULS_CONNUS = ['inscriptionCours', 'inscriptionSequence', 'periode', 'partenaire', 'echeancierFacturationApprentissage', 'convention', 'balanceClient', 'balanceEnseignant'];
+const SURCHARGES_CONNUES = ['refus', 'listeSansFiltre', 'listeSansResultat', 'code', 'serveur', 'remplace', 'lectureParCle', 'coherent', 'unique', 'refusSuppression', 'exige', 'introuvable', 'formats', 'normalise', 'stockeMajuscules', 'videSupprime', 'videIgnore', 'figesEnPut', 'calcules'];
 // Propriétés citées par une expression $filter de mode-test.json (chaînes retirées ; fonctions et mots-clés en minuscules).
 const proprietesDe = expr => [...(expr ?? '').replace(/'(?:[^']|'')*'/g, '').matchAll(/\b[A-Z]\w*/g)].map(m => m[0]);
 const modeTest = { baseUrl: config.baseUrl, ressources: {}, types: {}, fonctions: [] };
@@ -675,8 +679,10 @@ for (const [key, entry] of sets) {
   };
   const surcharge = surcharges[key] ?? {};
   for (const nom of Object.keys(surcharge)) if (!SURCHARGES_CONNUES.includes(nom)) problems.push(`reference/mode-test.json : ${key}.${nom} n'est pas une surcharge connue.`);
+  if (surcharge.calcules && !CALCULS_CONNUS.includes(surcharge.calcules)) problems.push(`reference/mode-test.json : ${key}.calcules : calcul « ${surcharge.calcules} » inconnu.`);
+  for (const [champ, n] of Object.entries(surcharge.normalise ?? {})) if (!NORMALISATIONS_CONNUES.includes(n)) problems.push(`reference/mode-test.json : ${key}.normalise.${champ} : normalisation « ${n} » inconnue.`);
   for (const champ of [surcharge.code?.champ, surcharge.listeSansFiltre?.champNul, ...Object.keys(surcharge.serveur ?? {}), ...Object.keys(surcharge.remplace ?? {}),
-    ...proprietesDe(surcharge.coherent), ...(surcharge.unique?.champs ?? []), surcharge.unique?.inchange, ...(surcharge.refusSuppression ?? []).flatMap(r => proprietesDe(r.si))].filter(Boolean)) {
+    ...proprietesDe(surcharge.coherent), ...(surcharge.unique?.champs ?? []), surcharge.unique?.inchange, ...(surcharge.refusSuppression ?? []).flatMap(r => proprietesDe(r.si)), ...Object.keys(surcharge.formats ?? {}), ...Object.keys(surcharge.normalise ?? {}), ...(surcharge.stockeMajuscules ?? []), surcharge.videSupprime, surcharge.videIgnore, ...(surcharge.figesEnPut ?? [])].filter(Boolean)) {
     if (!all.has(champ)) problems.push(`reference/mode-test.json : ${key}.${champ} n'existe plus dans GraphV1.`);
   }
   modeTest.ressources[key] = {

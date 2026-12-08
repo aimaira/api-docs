@@ -49022,6 +49022,11 @@
             },
             {
               "description": null,
+              "name": "ProgrammeId",
+              "remarks": "Enregistré pour un événement commun."
+            },
+            {
+              "description": null,
               "name": "SequenceId",
               "remarks": "Non enregistré à l'écriture. Lecture seule."
             },

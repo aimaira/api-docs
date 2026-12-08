@@ -74573,6 +74573,12 @@
                 "nullable": true,
                 "description": "Date et heure de fin de l'événement. Facultatif pour un événement commun : aucun contrôle ne l'exige à la création."
               },
+              "ProgrammeId": {
+                "type": "integer",
+                "format": "int64",
+                "nullable": true,
+                "description": "Identifiant du programme associé à l'événement. Enregistré pour un événement commun."
+              },
               "SequenceId": {
                 "type": "integer",
                 "format": "int64",

@@ -124,7 +124,7 @@ Identifiant commun aux événements liés entre eux. Les événements qui partag
 
 #### `ProgrammeId`
 
-Identifiant du programme associé à l'événement. Non enregistré à l'écriture. Lecture seule. Voir [Programme](/reference/ressources/core/programme).
+Identifiant du programme associé à l'événement. Enregistré pour un événement commun. Voir [Programme](/reference/ressources/core/programme).
 
 #### `SequenceId`
 
@@ -209,7 +209,8 @@ curl https://myapi.aimaira.net/GraphV1/EvenementCommun/2343267 \
   "Annule": false,
   "Realise": false,
   "CommentaireInterneId": 0,
-  "CommentaireExterneId": 0
+  "CommentaireExterneId": 0,
+  "ProgrammeId": 2619888
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
