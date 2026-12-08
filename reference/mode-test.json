@@ -7,7 +7,10 @@
     "  listeSansFiltre : réponse d'une liste sans son filtre obligatoire, si ce n'est pas une liste vide ({ \"statut\": 400 } pour un BadRequest() sans corps, message en plus s'il y en a un ; { \"champNul\": \"Champ\" } quand l'action rend alors les seules lignes où ce champ est nul) ;",
     "  listeSansResultat : réponse d'une liste filtrée sur un code inconnu, quand l'action lève une exception au lieu de rendre une liste vide (statut, message, classe de l'exception) ;",
     "  code : numérotation posée par le serveur quand le champ est vide ({ \"champ\": \"Numero\", \"format\": \"C{000000}\" }) ;",
-    "  serveur : champs posés par le serveur à la création ({ \"Champ\": \"maintenant\" | \"aujourdhui\" | valeur }) ;",
+    "  serveur : champs posés par le serveur à la création quand ils sont vides ({ \"Champ\": \"maintenant\" | \"aujourdhui\" | \"guid\" | valeur }) ; remplace : les mêmes, valeur reçue écrasée ;",
+    "  coherent : contrôle Coherent de l'entité (Ent_*.Coherent, gardes des M_*), en expression $filter ; faux, l'écriture est refusée comme ci-dessus ;",
+    "  unique : clé d'unicité parmi les lignes actives, la ligne elle-même exclue ({ \"champs\": [\"Code\", \"EntiteJuridiqueId\"] }, \"casse\": 1 pour un code de DTO comparé sans casse, \"creationSeule\": 1, \"inchange\": \"Code\" pour un PUT qui garde son code, \"echo\": 1 quand l'entité reçue revient non enregistrée) ;",
+    "  refusSuppression : DELETE refusé par une ligne liée ({ \"ressource\", \"champ\" }, \"supprimesAussi\": 1 si les lignes supprimées comptent) ou par une condition sur la ligne ({ \"si\": \"…\" }) ; avec message et classe, 400 de l'exception, sinon 204 sans rien supprimer ;",
     "  lectureParCle : champ des lignes renvoyées quand la lecture par clé rend une liste (GetScolarite : les lignes du dossier, { \"champ\": \"DossierId\" }).",
     "npm run reference:check signale une surcharge qui vise une ressource ou un champ disparu."
   ],
