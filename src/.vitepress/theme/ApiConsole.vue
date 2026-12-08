@@ -904,7 +904,8 @@ watch(acces, () => {
 .essayer-bouton:disabled { opacity: .6; cursor: default; }
 .essayer-bouton.secondaire { background: var(--vp-c-default-soft); color: var(--vp-c-text-1); font-weight: 500; }
 
-.vp-doc .essayer-barre { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; margin: -8px 0 16px; }
+/* Une colonne calée à droite, aussi large que le bouton : la mention « Mode test » se centre dessous. */
+.vp-doc .essayer-barre { display: grid; justify-content: end; justify-items: center; gap: 6px; margin: -8px 0 16px; }
 
 /* Paramètres d'un exemple : badge dans la requête (nom du paramètre, ou valeur saisie) et champs sous l'encart. */
 .essayer-param {
