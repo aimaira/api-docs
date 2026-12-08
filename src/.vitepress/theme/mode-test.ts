@@ -31,7 +31,14 @@ interface Ressource extends TypeInfo {
   obligatoires: string[]
   vide: { entite?: Entite; erreur?: { statut: number; type: string; corps: string } } | null
   liste?: { filtre?: string[]; parametre?: string }
-  refus?: { id?: number; echo?: boolean; statut?: number; message?: string; valeur?: Valeur }
+  // Refus : entité vide (Id -1 ou id), écho, booléen, ou erreur (messagePut pour un PUT ; simple : erreur de
+  // Request.CreateErrorResponse, {"error":{"code":"","message":…}} en JSON, au lieu du filtre d'exception) ; neuve :
+  // entité Ent_* neuve mappée (chaîne vide, zéro, false ; date et Guid nuls), les champs nuls exceptés (non mappés par GraphV1).
+  refus?: { id?: number; echo?: boolean; statut?: number; message?: string; messagePut?: string; simple?: 1; valeur?: Valeur; neuve?: 1; nuls?: string[] }
+  // Contrôles de l'action avant tout enregistrement, en erreur simple : champ absent ou vide à la création, liste
+  // vidée en PUT ; identifiant inconnu en PUT ({cle} remplacé par la clé).
+  exige?: { champ: string; message: string; creation?: 1; vide?: 1 }[]
+  introuvable?: string
   listeSansFiltre?: { statut?: number; message?: string; champNul?: string }
   listeSansResultat?: { statut: number; message: string; classe: string }
   // Coherent de l'entité, en expression $filter ; clé d'unicité (portée comprise, casse ignorée pour un code de DTO,
@@ -316,6 +323,8 @@ function lireCle(texte: string, type: string, segment = false): string | null {
 interface Action {
   nom: string; verbes: string[]; params: string[]; collection: 0 | 1; eq: 0 | 1; lues: string[]; corpsLu?: 'avant' | 'apres'
   renvoieCorps?: 1; refusId?: number; corpsGet?: string; filtres?: FiltreAction[]
+  // Champs nullables dont l'action lit .Value avant tout contrôle : absents ou null, InvalidOperationException.
+  valeursLues?: string[]
   // Retour qui n'est pas une entité : void (204 sans corps), booléen (succès) ou long (Id, -1 pour un refus).
   retour?: 'void' | 'Edm.Boolean' | 'Edm.Int64' | 'Edm.Int32' | 'Edm.String' | 'Edm.Guid'
 }
@@ -461,6 +470,19 @@ export async function executer(methode: string, url: string, corps?: string): Pr
   const lireCorps = () => lierCorps(corps ?? '', r.cleType, modeleCorps)
   // Action qui lit un corps null : NullReferenceException passée par le filtre d'exception.
   const corpsNull = () => erreurException(400, 'Object reference not set to an instance of an object.', r.controleur)
+  // Erreur de Request.CreateErrorResponse : elle ne passe pas par le filtre d'exception.
+  const erreurSimple = (message: string) => reponse(400, JSON.stringify({ error: { code: '', message } }))
+  // Contrôles de l'action sur le corps reçu, avant le mapping : .Value d'un nullable absent, champs exigés.
+  const controlerCorps = (lu: Entite, action: Action, creation: boolean): ReponseTest | null => {
+    if (action.valeursLues?.some(c => lu[c] === null || lu[c] === undefined))
+      return erreurException(400, 'Nullable object must have a value.', 'System.ThrowHelper')
+    for (const x of r.exige ?? []) {
+      const v = lu[x.champ]
+      const vide = Array.isArray(v) && v.length === 0
+      if (creation ? x.creation && (v === null || v === undefined || v === '' || vide) : x.vide && vide) return erreurSimple(x.message)
+    }
+    return null
+  }
 
   // Modèle reçu écrit sur l'entité par le mapping de GraphV1 : champ ignoré à l'écriture conservé ; champ recopié sans
   // condition (ForPath) effacé s'il est absent ou null ; champ nullable null conservé (IgnoreSourceWhenNull), sauf champ
@@ -510,16 +532,22 @@ export async function executer(methode: string, url: string, corps?: string): Pr
   // les actions qui la renvoient elles-mêmes.
   const refuser = (proposee: Entite, action?: Action): ReponseTest => {
     const f = r.refus ?? {}
-    if (f.statut) return erreurException(f.statut, f.message ?? '', r.controleur)
+    if (f.statut) {
+      const message = (methode === 'PUT' && f.messagePut) || f.message || ''
+      return f.simple ? erreurSimple(message) : erreurException(f.statut, message, r.controleur)
+    }
     if ('valeur' in f) return reponse(200, JSON.stringify({ '@odata.context': `${base}/$metadata#Edm.Boolean`, value: f.valeur }))
     if (!r.refus && action?.refusId !== undefined) return entiteReponse({ ...modeleRecu({}), Id: action.refusId })
-    if (!f.echo && r.vide?.erreur) return reponse(r.vide.erreur.statut, r.vide.erreur.corps, r.vide.erreur.type)
-    const e = f.echo ? proposee : entiteVide(r)
+    if (!f.echo && f.id === undefined && r.vide?.erreur) return reponse(r.vide.erreur.statut, r.vide.erreur.corps, r.vide.erreur.type)
+    const e = f.echo ? proposee : f.neuve ? Object.fromEntries(r.champs.map(([nom, type, , , collection]) => [nom, f.nuls?.includes(nom) ? null
+      : collection ? [] : type === 'String' ? '' : type === 'Boolean' ? false : typeof defautType(type, false, false) === 'number' ? 0 : null])) : entiteVide(r)
     const id = f.id ?? (f.echo ? e.Id : -1)
     return reponse(200, JSON.stringify({ '@odata.context': contexte(base, prefixe, setNom, '/$entity'), ...faconner(e, null, r.cleType, ctx), Id: id }))
   }
 
-  const manque = (e: Entite) => r.obligatoires.filter(n => {
+  // Navigation exigée (Campus d'Enseignant) : contrôlée à la création seulement, la ligne enregistrée ne la porte pas.
+  const manque = (e: Entite, avant?: Entite) => r.obligatoires.filter(n => {
+    if (avant && !champs.has(n)) return false
     const v = e[n]
     return v === undefined || v === null || v === '' || (champs.get(n)?.[1] === 'Int64' && /Id$/.test(n) && v === 0)
   })
@@ -528,7 +556,7 @@ export async function executer(methode: string, url: string, corps?: string): Pr
   // parmi les lignes actives (la ligne elle-même exclue). « echo » : l'action renvoie alors l'entité reçue, non enregistrée.
   // avant : la ligne remplacée par un PUT.
   const invalide = (e: Entite, avant?: Entite): 'refus' | 'echo' | null => {
-    if (manque(e).length) return 'refus'
+    if (manque(e, avant).length) return 'refus'
     if (r.coherent && !analyserFiltre(r.coherent, r.cleType, ctx).ev(e)) return 'refus'
     const u = r.unique
     if (!u || (u.creationSeule && avant) || (u.inchange && avant && avant[u.inchange] === e[u.inchange])) return null
@@ -695,14 +723,18 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     }
     // Identifiant inconnu : l'action répond ce qu'elle a lu, comme une lecture de cet identifiant.
     if (!existante) {
+      if (r.introuvable) return erreurSimple(r.introuvable.replace('{cle}', k))
       if (r.vide?.erreur) return reponse(r.vide.erreur.statut, r.vide.erreur.corps, r.vide.erreur.type)
       return entiteReponse(entiteVide(r))
     }
     if (lu === null) {
       if (action.corpsLu === 'apres') return corpsNull()
+      if (r.exige?.length || action.valeursLues) return corpsNull()
       // Mapper.Map(null, entité) ne change rien : l'entité est enregistrée telle quelle.
       return entiteReponse(existante)
     }
+    const erreurCorps = controlerCorps(lu, action, false)
+    if (erreurCorps) return erreurCorps
     // L'entité est remplacée par le modèle reçu, puis contrôlée comme à la création.
     const modifiee = appliquerCorps(existante, lu)
     modifiee[nomCle] = typeCle === 'Guid' ? k : Number(k)
@@ -763,6 +795,8 @@ export async function executer(methode: string, url: string, corps?: string): Pr
       return retourPrimitif(action, (() => {
       const lu = lireCorps()
       if (lu === null && action.corpsLu === 'avant') return corpsNull()
+      const erreurCorps = lu === null ? null : controlerCorps(lu, action, true)
+      if (erreurCorps) return erreurCorps
       if (action.renvoieCorps && lu !== null) {
         const recu = modeleRecu(lu)
         const raison = invalide(recu)

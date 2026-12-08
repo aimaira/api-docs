@@ -555,7 +555,7 @@ if (fs.existsSync(indexFile)) {
 // liste (pages.json, liste) et ses surcharges (reference/mode-test.json). Chargé par le navigateur seulement en mode test.
 const modeTestFile = path.join(srcDir, 'public', 'mode-test', 'modele.json');
 const surcharges = fs.existsSync(path.join(repo, 'reference/mode-test.json')) ? readJson('reference/mode-test.json').ressources ?? {} : {};
-const SURCHARGES_CONNUES = ['refus', 'listeSansFiltre', 'listeSansResultat', 'code', 'serveur', 'remplace', 'lectureParCle', 'coherent', 'unique', 'refusSuppression'];
+const SURCHARGES_CONNUES = ['refus', 'listeSansFiltre', 'listeSansResultat', 'code', 'serveur', 'remplace', 'lectureParCle', 'coherent', 'unique', 'refusSuppression', 'exige', 'introuvable'];
 // Propriétés citées par une expression $filter de mode-test.json (chaînes retirées ; fonctions et mots-clés en minuscules).
 const proprietesDe = expr => [...(expr ?? '').replace(/'(?:[^']|'')*'/g, '').matchAll(/\b[A-Z]\w*/g)].map(m => m[0]);
 const modeTest = { baseUrl: config.baseUrl, ressources: {}, types: {}, fonctions: [] };
@@ -608,6 +608,8 @@ const actionsDe = set => set.operations.map(o => ({ nom: o.method, verbes: o.ver
   collection: (o.returnsCollection ?? o.kind === 'collection') ? 1 : 0, ...requeteDe(o),
   // Corps déréférencé par l'action : un corps impossible à lier (null) y lève une NullReferenceException.
   ...(o.bodyDereference ? { corpsLu: o.bodyDereference === 'beforeCheck' ? 'avant' : 'apres' } : {}),
+  // Champs nullables dont l'action lit .Value avant tout contrôle : absents ou null, InvalidOperationException.
+  ...(o.nullableValueReads ? { valeursLues: o.nullableValueReads } : {}),
   // Action qui renvoie le corps reçu (DTO rempli à la main) ; Id de l'entité neuve renvoyée pour un refus.
   ...(o.returnsBody ? { renvoieCorps: 1 } : {}), ...(o.refusalId != null ? { refusId: o.refusalId } : {}),
   // Paramètre lu dans le corps par un GET : sans corps, Web API échoue à le lier (400).

@@ -3,7 +3,8 @@
     "Surcharges du mode test de « Essayer l'API » (scripts/reference.mjs les fusionne au modèle de GraphV1 dans src/public/mode-test/modele.json).",
     "Le modèle exporté donne les champs, les données obligatoires et les opérations ; reference/entites-vides.json les valeurs par défaut et la réponse à un identifiant inconnu.",
     "Ici, seulement ce que ni l'un ni l'autre ne dit, vérifié dans le code de GraphV1 :",
-    "  refus : réponse d'une écriture refusée, si ce n'est pas l'entité vide avec Id à -1 ({ \"id\": -65538 } pour l'Id propre au refus, { \"echo\": true } pour le corps reçu renvoyé tel quel, { \"statut\": 400, \"message\": \"…\" }, { \"valeur\": false }) ;",
+    "  refus : réponse d'une écriture refusée, si ce n'est pas l'entité vide avec Id à -1 ({ \"id\": -65538 } pour l'Id propre au refus, { \"echo\": true } pour le corps reçu renvoyé tel quel, { \"statut\": 400, \"message\": \"…\" }, \"messagePut\" pour un PUT, \"simple\": 1 pour une erreur de Request.CreateErrorResponse, { \"neuve\": 1, \"nuls\": [\"…\"] } pour une entité Ent_* neuve (chaîne vide, zéro, false) aux champs non mappés nuls, { \"valeur\": false }) ;",
+    "  exige : contrôles de l'action avant l'enregistrement, en erreur simple ({ \"champ\", \"message\" }, \"creation\": 1 si le champ manque ou est vide à la création, \"vide\": 1 si un PUT vide la liste) ; introuvable : message d'un PUT sur un identifiant inconnu ({cle} remplacé) ;",
     "  listeSansFiltre : réponse d'une liste sans son filtre obligatoire, si ce n'est pas une liste vide ({ \"statut\": 400 } pour un BadRequest() sans corps, message en plus s'il y en a un ; { \"champNul\": \"Champ\" } quand l'action rend alors les seules lignes où ce champ est nul) ;",
     "  listeSansResultat : réponse d'une liste filtrée sur un code inconnu, quand l'action lève une exception au lieu de rendre une liste vide (statut, message, classe de l'exception) ;",
     "  code : numérotation posée par le serveur quand le champ est vide ({ \"champ\": \"Numero\", \"format\": \"C{000000}\" }) ;",
@@ -26,7 +27,14 @@
     "Tuteur": { "refus": { "echo": true } },
     "Cours": { "refus": { "echo": true } },
     "ReferenceECTS": { "refus": { "echo": true } },
-    "Enseignant": { "refus": { "statut": 400, "message": "L'enseignant n'a pas pu être enregistré." } },
+    "Enseignant": {
+      "refus": { "statut": 400, "simple": 1, "message": "L'enseignant n'a pas pu être créé.", "messagePut": "L'enseignant n'a pas pu être modifié." },
+      "exige": [
+        { "champ": "Campus", "creation": 1, "message": "Campus est obligatoire : un enseignant a toujours au moins un campus." },
+        { "champ": "Campus", "vide": 1, "message": "Un enseignant doit toujours conserver au moins une liaison avec un campus." }
+      ],
+      "introuvable": "L'enseignant {cle} est introuvable."
+    },
     "MinimumSocial": { "refus": { "valeur": false } },
     "NatureContrat": { "refus": { "valeur": false } },
     "Convention": { "refus": { "echo": true }, "listeSansResultat": { "statut": 400, "message": "Sequence contains no elements", "classe": "System.Linq.Enumerable" }, "coherent": "Code ne null and Code ne '' and ApprenantId gt 0", "refusSuppression": [{ "ressource": "EcheanceApprentissageConvention", "champ": "ConventionId" }] },
@@ -74,7 +82,7 @@
     "selection/CSP": { "refus": { "id": -524290 } },
     "selection/Pays": { "refus": { "id": -589826 } },
     "selection/Validation": { "refus": { "id": -1376258 }, "coherent": "TypeValidation ne null and TypeValidation ne '' and IdReference gt 0", "serveur": { "Date": "maintenant" } },
-    "Seance": { "coherent": "Debut ne null and Fin ne null and Debut le Fin" },
+    "Seance": { "coherent": "Debut ne null and Fin ne null and Debut le Fin", "refus": { "id": -1, "neuve": 1, "nuls": ["NomSalle", "NomTypeSeance", "NomGroupe", "ToolTip", "NbPresent", "NbAbsent", "NbTotal"] } },
     "Rattrapage": { "coherent": "InscriptionCoursId gt 0 and Note ge 0" },
     "Groupe": { "coherent": "Nom ne null and Nom ne '' and (PeriodeId gt 0 or SequenceId gt 0 or CoursId gt 0)" },
     "InscriptionGroupe": { "coherent": "(ApprenantId gt 0 or GroupeFilsId gt 0) and GroupeId gt 0" },
