@@ -32,11 +32,6 @@ curl https://myapi.aimaira.net/GraphV1/CreneauSessionRecrutement/2230740 \
 
 ## Créer un créneau d’une voie d’admission
 
-### Données obligatoires
-
-- `CreneauId` *(voir [Créneau](/reference/ressources/admission/creneau))*
-- `SessionRecrutementId`, identifiant de la voie d'admission *(voir [Voie d’admission](/reference/ressources/admission/voie-d-admission))*
-
 ::: code-group
 
 ```bash [cURL]
@@ -44,6 +39,8 @@ curl https://myapi.aimaira.net/GraphV1/CreneauSessionRecrutement \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
+  "Nom": "Nom",
+  "Code": "CODE",
   "CreneauId": 2802041,
   "SessionRecrutementId": 2013068
 }' \
@@ -60,8 +57,8 @@ curl https://myapi.aimaira.net/GraphV1/CreneauSessionRecrutement \
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#CreneauSessionRecrutement/$entity",
   "Id": 2230740,
-  "Nom": "",
-  "Code": "",
+  "Nom": "Nom",
+  "Code": "CODE",
   "CreneauId": 2802041,
   "SessionRecrutementId": 2013068
 }
@@ -80,8 +77,8 @@ curl https://myapi.aimaira.net/GraphV1/CreneauSessionRecrutement/2230740 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Nom": "",
-  "Code": "",
+  "Nom": "Nom",
+  "Code": "CODE",
   "CreneauId": 2802041,
   "SessionRecrutementId": 2013068
 }' \
@@ -98,8 +95,8 @@ curl https://myapi.aimaira.net/GraphV1/CreneauSessionRecrutement/2230740 \
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#CreneauSessionRecrutement/$entity",
   "Id": 2230740,
-  "Nom": "",
-  "Code": "",
+  "Nom": "Nom",
+  "Code": "CODE",
   "CreneauId": 2802041,
   "SessionRecrutementId": 2013068
 }

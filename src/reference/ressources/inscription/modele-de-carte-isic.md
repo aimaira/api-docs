@@ -74,10 +74,6 @@ curl https://myapi.aimaira.net/GraphV1/TemplateISIC/2104131 \
 
 Type de carte du modèle. Toujours écrit : s'il est omis, il vaut 0 et remplace la valeur existante.
 
-### Données obligatoires
-
-- `Nom`, nom ou libellé de la ressource
-
 ::: code-group
 
 ```bash [cURL]
@@ -85,7 +81,12 @@ curl https://myapi.aimaira.net/GraphV1/TemplateISIC \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "Nom": "Nom"
+  "Nom": "Nom",
+  "Code": "CODE",
+  "EntiteJuridiqueId": 2064583,
+  "Field": "texte",
+  "TypeCarte": 1,
+  "IsiPortalId": 2316463
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -101,11 +102,11 @@ curl https://myapi.aimaira.net/GraphV1/TemplateISIC \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TemplateISIC/$entity",
   "Id": 2104131,
   "Nom": "Nom",
-  "Code": "",
-  "EntiteJuridiqueId": 0,
-  "Field": "",
-  "TypeCarte": 0,
-  "IsiPortalId": null
+  "Code": "CODE",
+  "EntiteJuridiqueId": 2064583,
+  "Field": "texte",
+  "TypeCarte": 1,
+  "IsiPortalId": 2316463
 }
 ```
 
@@ -123,11 +124,11 @@ curl https://myapi.aimaira.net/GraphV1/TemplateISIC/2104131 \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "Nom",
-  "Code": "",
-  "EntiteJuridiqueId": 0,
-  "Field": "",
-  "TypeCarte": 0,
-  "IsiPortalId": null
+  "Code": "CODE",
+  "EntiteJuridiqueId": 2064583,
+  "Field": "texte",
+  "TypeCarte": 1,
+  "IsiPortalId": 2316463
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -143,11 +144,11 @@ curl https://myapi.aimaira.net/GraphV1/TemplateISIC/2104131 \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#TemplateISIC/$entity",
   "Id": 2104131,
   "Nom": "Nom",
-  "Code": "",
-  "EntiteJuridiqueId": 0,
-  "Field": "",
-  "TypeCarte": 0,
-  "IsiPortalId": null
+  "Code": "CODE",
+  "EntiteJuridiqueId": 2064583,
+  "Field": "texte",
+  "TypeCarte": 1,
+  "IsiPortalId": 2316463
 }
 ```
 

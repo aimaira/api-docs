@@ -68,4 +68,20 @@ curl https://myapi.aimaira.net/GraphV1/NiveauEtude/2390690 \
 
 :::
 
+## Supprimer un niveau d’études
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/NiveauEtude/2390690 \
+  --request DELETE \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+La réponse est vide (code HTTP 204).
+
 <!-- reference:end -->

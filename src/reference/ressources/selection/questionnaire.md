@@ -42,10 +42,6 @@ curl https://myapi.aimaira.net/GraphV1/selection/Survey/2022264 \
 
 Catégorie du questionnaire. Valeurs possibles : 0 (par défaut), 1 (convention), 2 (pédagogie), 100 (évaluation de candidat).
 
-### Données obligatoires
-
-- `DebutOuverture`, date d'ouverture du questionnaire
-
 ::: code-group
 
 ```bash [cURL]
@@ -53,7 +49,14 @@ curl https://myapi.aimaira.net/GraphV1/selection/Survey \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "DebutOuverture": "2026-09-01T08:00:00+02:00"
+  "Json": "texte",
+  "Libelle": "texte",
+  "DebutOuverture": "2026-09-01T08:00:00+02:00",
+  "FinOuverture": "2026-09-01T10:00:00+02:00",
+  "CategorieSurveyId": 2321191,
+  "RefId": 2140271,
+  "Nom": "Nom",
+  "Code": "CODE"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -68,14 +71,14 @@ curl https://myapi.aimaira.net/GraphV1/selection/Survey \
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Survey/$entity",
   "Id": 2022264,
-  "Nom": "",
-  "Code": "",
-  "Json": "",
-  "Libelle": null,
+  "Nom": "Nom",
+  "Code": "CODE",
+  "Json": "texte",
+  "Libelle": "texte",
   "DebutOuverture": "2026-09-01T08:00:00+02:00",
-  "FinOuverture": null,
-  "CategorieSurveyId": 0,
-  "RefId": null
+  "FinOuverture": "2026-09-01T10:00:00+02:00",
+  "CategorieSurveyId": 2321191,
+  "RefId": 2140271
 }
 ```
 
@@ -92,14 +95,14 @@ curl https://myapi.aimaira.net/GraphV1/selection/Survey/2022264 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Nom": "",
-  "Code": "",
-  "Json": "",
-  "Libelle": null,
+  "Nom": "Nom",
+  "Code": "CODE",
+  "Json": "texte",
+  "Libelle": "texte",
   "DebutOuverture": "2026-09-01T08:00:00+02:00",
-  "FinOuverture": null,
-  "CategorieSurveyId": 0,
-  "RefId": null
+  "FinOuverture": "2026-09-01T10:00:00+02:00",
+  "CategorieSurveyId": 2321191,
+  "RefId": 2140271
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -114,14 +117,14 @@ curl https://myapi.aimaira.net/GraphV1/selection/Survey/2022264 \
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/selection/$metadata#Survey/$entity",
   "Id": 2022264,
-  "Nom": "",
-  "Code": "",
-  "Json": "",
-  "Libelle": null,
+  "Nom": "Nom",
+  "Code": "CODE",
+  "Json": "texte",
+  "Libelle": "texte",
   "DebutOuverture": "2026-09-01T08:00:00+02:00",
-  "FinOuverture": null,
-  "CategorieSurveyId": 0,
-  "RefId": null
+  "FinOuverture": "2026-09-01T10:00:00+02:00",
+  "CategorieSurveyId": 2321191,
+  "RefId": 2140271
 }
 ```
 

@@ -19760,13 +19760,13 @@
               "bodyDereference": null,
               "bodyParameter": null,
               "enableQuery": true,
-              "kind": "collection",
+              "kind": "entity",
               "listFilters": null,
               "method": "Delete",
               "navigation": null,
               "nullableValueReads": null,
               "parameters": [
-                "id"
+                "key"
               ],
               "queryOptionsRead": [],
               "refusalId": null,
@@ -34857,13 +34857,13 @@
               "bodyDereference": null,
               "bodyParameter": null,
               "enableQuery": false,
-              "kind": "collection",
+              "kind": "entity",
               "listFilters": null,
               "method": "Delete",
               "navigation": null,
               "nullableValueReads": null,
               "parameters": [
-                "id"
+                "key"
               ],
               "queryOptionsRead": [],
               "refusalId": null,
@@ -34882,13 +34882,13 @@
               "bodyDereference": null,
               "bodyParameter": null,
               "enableQuery": true,
-              "kind": "collection",
+              "kind": "entity",
               "listFilters": null,
               "method": "Get",
               "navigation": null,
               "nullableValueReads": null,
               "parameters": [
-                "id"
+                "key"
               ],
               "queryOptionsRead": [],
               "refusalId": null,
@@ -34932,13 +34932,13 @@
               "bodyDereference": "afterCheck",
               "bodyParameter": "typeSignature",
               "enableQuery": false,
-              "kind": "collection",
+              "kind": "entity",
               "listFilters": null,
               "method": "Put",
               "navigation": null,
               "nullableValueReads": null,
               "parameters": [
-                "id",
+                "key",
                 "typeSignature"
               ],
               "queryOptionsRead": [],
@@ -34957,9 +34957,17 @@
           ],
           "storage": {
             "dateOnly": [],
+            "deletion": {
+              "keyReadFilters": false,
+              "listFilters": null
+            },
             "notStored": [],
             "readTrimmed": [],
-            "readTrimmedEnd": []
+            "readTrimmedEnd": [
+              "Code",
+              "LibelleExterne",
+              "Nom"
+            ]
           }
         },
         {
@@ -43087,10 +43095,7 @@
             }
           ],
           "remarks": null,
-          "requiredOnCreate": [
-            "CreneauId",
-            "SessionRecrutementId"
-          ]
+          "requiredOnCreate": []
         },
         "GraphV1.Cycle": {
           "abstract": false,
@@ -44434,9 +44439,7 @@
           ],
           "remarks": "Le nom doit être unique dans le campus : une création ou une modification qui reprend le nom d'un autre diplôme préparé du campus est rejetée.",
           "requiredOnCreate": [
-            "Code",
-            "EntiteJuridiqueId",
-            "Nom"
+            "Code"
           ]
         },
         "GraphV1.DiplomeProfessionnalisation": {
@@ -44759,9 +44762,7 @@
           ],
           "remarks": "Le nom doit être unique dans le campus : une création ou une modification qui reprend le nom d'un autre domaine du campus est rejetée.",
           "requiredOnCreate": [
-            "Code",
-            "EntiteJuridiqueId",
-            "Nom"
+            "Code"
           ]
         },
         "GraphV1.DomaineDiplome": {
@@ -49052,10 +49053,10 @@
             "DateSynchronisation": [],
             "Debut": [],
             "Enseignants": [],
-            "EntiteJuridique": [],
-            "EntiteJuridiqueId": [
+            "EntiteJuridique": [
               "ignoredOnWrite"
             ],
+            "EntiteJuridiqueId": [],
             "Fin": [],
             "Id": [],
             "Nom": [
@@ -49285,10 +49286,10 @@
             "DateSynchronisation": [],
             "Debut": [],
             "Enseignants": [],
-            "EntiteJuridique": [],
-            "EntiteJuridiqueId": [
+            "EntiteJuridique": [
               "ignoredOnWrite"
             ],
+            "EntiteJuridiqueId": [],
             "Fin": [],
             "Id": [],
             "Nom": [
@@ -53430,9 +53431,7 @@
             }
           ],
           "remarks": "La création d'un message notifie le service d'envoi.",
-          "requiredOnCreate": [
-            "MessageTypeId"
-          ]
+          "requiredOnCreate": []
         },
         "GraphV1.MessageTransform": {
           "abstract": false,
@@ -57682,7 +57681,7 @@
               "kind": "property",
               "name": "Note",
               "nullable": true,
-              "remarks": "Doit être positive ou nulle, sinon l'enregistrement est refusé.",
+              "remarks": "Doit être positive ou nulle, sinon l'enregistrement est refusé. Absente à la création, elle vaut 0.",
               "type": "Edm.Double"
             },
             {
@@ -57718,8 +57717,7 @@
           ],
           "remarks": "À l'enregistrement, le serveur recalcule la moyenne de l'apprenant au cours.",
           "requiredOnCreate": [
-            "InscriptionCoursId",
-            "Note"
+            "InscriptionCoursId"
           ]
         },
         "GraphV1.Recipient": {
@@ -59136,10 +59134,10 @@
             "DateSynchronisation": [],
             "Debut": [],
             "Enseignants": [],
-            "EntiteJuridique": [],
-            "EntiteJuridiqueId": [
+            "EntiteJuridique": [
               "ignoredOnWrite"
             ],
+            "EntiteJuridiqueId": [],
             "Fin": [],
             "Id": [],
             "Nom": [
@@ -62556,9 +62554,7 @@
             }
           ],
           "remarks": null,
-          "requiredOnCreate": [
-            "Nom"
-          ]
+          "requiredOnCreate": []
         },
         "GraphV1.TemplateMessage": {
           "abstract": false,
@@ -76988,9 +76984,7 @@
             }
           ],
           "remarks": null,
-          "requiredOnCreate": [
-            "DebutOuverture"
-          ]
+          "requiredOnCreate": []
         },
         "GraphV1.Telephone": {
           "abstract": false,
@@ -78528,9 +78522,7 @@
             }
           ],
           "remarks": "La création d'un message notifie le service d'envoi.",
-          "requiredOnCreate": [
-            "MessageTypeId"
-          ]
+          "requiredOnCreate": []
         },
         "GraphV1.MessageType": {
           "abstract": false,

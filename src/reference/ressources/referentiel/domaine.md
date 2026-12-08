@@ -72,9 +72,7 @@ curl https://myapi.aimaira.net/GraphV1/Domaine/2453660 \
 
 ### Données obligatoires
 
-- `Nom`, nom ou libellé de la ressource
 - `Code`, code de la ressource
-- `EntiteJuridiqueId`, identifiant du campus du domaine *(voir [Campus](/reference/ressources/core/campus))*
 
 ::: code-group
 
@@ -83,8 +81,8 @@ curl https://myapi.aimaira.net/GraphV1/Domaine \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "Nom": "Nom",
   "Code": "CODE",
+  "Nom": "Nom",
   "EntiteJuridiqueId": 2064583
 }' \
   -u 'nomdutilisateur:motdepasse'

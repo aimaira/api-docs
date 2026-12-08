@@ -44,12 +44,11 @@ curl https://myapi.aimaira.net/GraphV1/Rattrapage/2171642 \
 
 #### `Note`
 
-Note obtenue au rattrapage. Doit être positive ou nulle, sinon l'enregistrement est refusé.
+Note obtenue au rattrapage. Doit être positive ou nulle, sinon l'enregistrement est refusé. Absente à la création, elle vaut 0.
 
 ### Données obligatoires
 
 - `InscriptionCoursId` *(voir [Inscription à un cours](/reference/ressources/pedagogie/inscription-a-un-cours))*
-- `Note`, note obtenue au rattrapage
 
 ::: code-group
 

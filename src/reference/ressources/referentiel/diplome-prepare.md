@@ -76,9 +76,7 @@ curl https://myapi.aimaira.net/GraphV1/DiplomePrepare/2588000 \
 
 ### Données obligatoires
 
-- `Nom`, nom ou libellé de la ressource
 - `Code`, code de la ressource
-- `EntiteJuridiqueId`, identifiant du campus du diplôme préparé *(voir [Campus](/reference/ressources/core/campus))*
 
 ::: code-group
 
@@ -87,8 +85,8 @@ curl https://myapi.aimaira.net/GraphV1/DiplomePrepare \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "Nom": "Nom",
   "Code": "CODE",
+  "Nom": "Nom",
   "EntiteJuridiqueId": 2064583
 }' \
   -u 'nomdutilisateur:motdepasse'

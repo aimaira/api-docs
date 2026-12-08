@@ -856,7 +856,10 @@
       "page": "pedagogie/rattrapage",
       "nom": "rattrapage",
       "un": "un rattrapage",
-      "les": "les rattrapages"
+      "les": "les rattrapages",
+      "exemple": {
+        "Note": 10
+      }
     },
     "Bibliographie": {
       "page": "pedagogie/reference-bibliographique",
@@ -1122,13 +1125,21 @@
       "page": "referentiel/diplome-prepare",
       "nom": "diplôme préparé",
       "un": "un diplôme préparé",
-      "les": "les diplômes préparés"
+      "les": "les diplômes préparés",
+      "exemple": {
+        "Nom": "Nom",
+        "EntiteJuridiqueId": 2064583
+      }
     },
     "Domaine": {
       "page": "referentiel/domaine",
       "nom": "domaine",
       "un": "un domaine",
-      "les": "les domaines"
+      "les": "les domaines",
+      "exemple": {
+        "Nom": "Nom",
+        "EntiteJuridiqueId": 2064583
+      }
     },
     "Message": {
       "page": "referentiel/e-mail-sortant",
@@ -1898,7 +1909,10 @@
       "page": "selection/questionnaire",
       "nom": "questionnaire",
       "un": "un questionnaire",
-      "les": "les questionnaires"
+      "les": "les questionnaires",
+      "exemple": {
+        "DebutOuverture": "2026-09-01T08:00:00+02:00"
+      }
     },
     "selection/ReferenceExterne": {
       "page": "selection/reference-externe",

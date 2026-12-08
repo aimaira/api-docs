@@ -11230,17 +11230,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/CreneauSessionRecrutement"
-                  },
-                  {
-                    "required": [
-                      "CreneauId",
-                      "SessionRecrutementId"
-                    ]
-                  }
-                ]
+                "$ref": "#/components/schemas/CreneauSessionRecrutement"
               }
             }
           }
@@ -14233,9 +14223,7 @@
                   },
                   {
                     "required": [
-                      "Code",
-                      "EntiteJuridiqueId",
-                      "Nom"
+                      "Code"
                     ]
                   }
                 ]
@@ -15307,9 +15295,7 @@
                   },
                   {
                     "required": [
-                      "Code",
-                      "EntiteJuridiqueId",
-                      "Nom"
+                      "Code"
                     ]
                   }
                 ]
@@ -27859,16 +27845,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/messages.Message2"
-                  },
-                  {
-                    "required": [
-                      "MessageTypeId"
-                    ]
-                  }
-                ]
+                "$ref": "#/components/schemas/messages.Message2"
               }
             }
           }
@@ -39005,8 +38982,7 @@
                   },
                   {
                     "required": [
-                      "InscriptionCoursId",
-                      "Note"
+                      "InscriptionCoursId"
                     ]
                   }
                 ]
@@ -51381,16 +51357,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/selection.Survey"
-                  },
-                  {
-                    "required": [
-                      "DebutOuverture"
-                    ]
-                  }
-                ]
+                "$ref": "#/components/schemas/selection.Survey"
               }
             }
           }
@@ -57622,16 +57589,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "allOf": [
-                  {
-                    "$ref": "#/components/schemas/TemplateISIC"
-                  },
-                  {
-                    "required": [
-                      "Nom"
-                    ]
-                  }
-                ]
+                "$ref": "#/components/schemas/TemplateISIC"
               }
             }
           }
@@ -64465,103 +64423,6 @@
       }
     },
     "/TypeSignature": {
-      "get": {
-        "tags": [
-          "Référentiel"
-        ],
-        "operationId": "TypeSignature_list",
-        "summary": "Lister les types de signature",
-        "description": "Récupération d'un type signature Aucune liste n'est proposée : un type de signature se lit, se modifie et se supprime uniquement par son identifiant.",
-        "parameters": [
-          {
-            "in": "query",
-            "name": "$filter",
-            "description": "Filtre OData, par exemple `Code eq 'CODE'`.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "$select",
-            "description": "Champs à renvoyer, séparés par des virgules.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "$expand",
-            "description": "Entités liées à inclure dans la réponse, séparées par des virgules.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "$orderby",
-            "description": "Tri, par exemple `Nom desc`.",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "in": "query",
-            "name": "$top",
-            "description": "Nombre maximal de résultats.",
-            "schema": {
-              "type": "integer",
-              "minimum": 0
-            }
-          },
-          {
-            "in": "query",
-            "name": "$skip",
-            "description": "Nombre de résultats à sauter.",
-            "schema": {
-              "type": "integer",
-              "minimum": 0
-            }
-          },
-          {
-            "in": "query",
-            "name": "$count",
-            "description": "Ajoute le nombre total de résultats (`@odata.count`).",
-            "schema": {
-              "type": "boolean"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Liste",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "@odata.context": {
-                      "type": "string"
-                    },
-                    "@odata.count": {
-                      "type": "integer"
-                    },
-                    "value": {
-                      "type": "array",
-                      "items": {
-                        "$ref": "#/components/schemas/TypeSignature"
-                      }
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "externalDocs": {
-          "url": "https://aimaira.github.io/api-docs/reference/ressources/referentiel/type-de-signature"
-        }
-      },
       "post": {
         "tags": [
           "Référentiel"
@@ -64629,6 +64490,57 @@
         "responses": {
           "204": {
             "description": "Supprimé"
+          }
+        },
+        "externalDocs": {
+          "url": "https://aimaira.github.io/api-docs/reference/ressources/referentiel/type-de-signature"
+        }
+      },
+      "get": {
+        "tags": [
+          "Référentiel"
+        ],
+        "operationId": "TypeSignature_get",
+        "summary": "Récupérer un type de signature avec son identifiant",
+        "description": "Récupération d'un type signature",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "description": "Identifiant (`Id`).",
+            "schema": {
+              "type": "integer",
+              "format": "int64"
+            }
+          },
+          {
+            "in": "query",
+            "name": "$select",
+            "description": "Champs à renvoyer, séparés par des virgules.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "$expand",
+            "description": "Entités liées à inclure dans la réponse, séparées par des virgules.",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Trouvé. Un identifiant inconnu renvoie une entité vide, avec `Id` à 0.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TypeSignature"
+                }
+              }
+            }
           }
         },
         "externalDocs": {
@@ -80549,7 +80461,7 @@
                 "type": "number",
                 "format": "double",
                 "nullable": true,
-                "description": "Note obtenue au rattrapage. Doit être positive ou nulle, sinon l'enregistrement est refusé."
+                "description": "Note obtenue au rattrapage. Doit être positive ou nulle, sinon l'enregistrement est refusé. Absente à la création, elle vaut 0."
               },
               "Date": {
                 "type": "string",

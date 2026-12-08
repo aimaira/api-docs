@@ -58,10 +58,6 @@ curl https://myapi.aimaira.net/GraphV1/messages/Message/2310253 \
 
 Non enregistré à l'écriture. Lecture seule.
 
-### Données obligatoires
-
-- `MessageTypeId` *(voir [Type de message](/reference/ressources/referentiel/type-de-message))*
-
 ::: code-group
 
 ```bash [cURL]
@@ -69,7 +65,24 @@ curl https://myapi.aimaira.net/GraphV1/messages/Message \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "MessageTypeId": 2310081
+  "Statut": "EnCoursCreation",
+  "MessageTypeId": 2310081,
+  "Retry": 1,
+  "Provenance": "texte",
+  "Destination": "texte",
+  "FromAddress": "texte",
+  "FromName": "texte",
+  "ReplyToAddress": "texte",
+  "Titre": "texte",
+  "IsHtml": false,
+  "Contenu": "texte",
+  "DateCreation": "2026-09-01T08:00:00+02:00",
+  "DateEnvoi": "2026-09-01T08:00:00+02:00",
+  "ParentId": 2482344,
+  "ExternalMessageId": "texte",
+  "Source": "texte",
+  "Nom": "Nom",
+  "Code": "CODE"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -84,24 +97,24 @@ curl https://myapi.aimaira.net/GraphV1/messages/Message \
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/messages/$metadata#Message/$entity",
   "Id": 2310253,
-  "Nom": "",
-  "Code": "",
+  "Nom": "Nom",
+  "Code": "CODE",
   "Statut": "EnCoursCreation",
   "MessageTypeId": 2310081,
-  "Retry": 0,
-  "Provenance": "",
-  "Destination": "",
-  "FromAddress": "",
-  "FromName": "",
-  "ReplyToAddress": "",
-  "Titre": "",
+  "Retry": 1,
+  "Provenance": "texte",
+  "Destination": "texte",
+  "FromAddress": "texte",
+  "FromName": "texte",
+  "ReplyToAddress": "texte",
+  "Titre": "texte",
   "IsHtml": false,
-  "Contenu": "",
-  "DateCreation": null,
-  "DateEnvoi": null,
-  "ParentId": 0,
-  "ExternalMessageId": "",
-  "Source": ""
+  "Contenu": "texte",
+  "DateCreation": "2026-09-01T08:00:00+02:00",
+  "DateEnvoi": "2026-09-01T08:00:00+02:00",
+  "ParentId": 2482344,
+  "ExternalMessageId": "texte",
+  "Source": "texte"
 }
 ```
 
@@ -118,23 +131,23 @@ curl https://myapi.aimaira.net/GraphV1/messages/Message/2310253 \
   --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
-  "Nom": "",
-  "Code": "",
+  "Nom": "Nom",
+  "Code": "CODE",
   "Statut": "EnCoursCreation",
   "MessageTypeId": 2310081,
-  "Retry": 0,
-  "Provenance": "",
-  "Destination": "",
-  "FromAddress": "",
-  "FromName": "",
-  "ReplyToAddress": "",
-  "Titre": "",
+  "Retry": 1,
+  "Provenance": "texte",
+  "Destination": "texte",
+  "FromAddress": "texte",
+  "FromName": "texte",
+  "ReplyToAddress": "texte",
+  "Titre": "texte",
   "IsHtml": false,
-  "Contenu": "",
-  "DateCreation": null,
-  "DateEnvoi": null,
-  "ParentId": 0,
-  "ExternalMessageId": ""
+  "Contenu": "texte",
+  "DateCreation": "2026-09-01T08:00:00+02:00",
+  "DateEnvoi": "2026-09-01T08:00:00+02:00",
+  "ParentId": 2482344,
+  "ExternalMessageId": "texte"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -149,24 +162,24 @@ curl https://myapi.aimaira.net/GraphV1/messages/Message/2310253 \
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/messages/$metadata#Message/$entity",
   "Id": 2310253,
-  "Nom": "",
-  "Code": "",
+  "Nom": "Nom",
+  "Code": "CODE",
   "Statut": "EnCoursCreation",
   "MessageTypeId": 2310081,
-  "Retry": 0,
-  "Provenance": "",
-  "Destination": "",
-  "FromAddress": "",
-  "FromName": "",
-  "ReplyToAddress": "",
-  "Titre": "",
+  "Retry": 1,
+  "Provenance": "texte",
+  "Destination": "texte",
+  "FromAddress": "texte",
+  "FromName": "texte",
+  "ReplyToAddress": "texte",
+  "Titre": "texte",
   "IsHtml": false,
-  "Contenu": "",
-  "DateCreation": null,
-  "DateEnvoi": null,
-  "ParentId": 0,
-  "ExternalMessageId": "",
-  "Source": ""
+  "Contenu": "texte",
+  "DateCreation": "2026-09-01T08:00:00+02:00",
+  "DateEnvoi": "2026-09-01T08:00:00+02:00",
+  "ParentId": 2482344,
+  "ExternalMessageId": "texte",
+  "Source": "texte"
 }
 ```
 
