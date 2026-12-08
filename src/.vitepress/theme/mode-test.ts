@@ -654,17 +654,19 @@ export async function executer(methode: string, url: string, corps?: string): Pr
       if (!action) return nonPermis(methode)
       const lu = lireCorps()
       if (lu === null && action.corpsLu === 'avant') return corpsNull()
-      // Id d'une ligne existante : le POST la met à jour. Corps null : l'entité neuve reste telle quelle.
+      // Corps null : l'entité neuve reste telle quelle. Id positif reçu : l'entité neuve le garde, et l'enregistrement
+      // remplace la ligne de cet Id (champs absents compris) ; sans ligne, rien n'est écrit et l'entité est renvoyée.
       const idRecu = typeCle !== 'Guid' && typeof lu?.[nomCle] === 'number' && (lu[nomCle] as number) > 0 ? String(lu[nomCle]) : null
       const existante = idRecu !== null ? table[idRecu] : undefined
-      const proposee: Entite = lu === null ? { ...entiteVide(r) } : appliquerCorps(existante ?? entiteVide(r), lu)
-      if (existante) proposee[nomCle] = Number(idRecu)
+      const proposee: Entite = lu === null ? { ...entiteVide(r) } : appliquerCorps(entiteVide(r), lu)
+      if (idRecu !== null) proposee[nomCle] = Number(idRecu)
       // Numérotation posée par le serveur quand le champ est vide (avant le contrôle des obligatoires).
       if (r.code && !proposee[r.code.champ]) {
         const n = (s.compteurs[cle] = (s.compteurs[cle] ?? 0) + 1)
         proposee[r.code.champ] = r.code.format.replace(/\{(0+)\}/, (_, zeros: string) => String(n).padStart(zeros.length, '0'))
       }
       if (manque(proposee).length) return refuser(proposee)
+      if (idRecu !== null && !existante) return entiteReponse(proposee)
       const maintenant = Date.now()
       for (const [champ, valeur] of Object.entries(existante ? {} : r.serveur ?? {})) {
         if (proposee[champ] !== null && proposee[champ] !== undefined && proposee[champ] !== '') continue
