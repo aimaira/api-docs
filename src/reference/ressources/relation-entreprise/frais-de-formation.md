@@ -13,7 +13,7 @@ La liste n'est renvoyée que filtrée sur une convention (`$filter=ConventionId 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/DispositionFinanciere \
+curl 'https://myapi.aimaira.net/GraphV1/DispositionFinanciere?$filter=ConventionId%20eq%202143455' \
   -u 'nomdutilisateur:motdepasse'
 ```
 

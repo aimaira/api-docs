@@ -13,7 +13,7 @@ La liste ne renvoie un dossier que si la requête filtre sur `Path` avec une ég
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Directory \
+curl 'https://myapi.aimaira.net/GraphV1/Directory?$filter=Path%20eq%20%27/%27' \
   -u 'nomdutilisateur:motdepasse'
 ```
 

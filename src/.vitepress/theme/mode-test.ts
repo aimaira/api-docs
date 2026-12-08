@@ -14,8 +14,8 @@
 import { withBase } from 'vitepress'
 import {
   ErreurOData, analyserFiltre, analyserSelection, analyserTri, appliquer, aujourdhuiParis, minuitParis, compteOption, contexteSelection,
-  decimaliser, entierOption, faconner, selectionVide, trier, versParis,
-  type Champ, type Contexte, type Entite, type Filtre, type Navigation, type Selection, type Tri, type TypeInfo, type Valeur,
+  decimaliser, entierOption, faconner, preselection, selectionVide, trier, versParis,
+  type Champ, type FiltreAction, type Contexte, type Entite, type Filtre, type Navigation, type Selection, type Tri, type TypeInfo, type Valeur,
 } from './odata'
 import { lierCorps, type ModeleCorps } from './corps'
 
@@ -32,7 +32,7 @@ interface Ressource extends TypeInfo {
   vide: { entite?: Entite; erreur?: { statut: number; type: string; corps: string } } | null
   liste?: { filtre?: string[]; parametre?: string }
   refus?: { id?: number; echo?: boolean; statut?: number; message?: string; valeur?: Valeur }
-  listeSansFiltre?: { statut: number; message?: string }
+  listeSansFiltre?: { statut?: number; message?: string; champNul?: string }
   listeSansResultat?: { statut: number; message: string; classe: string }
   code?: { champ: string; format: string }
   serveur?: Record<string, Valeur>
@@ -113,6 +113,7 @@ const erreurEnableQuery = (message: string, interne?: { message: string; type: s
 }))
 
 // Erreur passée par le filtre d'exception de GraphV1 : l'action a levé `classe` (option lue par l'action, refus…).
+const ECHEC_REQUETE = "Processing of the HTTP request resulted in an exception. Please see the HTTP response returned by the 'Response' property of this exception for details."
 const erreurException = (status: number, message: string, classe: string, interne = '') => reponse(status, JSON.stringify({
   ErrorCode: 'Exception', Message: message, Target: null, Details: null,
   InnerError: {
@@ -264,7 +265,7 @@ function analyserOptions(options: Map<string, string>, doubles: Set<string>, req
   // EnableQuery : options inconnues, puis validation, puis analyse de ce que l'action n'a pas lu.
   for (const nom of options.keys()) {
     if (nom.startsWith('$') && (!OPTIONS.includes(nom) || nom === '$search')) {
-      return erreurException(400, "Processing of the HTTP request resulted in an exception. Please see the HTTP response returned by the 'Response' property of this exception for details.", 'Microsoft.AspNet.OData.EnableQueryAttribute')
+      return erreurException(400, ECHEC_REQUETE, 'Microsoft.AspNet.OData.EnableQueryAttribute')
     }
   }
   if (options.has('$skiptoken')) {
@@ -304,9 +305,10 @@ function lireCle(texte: string, type: string, segment = false): string | null {
 // lève alors une NullReferenceException.
 // renvoieCorps : l'action renvoie le corps reçu (DTO rempli à la main) ; refusId : Id de l'entité neuve qu'elle renvoie
 // pour un refus (return new Modele { Id = -1 }).
+// corpsGet : paramètre d'un GET lu dans le corps ; filtres : valeurs que l'action cherche dans $filter, dans l'ordre.
 interface Action {
   nom: string; verbes: string[]; params: string[]; collection: 0 | 1; eq: 0 | 1; lues: string[]; corpsLu?: 'avant' | 'apres'
-  renvoieCorps?: 1; refusId?: number
+  renvoieCorps?: 1; refusId?: number; corpsGet?: string; filtres?: FiltreAction[]
 }
 type Genre = 'entityset' | 'key' | '$count' | 'navigation' | 'property' | 'unresolved' | 'function'
 interface Segment { genre: Genre; nom?: string; cle?: string; nav?: Navigation }
@@ -424,7 +426,7 @@ export async function executer(methode: string, url: string, corps?: string): Pr
   const choisir = (noms: string[], parCle: boolean): Action | null => {
     for (const nom of noms) {
       for (const a of r.actions.filter(x => x.nom.toLowerCase() === nom.toLowerCase() && x.verbes.includes(methode))) {
-        const corpsParam = ['POST', 'PUT', 'PATCH'].includes(methode) ? a.params.filter(p => p !== 'key').pop() : undefined
+        const corpsParam = ['POST', 'PUT', 'PATCH'].includes(methode) ? a.params.filter(p => p !== 'key').pop() : a.corpsGet
         // Sur une route à clé, l'action doit la prendre ; ailleurs, elle ne peut pas.
         if (parCle !== a.params.includes('key')) continue
         if (a.params.every(p => p === 'key' || requete.has(p.toLowerCase()) || p === corpsParam)) return a
@@ -541,31 +543,32 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     let listeFiltree = false
     const exiger = (a: Analyse): ReponseTest | null => {
       listeFiltree = true
-      if (!exigences || !r.liste) return null
-      const exige = (r.liste.filtre ?? []).map(c => c.toLowerCase())
-      const presents = (a.filtre?.champs ?? (options.get('$filter') ? [...options.get('$filter')!.matchAll(/[A-Za-z_]\w*/g)].map(x => x[0]) : []))
-        .map(c => c.toLowerCase())
-      const parametre = r.liste.parametre ? requete.get(r.liste.parametre.toLowerCase()) : undefined
-      const sansFiltre = r.liste.parametre ? !parametre : exige.some(c => !presents.includes(c))
-      if (sansFiltre) {
-        if (r.listeSansFiltre) {
-          // BadRequest() sans message : corps vide.
-          return r.listeSansFiltre.message ? erreurException(r.listeSansFiltre.statut, r.listeSansFiltre.message, r.controleur) : reponse(r.listeSansFiltre.statut, '')
-        }
-        liste = []
-      } else if (r.listeSansResultat) {
-        // L'action cherche l'entité du code lu dans $filter et lève une exception si elle n'existe pas.
-        const champ = r.liste.filtre![0]
-        const m = (options.get('$filter') ?? '').match(new RegExp(`\\b${champ}\\s+eq\\s+'((?:[^']|'')*)'`))
-        const valeur = m ? m[1].replace(/''/g, "'") : null
-        if (!liste.some(e => e[champ] === valeur)) {
-          const f = r.listeSansResultat
-          return erreurException(f.statut, f.message, f.classe)
-        }
-      } else if (parametre) {
-        const champ = `${r.liste.parametre!.charAt(0).toUpperCase()}${r.liste.parametre!.slice(1)}`
-        liste = liste.filter(e => e[champ] === Number(parametre))
+      if (!exigences) return null
+      // Sans la valeur attendue, la liste déclarée (pages.json) est vide, ou BadRequest() sans message : corps vide.
+      const sansFiltre = () => {
+        const f = r.listeSansFiltre
+        if (f?.statut) return f.message ? erreurException(f.statut, f.message, r.controleur) : reponse(f.statut, '')
+        // États modèles d'EtatConvention (LST_ETAT_CONVENTION sans @PTP_ID) : les lignes où le champ est nul.
+        liste = f?.champNul ? liste.filter(e => e[f.champNul!] === null || e[f.champNul!] === undefined) : []
+        return null
       }
+      if (r.liste?.parametre) {
+        const parametre = requete.get(r.liste.parametre.toLowerCase())
+        if (!parametre) return sansFiltre()
+        const champ = `${r.liste.parametre.charAt(0).toUpperCase()}${r.liste.parametre.slice(1)}`
+        liste = liste.filter(e => e[champ] === Number(parametre))
+        return null
+      }
+      // L'action charge les lignes de la première valeur que ses assistants trouvent dans $filter.
+      let garde: ((e: Entite) => boolean) | null = null
+      for (const f of action.filtres ?? []) if ((garde = preselection(f, a.filtre, parType.get(type) ?? r))) break
+      if (!garde) return r.liste || r.listeSansFiltre ? sansFiltre() : null
+      // Recherche par code (First) : une exception si le code n'existe pas.
+      if (r.listeSansResultat && !liste.some(garde)) {
+        const f = r.listeSansResultat
+        return erreurException(f.statut, f.message, f.classe)
+      }
+      liste = liste.filter(garde)
       return null
     }
     const a = analyserOptions(options, doubles, action, true, parType.get(type) ?? r, ctx, exiger, type)
@@ -694,6 +697,8 @@ export async function executer(methode: string, url: string, corps?: string): Pr
     if (methode === 'GET') {
       const action = choisir([`Get${setNom}`, 'Get'], false)
       if (!action) return sansAction(url, setNom)
+      // Paramètre lu dans le corps : un GET n'en a pas, Web API échoue à le lier avant d'appeler l'action.
+      if (action.corpsGet) return erreurException(400, ECHEC_REQUETE, 'System.Web.Http.ModelBinding.FormatterParameterBinding')
       // Action de liste qui lit une clé dans la chaîne de requête (TypeSignature : ?id=1) : une entité.
       if (!action.collection) {
         const k = cleRequete(action)

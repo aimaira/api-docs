@@ -15,7 +15,7 @@ Recherche les e-mails d'une adresse : `$filter=Adresse eq 'mon.adresse@email.fr'
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Mail \
+curl 'https://myapi.aimaira.net/GraphV1/Mail?$filter=Adresse%20eq%20%27contact@exemple.fr%27' \
   -u 'nomdutilisateur:motdepasse'
 ```
 

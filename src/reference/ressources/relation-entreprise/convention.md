@@ -20,7 +20,7 @@ Les échéances d'une convention se listent avec `$filter=ConventionId eq 123456
 ::: code-group
 
 ```bash [cURL]
-curl 'https://myapi.aimaira.net/GraphV1/Convention?$filter=Code%20eq%20'CS00000079'' \
+curl 'https://myapi.aimaira.net/GraphV1/Convention?$filter=Code%20eq%20%27CS00000079%27' \
   -u 'nomdutilisateur:motdepasse'
 ```
 

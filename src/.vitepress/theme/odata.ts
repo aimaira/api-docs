@@ -192,7 +192,12 @@ function comparables(a: Type, b: Type): boolean {
 // Arbre lié : chaque nœud porte son type et sa fonction d'évaluation.
 
 interface Portee { e: Entite; vars: Record<string, Valeur> }
-interface Noeud { t: Type; ev(p: Portee): Valeur; chemin?: string[]; constante?: boolean; valeur?: Valeur; egalite?: { champ: string; valeur: Valeur } }
+// op, g et d : nœud binaire (BinaryOperatorNode) ; dans : éléments d'un in ; fn et args : appel de fonction. Les assistants
+// de GraphV1 parcourent cette structure pour trouver les valeurs qui présélectionnent les lignes.
+interface Noeud {
+  t: Type; ev(p: Portee): Valeur; chemin?: string[]; constante?: boolean; valeur?: Valeur
+  op?: string; g?: Noeud; d?: Noeud; dans?: Noeud[]; fn?: string; args?: Noeud[]
+}
 
 const collateur = new Intl.Collator('fr-FR', { sensitivity: 'variant' })
 
@@ -335,7 +340,7 @@ class Analyseur {
   logique(g: Noeud, d: Noeud, op: 'And' | 'Or'): Noeud {
     for (const n of [g, d]) if (n.t !== 'Edm.Boolean' && n.t !== 'null') this.incompatibles(g, d, op)
     const f = op === 'And' ? et : ou
-    return { t: 'Edm.Boolean', ev: p => f(g.ev(p), d.ev(p)) }
+    return { t: 'Edm.Boolean', ev: p => f(g.ev(p), d.ev(p)), op, g, d }
   }
   incompatibles(g: Noeud, d: Noeud, op: string): never {
     throw new ErreurOData(`A binary operator with incompatible types was detected. Found operand types '${nomType(g.t, this.ctx)}' and '${nomType(d.t, this.ctx)}' for operator kind '${op}'.`, C.binaire)
@@ -361,8 +366,6 @@ class Analyseur {
   comparer(g: Noeud, d: Noeud, mot: string): Noeud {
     if (!comparables(g.t, d.t) || estColl(g.t) || estColl(d.t)) this.incompatibles(g, d, OPERATEURS[mot])
     if ((estEntite(g.t) || estEntite(d.t)) && !(g.t === 'null' || d.t === 'null')) this.incompatibles(g, d, OPERATEURS[mot])
-    const egalite = mot === 'eq' && g.chemin?.length === 1 && d.constante ? { champ: g.chemin[0], valeur: d.valeur }
-      : mot === 'eq' && d.chemin?.length === 1 && g.constante ? { champ: d.chemin[0], valeur: g.valeur } : undefined
     const ev = (p: Portee) => {
       const a = g.ev(p), b = d.ev(p)
       if (mot === 'eq') return egal(a, b)
@@ -371,7 +374,7 @@ class Analyseur {
       const c = comparer(a, b)
       return mot === 'gt' ? c > 0 : mot === 'ge' ? c >= 0 : mot === 'lt' ? c < 0 : c <= 0
     }
-    return { t: 'Edm.Boolean', ev, egalite }
+    return { t: 'Edm.Boolean', ev, op: OPERATEURS[mot], g, d }
   }
   dans(g: Noeud): Noeud {
     if (this.j.g !== '(') this.attendu()
@@ -399,7 +402,7 @@ class Analyseur {
       if (conflit) throw new ErreurOData(`Cannot convert a value to target type '${g.t}' because of conflict between input format string/number and parameter 'IEEE754Compatible' false/true.`, C.litteral)
       if (!comparables(g.t, el.t)) this.incompatibles(g, el, 'Equal')
     }
-    return { t: 'Edm.Boolean', ev: p => { const a = g.ev(p); return elements.some(el => egal(a, el.ev(p))) } }
+    return { t: 'Edm.Boolean', ev: p => { const a = g.ev(p); return elements.some(el => egal(a, el.ev(p))) }, op: 'In', g, dans: elements }
   }
   additif(): Noeud {
     let g = this.multiplicatif()
@@ -423,7 +426,7 @@ class Analyseur {
     const t = largeur(g.t, d.t)
     const entier = estEntier(t)
     return {
-      t, ev: p => {
+      t, op: ARITH[mot], g, d, ev: p => {
         const a = g.ev(p) as number | null, b = d.ev(p) as number | null
         if (a === null || a === undefined || b === null || b === undefined) return null
         switch (mot) {
@@ -540,7 +543,7 @@ class Analyseur {
     const signature = f.params.find(ps => ps.length === types.length && ps.every((pt, i) => convient(types[i], pt)))
     if (!signature) throw new ErreurOData(`No function signature for the function with name '${f === FONCTIONS.matchesPattern ? 'matchesPattern' : nomMin}' matches the specified arguments. The function signatures considered are: ${f.signatures}.`, C.fonction)
     const retour = f.retour(types)
-    return { t: retour, ev: p => f.ev(args.map(a => a.ev(p))) }
+    return { t: retour, ev: p => f.ev(args.map(a => a.ev(p))), fn: nomMin, args }
   }
 
   // Chemin de propriétés : Champ, Navigation/Champ, Collection/any(x: …), variable de lambda.
@@ -631,20 +634,114 @@ export function trouverPropriete(info: TypeInfo | undefined, nom: string): { nom
   return navNom ? { nom: navNom, nav: info.navigations[navNom] } : null
 }
 
-export interface Filtre { ev(e: Entite): boolean; egalites: { champ: string; valeur: Valeur }[]; champs: string[] }
+export interface Filtre { ev(e: Entite): boolean; racine: Noeud; champs: string[] }
 
 export function analyserFiltre(texte: string, racine: string, ctx: Contexte): Filtre {
   const a = new Analyseur(texte, racine, ctx)
   const n = a.ou()
   if (a.j.g !== 'fin') a.enTrop()
   if (n.t !== 'Edm.Boolean' && n.t !== 'null') throw new ErreurOData('The $filter expression must evaluate to a single boolean value.', C.filtre)
-  // Champs cités et égalités Champ eq constante : ce que les contrôleurs de GraphV1 lisent dans le filtre.
   const champs = [...texte.matchAll(/[A-Za-z_]\w*/g)].map(m => m[0])
-  return { ev: e => n.ev({ e, vars: {} }) === true, egalites: collecterEgalites(n), champs }
+  return { ev: e => n.ev({ e, vars: {} }) === true, racine: n, champs }
 }
 
-function collecterEgalites(n: Noeud): { champ: string; valeur: Valeur }[] {
-  return n.egalite ? [n.egalite] : []
+// ---------------------------------------------------------------------------------------------------------------------
+// Présélection des listes : ce que les assistants de GraphV1.Extensions.ODataQueryOptionsExtensions (CheckQueryFor…)
+// trouvent dans l'arbre du filtre. L'action charge les lignes de la valeur trouvée, puis EnableQuery applique le filtre
+// entier. Les assistants ne comparent que le nom de la propriété et ne descendent que dans les nœuds binaires : ni not,
+// ni in, ni lambda.
+
+export interface FiltreAction { aide: 'eq' | 'et' | 'plage' | 'deux' | 'contient' | 'dans'; champs: string[] }
+
+const propriete = (n: Noeud | undefined) => n?.chemin?.[n.chemin.length - 1]
+const sousArbre = (n: Noeud): Noeud[] => [n.g, n.d].filter((x): x is Noeud => !!x)
+
+// IsPropertyEqualsConstant : première égalité Champ eq constante (dans un sens ou l'autre), en profondeur, gauche d'abord.
+// La constante doit être du type lu par l'assistant (chaîne, ou entier long).
+function egaliteConstante(n: Noeud, champ: string, chaine: boolean): { valeur: Valeur } | null {
+  if (!n.op || n.op === 'In') return null
+  const convient = (c: Noeud | undefined) => !!c?.constante && (chaine ? c.t === 'Edm.String' : ENTIERS.includes(c.t))
+  if (n.op === 'Equal') {
+    if (propriete(n.g) === champ && convient(n.d)) return { valeur: n.d!.valeur }
+    if (propriete(n.d) === champ && convient(n.g)) return { valeur: n.g!.valeur }
+  }
+  for (const s of sousArbre(n)) { const r = egaliteConstante(s, champ, chaine); if (r) return r }
+  return null
+}
+
+// ContainsProperty : la propriété apparaît sous des nœuds binaires ou dans les arguments d'une fonction.
+function contientPropriete(n: Noeud, champ: string): boolean {
+  if (propriete(n) === champ) return true
+  if (n.op && n.op !== 'In') return sousArbre(n).some(s => contientPropriete(s, champ))
+  return !!n.args?.some(a => contientPropriete(a, champ))
+}
+
+// ExtractStringValueForProperty et ContainsValueForProperty : Champ eq 'texte', contains(Champ, 'texte').
+function valeurTexte(n: Noeud, champ: string, fonction: boolean): string | null {
+  if (fonction && n.fn === 'contains' && propriete(n.args?.[0]) === champ && n.args?.[1]?.constante && typeof n.args[1].valeur === 'string') return n.args[1].valeur
+  if (!fonction && n.op === 'Equal') {
+    if (propriete(n.g) === champ && n.d?.constante && typeof n.d.valeur === 'string') return n.d.valeur
+    if (propriete(n.d) === champ && n.g?.constante && typeof n.g.valeur === 'string') return n.g.valeur
+  }
+  if (!n.op || n.op === 'In') return null
+  return valeurTexte(n.g!, champ, fonction) ?? valeurTexte(n.d!, champ, fonction)
+}
+
+// Borne d'une plage : Champ <opérateur quelconque> constante, la propriété à gauche. GraphV1 relit la valeur par
+// DateTime.TryParse(ToString()) : la date passe à l'heure locale et perd ses fractions de seconde.
+function borne(n: Noeud, champ: string): number | null {
+  if (!n.op || propriete(n.g) !== champ || !n.d?.constante || typeof n.d.valeur !== 'string') return null
+  const v = n.d.valeur
+  const instant = /^\d{4}-\d{2}-\d{2}$/.test(v) ? Date.parse(minuitParis(v)) : Date.parse(v)
+  return Number.isNaN(instant) ? null : Math.floor(instant / 1000) * 1000
+}
+
+function conjonction(n: Noeud): Noeud[] {
+  return n.op === 'And' ? [...conjonction(n.g!), ...conjonction(n.d!)] : [n]
+}
+
+// Test des lignes que l'action charge, ou null quand l'assistant ne trouve pas sa valeur.
+export function preselection(f: FiltreAction, filtre: Filtre | null, info: TypeInfo): ((e: Entite) => boolean) | null {
+  const n = filtre?.racine
+  if (!n) return null
+  const [c1, c2] = f.champs
+  const chaine = (c: string) => /^(Edm\.)?String$/.test(info.champs.find(x => x[0] === c)?.[1] ?? '')
+  switch (f.aide) {
+    case 'eq': {
+      const r = egaliteConstante(n, c1, chaine(c1))
+      return r ? e => e[c1] === r.valeur : null
+    }
+    case 'et': {
+      for (const clause of conjonction(n)) {
+        if (clause.op !== 'Equal') continue
+        const v = propriete(clause.g) === c1 && clause.d?.constante ? clause.d.valeur : propriete(clause.d) === c1 && clause.g?.constante ? clause.g.valeur : undefined
+        if (typeof v === 'number') return e => e[c1] === v
+      }
+      return null
+    }
+    case 'plage': {
+      // Exactement Debut … and Debut … : la première borne est le début, la seconde la fin (exclue, LST_*_BY_DATE).
+      if (n.op !== 'And') return null
+      const debut = borne(n.g!, c1), fin = borne(n.d!, c2)
+      if (debut === null || fin === null) return null
+      return e => { const t = typeof e[c1] === 'string' ? Date.parse(e[c1] as string) : NaN; return t >= debut && t < fin }
+    }
+    case 'deux': {
+      if (!contientPropriete(n, c1) || !contientPropriete(n, c2)) return null
+      const v1 = valeurTexte(n, c1, false), v2 = valeurTexte(n, c2, false)
+      return e => v1 !== null && v2 !== null && e[c1] === v1 && e[c2] === v2
+    }
+    case 'contient': {
+      const v1 = valeurTexte(n, c1, false), v2 = valeurTexte(n, c2, true)
+      if (v1 === null || v2 === null) return null
+      return e => e[c1] === v1 && typeof e[c2] === 'string' && (e[c2] as string).toLowerCase().includes(v2.toLowerCase())
+    }
+    case 'dans': {
+      if (n.op !== 'In' || propriete(n.g) !== c1) return null
+      const valeurs = (n.dans ?? []).map(x => x.valeur)
+      return e => valeurs.includes(e[c1])
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------------------------

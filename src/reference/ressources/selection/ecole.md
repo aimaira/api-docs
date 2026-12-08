@@ -13,7 +13,7 @@ La liste ne renvoie qu'une école, recherchée par son code (`$filter=Code eq 'E
 ::: code-group
 
 ```bash [cURL]
-curl 'https://myapi.aimaira.net/GraphV1/selection/Ecole?$filter=Code%20eq%20'ECOLE'' \
+curl 'https://myapi.aimaira.net/GraphV1/selection/Ecole?$filter=Code%20eq%20%27ECOLE%27' \
   -u 'nomdutilisateur:motdepasse'
 ```
 

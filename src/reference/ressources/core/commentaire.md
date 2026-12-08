@@ -32,7 +32,7 @@ Filtrer sur `Reference`, l'identifiant de l'objet commenté : `$filter=Reference
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Commentaire \
+curl 'https://myapi.aimaira.net/GraphV1/Commentaire?$filter=Reference%20eq%202434719' \
   -u 'nomdutilisateur:motdepasse'
 ```
 

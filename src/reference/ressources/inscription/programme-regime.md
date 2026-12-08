@@ -12,7 +12,7 @@ Le filtre sur le programme est obligatoire : `$filter=ProgrammeId eq 1234567`. S
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ProgrammeRegime \
+curl 'https://myapi.aimaira.net/GraphV1/ProgrammeRegime?$filter=ProgrammeId%20eq%202619888' \
   -u 'nomdutilisateur:motdepasse'
 ```
 

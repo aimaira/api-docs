@@ -285,13 +285,19 @@
       "page": "core/commentaire",
       "nom": "commentaire",
       "un": "un commentaire",
-      "les": "les commentaires"
+      "les": "les commentaires",
+      "liste": {
+        "requete": "$filter=Reference eq 2434719"
+      }
     },
     "Mail": {
       "page": "core/e-mail",
       "nom": "e-mail",
       "un": "un e-mail",
-      "les": "les e-mails"
+      "les": "les e-mails",
+      "liste": {
+        "requete": "$filter=Adresse eq 'contact@exemple.fr'"
+      }
     },
     "Instance": {
       "page": "core/instance",
@@ -364,7 +370,10 @@
       "page": "file/directory",
       "nom": "dossier",
       "un": "un dossier",
-      "les": "les dossiers"
+      "les": "les dossiers",
+      "liste": {
+        "requete": "$filter=Path eq '/'"
+      }
     },
     "File": {
       "page": "file/file",
@@ -648,7 +657,10 @@
       "page": "inscription/programme-regime",
       "nom": "liaison entre un programme et un régime",
       "un": "une liaison entre un programme et un régime",
-      "les": "les liaisons entre un programme et un régime"
+      "les": "les liaisons entre un programme et un régime",
+      "liste": {
+        "requete": "$filter=ProgrammeId eq 2619888"
+      }
     },
     "RegimeInscription": {
       "page": "inscription/regime-de-l-apprenant",
@@ -1501,7 +1513,10 @@
       "nom": "frais de formation",
       "un": "des frais de formation",
       "les": "les frais de formation",
-      "possessif": "leur"
+      "possessif": "leur",
+      "liste": {
+        "requete": "$filter=ConventionId eq 2143455"
+      }
     },
     "MinimumSocial": {
       "page": "relation-entreprise/minimum-social",
@@ -1895,7 +1910,10 @@
       "page": "selection/reponse-a-un-questionnaire",
       "nom": "réponse à un questionnaire",
       "un": "une réponse à un questionnaire",
-      "les": "les réponses aux questionnaires"
+      "les": "les réponses aux questionnaires",
+      "liste": {
+        "requete": "$filter=RefId eq 194543"
+      }
     },
     "selection/ResultatEpreuve": {
       "page": "selection/resultat-d-epreuve",

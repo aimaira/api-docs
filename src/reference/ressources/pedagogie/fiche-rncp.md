@@ -13,7 +13,7 @@ Ressource en lecture seule. Recherche par code : $filter=Code eq 'RNCP35512'. Sa
 ::: code-group
 
 ```bash [cURL]
-curl 'https://myapi.aimaira.net/GraphV1/ReferentielCompetenceRncp?$filter=Code%20eq%20'RNCP35512'' \
+curl 'https://myapi.aimaira.net/GraphV1/ReferentielCompetenceRncp?$filter=Code%20eq%20%27RNCP35512%27' \
   -u 'nomdutilisateur:motdepasse'
 ```
 

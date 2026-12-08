@@ -7,7 +7,7 @@
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/selection/ResponseSurvey \
+curl 'https://myapi.aimaira.net/GraphV1/selection/ResponseSurvey?$filter=RefId%20eq%20194543' \
   -u 'nomdutilisateur:motdepasse'
 ```
 

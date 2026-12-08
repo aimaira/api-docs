@@ -315,7 +315,8 @@ function renderSections(entry, frontMatter, manual) {
       // Liste qui exige un filtre (pages.json, liste) : la note l'explique, l'exemple le porte.
       const liste = pages.get(key)?.liste;
       if (liste?.note) out.push(liste.note, '');
-      const url = liste?.requete ? `${collectionUrl}?${liste.requete.replace(/ /g, '%20')}` : collectionUrl;
+      // Apostrophes encodées : entre les apostrophes du shell, celles d'une chaîne OData fermeraient l'argument.
+      const url = liste?.requete ? `${collectionUrl}?${liste.requete.replace(/ /g, '%20').replace(/'/g, '%27')}` : collectionUrl;
       out.push(curl('GET', url), '', response(metadata, { value: [entity] }));
     } else if (section.verb === 'GET') {
       out.push(curl('GET', entityUrl), '', response(`${metadata}/$entity`, entity));
@@ -606,7 +607,18 @@ const actionsDe = set => set.operations.map(o => ({ nom: o.method, verbes: o.ver
   // Corps déréférencé par l'action : un corps impossible à lier (null) y lève une NullReferenceException.
   ...(o.bodyDereference ? { corpsLu: o.bodyDereference === 'beforeCheck' ? 'avant' : 'apres' } : {}),
   // Action qui renvoie le corps reçu (DTO rempli à la main) ; Id de l'entité neuve renvoyée pour un refus.
-  ...(o.returnsBody ? { renvoieCorps: 1 } : {}), ...(o.refusalId != null ? { refusId: o.refusalId } : {}) }));
+  ...(o.returnsBody ? { renvoieCorps: 1 } : {}), ...(o.refusalId != null ? { refusId: o.refusalId } : {}),
+  // Paramètre lu dans le corps par un GET : sans corps, Web API échoue à le lier (400).
+  ...(o.verbs.includes('GET') && o.bodyParameter ? { corpsGet: o.bodyParameter } : {}),
+  // Filtres que l'action cherche dans $filter pour présélectionner ses lignes, dans l'ordre de ses tests.
+  ...(o.listFilters ? { filtres: o.listFilters.map(f => ({ aide: AIDES_FILTRE[f.helper], champs: f.properties })) } : {}) }));
+// Assistants de GraphV1.Extensions.ODataQueryOptionsExtensions : égalité trouvée n'importe où sous des opérateurs binaires
+// (eq), seulement sous des and (et), plage Debut … and Debut … (plage), Type eq et Reference eq (deux), Type eq et
+// contains(Reference) (contient), Champ in (…) au sommet (dans).
+const AIDES_FILTRE = {
+  CheckQueryFor: 'eq', CheckQueryForCode: 'eq', CheckStructureQueryFor: 'eq', CheckSelectionQueryFor: 'eq', FindAndedEquals: 'et',
+  CheckQueryForDateRange: 'plage', CheckQueryForBoth1And2: 'deux', CheckQueryAndContains: 'contient', IsIn: 'dans',
+};
 // Ce que la base garde d'une écriture : champs non stockés, colonnes DATE, chaînes coupées à l'écriture (nouvelle couche
 // d'accès) et à la relecture (coupe : des deux côtés ; fin : espaces de fin), NULL relu "" ; suppression logique
 // (DEL_ID) et lectures qui voient encore la ligne supprimée.
@@ -657,7 +669,7 @@ for (const [key, entry] of sets) {
   };
   const surcharge = surcharges[key] ?? {};
   for (const nom of Object.keys(surcharge)) if (!SURCHARGES_CONNUES.includes(nom)) problems.push(`reference/mode-test.json : ${key}.${nom} n'est pas une surcharge connue.`);
-  for (const champ of [surcharge.code?.champ, ...Object.keys(surcharge.serveur ?? {})].filter(Boolean)) {
+  for (const champ of [surcharge.code?.champ, surcharge.listeSansFiltre?.champNul, ...Object.keys(surcharge.serveur ?? {})].filter(Boolean)) {
     if (!all.has(champ)) problems.push(`reference/mode-test.json : ${key}.${champ} n'existe plus dans GraphV1.`);
   }
   modeTest.ressources[key] = {
