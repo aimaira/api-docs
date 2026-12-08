@@ -1,30 +1,72 @@
 # Description
 
-## Créer une description
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
 
-- `Streamid` correspond à l’id du fichier qui vient d’être créé.
-- `Contexte` correspond au code de l’entité liée (apprenant, candidat, convention...)
-- `Regroupement` correspond au code du type de pièce consultable depuis l’interface d'administration 
-   Référentiel / Paramètres / Type de pièce.
-- `DossierCible` correspond au chemin où déposer le fichier, conformément à l’arborescence consultable depuis 
-   l’interface d’administration.
-
-Pour changer le statut de validation du fichier, il faut également transmettre les champs suivants :
-
-- `DateValidation` qui correspond à la date à laquelle le document a été validé
-- `Statut` qui doit être égal à 1
-- `Valideur` qui doit contenir le nom de la personne ou du système qui a validé le document
+## Récupérer une description avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Description  \
+curl https://myapi.aimaira.net/GraphV1/Description/2556265 \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Description/$entity",
+  "Id": 2556265,
+  "Streamid": "00000000-0000-0000-0000-000000000000",
+  "DateCreation": "0001-01-01T00:00:00Z",
+  "DateValidation": null,
+  "Contexte": null,
+  "Regroupement": null,
+  "DossierTemp": null,
+  "DossierCible": null,
+  "Statut": 0,
+  "Valideur": null
+}
+```
+
+:::
+
+## Créer une description
+
+### Champs particuliers
+
+#### `DateCreation`
+
+Posée par le serveur ; ignorée à l'écriture. Lecture seule.
+
+#### `Regroupement`
+
+Code du type de pièce du fichier. Codes disponibles dans l'interface d'administration, Référentiel / Paramètres / Type de pièce.
+
+#### `DossierTemp`
+
+Chemin du dossier temporaire du fichier. Vaut `DossierCible` si absent à la création.
+
+#### `Statut`
+
+Statut de validation du document : 0 non validé, 1 validé. Vaut 0 si absent à la création. Pour valider le document, envoyer 1 avec `DateValidation` et `Valideur`.
+
+### Données obligatoires
+
+- `Streamid`, identifiant du fichier décrit : voir [Fichier](/reference/ressources/file/file)
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Description \
   --request POST \
+  --header 'Content-Type: application/json' \
   --data '{
-  "Streamid": "4ad48217-bd62-43bb-82ac-91187c7994ef",
-  "Contexte": "A00001",
-  "Regroupement": "PHOTO",
-  "DossierCible": "\\\\moncampus\\A00001"
+  "Streamid": "00000000-0000-0000-0000-000000000000"
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -37,17 +79,20 @@ curl https://myapi.aimaira.net/GraphV1/Description  \
 
 ```json [JSON]
 {
-    "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Description/$entity",
-    "Streamid": "4ad48217-bd62-43bb-82ac-91187c7994ef",
-    "DateCreation": "2024-09-24T14:30:18.213+02:00",
-    "DateValidation": "2024-09-24T14:30:18.213+02:00",
-    "Contexte": "A00001",
-    "Regroupement": "PHOTO",
-    "DossierTemp": "",
-    "DossierCible": "\\\\moncampus\\A00001",
-    "Statut": 0,
-    "Valideur": ""
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Description/$entity",
+  "Id": 2556265,
+  "Streamid": "00000000-0000-0000-0000-000000000000",
+  "DateCreation": "0001-01-01T00:00:00Z",
+  "DateValidation": null,
+  "Contexte": null,
+  "Regroupement": null,
+  "DossierTemp": null,
+  "DossierCible": null,
+  "Statut": 0,
+  "Valideur": null
 }
 ```
 
 :::
+
+<!-- reference:end -->

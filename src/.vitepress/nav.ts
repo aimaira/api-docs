@@ -1,3 +1,5 @@
+import generated from './nav.graphv1.json'
+
 const nav = [
     {
         text: 'Créer votre intégration',
@@ -85,18 +87,18 @@ const nav = [
                     },
                     {
                         collapsed: true,
-                        text: 'File',
+                        text: 'Fichiers',
                         items: [
                             {
                                 text: 'Description',
                                 link: '/reference/ressources/file/description'
                             },
                             {
-                                text: 'Directory',
+                                text: 'Dossier',
                                 link: '/reference/ressources/file/directory'
                             },
                             {
-                                text: 'File',
+                                text: 'Fichier',
                                 link: '/reference/ressources/file/file'
                             },
                         ],
@@ -128,7 +130,7 @@ const nav = [
                                 link: '/reference/ressources/admission/candidat',
                             },
                             {
-                                text: 'Dossier',
+                                text: 'Dossier de candidature',
                                 link: '/reference/ressources/admission/dossier',
                             },
                             {
@@ -361,16 +363,6 @@ const nav = [
                     },
                     {
                         collapsed: true,
-                        text: 'Référentiel',
-                        items: [
-                            {
-                                text: 'Modèle d’utilisateur',
-                                link: '/reference/ressources/referentiel/modele-utilisateur',
-                            }
-                        ]
-                    },
-                    {
-                        collapsed: true,
                         text: 'Relation entreprise',
                         items: [
                             {
@@ -388,5 +380,42 @@ const nav = [
         ],
     },
 ];
+
+// Pages de ressources générées depuis le modèle de GraphV1 (npm run reference) : ajoutées au menu si elles n’y sont pas déjà.
+function addGeneratedPages(items) {
+    const links = new Set();
+    // Une page référencée ici prend le titre de sa page (nav.graphv1.json), comme dans l'index de la page Référence.
+    const titles = Object.fromEntries(generated.pages.map(p => [p.link, p.text]));
+    const collect = entries => entries.forEach(e => {
+        if (e.link) {
+            links.add(e.link);
+            if (titles[e.link]) e.text = titles[e.link];
+        }
+        if (e.items) collect(e.items);
+    });
+    collect(items);
+    const resources = items.find(e => e.text === 'Référence')?.items.find(e => e.text === 'Ressources');
+    if (!resources) return;
+    for (const page of generated.pages.filter(p => !links.has(p.link))) {
+        const text = generated.sections[page.section] ?? page.section;
+        let section = resources.items.find(e => e.text === text);
+        if (!section) resources.items.push(section = { collapsed: true, text, items: [] });
+        section.items.push({ text: page.text, link: page.link });
+    }
+}
+
+// Marque chaque univers des ressources (data-univers) : theme/univers.css colore le trait à gauche de ses entrées,
+// avec les couleurs du menu de l'interface d'administration.
+function addUniversColors(items) {
+    const resources = items.find(e => e.text === 'Référence')?.items.find(e => e.text === 'Ressources');
+    const keys = Object.fromEntries(Object.entries(generated.sections).map(([key, text]) => [text, key]));
+    for (const section of resources?.items ?? []) {
+        const key = keys[section.text];
+        if (key) section.text = `<span data-univers="${key}">${section.text}</span>`;
+    }
+}
+
+addGeneratedPages(nav);
+addUniversColors(nav);
 
 export default nav;

@@ -66,7 +66,7 @@ Les messages envoyés à votre service sont au format JSON et conforme au JSON S
 
 :::
 
-Les messages ne contiennent pas la donnée modifiée. Afin de récupérer les propriétés de l’objet concerné, il vous faudra
+Les messages ne contiennent pas la donnée modifiée. Afin de récupérer les champs de l’objet concerné, il vous faudra
 faire une requête via l’API.
 
 ## Vérification du type de modification
@@ -74,7 +74,7 @@ faire une requête via l’API.
 Afin de vérifier le type de modification à l’origine de l’appel au webhook, il peut être nécessaire de récupérer les
 métadonnées liées à l’entitée modifiée.
 
-Pour ce faire, il est nécessaire d’appeler [le point d’entrée Object][endpoint-object] avec l’identifiant de l’entité.
+Pour ce faire, il est nécessaire d’appeler [le point d’entrée `Object`][endpoint-object] avec l’identifiant de l’entité.
 
 ## Authentification lors du déclenchement du webhook
 
@@ -187,7 +187,7 @@ Il suffit de comparer la somme de contrôle ainsi produite avec celle du message
 
 ## Lister les webhooks configurés
 
-Il est possible de lister les webhooks configurés en utilisant la requête suivante :
+Il est possible de lister les [webhooks][webhook] configurés en utilisant la requête suivante :
 
 ::: code-group
 
@@ -223,17 +223,18 @@ curl https://myapi.aimaira.net/GraphV1/Webhook \
 
 :::
 
-| Paramètre         | Description                                                                                                                                            |
-|-------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
-| Code              | Code unique représentant le webhook                                                                                                                    |
-| Nom               | Nom descriptif pour le webhook                                                                                                                         |
-| Url               | URL à appeler lors du déclenchement du webhook                                                                                                         |
-| Configuration     | Objet JSON représentant la liste d'entités pour lesquelles déclencher le webhook (voir [ce paragraphe][noms-herites] de la documentation de référence) |
-| AuthType          | Le type d'authenfication à utiliser lors de l'appel au webhook <br/>*(None = 0, Basic = 1, OAuthClientCredentials = 2)*                                |
-| AuthClientId      | L'identifiant à utiliser pour l'authentification                                                                                                       |
-| AuthTokenEndpoint | L'endpoint d'authentification à utiliser pour l'authentification OAuth <br/>(utilisé uniquement si AuthType = 2)                                       |
+| Paramètre           | Description                                                                                                                                            |
+|---------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Code`              | Code unique représentant le webhook                                                                                                                    |
+| `Nom`               | Nom descriptif pour le webhook                                                                                                                         |
+| `Url`               | URL à appeler lors du déclenchement du webhook                                                                                                         |
+| `Configuration`     | Objet JSON qui liste ce qui déclenche le webhook : des entités dans `Entites` (voir [ce paragraphe][noms-herites] de la documentation de référence), ou des schémas entiers dans `Schema` (`"recrutement"` pour toutes les entités `recrutement.*`) |
+| `AuthType`          | Le type d'authenfication à utiliser lors de l'appel au webhook <br/>*(None = 0, Basic = 1, OAuthClientCredentials = 2)*                                |
+| `AuthClientId`      | L'identifiant à utiliser pour l'authentification                                                                                                       |
+| `AuthTokenEndpoint` | L'endpoint d'authentification à utiliser pour l'authentification OAuth <br/>(utilisé uniquement si `AuthType` = 2)                                     |
 
 [reference]: /reference/
+[webhook]: /reference/ressources/referentiel/webhook
 [http-codes]: https://fr.wikipedia.org/wiki/Liste_des_codes_HTTP#2xx_-_Succès
 [noms-herites]: /reference/#correspondance-des-noms-d-entites-herites
 [endpoint-object]: /reference/ressources/core/object

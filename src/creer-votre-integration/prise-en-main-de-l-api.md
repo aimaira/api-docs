@@ -1,6 +1,10 @@
+<script setup>
+import { withBase } from 'vitepress'
+</script>
+
 # Prise en main de l’API
 
-Lancez-vous rapidement grâce à nos SDK, clés API et outils d’intégration.
+Tout ce qu’il faut pour faire vos premiers appels à l’API : accès, authentification, lecture et écriture des données.
 
 ## Configuration et intégration
 
@@ -69,7 +73,7 @@ authentifier, il faut la passer dans l’en-tête `X-ApiKey`.
 
 ```bash [cURL]
 curl https://myapi.aimaira.net/GraphV1/Candidat \
-    -h "X-ApiKey=apikey"
+    -H 'X-ApiKey: apikey'
 ```
 
 :::
@@ -78,21 +82,28 @@ curl https://myapi.aimaira.net/GraphV1/Candidat \
 
 ::: danger ⚠️ Attention
 
-Lors d’une mise à jour de données depuis l’API, il n’est pas possible de mettre à jour des champs de façon unitaire.
-Tous les champs qui ne sont pas transmis lors d’une mise à jour sont remis à zéro.
+L’API ne permet pas de modifier un champ seul : un `PUT` enregistre l’entité envoyée. Selon la ressource et le champ,
+un champ absent de la requête est conservé ou remis à zéro. C’est le cas notamment des champs qui ne peuvent pas être
+`null` (nombres, booléens, qui prennent `0` ou `false`) et des identifiants d’entités liées. Un `0` envoyé n’est jamais
+ignoré : il remplace la valeur existante.
 
-Afin de pouvoir mettre à jour une entité sans risque, il faut au préalable la récupérer via l’API, puis modifier les
-propriétés nécessaires, et pousser l’entité modifiée.
+Pour modifier une entité sans risque, récupérez-la avec l’API, modifiez les champs voulus, puis renvoyez l’entité
+complète.
 
 :::
 
 ## Contrôle du résultat d’une écriture
 
 Lorsqu’une donnée obligatoire manque ou qu’un identifiant transmis n’existe pas, l’écriture n’a pas lieu mais la
-réponse HTTP reste `200`. Le refus se reconnaît au champ `Id` de l’entité renvoyée, qui vaut `-1`.
+réponse HTTP reste le plus souvent `200`. Selon la ressource, le refus se reconnaît :
 
-Après chaque création ou modification, **contrôler la valeur de `Id` dans la réponse** plutôt que le seul code HTTP.
-Un `Id` positif est le seul indicateur fiable de réussite.
+- au champ `Id` de l’entité renvoyée, qui vaut `-1` (cas le plus courant), `0`, ou un autre nombre négatif ;
+- à un code HTTP d’erreur (`400`, `404`) ;
+- à une réponse `false`, pour les ressources qui ne renvoient pas l’entité.
+
+Après chaque création ou modification, **contrôlez que la réponse porte un `Id` positif** plutôt que le seul code HTTP :
+c’est le seul signe fiable de réussite. La page de chaque ressource précise, dans son encart « À savoir », un refus qui
+ne prend pas la forme `Id` à `-1` et une réponse qui n’est pas l’entité.
 
 ::: code-group
 
@@ -106,7 +117,8 @@ Un `Id` positif est le seul indicateur fiable de réussite.
 
 :::
 
-Les données obligatoires de chaque ressource sont indiquées dans la section « Champs » de sa page de référence.
+Les données obligatoires de chaque ressource sont indiquées dans la section « Données obligatoires » de sa page de
+référence, et les champs qui ont un comportement à connaître dans la section « Champs particuliers ».
 
 ## OData
 
@@ -128,7 +140,7 @@ Une URL Odata est composées de trois parties :
 - **L’URL racine.** Quand une requête GET est envoyée à cette URL, elle retourne un document qui liste les ressources 
   disponibles via cette API.
 - **Chemin d’une ressource.** D’après REST, une ressource est un objet qui est accessible via le protocole HTTP en 
-  utilisant les verbes standards GET, POST, PUT, PATCH et DELETE. Une ressource peut faire référence à un objet unique, 
+  utilisant les verbes standards GET, POST, PUT et DELETE. Une ressource peut faire référence à un objet unique, 
   ou à une liste d’objets de mêmes types.
 - **Options de requête.** Les options de requêtes sont des paramètres normalisés qui peuvent être passés aux points de
   terminaison de l’API afin de retourner un sous-ensemble de données.
@@ -143,7 +155,7 @@ retournées dans la réponse.
 
 #### Exemples
 
-- Tous les Candidats avec un Nom égal à ’Dupont’ : `https://myapi.aimaira.net/GraphV1/Candidat?$filter=Nom eq ’Dupont’`
+- Tous les [Candidats][candidat] avec un `Nom` égal à ’Dupont’ : `https://myapi.aimaira.net/GraphV1/Candidat?$filter=Nom eq ’Dupont’`
 
 ### Réponses détaillées
 
@@ -152,7 +164,7 @@ requête.
 
 #### Exemples
 
-- Détailler la propriété `Adresse` d’un `Candidat` : `https://myapi.aimaira.net/GraphV1/Candidat?$expand=Adresse`
+- Détailler le champ `Adresse` d’un [`Candidat`][candidat] : `https://myapi.aimaira.net/GraphV1/Candidat?$expand=Adresse`
 
 Pour découvrir d’autres options de requêtes, consultez [la documentation en ligne de Microsoft][odata-query-options] à 
 ce sujet.
@@ -167,7 +179,7 @@ les relations avec d’autres entités.
 ::: code-group
 
 ```bash [Requête cURL]
-curl 'https://myapi.aimaira.net/GraphV1/GraphV1/$metadata#Civilite$entity' \
+curl 'https://myapi.aimaira.net/GraphV1/$metadata' \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -187,5 +199,68 @@ curl 'https://myapi.aimaira.net/GraphV1/GraphV1/$metadata#Civilite$entity' \
 
 :::
 
+## Utiliser l’API avec un LLM
+
+Un assistant comme Claude peut interroger l’API à votre place (« combien d’apprenants inscrits en M1 ce semestre ? »,
+« prépare la création de ce dossier de candidature »), ou vous aider à écrire votre intégration. Pour qu’il connaisse
+l’API et ses pièges, donnez-lui :
+
+- le skill AIMAIRA : <a :href="withBase('/skills/aimaira-api/SKILL.md')" target="_blank">SKILL.md</a>. Il explique à l’assistant comment
+  s’authentifier, trouver une ressource, lire avec les options OData, et écrire sans risque ;
+- la description OpenAPI de l’API : [openapi.json](/openapi.json), qui liste chaque ressource, ses
+  champs et ses données obligatoires.
+
+### Installer le skill
+
+Avec [Claude Code](https://claude.com/claude-code), enregistrez le fichier dans le dossier de vos skills :
+
+::: code-group
+
+```bash [macOS / Linux]
+mkdir -p ~/.claude/skills/aimaira-api
+curl -o ~/.claude/skills/aimaira-api/SKILL.md https://aimaira.github.io/api-docs/skills/aimaira-api/SKILL.md
+```
+
+```powershell [Windows]
+New-Item -ItemType Directory -Force "$HOME\.claude\skills\aimaira-api" | Out-Null
+Invoke-WebRequest https://aimaira.github.io/api-docs/skills/aimaira-api/SKILL.md -OutFile "$HOME\.claude\skills\aimaira-api\SKILL.md"
+```
+
+:::
+
+Pour un autre assistant, donnez-lui l’adresse du fichier ou son contenu en début de conversation.
+
+### Donner les accès
+
+L’assistant lit l’URL et les identifiants dans des variables d’environnement : ils n’apparaissent jamais dans la
+conversation.
+
+::: code-group
+
+```bash [macOS / Linux]
+export AIMAIRA_API_URL='https://monecole-pp.aimaira.net/GraphV1'
+export AIMAIRA_API_USER='nomdutilisateur'
+export AIMAIRA_API_PASSWORD='motdepasse'
+```
+
+```powershell [Windows]
+$env:AIMAIRA_API_URL = 'https://monecole-pp.aimaira.net/GraphV1'
+$env:AIMAIRA_API_USER = 'nomdutilisateur'
+$env:AIMAIRA_API_PASSWORD = 'motdepasse'
+```
+
+:::
+
+Avec une clé d’API, remplacez les deux dernières variables par `AIMAIRA_API_KEY`.
+
+::: warning Attention
+
+Commencez avec les accès de **pré-production**. Le skill demande à l’assistant de vous montrer chaque écriture et
+d’attendre votre accord avant de l’envoyer, mais c’est votre compte qui écrit : relisez ce qu’il propose. Si vous ne
+voulez que consulter des données, demandez-nous un compte en lecture seule.
+
+:::
+
 [odata]: https://learn.microsoft.com/fr-fr/odata/
 [odata-query-options]: https://learn.microsoft.com/fr-fr/odata/concepts/queryoptions-overview
+[candidat]: /reference/ressources/admission/candidat

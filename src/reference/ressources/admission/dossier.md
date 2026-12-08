@@ -1,12 +1,14 @@
-# Dossier
+# Dossier de candidature
 
-## Lister les dossiers
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+## Lister les dossiers de candidature
 
 ::: code-group
 
 ```bash [cURL]
 curl https://myapi.aimaira.net/GraphV1/Dossier \
-    -u 'nomdutilisateur:motdepasse'
+  -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
@@ -20,20 +22,20 @@ curl https://myapi.aimaira.net/GraphV1/Dossier \
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Dossier",
   "value": [
     {
-      "Id": 2253444,
-      "Nom": "DUPONT",
-      "Code": "C00001",
-      "AffaireId": 2253443,
-      "CandidatId": 2253433,
-      "SessionRecrutementId": 2253424,
-      "EtatCandidatureId": 119058,
-      "DateDebut": "2023-11-08T21:53:11.673+01:00",
+      "Id": 2753130,
+      "Nom": "",
+      "Code": "",
+      "AffaireId": 0,
+      "CandidatId": 0,
+      "SessionRecrutementId": 0,
+      "EtatCandidatureId": 0,
+      "DateDebut": null,
       "DateFin": null,
       "DateEvaluation": null,
       "DecisionId": null,
       "DateDecision": null,
       "AnneeBac": "",
-      "NoteBac": "",
+      "NoteBac": null,
       "SpecialiteBac": "",
       "SpecialiteBaccalaureatGeneral1Id": null,
       "SpecialiteBaccalaureatGeneral2Id": null,
@@ -49,7 +51,7 @@ curl https://myapi.aimaira.net/GraphV1/Dossier \
       "CreneauId": null,
       "SituationActuelleId": null,
       "DernierDiplomeId": null,
-      "Numero": "C00001-1",
+      "Numero": null,
       "ReferenceCRM": "",
       "Referent1Id": null,
       "Referent2Id": null,
@@ -61,6 +63,7 @@ curl https://myapi.aimaira.net/GraphV1/Dossier \
       "CreneauLibre": null,
       "AgentId": null,
       "NiveauEtudeId": null,
+      "EvaluateurId": null,
       "PourcentageAvancement": 0,
       "Parametres": []
     }
@@ -70,13 +73,13 @@ curl https://myapi.aimaira.net/GraphV1/Dossier \
 
 :::
 
-## Récupérer un dossier avec son identifiant
+## Récupérer un dossier de candidature avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Dossier/2253444 \
-    -u 'nomdutilisateur:motdepasse'
+curl https://myapi.aimaira.net/GraphV1/Dossier/2753130 \
+  -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
@@ -87,20 +90,21 @@ curl https://myapi.aimaira.net/GraphV1/Dossier/2253444 \
 
 ```json [JSON]
 {
-  "Id": 2253444,
-  "Nom": "DUPONT",
-  "Code": "C00001",
-  "AffaireId": 2253443,
-  "CandidatId": 2253433,
-  "SessionRecrutementId": 2253424,
-  "EtatCandidatureId": 119058,
-  "DateDebut": "2023-11-08T21:53:11.673+01:00",
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Dossier/$entity",
+  "Id": 2753130,
+  "Nom": "",
+  "Code": "",
+  "AffaireId": 0,
+  "CandidatId": 0,
+  "SessionRecrutementId": 0,
+  "EtatCandidatureId": 0,
+  "DateDebut": null,
   "DateFin": null,
   "DateEvaluation": null,
   "DecisionId": null,
   "DateDecision": null,
   "AnneeBac": "",
-  "NoteBac": "",
+  "NoteBac": null,
   "SpecialiteBac": "",
   "SpecialiteBaccalaureatGeneral1Id": null,
   "SpecialiteBaccalaureatGeneral2Id": null,
@@ -116,7 +120,7 @@ curl https://myapi.aimaira.net/GraphV1/Dossier/2253444 \
   "CreneauId": null,
   "SituationActuelleId": null,
   "DernierDiplomeId": null,
-  "Numero": "C00001-1",
+  "Numero": null,
   "ReferenceCRM": "",
   "Referent1Id": null,
   "Referent2Id": null,
@@ -128,6 +132,7 @@ curl https://myapi.aimaira.net/GraphV1/Dossier/2253444 \
   "CreneauLibre": null,
   "AgentId": null,
   "NiveauEtudeId": null,
+  "EvaluateurId": null,
   "PourcentageAvancement": 0,
   "Parametres": []
 }
@@ -135,44 +140,72 @@ curl https://myapi.aimaira.net/GraphV1/Dossier/2253444 \
 
 :::
 
-## Créer un dossier
-
-Afin de créer un dossier depuis l’API AIMAIRA, il est nécessaire de passer au minimum l’id d'une 
-[Voie d'admission][voie-d-admission], l’id d'un [Candidat][candidat] et l’id d'un 
-[Etat de candidature][etat-de-candidature].
+## Créer un dossier de candidature
 
 ### Champs particuliers
 
-#### `CreneauLibre`
+#### `AffaireId`
 
-Le champ `CreneauLibre` correspond à la date d’entretien du dossier de candidature. Elle est à renseigner uniquement si
-applicable.
+Identifiant de l'affaire associée au dossier. Créée par le serveur avec le dossier si elle n'est pas fournie. À renvoyer tel que lu dans une modification : omis, une nouvelle affaire est créée et le dossier perd ses balances et ses clients. Voir [Affaire](/reference/ressources/finance/affaire).
+
+#### `EtatCandidatureId`
+
+Un changement d'état est tracé dans l'historique du dossier. Voir [État de candidature](/reference/ressources/admission/etat-de-candidature).
+
+#### `DateDebut`
+
+Date de début de la candidature. Vaut la date et l'heure courantes si elle n'est pas fournie.
+
+#### `InscriptionId`
+
+Identifiant de l'inscription issue du dossier. Lecture seule. Voir [Inscription](/reference/ressources/inscription/inscription).
+
+#### `Numero`
+
+Généré par le serveur s'il n'est pas fourni.
+
+#### `SessionId`
+
+Identifiant de la session de recrutement. Reprend la session de la voie d'admission si elle n'est pas fournie. Voir [Session](/reference/ressources/admission/session).
+
+#### `ReponseQuestionnaireCandidatId`
+
+Identifiant des réponses du candidat au questionnaire de la voie d'admission. Lecture seule. Voir [Réponse à un questionnaire](/reference/ressources/referentiel/reponse-a-un-questionnaire).
+
+#### `ReponseQuestionnaireReferent1Id`
+
+Identifiant des réponses du premier référent au questionnaire. Lecture seule. Voir [Réponse à un questionnaire](/reference/ressources/referentiel/reponse-a-un-questionnaire).
+
+#### `ReponseQuestionnaireReferent2Id`
+
+Identifiant des réponses du second référent au questionnaire. Lecture seule. Voir [Réponse à un questionnaire](/reference/ressources/referentiel/reponse-a-un-questionnaire).
 
 #### `AgentId`
 
-Le champ `AgentId` correspond à l’id de l’agent choisi pour cette candidature. Il est impératif de s’assurer que l’agent
-choisi est lié au même campus que le programme de la voie d’admission.
+Identifiant de l'agent choisi pour cette candidature. L'agent doit être rattaché au même campus que le programme de la voie d'admission. Voir [Agent](/reference/ressources/admission/agent).
 
-- [Lister les agents d’un campus][lister-agent-campus]
+#### `NiveauEtudeId`
+
+Identifiant du niveau d'études du candidat. Lecture seule. Voir [Niveau d’études](/reference/ressources/admission/niveau-d-etudes).
 
 ### Données obligatoires
 
-- `CandidatId` *(voir [Candidat][candidat])*
-- `EtatCandidatureId` *(voir [Etat de candidature][etat-de-candidature])*
-- `SessionRecrutementId` *(voir [Voie d'admission][voie-d-admission])*
+- `CandidatId` *(voir [Candidat](/reference/ressources/admission/candidat))*
+- `SessionRecrutementId`, identifiant de la voie d'admission sur laquelle porte la candidature *(voir [Voie d’admission](/reference/ressources/admission/voie-d-admission))*
+- `EtatCandidatureId` *(voir [État de candidature](/reference/ressources/admission/etat-de-candidature))*
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Dossier 
-    --request POST \
-    --header 'Content-Type: application/json' \
-    --data '{
-  "SessionRecrutementId": 2253424,
-  "CandidatId": 2253433,
-  "EtatCandidatureId": 119058
+curl https://myapi.aimaira.net/GraphV1/Dossier \
+  --request POST \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "CandidatId": 2159126,
+  "SessionRecrutementId": 2013068,
+  "EtatCandidatureId": 2318462
 }' \
-	-u 'nomdutilisateur:motdepasse'
+  -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
@@ -183,14 +216,15 @@ curl https://myapi.aimaira.net/GraphV1/Dossier
 
 ```json [JSON]
 {
-  "Id": 2253447,
-  "Nom": "DUPONT",
-  "Code": "C00001",
-  "AffaireId": 2253446,
-  "CandidatId": 2253433,
-  "SessionRecrutementId": 2253424,
-  "EtatCandidatureId": 119058,
-  "DateDebut": "2023-11-08T21:53:27.0844735+01:00",
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Dossier/$entity",
+  "Id": 2753130,
+  "Nom": "",
+  "Code": "",
+  "AffaireId": 2238518,
+  "CandidatId": 2159126,
+  "SessionRecrutementId": 2013068,
+  "EtatCandidatureId": 2318462,
+  "DateDebut": null,
   "DateFin": null,
   "DateEvaluation": null,
   "DecisionId": null,
@@ -212,7 +246,7 @@ curl https://myapi.aimaira.net/GraphV1/Dossier
   "CreneauId": null,
   "SituationActuelleId": null,
   "DernierDiplomeId": null,
-  "Numero": "C00001-2",
+  "Numero": null,
   "ReferenceCRM": "",
   "Referent1Id": null,
   "Referent2Id": null,
@@ -224,6 +258,7 @@ curl https://myapi.aimaira.net/GraphV1/Dossier
   "CreneauLibre": null,
   "AgentId": null,
   "NiveauEtudeId": null,
+  "EvaluateurId": null,
   "PourcentageAvancement": 0,
   "Parametres": []
 }
@@ -231,25 +266,26 @@ curl https://myapi.aimaira.net/GraphV1/Dossier
 
 :::
 
-## Modifier un dossier
+## Modifier un dossier de candidature
 
-Avant toute modification des propriétés d’un dossier, et pour éviter d’écraser des données, il faut au préalable 
-[récupérer le dossier actuel](#recuperer-un-dossier-avec-son-identifiant).
+Partir du dossier récupéré et le renvoyer en entier : un champ omis peut perdre sa valeur (voir `AffaireId`).
+
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Dossier/2253447 
-    --request POST \
-    --header 'Content-Type: application/json' \
-    --data '{
-  "Nom": "DUPONT",
-  "Code": "C00001",
-  "AffaireId": 2253446,
-  "CandidatId": 2253433,
-  "SessionRecrutementId": 2253424,
-  "EtatCandidatureId": 119058,
-  "DateDebut": "2023-11-08T21:53:27.0844735+01:00",
+curl https://myapi.aimaira.net/GraphV1/Dossier/2753130 \
+  --request PUT \
+  --header 'Content-Type: application/json' \
+  --data '{
+  "Nom": "",
+  "Code": "",
+  "AffaireId": 2238518,
+  "CandidatId": 2159126,
+  "SessionRecrutementId": 2013068,
+  "EtatCandidatureId": 2318462,
+  "DateDebut": null,
   "DateFin": null,
   "DateEvaluation": null,
   "DecisionId": null,
@@ -267,26 +303,21 @@ curl https://myapi.aimaira.net/GraphV1/Dossier/2253447
   "PaysIdBac": null,
   "BaccalaureatId": null,
   "MentionId": null,
-  "InscriptionId": null,
   "CreneauId": null,
   "SituationActuelleId": null,
   "DernierDiplomeId": null,
-  "Numero": "C00001-2",
+  "Numero": null,
   "ReferenceCRM": "",
   "Referent1Id": null,
   "Referent2Id": null,
   "SessionId": null,
-  "ReponseQuestionnaireCandidatId": null,
-  "ReponseQuestionnaireReferent1Id": null,
-  "ReponseQuestionnaireReferent2Id": null,
   "ReponseQuestionnaireEvaluateurId": null,
   "CreneauLibre": null,
   "AgentId": null,
-  "NiveauEtudeId": null,
-  "PourcentageAvancement": 0,
-  "Parametres": []
+  "EvaluateurId": null,
+  "PourcentageAvancement": 0
 }' \
-    -u 'nomdutilisateur:motdepasse'
+  -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
@@ -297,14 +328,15 @@ curl https://myapi.aimaira.net/GraphV1/Dossier/2253447
 
 ```json [JSON]
 {
-  "Id": 2253447,
-  "Nom": "DUPONT",
-  "Code": "C00001",
-  "AffaireId": 2253446,
-  "CandidatId": 2253433,
-  "SessionRecrutementId": 2253424,
-  "EtatCandidatureId": 119058,
-  "DateDebut": "2023-11-08T21:53:27.0844735+01:00",
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Dossier/$entity",
+  "Id": 2753130,
+  "Nom": "",
+  "Code": "",
+  "AffaireId": 2238518,
+  "CandidatId": 2159126,
+  "SessionRecrutementId": 2013068,
+  "EtatCandidatureId": 2318462,
+  "DateDebut": null,
   "DateFin": null,
   "DateEvaluation": null,
   "DecisionId": null,
@@ -326,7 +358,7 @@ curl https://myapi.aimaira.net/GraphV1/Dossier/2253447
   "CreneauId": null,
   "SituationActuelleId": null,
   "DernierDiplomeId": null,
-  "Numero": "C00001-2",
+  "Numero": null,
   "ReferenceCRM": "",
   "Referent1Id": null,
   "Referent2Id": null,
@@ -338,6 +370,7 @@ curl https://myapi.aimaira.net/GraphV1/Dossier/2253447
   "CreneauLibre": null,
   "AgentId": null,
   "NiveauEtudeId": null,
+  "EvaluateurId": null,
   "PourcentageAvancement": 0,
   "Parametres": []
 }
@@ -345,29 +378,65 @@ curl https://myapi.aimaira.net/GraphV1/Dossier/2253447
 
 :::
 
-## Modifier les champs personnalisés
-
-Les champs personnalisés du dossier sont disponibles dans la propriété `Parametres` de l’entité `Dossier`.
-
-Lors de la [modification d’un dossier](#modifier-un-dossier), il est possible de passer des champs personnalisés comme
-suit :
+## Supprimer un dossier de candidature
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Dossier/2253447 
-    --request POST \
-    --header 'Content-Type: application/json' \
-    --data '{
-  ...
-  "Parametres": [
+curl https://myapi.aimaira.net/GraphV1/Dossier/2753130 \
+  --request DELETE \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+La réponse est vide (code HTTP 204).
+
+## Lister les autres candidatures d'un dossier
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Dossier/2753130/AutresCandidatures \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#AutreCandidature",
+  "value": [
     {
-      "Code": "MonChampPersonnalisé",
-      "Valeur": "lavaleurdemonchamp"
+      "Id": 2834944,
+      "Nom": "",
+      "Code": "",
+      "DossierId": 0,
+      "AdresseId": 0,
+      "Diplome": "",
+      "Etablissement": ""
     }
   ]
-}' \
-    -u 'nomdutilisateur:motdepasse'
+}
+```
+
+:::
+
+## Récupérer le répertoire de fichiers d'un dossier
+
+Le répertoire du dossier se trouve dans celui de son candidat ; il est créé s'il n'existe pas encore.
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Dossier/2753130/Directory \
+  -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
@@ -378,13 +447,56 @@ curl https://myapi.aimaira.net/GraphV1/Dossier/2253447
 
 ```json [JSON]
 {
-  "Id": 2253447,
-  ...
-  "Parametres": [
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#File/$entity",
+  "Streamid": "00000000-0000-0000-0000-000000000000",
+  "Name": "",
+  "Creation_time": null,
+  "Update_time": null,
+  "Delete_time": null,
+  "Last_access_time": null,
+  "Isdirectory": false,
+  "File_extension": "",
+  "Size": 0,
+  "stream": null,
+  "Id": 2307075
+}
+```
+
+:::
+
+## Lister les expériences professionnelles d'un dossier
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Dossier/2753130/ExperiencesProfessionnelles \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ExperienceProfessionnelle",
+  "value": [
     {
-      "Id": 0,
-      "Code": "MonChampPersonnalisé",
-      "Valeur": "lavaleurdemonchamp"
+      "Id": 2545937,
+      "Nom": "",
+      "Code": "",
+      "DossierId": 0,
+      "Debut": null,
+      "Fin": null,
+      "Position": "",
+      "Entreprise": "",
+      "MissionsId": 0,
+      "TypeEmploiId": 0,
+      "PaysId": 0,
+      "Mois": null,
+      "Internationale": false
     }
   ]
 }
@@ -392,7 +504,188 @@ curl https://myapi.aimaira.net/GraphV1/Dossier/2253447
 
 :::
 
-[candidat]: /reference/ressources/admission/candidat
-[etat-de-candidature]: /reference/ressources/admission/etat-de-candidature
-[voie-d-admission]: /reference/ressources/admission/voie-d-admission
-[lister-agent-campus]: /reference/ressources/admission/agent#lister-les-agents-d-un-campus-specifique
+## Lister les niveaux de langue d'un dossier
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Dossier/2753130/NiveauxLangues \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NiveauLangue",
+  "value": [
+    {
+      "Id": 2773133,
+      "Nom": "",
+      "Code": "",
+      "DossierId": 0,
+      "LangueEnseignementId": 0,
+      "NiveauEcrit": "",
+      "NiveauOral": "",
+      "Langue": ""
+    }
+  ]
+}
+```
+
+:::
+
+## Lister les résultats de test d'un dossier
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Dossier/2753130/NiveauxTests \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#NiveauTest",
+  "value": [
+    {
+      "Id": 2880183,
+      "Nom": "",
+      "Code": "",
+      "DossierId": 0,
+      "TestId": 0,
+      "Resultat": "",
+      "DatePassage": null,
+      "GrilleEvaluation": null
+    }
+  ]
+}
+```
+
+:::
+
+## Lister les ouvertures d'un dossier
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Dossier/2753130/Ouvertures \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Ouverture",
+  "value": [
+    {
+      "Id": 2868876,
+      "Nom": "",
+      "Code": "",
+      "DossierId": 0,
+      "Debut": null,
+      "Fin": null,
+      "Objet": "",
+      "MissionsId": 0
+    }
+  ]
+}
+```
+
+:::
+
+## Lister les scolarités antérieures d'un dossier
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Dossier/2753130/Scolarite \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Scolarite",
+  "value": [
+    {
+      "value": [],
+      "Id": 2829177
+    }
+  ]
+}
+```
+
+:::
+
+## Récupérer la voie d'admission d'un dossier
+
+::: code-group
+
+```bash [cURL]
+curl https://myapi.aimaira.net/GraphV1/Dossier/2753130/SessionRecrutement \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#SessionRecrutement/$entity",
+  "Id": 2227689,
+  "Nom": "",
+  "Code": "",
+  "ProgrammeId": 0,
+  "EtablissementId": 0,
+  "Debut": null,
+  "Fin": null,
+  "Payant": false,
+  "Frais": 0,
+  "CodesPieces": "",
+  "CodesPiecesOptionnelles": "",
+  "LibelleExterne": "",
+  "LibelleExterneEn": "",
+  "ReferenceCRM": "",
+  "ReferenceConcours": null,
+  "CodesTests": "",
+  "LibellePeriodeRentree": null,
+  "DebutPeriodeRentree": null,
+  "FinPeriodeRentree": null,
+  "CibleId": 0,
+  "PeriodeRentreeId": 0,
+  "SurveyCandidatId": 0,
+  "SurveyReferentId": 0,
+  "SurveyEvaluateurId": 0,
+  "SessionId": 0,
+  "AutreInformation": "",
+  "Parametres": []
+}
+```
+
+:::
+
+<!-- reference:end -->

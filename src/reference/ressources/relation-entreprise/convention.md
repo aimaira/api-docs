@@ -3,12 +3,176 @@
 L’entité `Convention` contient les informations d’une convention de stage, d’un contrat d’apprentissage ou de
 professionnalisation.
 
+<!-- reference:start — section générée depuis le modèle de l'API publique (npm run reference), ne pas modifier à la main -->
+
+::: info À savoir
+
+La liste ne renvoie qu'une convention, recherchée par son code (`$filter=Code eq 'CS00000079'`) ; sans ce filtre, elle est vide.
+
+L'organisme financeur d'une convention se rattache en créant un [Organisme financeur d’une convention](/reference/ressources/relation-entreprise/organisme-financeur-d-une-convention).
+
+Les échéances d'une convention se listent avec `$filter=ConventionId eq 1234567` : sur [Échéance d’apprentissage d’une convention](/reference/ressources/relation-entreprise/echeance-d-apprentissage-d-une-convention) pour un contrat d'apprentissage, sur [Échéance de convention](/reference/ressources/relation-entreprise/echeance-de-convention) pour les autres conventions.
+
+:::
+
+## Lister les conventions
+
+::: code-group
+
+```bash [cURL]
+curl 'https://myapi.aimaira.net/GraphV1/Convention?$filter=Code%20eq%20%27CS00000079%27' \
+  -u 'nomdutilisateur:motdepasse'
+```
+
+:::
+
+### Réponse
+
+::: code-group
+
+```json [JSON]
+{
+  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Convention",
+  "value": [
+    {
+      "Id": 2071026,
+      "Nom": "",
+      "Code": "",
+      "ProvenanceOffreId": 0,
+      "FonctionExerceId": 0,
+      "TypeContratApprentissageId": 0,
+      "TypeContratProfessionnalisationId": null,
+      "DiplomePlusEleveProfessionnalisationId": 0,
+      "DernierDiplomePrepareProfessionalisationId": 0,
+      "DiplomeViseId": 0,
+      "DernierDiplomePrepareId": 0,
+      "DiplomePlusEleveId": 0,
+      "DerniereClasseId": 0,
+      "SituationAvantContratApprentissageId": 0,
+      "SituationAvantContratProfessionnalisationId": 0,
+      "RythmeProfessionnalisationId": null,
+      "RythmeApprentissageId": 0,
+      "TypeDerogationId": 0,
+      "ApprenantId": 0,
+      "SequenceId": 0,
+      "EnseignantId": 0,
+      "EntrepriseId": 0,
+      "SignataireId": 0,
+      "MaitreId": 0,
+      "MaitreBisId": 0,
+      "ReferentId": 0,
+      "Remuneration": 0,
+      "CoutFormation": 0,
+      "CoutFormationOrganismeFinanceur": 0,
+      "CoutFormationResteChargeEntreprise": 0,
+      "EstLieuDeFormationPrincipal": true,
+      "AutreLieuFormationId": 0,
+      "MissionId": 0,
+      "DateRupture": null,
+      "DateFinMaintienFormation": null,
+      "MotifRuptureId": 0,
+      "DateDebutSaisie": null,
+      "Avenant": false,
+      "ConventionOrigineId": 0,
+      "DateValidationApprenant": null,
+      "DateValidationEcole": null,
+      "DateValidationEnseignant": null,
+      "DateValidationEntreprise": null,
+      "DateValidationMaitre": null,
+      "DateDebut": null,
+      "DateFin": null,
+      "TypeConventionId": 0,
+      "MinimumSocialProfessionnalisationId": 0,
+      "EtatConventionId": 0,
+      "NbJourPeriodeEssai": 0,
+      "DureePoleEmploi": 0,
+      "ClassificationEmploi": "",
+      "Subrogation": false,
+      "InscritPoleEmploi": false,
+      "NbHeureFormation": 0,
+      "NbHeureFormationDistancielle": null,
+      "NbHeureEnseignement": 0,
+      "NbHeureOPCA": 0,
+      "NbHeureEntreprise": 0,
+      "NumeroPoleEmploi": "",
+      "Poste": "",
+      "NiveauPoste": "",
+      "CoeficientHierarchique": "",
+      "ReferenceId": 0,
+      "NatureContratId": 0,
+      "OrganismeFormation": "",
+      "TypeQualification": "",
+      "OrigineContratId": 0,
+      "ReferentEcoleId": 0,
+      "CompetencesAcquerirId": 0,
+      "NbJourConges": "",
+      "NbJourPresence": 0,
+      "AvantageAccordId": 0,
+      "RemunerationHoraire": 0,
+      "StageEtranger": false,
+      "RemunerationNette": false,
+      "CasParticulierId": 0,
+      "CommentaireId": 0,
+      "DureeEffective": 0,
+      "DureeEffectiveHeure": 0,
+      "DebutFormation": null,
+      "FinFormation": null,
+      "Devise": "Euro",
+      "PeriodeConventionId": null,
+      "NombreOrganismeFormation": 0,
+      "OrganismeFormationInterne": false,
+      "IdMotifAvenant": 0,
+      "MotifAvenant": null,
+      "TauxEntreprise": 0,
+      "TauxOPCA": 0,
+      "TravailHandicape": false,
+      "ExtensionBOE": false,
+      "EquivalenceJeunes": false,
+      "InscritListeSportive": false,
+      "QuotiteTempsTravail": null,
+      "ProjetEntreprise": false,
+      "RegimeSocial": "",
+      "AssuranceChomage": false,
+      "AvantageAutre": "",
+      "AvantageLogement": null,
+      "AvantageNourriture": null,
+      "CaisseRetraite": "",
+      "NumContrat": "",
+      "NumCommande": "",
+      "DateFinEssai": null,
+      "DateAvenant": null,
+      "TravailDangereux": false,
+      "AttesteEnsembleDoc": false,
+      "LanId": 0,
+      "IdClasseAnneeDerniere": null,
+      "IdDepartement": null,
+      "IntitulePrecisDiplomeCERFA": null,
+      "CodeRNCP": null,
+      "CodeDIPLOM": null,
+      "DateConclusion": null,
+      "ModeContractuelId": 0,
+      "DateDebutPratique": null,
+      "AdresseFacturationId": 0,
+      "TelephoneFacturationId": 0,
+      "MailFacturationId": 0,
+      "ContactFacturation": null,
+      "FonctionFacturation": null,
+      "StatutCFADOCK": null,
+      "DateMajStatutCFADOCK": null,
+      "DernierDiplomeLibelle": null
+    }
+  ]
+}
+```
+
+:::
+
 ## Récupérer une convention avec son identifiant
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Convention/1234567
+curl https://myapi.aimaira.net/GraphV1/Convention/2071026 \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -21,13 +185,13 @@ curl https://myapi.aimaira.net/GraphV1/Convention/1234567
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Convention/$entity",
-  "Id": 1234567,
+  "Id": 2071026,
   "Nom": "",
-  "Code": "CS00000001",
+  "Code": "",
   "ProvenanceOffreId": 0,
   "FonctionExerceId": 0,
   "TypeContratApprentissageId": 0,
-  "TypeContratProfessionnalisationId": 0,
+  "TypeContratProfessionnalisationId": null,
   "DiplomePlusEleveProfessionnalisationId": 0,
   "DernierDiplomePrepareProfessionalisationId": 0,
   "DiplomeViseId": 0,
@@ -36,22 +200,22 @@ curl https://myapi.aimaira.net/GraphV1/Convention/1234567
   "DerniereClasseId": 0,
   "SituationAvantContratApprentissageId": 0,
   "SituationAvantContratProfessionnalisationId": 0,
-  "RythmeProfessionnalisationId": 0,
+  "RythmeProfessionnalisationId": null,
   "RythmeApprentissageId": 0,
   "TypeDerogationId": 0,
-  "ApprenantId": 2215651,
-  "SequenceId": 2217285,
+  "ApprenantId": 0,
+  "SequenceId": 0,
   "EnseignantId": 0,
-  "EntrepriseId": 2217300,
+  "EntrepriseId": 0,
   "SignataireId": 0,
-  "MaitreId": 2217298,
+  "MaitreId": 0,
   "MaitreBisId": 0,
   "ReferentId": 0,
-  "Remuneration": 0.0,
-  "CoutFormation": 0.0,
-  "CoutFormationOrganismeFinanceur": 0.0,
-  "CoutFormationResteChargeEntreprise": 0.0,
-  "EstLieuDeFormationPrincipal": false,
+  "Remuneration": 0,
+  "CoutFormation": 0,
+  "CoutFormationOrganismeFinanceur": 0,
+  "CoutFormationResteChargeEntreprise": 0,
+  "EstLieuDeFormationPrincipal": true,
   "AutreLieuFormationId": 0,
   "MissionId": 0,
   "DateRupture": null,
@@ -65,20 +229,21 @@ curl https://myapi.aimaira.net/GraphV1/Convention/1234567
   "DateValidationEnseignant": null,
   "DateValidationEntreprise": null,
   "DateValidationMaitre": null,
-  "DateDebut": "2022-11-14T00:00:00+01:00",
-  "DateFin": "2024-08-31T00:00:00+02:00",
-  "TypeConventionId": 334224,
+  "DateDebut": null,
+  "DateFin": null,
+  "TypeConventionId": 0,
   "MinimumSocialProfessionnalisationId": 0,
-  "EtatConventionId": 334217,
+  "EtatConventionId": 0,
   "NbJourPeriodeEssai": 0,
   "DureePoleEmploi": 0,
   "ClassificationEmploi": "",
   "Subrogation": false,
   "InscritPoleEmploi": false,
-  "NbHeureFormation": 0.0,
-  "NbHeureEnseignement": 0.0,
-  "NbHeureOPCA": 0.0,
-  "NbHeureEntreprise": 0.0,
+  "NbHeureFormation": 0,
+  "NbHeureFormationDistancielle": null,
+  "NbHeureEnseignement": 0,
+  "NbHeureOPCA": 0,
+  "NbHeureEntreprise": 0,
   "NumeroPoleEmploi": "",
   "Poste": "",
   "NiveauPoste": "",
@@ -91,33 +256,36 @@ curl https://myapi.aimaira.net/GraphV1/Convention/1234567
   "ReferentEcoleId": 0,
   "CompetencesAcquerirId": 0,
   "NbJourConges": "",
-  "NbJourPresence": 0.0,
+  "NbJourPresence": 0,
   "AvantageAccordId": 0,
-  "RemunerationHoraire": 0.0,
+  "RemunerationHoraire": 0,
   "StageEtranger": false,
   "RemunerationNette": false,
   "CasParticulierId": 0,
   "CommentaireId": 0,
-  "DureeEffective": 0.0000,
-  "DureeEffectiveHeure": 0.0000,
-  "DebutFormation": "2022-09-01T00:00:00+02:00",
-  "FinFormation": "2024-08-31T00:00:00+02:00",
+  "DureeEffective": 0,
+  "DureeEffectiveHeure": 0,
+  "DebutFormation": null,
+  "FinFormation": null,
   "Devise": "Euro",
   "PeriodeConventionId": null,
   "NombreOrganismeFormation": 0,
   "OrganismeFormationInterne": false,
   "IdMotifAvenant": 0,
-  "MotifAvenant": "",
-  "TauxEntreprise": 0.0,
-  "TauxOPCA": 0.0,
+  "MotifAvenant": null,
+  "TauxEntreprise": 0,
+  "TauxOPCA": 0,
   "TravailHandicape": false,
+  "ExtensionBOE": false,
+  "EquivalenceJeunes": false,
   "InscritListeSportive": false,
+  "QuotiteTempsTravail": null,
   "ProjetEntreprise": false,
   "RegimeSocial": "",
   "AssuranceChomage": false,
   "AvantageAutre": "",
-  "AvantageLogement": 0.00,
-  "AvantageNourriture": 0.00,
+  "AvantageLogement": null,
+  "AvantageNourriture": null,
   "CaisseRetraite": "",
   "NumContrat": "",
   "NumCommande": "",
@@ -127,8 +295,21 @@ curl https://myapi.aimaira.net/GraphV1/Convention/1234567
   "AttesteEnsembleDoc": false,
   "LanId": 0,
   "IdClasseAnneeDerniere": null,
-  "IdDepartement": 0,
-  "DateConclusion": "2025-09-01T00:00:00+02:00",
+  "IdDepartement": null,
+  "IntitulePrecisDiplomeCERFA": null,
+  "CodeRNCP": null,
+  "CodeDIPLOM": null,
+  "DateConclusion": null,
+  "ModeContractuelId": 0,
+  "DateDebutPratique": null,
+  "AdresseFacturationId": 0,
+  "TelephoneFacturationId": 0,
+  "MailFacturationId": 0,
+  "ContactFacturation": null,
+  "FonctionFacturation": null,
+  "StatutCFADOCK": null,
+  "DateMajStatutCFADOCK": null,
+  "DernierDiplomeLibelle": null
 }
 ```
 
@@ -136,39 +317,100 @@ curl https://myapi.aimaira.net/GraphV1/Convention/1234567
 
 ## Créer une convention
 
-### Propriétés spécifiques
+### Champs particuliers
 
-#### Rémunération de l’apprenant
+#### `SequenceId`
 
-##### `Remuneration`
+Identifiant de la séquence de formation suivie par l'apprenant. À la création, le nombre d'heures de formation, les dates de formation et le référent école sont repris de la séquence s'ils ne sont pas fournis. Voir [Séquence](/reference/ressources/pedagogie/sequence).
 
-Cette propriété correspond à la rémunération brute mensuelle à l’embauche, sous la forme d’un nombre décimal au format 
-international.
+#### `Remuneration`
 
-- `CaisseRetraite` : cette propriété correspond à la caisse de retraite complémentaire pour le contrat au format chaîne de caractères.
-- `AvantageNourriture` : cette propriété correspond aux avantages repas, en euros par repas, sous la forme d’un nombre décimal au format
-international.
-- `AvantageLogement` : cette propriété correspond aux avantages en nature relatif au logement, en euros par mois, sous la forme d’un nombre 
-décimal au format international.
-- `AvantageAutre` : cette propriété correspond à un champ libre permettant de décrire les autres avantages en nature à destination de 
-l’apprenant.
+Rémunération mensuelle à l'embauche, dans la devise de la convention. Brute ou nette selon `RemunerationNette`. Laissée à 0 quand la rémunération est horaire (`RemunerationHoraire`).
+
+#### `EstLieuDeFormationPrincipal`
+
+Indique si l'organisme de formation est le lieu principal de la formation. Vaut `true` par défaut. À `false`, le lieu principal est indiqué par `AutreLieuFormationId`.
+
+#### `DateDebut`
+
+Calculée par le serveur : date de début de la première période de la convention. Lecture seule.
+
+#### `DateFin`
+
+Calculée par le serveur : date de fin de la dernière période de la convention. Lecture seule.
+
+#### `EtatConventionId`
+
+Identifiant de l'état de la convention dans son circuit de validation. À la création, s'il n'est pas fourni, le serveur place la convention dans l'état actif de plus petit ordre. Voir [État de convention](/reference/ressources/relation-entreprise/etat-de-convention).
+
+#### `NbHeureFormation`
+
+Nombre total d'heures de formation. À la création, le serveur le remplace par la durée de formation de la séquence.
+
+#### `ReferentEcoleId`
+
+Identifiant du référent école qui suit la convention. À la création, s'il n'est pas fourni, le serveur reprend le référent école de la séquence. Voir [Référent école](/reference/ressources/pedagogie/referent-ecole).
+
+#### `RemunerationHoraire`
+
+Rémunération horaire, dans la devise de la convention. Brute ou nette selon `RemunerationNette`. Laissée à 0 quand la rémunération est mensuelle (`Remuneration`).
+
+#### `DebutFormation`
+
+Date de début de la formation. Si elle n'est pas fournie, le serveur reprend la date de début de la séquence.
+
+#### `FinFormation`
+
+Date de fin de la formation. Si elle n'est pas fournie, le serveur reprend la date de fin de la séquence.
+
+#### `Devise`
+
+Devise de la rémunération. Vaut `Euro` si elle n'est pas renseignée.
+
+#### `PeriodeConventionId`
+
+Ignoré en écriture : les périodes se gèrent par la ressource période de convention. Voir [Période de convention](/reference/ressources/relation-entreprise/periode-de-convention).
+
+#### `NombreOrganismeFormation`
+
+Nombre d'organismes de formation intervenant dans la formation. Vaut 1 par défaut.
+
+#### `MotifAvenant`
+
+Motif de l'avenant, en texte libre. Enregistré dans la note désignée par `IdMotifAvenant`, créée au besoin.
+
+#### `LanId`
+
+Identifiant du livret d'apprentissage de la convention. Lecture seule.
+
+#### `DateConclusion`
+
+Date de conclusion du contrat. Seule la date est conservée, l'heure est ignorée.
+
+#### `ModeContractuelId`
+
+Identifiant du mode contractuel de l'apprentissage. Pour un contrat d'apprentissage enregistré sans mode contractuel, le serveur applique le mode par défaut. Voir [Mode contractuel](/reference/ressources/relation-entreprise/mode-contractuel).
+
+#### `DernierDiplomeLibelle`
+
+Libellé du dernier diplôme ou de la situation de l'apprenti l'année précédente. À la création, le serveur le calcule à partir de l'inscription de l'apprenant sur la période précédente.
 
 ### Données obligatoires
 
-- `ApprenantId`
-- `TypeConventionId`
-- `SequenceId`
+- `ApprenantId` *(voir [Apprenant](/reference/ressources/inscription/apprenant))*
+- `SequenceId`, identifiant de la séquence de formation suivie par l'apprenant *(voir [Séquence](/reference/ressources/pedagogie/sequence))*
+- `TypeConventionId`, identifiant du type de convention (stage, contrat d'apprentissage, de professionnalisation…) *(voir [Type de convention](/reference/ressources/relation-entreprise/type-de-convention))*
 
 ::: code-group
 
 ```bash [cURL]
-curl 'https://myapi.aimaira.net/GraphV1/Convention' \
+curl https://myapi.aimaira.net/GraphV1/Convention \
   --request POST \
   --header 'Content-Type: application/json' \
   --data '{
-  "ApprenantId": 2220513,
-  "TypeConventionId": 334222,
-  "SequenceId": 2251455
+  "ApprenantId": 2434719,
+  "SequenceId": 2608789,
+  "TypeConventionId": 2505879
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -182,37 +424,37 @@ curl 'https://myapi.aimaira.net/GraphV1/Convention' \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Convention/$entity",
-  "Id": 2410937,
+  "Id": 2071026,
   "Nom": "",
-  "Code": "CS00000573",
+  "Code": "",
   "ProvenanceOffreId": 0,
   "FonctionExerceId": 0,
   "TypeContratApprentissageId": 0,
-  "TypeContratProfessionnalisationId": 0,
+  "TypeContratProfessionnalisationId": null,
   "DiplomePlusEleveProfessionnalisationId": 0,
   "DernierDiplomePrepareProfessionalisationId": 0,
-  "DiplomeViseId": null,
-  "DernierDiplomePrepareId": null,
-  "DiplomePlusEleveId": null,
+  "DiplomeViseId": 0,
+  "DernierDiplomePrepareId": 0,
+  "DiplomePlusEleveId": 0,
   "DerniereClasseId": 0,
   "SituationAvantContratApprentissageId": 0,
   "SituationAvantContratProfessionnalisationId": 0,
-  "RythmeProfessionnalisationId": 0,
+  "RythmeProfessionnalisationId": null,
   "RythmeApprentissageId": 0,
   "TypeDerogationId": 0,
-  "ApprenantId": 2220513,
-  "SequenceId": 2251455,
+  "ApprenantId": 2434719,
+  "SequenceId": 2608789,
   "EnseignantId": 0,
   "EntrepriseId": 0,
   "SignataireId": 0,
   "MaitreId": 0,
   "MaitreBisId": 0,
   "ReferentId": 0,
-  "Remuneration": 0.0,
-  "CoutFormation": 0.0,
-  "CoutFormationOrganismeFinanceur": 0.0,
-  "CoutFormationResteChargeEntreprise": 0.0,
-  "EstLieuDeFormationPrincipal": false,
+  "Remuneration": 0,
+  "CoutFormation": 0,
+  "CoutFormationOrganismeFinanceur": 0,
+  "CoutFormationResteChargeEntreprise": 0,
+  "EstLieuDeFormationPrincipal": true,
   "AutreLieuFormationId": 0,
   "MissionId": 0,
   "DateRupture": null,
@@ -228,18 +470,19 @@ curl 'https://myapi.aimaira.net/GraphV1/Convention' \
   "DateValidationMaitre": null,
   "DateDebut": null,
   "DateFin": null,
-  "TypeConventionId": 334222,
+  "TypeConventionId": 2505879,
   "MinimumSocialProfessionnalisationId": 0,
-  "EtatConventionId": 334217,
+  "EtatConventionId": 2334507,
   "NbJourPeriodeEssai": 0,
   "DureePoleEmploi": 0,
   "ClassificationEmploi": "",
   "Subrogation": false,
   "InscritPoleEmploi": false,
-  "NbHeureFormation": 0.0,
-  "NbHeureEnseignement": 0.0,
-  "NbHeureOPCA": 0.0,
-  "NbHeureEntreprise": 0.0,
+  "NbHeureFormation": 0,
+  "NbHeureFormationDistancielle": null,
+  "NbHeureEnseignement": 0,
+  "NbHeureOPCA": 0,
+  "NbHeureEntreprise": 0,
   "NumeroPoleEmploi": "",
   "Poste": "",
   "NiveauPoste": "",
@@ -249,12 +492,12 @@ curl 'https://myapi.aimaira.net/GraphV1/Convention' \
   "OrganismeFormation": "",
   "TypeQualification": "",
   "OrigineContratId": 0,
-  "ReferentEcoleId": 0,
+  "ReferentEcoleId": 2643545,
   "CompetencesAcquerirId": 0,
   "NbJourConges": "",
-  "NbJourPresence": 0.0,
+  "NbJourPresence": 0,
   "AvantageAccordId": 0,
-  "RemunerationHoraire": 0.0,
+  "RemunerationHoraire": 0,
   "StageEtranger": false,
   "RemunerationNette": false,
   "CasParticulierId": 0,
@@ -264,15 +507,18 @@ curl 'https://myapi.aimaira.net/GraphV1/Convention' \
   "DebutFormation": null,
   "FinFormation": null,
   "Devise": "Euro",
-  "PeriodeConventionId": 0,
+  "PeriodeConventionId": null,
   "NombreOrganismeFormation": 0,
   "OrganismeFormationInterne": false,
   "IdMotifAvenant": 0,
   "MotifAvenant": null,
-  "TauxEntreprise": 0.0,
-  "TauxOPCA": 0.0,
+  "TauxEntreprise": 0,
+  "TauxOPCA": 0,
   "TravailHandicape": false,
+  "ExtensionBOE": false,
+  "EquivalenceJeunes": false,
   "InscritListeSportive": false,
+  "QuotiteTempsTravail": null,
   "ProjetEntreprise": false,
   "RegimeSocial": "",
   "AssuranceChomage": false,
@@ -286,9 +532,23 @@ curl 'https://myapi.aimaira.net/GraphV1/Convention' \
   "DateAvenant": null,
   "TravailDangereux": false,
   "AttesteEnsembleDoc": false,
-  "LanId": null,
+  "LanId": 0,
   "IdClasseAnneeDerniere": null,
-  "IdDepartement": null
+  "IdDepartement": null,
+  "IntitulePrecisDiplomeCERFA": null,
+  "CodeRNCP": null,
+  "CodeDIPLOM": null,
+  "DateConclusion": null,
+  "ModeContractuelId": 2258891,
+  "DateDebutPratique": null,
+  "AdresseFacturationId": 0,
+  "TelephoneFacturationId": 0,
+  "MailFacturationId": 0,
+  "ContactFacturation": null,
+  "FonctionFacturation": null,
+  "StatutCFADOCK": null,
+  "DateMajStatutCFADOCK": null,
+  "DernierDiplomeLibelle": null
 }
 ```
 
@@ -296,43 +556,45 @@ curl 'https://myapi.aimaira.net/GraphV1/Convention' \
 
 ## Modifier une convention
 
+Renvoyez l’entité complète, telle que vous l’avez récupérée puis modifiée : un champ absent peut être remis à zéro (voir [la mise en garde](/creer-votre-integration/prise-en-main-de-l-api#mise-a-jour-des-donnees)).
+
 ::: code-group
 
 ```bash [cURL]
-curl 'https://myapi.aimaira.net/GraphV1/Convention/2410937' \
-  --request POST \
+curl https://myapi.aimaira.net/GraphV1/Convention/2071026 \
+  --request PUT \
   --header 'Content-Type: application/json' \
   --data '{
   "Nom": "",
-  "Code": "CS00000573",
+  "Code": "",
   "ProvenanceOffreId": 0,
   "FonctionExerceId": 0,
   "TypeContratApprentissageId": 0,
-  "TypeContratProfessionnalisationId": 0,
+  "TypeContratProfessionnalisationId": null,
   "DiplomePlusEleveProfessionnalisationId": 0,
   "DernierDiplomePrepareProfessionalisationId": 0,
-  "DiplomeViseId": null,
-  "DernierDiplomePrepareId": null,
-  "DiplomePlusEleveId": null,
+  "DiplomeViseId": 0,
+  "DernierDiplomePrepareId": 0,
+  "DiplomePlusEleveId": 0,
   "DerniereClasseId": 0,
   "SituationAvantContratApprentissageId": 0,
   "SituationAvantContratProfessionnalisationId": 0,
-  "RythmeProfessionnalisationId": 0,
+  "RythmeProfessionnalisationId": null,
   "RythmeApprentissageId": 0,
   "TypeDerogationId": 0,
-  "ApprenantId": 2220513,
-  "SequenceId": 2251455,
-  "EnseignantId": 2232819,
-  "EntrepriseId": 2410939,
-  "SignataireId": 2410956,
-  "MaitreId": 2410955,
+  "ApprenantId": 2434719,
+  "SequenceId": 2608789,
+  "EnseignantId": 0,
+  "EntrepriseId": 0,
+  "SignataireId": 0,
+  "MaitreId": 0,
   "MaitreBisId": 0,
-  "ReferentId": 2410958,
-  "Remuneration": 0.0,
-  "CoutFormation": 0.0,
-  "CoutFormationOrganismeFinanceur": 0.0,
-  "CoutFormationResteChargeEntreprise": 0.0,
-  "EstLieuDeFormationPrincipal": false,
+  "ReferentId": 0,
+  "Remuneration": 0,
+  "CoutFormation": 0,
+  "CoutFormationOrganismeFinanceur": 0,
+  "CoutFormationResteChargeEntreprise": 0,
+  "EstLieuDeFormationPrincipal": true,
   "AutreLieuFormationId": 0,
   "MissionId": 0,
   "DateRupture": null,
@@ -346,20 +608,19 @@ curl 'https://myapi.aimaira.net/GraphV1/Convention/2410937' \
   "DateValidationEnseignant": null,
   "DateValidationEntreprise": null,
   "DateValidationMaitre": null,
-  "DateDebut": null,
-  "DateFin": null,
-  "TypeConventionId": 334222,
+  "TypeConventionId": 2505879,
   "MinimumSocialProfessionnalisationId": 0,
-  "EtatConventionId": 334217,
+  "EtatConventionId": 2334507,
   "NbJourPeriodeEssai": 0,
   "DureePoleEmploi": 0,
   "ClassificationEmploi": "",
   "Subrogation": false,
   "InscritPoleEmploi": false,
-  "NbHeureFormation": 0.0,
-  "NbHeureEnseignement": 0.0,
-  "NbHeureOPCA": 0.0,
-  "NbHeureEntreprise": 0.0,
+  "NbHeureFormation": 0,
+  "NbHeureFormationDistancielle": null,
+  "NbHeureEnseignement": 0,
+  "NbHeureOPCA": 0,
+  "NbHeureEntreprise": 0,
   "NumeroPoleEmploi": "",
   "Poste": "",
   "NiveauPoste": "",
@@ -369,12 +630,12 @@ curl 'https://myapi.aimaira.net/GraphV1/Convention/2410937' \
   "OrganismeFormation": "",
   "TypeQualification": "",
   "OrigineContratId": 0,
-  "ReferentEcoleId": 0,
+  "ReferentEcoleId": 2643545,
   "CompetencesAcquerirId": 0,
   "NbJourConges": "",
-  "NbJourPresence": 0.0,
+  "NbJourPresence": 0,
   "AvantageAccordId": 0,
-  "RemunerationHoraire": 0.0,
+  "RemunerationHoraire": 0,
   "StageEtranger": false,
   "RemunerationNette": false,
   "CasParticulierId": 0,
@@ -384,15 +645,18 @@ curl 'https://myapi.aimaira.net/GraphV1/Convention/2410937' \
   "DebutFormation": null,
   "FinFormation": null,
   "Devise": "Euro",
-  "PeriodeConventionId": 0,
+  "PeriodeConventionId": null,
   "NombreOrganismeFormation": 0,
   "OrganismeFormationInterne": false,
   "IdMotifAvenant": 0,
   "MotifAvenant": null,
-  "TauxEntreprise": 0.0,
-  "TauxOPCA": 0.0,
+  "TauxEntreprise": 0,
+  "TauxOPCA": 0,
   "TravailHandicape": false,
+  "ExtensionBOE": false,
+  "EquivalenceJeunes": false,
   "InscritListeSportive": false,
+  "QuotiteTempsTravail": null,
   "ProjetEntreprise": false,
   "RegimeSocial": "",
   "AssuranceChomage": false,
@@ -406,9 +670,22 @@ curl 'https://myapi.aimaira.net/GraphV1/Convention/2410937' \
   "DateAvenant": null,
   "TravailDangereux": false,
   "AttesteEnsembleDoc": false,
-  "LanId": null,
   "IdClasseAnneeDerniere": null,
-  "IdDepartement": null
+  "IdDepartement": null,
+  "IntitulePrecisDiplomeCERFA": null,
+  "CodeRNCP": null,
+  "CodeDIPLOM": null,
+  "DateConclusion": null,
+  "ModeContractuelId": 2258891,
+  "DateDebutPratique": null,
+  "AdresseFacturationId": 0,
+  "TelephoneFacturationId": 0,
+  "MailFacturationId": 0,
+  "ContactFacturation": null,
+  "FonctionFacturation": null,
+  "StatutCFADOCK": null,
+  "DateMajStatutCFADOCK": null,
+  "DernierDiplomeLibelle": null
 }' \
   -u 'nomdutilisateur:motdepasse'
 ```
@@ -422,37 +699,37 @@ curl 'https://myapi.aimaira.net/GraphV1/Convention/2410937' \
 ```json [JSON]
 {
   "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#Convention/$entity",
-  "Id": 2410937,
+  "Id": 2071026,
   "Nom": "",
-  "Code": "CS00000573",
+  "Code": "",
   "ProvenanceOffreId": 0,
   "FonctionExerceId": 0,
   "TypeContratApprentissageId": 0,
-  "TypeContratProfessionnalisationId": 0,
+  "TypeContratProfessionnalisationId": null,
   "DiplomePlusEleveProfessionnalisationId": 0,
   "DernierDiplomePrepareProfessionalisationId": 0,
-  "DiplomeViseId": null,
-  "DernierDiplomePrepareId": null,
-  "DiplomePlusEleveId": null,
+  "DiplomeViseId": 0,
+  "DernierDiplomePrepareId": 0,
+  "DiplomePlusEleveId": 0,
   "DerniereClasseId": 0,
   "SituationAvantContratApprentissageId": 0,
   "SituationAvantContratProfessionnalisationId": 0,
-  "RythmeProfessionnalisationId": 0,
+  "RythmeProfessionnalisationId": null,
   "RythmeApprentissageId": 0,
   "TypeDerogationId": 0,
-  "ApprenantId": 2220513,
-  "SequenceId": 2251455,
-  "EnseignantId": 2232819,
-  "EntrepriseId": 2410939,
-  "SignataireId": 2410956,
-  "MaitreId": 2410955,
+  "ApprenantId": 2434719,
+  "SequenceId": 2608789,
+  "EnseignantId": 0,
+  "EntrepriseId": 0,
+  "SignataireId": 0,
+  "MaitreId": 0,
   "MaitreBisId": 0,
-  "ReferentId": 2410958,
-  "Remuneration": 0.0,
-  "CoutFormation": 0.0,
-  "CoutFormationOrganismeFinanceur": 0.0,
-  "CoutFormationResteChargeEntreprise": 0.0,
-  "EstLieuDeFormationPrincipal": false,
+  "ReferentId": 0,
+  "Remuneration": 0,
+  "CoutFormation": 0,
+  "CoutFormationOrganismeFinanceur": 0,
+  "CoutFormationResteChargeEntreprise": 0,
+  "EstLieuDeFormationPrincipal": true,
   "AutreLieuFormationId": 0,
   "MissionId": 0,
   "DateRupture": null,
@@ -468,18 +745,19 @@ curl 'https://myapi.aimaira.net/GraphV1/Convention/2410937' \
   "DateValidationMaitre": null,
   "DateDebut": null,
   "DateFin": null,
-  "TypeConventionId": 334222,
+  "TypeConventionId": 2505879,
   "MinimumSocialProfessionnalisationId": 0,
-  "EtatConventionId": 334217,
+  "EtatConventionId": 2334507,
   "NbJourPeriodeEssai": 0,
   "DureePoleEmploi": 0,
   "ClassificationEmploi": "",
   "Subrogation": false,
   "InscritPoleEmploi": false,
-  "NbHeureFormation": 0.0,
-  "NbHeureEnseignement": 0.0,
-  "NbHeureOPCA": 0.0,
-  "NbHeureEntreprise": 0.0,
+  "NbHeureFormation": 0,
+  "NbHeureFormationDistancielle": null,
+  "NbHeureEnseignement": 0,
+  "NbHeureOPCA": 0,
+  "NbHeureEntreprise": 0,
   "NumeroPoleEmploi": "",
   "Poste": "",
   "NiveauPoste": "",
@@ -489,12 +767,12 @@ curl 'https://myapi.aimaira.net/GraphV1/Convention/2410937' \
   "OrganismeFormation": "",
   "TypeQualification": "",
   "OrigineContratId": 0,
-  "ReferentEcoleId": 0,
+  "ReferentEcoleId": 2643545,
   "CompetencesAcquerirId": 0,
   "NbJourConges": "",
-  "NbJourPresence": 0.0,
+  "NbJourPresence": 0,
   "AvantageAccordId": 0,
-  "RemunerationHoraire": 0.0,
+  "RemunerationHoraire": 0,
   "StageEtranger": false,
   "RemunerationNette": false,
   "CasParticulierId": 0,
@@ -504,15 +782,18 @@ curl 'https://myapi.aimaira.net/GraphV1/Convention/2410937' \
   "DebutFormation": null,
   "FinFormation": null,
   "Devise": "Euro",
-  "PeriodeConventionId": 0,
+  "PeriodeConventionId": null,
   "NombreOrganismeFormation": 0,
   "OrganismeFormationInterne": false,
   "IdMotifAvenant": 0,
   "MotifAvenant": null,
-  "TauxEntreprise": 0.0,
-  "TauxOPCA": 0.0,
+  "TauxEntreprise": 0,
+  "TauxOPCA": 0,
   "TravailHandicape": false,
+  "ExtensionBOE": false,
+  "EquivalenceJeunes": false,
   "InscritListeSportive": false,
+  "QuotiteTempsTravail": null,
   "ProjetEntreprise": false,
   "RegimeSocial": "",
   "AssuranceChomage": false,
@@ -526,26 +807,35 @@ curl 'https://myapi.aimaira.net/GraphV1/Convention/2410937' \
   "DateAvenant": null,
   "TravailDangereux": false,
   "AttesteEnsembleDoc": false,
-  "LanId": null,
+  "LanId": 0,
   "IdClasseAnneeDerniere": null,
-  "IdDepartement": null
+  "IdDepartement": null,
+  "IntitulePrecisDiplomeCERFA": null,
+  "CodeRNCP": null,
+  "CodeDIPLOM": null,
+  "DateConclusion": null,
+  "ModeContractuelId": 2258891,
+  "DateDebutPratique": null,
+  "AdresseFacturationId": 0,
+  "TelephoneFacturationId": 0,
+  "MailFacturationId": 0,
+  "ContactFacturation": null,
+  "FonctionFacturation": null,
+  "StatutCFADOCK": null,
+  "DateMajStatutCFADOCK": null,
+  "DernierDiplomeLibelle": null
 }
 ```
 
 :::
 
-## Ajouter un organisme financeur à la convention
+## Supprimer une convention
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/ConventionOrganismeFinanceur \
-  --request POST \
-  --header 'Content-Type: application/json' \
-  --data '{
-  "ConventionId": 2410937,
-  "OrganismeFinanceurId": 2217200
-}' \
+curl https://myapi.aimaira.net/GraphV1/Convention/2071026 \
+  --request DELETE \
   -u 'nomdutilisateur:motdepasse'
 ```
 
@@ -553,471 +843,24 @@ curl https://myapi.aimaira.net/GraphV1/ConventionOrganismeFinanceur \
 
 ### Réponse
 
-::: code-group
+La réponse est vide (code HTTP 204).
 
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#ConventionOrganismeFinanceur/$entity",
-  "Id": 2410938,
-  "Nom": null,
-  "Code": null,
-  "ConventionId": 2410937,
-  "OrganismeFinanceurId": 2217200,
-  "OrganismeFinanceurFacturationId": 0,
-  "NumeroDossier": "",
-  "NumeroDECA": "",
-  "NumeroInterne": "",
-  "StatutCFADOCK": "",
-  "StatutTransmission": "",
-  "DateEnvoiCFADOCK": null,
-  "DateTransmissionHorsCFADOCK": null,
-  "CodeAdherent": "",
-  "DateReception": null,
-  "DateEnvoi": null,
-  "TypePriseCharge": "Entreprise",
-  "TauxHoraire": null,
-  "EcheancierEntrepriseId": 0,
-  "GestionnaireDossierId": 0,
-  "AutreContactId": 0,
-  "DernierCertificatEnvoye": false
-}
-```
+## Créer les données de facturation d'une convention
 
-:::
-
-## Créer les données de facturation
+Crée ou met à jour, dans l'affaire de l'apprenant, un client pour l'entreprise et un pour l'organisme financeur de la convention, selon les échéances qui leur sont affectées, ainsi que les prestations correspondantes. Sans échéance, rien n'est créé. Ces clients se retrouvent sur [Client](/reference/ressources/finance/client) avec `$filter=ReferenceId eq 1234567` (identifiant de la convention).
 
 ::: code-group
 
 ```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/Convention/2410937/SynchronisationAffaire \
+curl https://myapi.aimaira.net/GraphV1/Convention/2071026/SynchronisationAffaire \
   --request POST \
   -u 'nomdutilisateur:motdepasse'
 ```
 
 :::
 
-Si la synchronisation a fonctionné, le point d’entrée répond avec le code `HTTP 200`.
+### Réponse
 
+Une réponse vide, code HTTP 200, si la synchronisation a réussi.
 
-## Récupérer les informations de facturation
-
-Pour récupérer les informations de facturation, il faut retrouver le client créé pour la convention.
-Il peut exister plusieurs clients avec différentes natures. Par exemple : une entreprise et un organisme financeur.
-
-[Retrouver un client avec une référence][client-par-reference]  
-[Lister les natures de clients][nature-client]
-
-## Échéances de la convention
-
-### Convention d’apprentissage
-
-#### Lister les échéances de la convention
-
-::: code-group
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceApprentissageConvention?$filter=ConventionId eq 4405973 \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-##### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceApprentissageConvention",
-  "value": [
-    {
-      "Id": 11028949,
-      "Nom": "",
-      "Code": "",
-      "ConventionId": 4405973,
-      "EntrepriseId": 0,
-      "OPCAId": 3272001,
-      "Montant": 1234.5,
-      "Pourcentage": 0.0,
-      "Libelle": "Echeance23076",
-      "NumeroFacture": "F-2304-001",
-      "Date": "2023-04-11T00:00:00+02:00",
-      "NoteId": 20942404,
-      "RefPrestationId": null,
-      "RefPaiementId": null,
-      "Compte": "7068110",
-      "CodeAnalytique": "",
-      "LibelleExterne": "Échéance OPCO",
-      "CategoriePrestationId": 3560733,
-      "PeriodeNom": "2022/2023",
-      "Source": "Aimaira",
-      "Codification": "1",
-      "Numero": 1,
-      "Nature": "Pedagogie",
-      "RefEcheanceLiee": null
-    },
-    {
-      "Id": 11028952,
-      "Nom": "",
-      "Code": "",
-      "ConventionId": 4405973,
-      "EntrepriseId": 0,
-      "OPCAId": 3272001,
-      "Montant": 4567.8,
-      "Pourcentage": 0.0,
-      "Libelle": "Echeance23077",
-      "NumeroFacture": "F-2311-001",
-      "Date": "2023-11-01T00:00:00+01:00",
-      "NoteId": 0,
-      "RefPrestationId": null,
-      "RefPaiementId": null,
-      "Compte": "7068110",
-      "CodeAnalytique": "",
-      "LibelleExterne": "Échéance OPCO",
-      "CategoriePrestationId": 3560733,
-      "PeriodeNom": "2023/2024",
-      "Source": "Aimaira",
-      "Codification": "2",
-      "Numero": 2,
-      "Nature": "Pedagogie",
-      "RefEcheanceLiee": null
-    },
-    {
-      "Id": 12612553,
-      "Nom": "",
-      "Code": "",
-      "ConventionId": 4405973,
-      "EntrepriseId": 0,
-      "OPCAId": 3272001,
-      "Montant": 123.4,
-      "Pourcentage": null,
-      "Libelle": "SOLDE RUPTURE",
-      "NumeroFacture": "F-2402-001",
-      "Date": "2024-02-10T00:00:00+01:00",
-      "NoteId": 0,
-      "RefPrestationId": null,
-      "RefPaiementId": null,
-      "Compte": "7068110",
-      "CodeAnalytique": "",
-      "LibelleExterne": "SOLDE RUPTURE",
-      "CategoriePrestationId": 3560733,
-      "PeriodeNom": "2023/2024",
-      "Source": "Aimaira",
-      "Codification": "2",
-      "Numero": 2,
-      "Nature": "Pedagogie",
-      "RefEcheanceLiee": null
-    }
-  ]
-}
-```
-
-:::
-
-#### Créer une nouvelle échéance de la convention
-
-::: code-group
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceApprentissageConvention \
-  --request POST \
-  --header 'Content-Type: application/json' \
-  --data '{
-  "Nom": "",
-  "Code": "",
-  "ConventionId": 4405973,
-  "EntrepriseId": 0,
-  "OPCAId": 3272001,
-  "Montant": 1234.5,
-  "Pourcentage": 0.0,
-  "Libelle": "Echeance",
-  "NumeroFacture": "F-2603-001",
-  "Date": "2026-03-01T00:00:00+02:00",
-  "NoteId": 20942404,
-  "RefPrestationId": null,
-  "RefPaiementId": null,
-  "Compte": "7068110",
-  "CodeAnalytique": "",
-  "LibelleExterne": "Échéance OPCO",
-  "CategoriePrestationId": 3560733,
-  "PeriodeNom": "2025/2026",
-  "Source": "Aimaira",
-  "Codification": "1",
-  "Numero": 1,
-  "Nature": "Pedagogie",
-  "RefEcheanceLiee": null
-}' \
-  -u 'nomdutilisateur:motdepasse'
-   
-```
-
-:::
-
-##### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceConvention",
-  "Id": 11028949,
-  "Nom": "",
-  "Code": "",
-  "ConventionId": 4405973,
-  "EntrepriseId": 0,
-  "OPCAId": 3272001,
-  "Montant": 1234.5,
-  "Pourcentage": 0.0,
-  "Libelle": "Echeance",
-  "NumeroFacture": "F-2603-001",
-  "Date": "2026-03-01T00:00:00+02:00",
-  "NoteId": 20942404,
-  "RefPrestationId": null,
-  "RefPaiementId": null,
-  "Compte": "7068110",
-  "CodeAnalytique": "",
-  "LibelleExterne": "Échéance OPCO",
-  "CategoriePrestationId": 3560733,
-  "PeriodeNom": "2025/2026",
-  "Source": "Aimaira",
-  "Codification": "1",
-  "Numero": 1,
-  "Nature": "Pedagogie",
-  "RefEcheanceLiee": null
-}
-```
-
-:::
-
-### Convention de professionnalisation
-
-#### Lister les échéances de la convention
-
-::: code-group
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceConvention?$filter=ConventionId eq 4405042 \
-  -u 'nomdutilisateur:motdepasse'
-```
-
-:::
-
-##### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceConvention",
-  "value": [
-    {
-      "Id": 23908807,
-      "Nom": "",
-      "Code": "",
-      "ConventionId": 4405042,
-      "EntrepriseId": 0,
-      "OPCAId": 17067068,
-      "NbHeureTheorique": 3.0,
-      "NbHeureReelle": 1.0,
-      "Taux": 1234.0,
-      "Date": "2026-02-10T00:00:00+01:00",
-      "NoteId": 0,
-      "RefPrestationId": null,
-      "RefPaiementId": null,
-      "Compte": "7068500",
-      "CodeAnalytique": "",
-      "DureeAbsence": 0.0,
-      "TauxAbsence": 0.0,
-      "FactureAbsence": "",
-      "RefPrestationAbsenceId": 0,
-      "RefPaiementAbsenceId": 0,
-      "CompteAbsence": "",
-      "CodeAnalytiqueAbsence": "",
-      "NoteAbsenceId": 0,
-      "Libelle": "",
-      "LibelleExterne": "",
-      "CategoriePrestationId": 3560712,
-      "PeriodeNom": "2025/2026",
-      "RefEcheanceLiee": null
-    },
-    {
-      "Id": 23908923,
-      "Nom": "",
-      "Code": "",
-      "ConventionId": 4405042,
-      "EntrepriseId": 23907806,
-      "OPCAId": 0,
-      "NbHeureTheorique": 4.0,
-      "NbHeureReelle": 3.8,
-      "Taux": 150.0,
-      "Date": "2026-02-10T00:00:00+01:00",
-      "NoteId": 0,
-      "RefPrestationId": null,
-      "RefPaiementId": null,
-      "Compte": "7068500",
-      "CodeAnalytique": "",
-      "DureeAbsence": 0.0,
-      "TauxAbsence": 0.0,
-      "FactureAbsence": "",
-      "RefPrestationAbsenceId": 0,
-      "RefPaiementAbsenceId": 0,
-      "CompteAbsence": "",
-      "CodeAnalytiqueAbsence": "",
-      "NoteAbsenceId": 0,
-      "Libelle": "",
-      "LibelleExterne": "",
-      "CategoriePrestationId": 3560712,
-      "PeriodeNom": "2025/2026",
-      "RefEcheanceLiee": null
-    },
-    {
-      "Id": 23910227,
-      "Nom": "",
-      "Code": "",
-      "ConventionId": 4405042,
-      "EntrepriseId": 23907806,
-      "OPCAId": 0,
-      "NbHeureTheorique": -4.0,
-      "NbHeureReelle": -3.8,
-      "Taux": 150.0,
-      "Date": "2026-02-10T00:00:00+01:00",
-      "NoteId": 0,
-      "RefPrestationId": null,
-      "RefPaiementId": null,
-      "Compte": "7068500",
-      "CodeAnalytique": "",
-      "DureeAbsence": 0.0,
-      "TauxAbsence": 0.0,
-      "FactureAbsence": "",
-      "RefPrestationAbsenceId": 0,
-      "RefPaiementAbsenceId": 0,
-      "CompteAbsence": "",
-      "CodeAnalytiqueAbsence": "",
-      "NoteAbsenceId": 0,
-      "Libelle": "",
-      "LibelleExterne": "",
-      "CategoriePrestationId": 3560712,
-      "PeriodeNom": "2025/2026",
-      "RefEcheanceLiee": null
-    },
-    {
-      "Id": 23910240,
-      "Nom": "",
-      "Code": "",
-      "ConventionId": 4405042,
-      "EntrepriseId": 23907806,
-      "OPCAId": 0,
-      "NbHeureTheorique": 4.0,
-      "NbHeureReelle": 3.79,
-      "Taux": 150.0,
-      "Date": "2026-02-10T00:00:00+01:00",
-      "NoteId": 0,
-      "RefPrestationId": null,
-      "RefPaiementId": null,
-      "Compte": "7068500",
-      "CodeAnalytique": "",
-      "DureeAbsence": 0.0,
-      "TauxAbsence": 0.0,
-      "FactureAbsence": "",
-      "RefPrestationAbsenceId": 0,
-      "RefPaiementAbsenceId": 0,
-      "CompteAbsence": "",
-      "CodeAnalytiqueAbsence": "",
-      "NoteAbsenceId": 0,
-      "Libelle": "",
-      "LibelleExterne": "",
-      "CategoriePrestationId": 3560712,
-      "PeriodeNom": "2025/2026",
-      "RefEcheanceLiee": null
-    }
-  ]
-}
-```
-
-:::
-
-#### Créer une nouvelle échéance de la convention
-
-::: code-group
-
-```bash [cURL]
-curl https://myapi.aimaira.net/GraphV1/EcheanceConvention \
-  --request POST \
-  --header 'Content-Type: application/json' \
-  --data '{
-      "Nom": "",
-      "Code": "",
-      "ConventionId": 23907787,
-      "EntrepriseId": 0,
-      "OPCAId": 17067068,
-      "NbHeureTheorique": 3.0,
-      "NbHeureReelle": 1.0,
-      "Taux": 1234.0,
-      "Date": "2026-03-10T00:00:00+01:00",
-      "NoteId": 0,
-      "RefPrestationId": null,
-      "RefPaiementId": null,
-      "Compte": "7068500",
-      "CodeAnalytique": "",
-      "DureeAbsence": 0.0,
-      "TauxAbsence": 0.0,
-      "FactureAbsence": "",
-      "RefPrestationAbsenceId": 0,
-      "RefPaiementAbsenceId": 0,
-      "CompteAbsence": "",
-      "CodeAnalytiqueAbsence": "",
-      "NoteAbsenceId": 0,
-      "Libelle": "Financement VAE",
-      "LibelleExterne": "Financement VAE",
-      "CategoriePrestationId": 3560712,
-      "PeriodeNom": "2025/2026",
-      "RefEcheanceLiee": null
-}' \
-  -u 'nomdutilisateur:motdepasse' 
-```
-
-:::
-
-##### Réponse
-
-::: code-group
-
-```json [JSON]
-{
-  "@odata.context": "https://myapi.aimaira.net/GraphV1/$metadata#EcheanceConvention",
-  "Id": 23908807,
-  "Nom": "",
-  "Code": "",
-  "ConventionId": 23907787,
-  "EntrepriseId": 0,
-  "OPCAId": 17067068,
-  "NbHeureTheorique": 3.0,
-  "NbHeureReelle": 1.0,
-  "Taux": 1234.0,
-  "Date": "2026-03-10T00:00:00+01:00",
-  "NoteId": 0,
-  "RefPrestationId": null,
-  "RefPaiementId": null,
-  "Compte": "7068500",
-  "CodeAnalytique": "",
-  "DureeAbsence": 0.0,
-  "TauxAbsence": 0.0,
-  "FactureAbsence": "",
-  "RefPrestationAbsenceId": 0,
-  "RefPaiementAbsenceId": 0,
-  "CompteAbsence": "",
-  "CodeAnalytiqueAbsence": "",
-  "NoteAbsenceId": 0,
-  "Libelle": "Financement VAE",
-  "LibelleExterne": "Financement VAE",
-  "CategoriePrestationId": 3560712,
-  "PeriodeNom": "2025/2026",
-  "RefEcheanceLiee": null
-}
-```
-
-:::
-
-[client-par-reference]: /reference/ressources/finance/client#recuperer-un-client-avec-une-reference
-[nature-client]: /reference/ressources/finance/nature-client#lister-les-natures-de-clients
+<!-- reference:end -->
